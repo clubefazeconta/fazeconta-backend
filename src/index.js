@@ -213,7 +213,12 @@ app.post('/api/cupons/usar', limiterRestrito, async (req, res) => {
 const path = require('path');
 app.use(express.static(path.join(__dirname, '../public')));
 
-// Qualquer rota desconhecida serve o index.html
+// Rota explícita para o carrinho
+app.get('/carrinho', (_req, res) => {
+  res.sendFile(path.join(__dirname, '../public/carrinho.html'));
+});
+
+// Qualquer outra rota serve o index.html
 app.get('*', (_req, res) => {
   res.sendFile(path.join(__dirname, '../public/index.html'));
 });
