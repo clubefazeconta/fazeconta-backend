@@ -19,6 +19,9 @@ for (const key of REQUIRED_ENV) {
 const app  = express();
 const PORT = process.env.PORT || 3000;
 
+// Railway usa proxy reverso — necessário para rate limit e IPs corretos
+app.set('trust proxy', 1);
+
 function baseUrl() {
   if (process.env.RAILWAY_PUBLIC_DOMAIN) return `https://${process.env.RAILWAY_PUBLIC_DOMAIN}`;
   return (process.env.ALLOWED_ORIGINS || '').split(',')[0]?.trim() || '';
@@ -26,6 +29,13 @@ function baseUrl() {
 
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
   .split(',').map(o => o.trim()).filter(Boolean);
+
+// Adiciona automaticamente a URL do Railway nas origens permitidas
+const railwayDomain = process.env.RAILWAY_PUBLIC_DOMAIN
+  ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : null;
+if (railwayDomain && !allowedOrigins.includes(railwayDomain)) {
+  allowedOrigins.push(railwayDomain);
+}
 
 app.use(cors({
   origin: (origin, cb) => {
