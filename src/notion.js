@@ -13,6 +13,7 @@ function txt(v)    { return { rich_text: [{ text: { content: String(v || '').sli
 function titulo(v) { return { title:     [{ text: { content: String(v || '').slice(0, 2000) } }] }; }
 function num(v)    { return { number: parseFloat(v) || 0 }; }
 function sel(v)    { return { select: { name: String(v || '') } }; }
+function nstatus(v){ return { status: { name: String(v || '') } }; }
 function eml(v)    { return { email: String(v || '') }; }
 function phone(v)  { return { phone_number: String(v || '') }; }
 function check(v)  { return { checkbox: Boolean(v) }; }
@@ -44,7 +45,7 @@ async function upsertAssinante(dados) {
   if (whats)                props['WhatsApp']         = phone(whats);
   if (cpf)                  props['CPF']              = txt(cpf);
   if (plano)                props['Plano']            = sel(planoLabel(plano));
-  if (status)               props['Status']           = sel(statusLabel(status));
+  if (status)               props['Status']           = nstatus(statusLabel(status));
   if (endereco_rua)         props['Endereço']         = txt(endereco_rua);
   if (endereco_numero)      props['Numero']           = txt(endereco_numero);
   if (endereco_complemento) props['Complemento']      = txt(endereco_complemento);
@@ -88,7 +89,7 @@ async function criarPagamento({ idMP, emailCliente, valor, status, plano, cupom 
       'ID MP':  titulo(String(idMP || '')),
       'E-mail': eml(emailCliente || ''),
       'Valor':  num(valor),
-      'Status': sel(statusPagamentoLabel(status)),
+      'Status': nstatus(statusPagamentoLabel(status)),
       'Plano':  sel(planoLabel(plano)),
       'Cupom':  txt(cupom || ''),
       'Data':   date(new Date().toISOString()),
@@ -108,7 +109,7 @@ async function buscarPagamentoPorIdMP(idMP) {
 async function atualizarStatusPagamento(pageId, status) {
   await notion.pages.update({
     page_id: pageId,
-    properties: { 'Status': sel(statusPagamentoLabel(status)) },
+    properties: { 'Status': nstatus(statusPagamentoLabel(status)) },
   });
 }
 
@@ -176,7 +177,7 @@ function statusPagamentoLabel(status) {
 
 const HIERARQUIA = ['Lead', 'Follow up Exp', 'Ativo', 'Inativo', 'Cancelado'];
 function podeAtualizarStatus(paginaExistente, novoStatus) {
-  const atual  = paginaExistente.properties?.Status?.select?.name || '';
+  const atual  = paginaExistente.properties?.Status?.status?.name || '';
   const novo   = statusLabel(novoStatus);
   const iAtual = HIERARQUIA.indexOf(atual);
   const iNovo  = HIERARQUIA.indexOf(novo);
