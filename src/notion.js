@@ -1,6 +1,9 @@
 const { Client } = require('@notionhq/client');
 
-const notion = new Client({ auth: process.env.NOTION_TOKEN });
+const notion = new Client({
+  auth: process.env.NOTION_TOKEN,
+  timeoutMs: 10000,
+});
 
 const DB = {
   assinantes: process.env.NOTION_DB_ASSINANTES,
@@ -185,7 +188,11 @@ async function listarPlanos() {
       const props = page.properties;
       return {
         codigo: props.Codigo?.title?.[0]?.plain_text || props.Name?.title?.[0]?.plain_text || '',
-        nome: props.Nome?.rich_text?.[0]?.plain_text || props.Nome?.title?.[0]?.plain_text || '',
+        nome: (
+          props.Nome?.rich_text?.[0]?.plain_text ||
+          props.Nome?.title?.[0]?.plain_text ||
+          ''
+        ).replace(/<[^>]*>/g, ''),
         preco: props.Preco?.number || props.Preço?.number || 0,
         preco_promo:
           props['Preço promocional']?.number || props['Preco promocional']?.number || null,

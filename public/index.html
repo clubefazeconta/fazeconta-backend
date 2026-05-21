@@ -1703,35 +1703,6 @@
       </div>
     </section>
 
-    <script>
-      // Carrega imagens do website
-      (async () => {
-        try {
-          const r = await fetch('/api/website');
-          if (!r.ok) return;
-          const imgs = await r.json();
-          function setImg(id, url) {
-            if (!url) return;
-            const img = document.getElementById('site-img-' + id);
-            const ph = document.getElementById('site-img-' + id + '-ph');
-            if (!img) return;
-            img.src = url;
-            img.onload = () => {
-              img.style.display = 'block';
-              if (ph) ph.style.display = 'none';
-            };
-            img.onerror = () => {
-              img.style.display = 'none';
-              if (ph) ph.style.display = 'flex';
-            };
-          }
-          setImg('principal', imgs.img_principal);
-          setImg('esquerda', imgs.img_esquerda);
-          setImg('direita', imgs.img_direita);
-        } catch (e) {}
-      })();
-    </script>
-
     <!-- COMO FUNCIONA -->
     <section class="sec sec-como">
       <div class="si">

@@ -1063,13 +1063,15 @@
 
     <script>
       // ─── Estado ───────────────────────────────────────
-      // ── Carrega chave pública do Mercado Pago do backend ──
+      // ── Carrega configurações do backend ──
       window.MP_PUBLIC_KEY = null;
+      window.CUPOM_TOKEN = null;
       (async () => {
         try {
           const res = await fetch('/api/config');
           const d = await res.json();
           window.MP_PUBLIC_KEY = d.mp_public_key;
+          window.CUPOM_TOKEN = d.cupom_token;
         } catch (e) {
           console.error('Erro ao carregar config:', e);
         }
@@ -1514,7 +1516,10 @@
           try {
             await fetch('/api/cupons/usar', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers: {
+                'Content-Type': 'application/json',
+                'X-Internal-Token': window.CUPOM_TOKEN || '',
+              },
               body: JSON.stringify({ codigo: cupomAtivo.codigo }),
             });
             window.location.href = '/obrigado?status=aprovado&plano=' + plano;

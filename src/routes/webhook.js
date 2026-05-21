@@ -7,7 +7,7 @@ const {
   processarStatusAssinatura,
 } = require('../services/webhook-processor');
 
-function validarAssinaturaWebhook(req) {
+function validarAssinaturaWebhook(req, body) {
   const xSignature = req.headers['x-signature'];
   const xRequestId = req.headers['x-request-id'];
   if (!xSignature || !xRequestId) return false;
@@ -22,8 +22,6 @@ function validarAssinaturaWebhook(req) {
   const hash = parts['v1'];
   if (!ts || !hash) return false;
 
-  const raw = req.body;
-  const body = JSON.parse(Buffer.isBuffer(raw) ? raw.toString() : JSON.stringify(raw));
   const dataId = body.data?.id;
   if (!dataId) return false;
 
@@ -37,7 +35,15 @@ function validarAssinaturaWebhook(req) {
 }
 
 router.post('/api/mp/webhook', async (req, res) => {
-  if (!validarAssinaturaWebhook(req)) {
+  let body;
+  try {
+    const raw = req.body;
+    body = JSON.parse(Buffer.isBuffer(raw) ? raw.toString() : JSON.stringify(raw));
+  } catch {
+    return res.status(400).json({ error: 'Body inválido' });
+  }
+
+  if (!validarAssinaturaWebhook(req, body)) {
     console.error('Webhook MP: assinatura inválida');
     return res.status(401).json({ error: 'Assinatura inválida' });
   }
@@ -45,9 +51,6 @@ router.post('/api/mp/webhook', async (req, res) => {
   res.sendStatus(200);
 
   try {
-    const raw = req.body;
-    const body = JSON.parse(Buffer.isBuffer(raw) ? raw.toString() : JSON.stringify(raw));
-
     console.log(`Webhook MP: type=${body.type} id=${body.data?.id}`);
 
     if (body.type === 'payment' && body.data?.id) {

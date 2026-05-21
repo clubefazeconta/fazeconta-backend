@@ -17,7 +17,8 @@
     "express": "^4.19.2",
     "express-rate-limit": "^7.3.1",
     "express-validator": "^7.3.2",
-    "mercadopago": "^2.0.15"
+    "helmet": "^8.1.0",
+    "mercadopago": "^3.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -3,6 +3,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const rateLimit = require('express-rate-limit');
+const helmet = require('helmet');
 const path = require('path');
 
 // Rotas
@@ -35,6 +36,14 @@ for (const key of REQUIRED_ENV) {
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Headers de segurança HTTP
+app.use(
+  helmet({
+    contentSecurityPolicy: false, // Desabilitado por enquanto (HTML inline, recursos externos)
+    crossOriginEmbedderPolicy: false,
+  }),
+);
+
 // Railway usa proxy reverso — necessário para rate limit e IPs corretos
 app.set('trust proxy', 1);
 
@@ -54,7 +63,8 @@ if (railwayDomain && !allowedOrigins.includes(railwayDomain)) {
 app.use(
   cors({
     origin: (origin, cb) => {
-      if (!origin) return cb(new Error('CORS bloqueado: origin ausente'));
+      // Requests sem Origin (server-to-server, health checks, curl) são permitidos
+      if (!origin) return cb(null, true);
       if (allowedOrigins.includes(origin)) return cb(null, true);
       cb(new Error(`CORS bloqueado: ${origin}`));
     },
@@ -85,7 +95,8 @@ app.get('/health', async (_req, res) => {
     await notion.listarPlanos();
     res.json({ ok: true, notion: 'ok', timestamp: new Date().toISOString() });
   } catch (err) {
-    res.status(503).json({ ok: false, error: err.message });
+    console.error('Health check falhou:', err.message);
+    res.status(503).json({ ok: false, error: 'Serviço indisponível' });
   }
 });
 
@@ -118,11 +129,14 @@ app.use((err, _req, res, _next) => {
 // ── Start ──────────────────────────────────────────────────────────────────
 const server = app.listen(PORT, () => console.log(`✅ Faz&Conta backend na porta ${PORT}`));
 
-process.on('SIGTERM', () => {
-  console.log('SIGTERM recebido, encerrando graciosamente...');
+function gracefulShutdown(signal) {
+  console.log(`${signal} recebido, encerrando graciosamente...`);
   server.close(() => {
     console.log('Servidor encerrado.');
     process.exit(0);
   });
   setTimeout(() => process.exit(1), 10000);
-});
+}
+
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+process.on('SIGINT', () => gracefulShutdown('SIGINT'));

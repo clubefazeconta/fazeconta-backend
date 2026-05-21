@@ -9,7 +9,7 @@ Stateless: nenhum dado é salvo localmente — tudo vai para o Notion.
 src/
   index.js              → servidor Express, middleware e import de rotas
   notion.js             → todas as operações com a API do Notion
-  mp.js                 → wrapper da API do Mercado Pago
+  mp.js                 → wrapper da API do Mercado Pago (SDK oficial v3.0.0)
   routes/
     config.js           → GET /api/config
     planos.js           → GET /api/planos
@@ -21,6 +21,7 @@ src/
     webhook-processor.js → processadores de webhook do Mercado Pago
   utils/
     sanitize.js          → funções de sanitização de dados
+    validate.js          → middleware de verificação de validação
 .env.example → variáveis de ambiente necessárias
 ```
 
@@ -28,7 +29,7 @@ src/
 
 | Método | Rota                   | Descrição                              |
 |--------|------------------------|----------------------------------------|
-| GET    | /api/config            | Retorna configurações (MP public key)  |
+| GET    | /api/config            | Retorna configurações (MP public key, cupom token)  |
 | GET    | /api/planos            | Lista os planos disponíveis            |
 | POST   | /api/assinantes        | Cria ou atualiza lead/cliente          |
 | POST   | /api/mp/checkout       | Cria preferência no Mercado Pago       |
@@ -104,3 +105,57 @@ npm run lint:fix     # Corrige problemas de código automaticamente
 npm run format       # Formata o código com Prettier
 npm start            # Inicia o servidor em modo produção
 ```
+
+## Database de Cupons
+
+A database de cupons deve ter a seguinte estrutura:
+
+|| Propriedade | Tipo | Descrição |
+||-------------|------|-----------|
+|| Código | Title | Código do cupom |
+|| Ativo | Checkbox | Se o cupom está ativo |
+|| Desconto % | Number | **Percentual inteiro** (ex: 10 para 10%, NÃO 0.10) |
+|| Usos disponíveis | Number (opcional) | Limite de usos |
+|| Descrição | Text (opcional) | Descrição do cupom |
+
+**Nota:** O campo "Desconto %" aceita tanto valores inteiros (10) quanto fracionários (0.10), sendo normalizado automaticamente para o formato correto.
+
+## Histórico de Melhorias
+
+### Plano de Ação 3 (2026-05-21)
+- Migrado de fetch nativo para SDK oficial do Mercado Pago v3.0.0
+- Timeout configurado via SDK (15s para chamadas MP)
+- Idempotency key gerada automaticamente pelo SDK
+- Arquivo `fetch-with-timeout.js` removido (não mais necessário)
+- AbortController removido do eslint.config.js
+
+### Plano de Ação 2 (2025-05-21)
+- CORS ajustado para permitir health checks e requests sem Origin
+- Middleware de verificação de validação adicionado a todas as rotas
+- Rota `/api/cupons/usar` protegida por token derivado do WEBHOOK_SECRET
+- Removido `urlRetorno` do body para prevenir open redirect
+- Helmet adicionado para headers de segurança HTTP (X-Frame-Options, X-Content-Type-Options, etc.)
+- Webhook body parseado uma única vez
+- Timeout de 15s para chamadas ao MP, 10s para Notion
+- Idempotency-Key usando `crypto.randomUUID()`
+- Log de auditoria para divergências de total entre frontend e backend
+- Rota fantasma `/api/website` removida do frontend
+- Health check não expõe mensagens de erro internas
+- Handler SIGINT adicionado para graceful shutdown em desenvolvimento
+- Dados do Notion sanitizados (HTML removido) para prevenir XSS
+- Normalização de desconto (aceita 10 ou 0.10, converte automaticamente)
+- `/api/config` agora retorna também `cupom_token` para fluxo de 100% de desconto
+
+### Plano de Ação 1 (anterior)
+- 16 tarefas de segurança e qualidade implementadas
+- Modularização do código (routes/, services/, utils/)
+- Linting e formatting configurados
+- Planos migrados para database do Notion
+- Verificação de webhook do Mercado Pago
+- E outras melhorias documentadas em `PLANO_DE_ACAO.md`
+
+## Pendentes (Backlog)
+
+- **Imagens base64:** Extrair imagens embedadas em base64 para arquivos `.png/.webp` (tarefa manual)
+- **Logging estruturado:** Implementar logger como `pino` para observabilidade em produção
+

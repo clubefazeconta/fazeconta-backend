@@ -4,6 +4,7 @@ const rateLimit = require('express-rate-limit');
 const { body } = require('express-validator');
 const mp = require('../mp');
 const notion = require('../notion');
+const { handleValidationErrors } = require('../utils/validate');
 
 const limiterRestrito = rateLimit({ windowMs: 60_000, max: 20 });
 
@@ -34,7 +35,11 @@ async function calcularTotalBackend({ plano, adultos, criancas, cupom }) {
   if (cupom) {
     const cupomData = await notion.buscarCupom(cupom.toUpperCase());
     if (cupomData && cupomData.properties['Ativo']?.checkbox) {
-      const descontoPct = cupomData.properties['Desconto %']?.number || 0;
+      let descontoPct = cupomData.properties['Desconto %']?.number || 0;
+      // Normalizar: se o valor for menor que 1, provavelmente é fração (0.10 para 10%)
+      if (descontoPct > 0 && descontoPct < 1) {
+        descontoPct = descontoPct * 100;
+      }
       const usosDispo = cupomData.properties['Usos disponíveis']?.number;
       if (usosDispo === null || usosDispo > 0) {
         desconto = Math.round(subtotal * descontoPct) / 100;
@@ -56,81 +61,90 @@ function baseUrl() {
   return (process.env.ALLOWED_ORIGINS || '').split(',')[0]?.trim() || '';
 }
 
-router.post('/api/mp/checkout', limiterRestrito, validarCheckout, async (req, res) => {
-  try {
-    const {
-      plano,
-      cupom,
-      urlRetorno,
-      payerEmail,
-      payerNome,
-      payerCPF,
-      cardToken,
-      adultos,
-      criancas,
-    } = req.body;
+router.post(
+  '/api/mp/checkout',
+  limiterRestrito,
+  validarCheckout,
+  handleValidationErrors,
+  async (req, res) => {
+    try {
+      const { plano, cupom, payerEmail, payerNome, payerCPF, cardToken, adultos, criancas } =
+        req.body;
 
-    if (!plano || !payerEmail)
-      return res.status(400).json({ error: 'plano e payerEmail são obrigatórios.' });
+      if (!plano || !payerEmail)
+        return res.status(400).json({ error: 'plano e payerEmail são obrigatórios.' });
 
-    const { total, desconto } = await calcularTotalBackend({
-      plano,
-      adultos,
-      criancas,
-      cupom,
-    });
-    if (total < 0.01) return res.status(400).json({ error: 'Valor inválido.' });
-
-    const base = urlRetorno || baseUrl();
-
-    if (plano === 'exp') {
-      const preferencia = await mp.criarPreferencia({
-        total,
-        payerEmail,
+      const { total, desconto } = await calcularTotalBackend({
         plano,
-        base,
-        cupom,
         adultos,
         criancas,
+        cupom,
+      });
+      if (total < 0.01) return res.status(400).json({ error: 'Valor inválido.' });
+
+      // Logar divergência para auditoria
+      if (req.body.total !== undefined) {
+        const totalCliente = parseFloat(req.body.total);
+        if (Math.abs(totalCliente - total) > 0.01) {
+          console.warn(
+            `[AUDITORIA] Divergência de total: ` +
+              `cliente=${totalCliente} backend=${total} ` +
+              `email=${payerEmail} plano=${plano}`,
+          );
+        }
+      }
+
+      const base = baseUrl();
+
+      if (plano === 'exp') {
+        const preferencia = await mp.criarPreferencia({
+          total,
+          payerEmail,
+          plano,
+          base,
+          cupom,
+          adultos,
+          criancas,
+          desconto,
+        });
+        return res.json({ url: preferencia.init_point, id: preferencia.id });
+      }
+
+      if (!cardToken)
+        return res.status(400).json({ error: 'cardToken obrigatório para planos de assinatura.' });
+
+      const assinatura = await mp.criarAssinatura({
+        plano,
+        total,
+        payerEmail,
+        payerNome,
+        payerCPF,
+        cardToken,
+        base,
+        cupom,
         desconto,
       });
-      return res.json({ url: preferencia.init_point, id: preferencia.id });
+
+      await notion.upsertAssinante({
+        email: payerEmail,
+        nome: payerNome,
+        plano,
+        status: 'aguardando_pagamento',
+        id_assinatura_mp: assinatura.id,
+        data_inicio: new Date().toISOString(),
+        cupom: cupom || undefined,
+      });
+
+      return res.json({
+        assinatura_id: assinatura.id,
+        status: assinatura.status,
+        aprovado: assinatura.status === 'authorized',
+      });
+    } catch (err) {
+      console.error('POST /api/mp/checkout:', err.message);
+      res.status(500).json({ error: 'Erro ao processar pagamento.' });
     }
-
-    if (!cardToken)
-      return res.status(400).json({ error: 'cardToken obrigatório para planos de assinatura.' });
-
-    const assinatura = await mp.criarAssinatura({
-      plano,
-      total,
-      payerEmail,
-      payerNome,
-      payerCPF,
-      cardToken,
-      base,
-      cupom,
-      desconto,
-    });
-
-    await notion.upsertAssinante({
-      email: payerEmail,
-      nome: payerNome,
-      plano,
-      status: 'aguardando_pagamento',
-      id_assinatura_mp: assinatura.id,
-      data_inicio: new Date().toISOString(),
-      cupom: cupom || undefined,
-    });
-
-    return res.json({
-      assinatura_id: assinatura.id,
-      status: assinatura.status,
-      aprovado: assinatura.status === 'authorized',
-    });
-  } catch (err) {
-    console.error('POST /api/mp/checkout:', err.message);
-    res.status(500).json({ error: 'Erro ao processar pagamento.' });
-  }
-});
+  },
+);
 
 module.exports = router;

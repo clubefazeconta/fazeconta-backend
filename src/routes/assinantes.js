@@ -3,6 +3,7 @@ const router = express.Router();
 const { body } = require('express-validator');
 const notion = require('../notion');
 const { sanitizarAssinante } = require('../utils/sanitize');
+const { handleValidationErrors } = require('../utils/validate');
 
 const validarAssinante = [
   body('email').optional().isEmail().withMessage('E-mail inválido'),
@@ -15,7 +16,7 @@ const validarAssinante = [
   body('plano').optional().isIn(['exp', 'men', 'anu']).withMessage('Plano inválido'),
 ];
 
-router.post('/api/assinantes', validarAssinante, async (req, res) => {
+router.post('/api/assinantes', validarAssinante, handleValidationErrors, async (req, res) => {
   try {
     const dados = sanitizarAssinante(req.body);
     if (!dados.email && !dados.whats)
