@@ -5,7 +5,10 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
-    "dev": "nodemon src/index.js"
+    "dev": "nodemon src/index.js",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "format": "prettier --write src/ public/"
   },
   "dependencies": {
     "@notionhq/client": "^2.2.15",
@@ -13,10 +16,14 @@
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "express-rate-limit": "^7.3.1",
+    "express-validator": "^7.3.2",
     "mercadopago": "^2.0.15"
   },
   "devDependencies": {
-    "nodemon": "^3.1.4"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.4.0",
+    "nodemon": "^3.1.4",
+    "prettier": "^3.8.3"
   },
   "engines": {
     "node": ">=18.0.0"

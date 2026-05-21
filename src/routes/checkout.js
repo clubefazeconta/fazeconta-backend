@@ -1,0 +1,136 @@
+const express = require('express');
+const router = express.Router();
+const rateLimit = require('express-rate-limit');
+const { body } = require('express-validator');
+const mp = require('../mp');
+const notion = require('../notion');
+
+const limiterRestrito = rateLimit({ windowMs: 60_000, max: 20 });
+
+const validarCheckout = [
+  body('plano').isIn(['exp', 'men', 'anu']).withMessage('Plano inválido'),
+  body('payerEmail').isEmail().withMessage('E-mail inválido'),
+  body('adultos').optional().isInt({ min: 1, max: 4 }).withMessage('Número de adultos inválido'),
+  body('criancas').optional().isInt({ min: 1, max: 4 }).withMessage('Número de crianças inválido'),
+  body('cardToken')
+    .if(body('plano').in(['men', 'anu']))
+    .notEmpty()
+    .withMessage('cardToken obrigatório para assinaturas'),
+];
+
+async function calcularTotalBackend({ plano, adultos, criancas, cupom }) {
+  const planos = await notion.listarPlanos();
+  const planoInfo = planos.find((p) => p.codigo === plano);
+  if (!planoInfo) throw new Error('Plano inválido');
+
+  const precoBase = parseFloat(planoInfo.preco_promo || planoInfo.preco);
+  const totalAC = (adultos || 1) + (criancas || 1);
+  const extras = Math.max(0, totalAC - 2);
+  const valorExtras = extras * 30;
+  const subtotal = precoBase + valorExtras;
+  const frete = planoInfo.frete_gratis ? 0 : parseFloat(planoInfo.frete || 0);
+
+  let desconto = 0;
+  if (cupom) {
+    const cupomData = await notion.buscarCupom(cupom.toUpperCase());
+    if (cupomData && cupomData.properties['Ativo']?.checkbox) {
+      const descontoPct = cupomData.properties['Desconto %']?.number || 0;
+      const usosDispo = cupomData.properties['Usos disponíveis']?.number;
+      if (usosDispo === null || usosDispo > 0) {
+        desconto = Math.round(subtotal * descontoPct) / 100;
+      }
+    }
+  }
+
+  return {
+    total: subtotal - desconto + frete,
+    _precoBase: precoBase,
+    _valorExtras: valorExtras,
+    _frete: frete,
+    desconto,
+  };
+}
+
+function baseUrl() {
+  if (process.env.RAILWAY_PUBLIC_DOMAIN) return `https://${process.env.RAILWAY_PUBLIC_DOMAIN}`;
+  return (process.env.ALLOWED_ORIGINS || '').split(',')[0]?.trim() || '';
+}
+
+router.post('/api/mp/checkout', limiterRestrito, validarCheckout, async (req, res) => {
+  try {
+    const {
+      plano,
+      cupom,
+      urlRetorno,
+      payerEmail,
+      payerNome,
+      payerCPF,
+      cardToken,
+      adultos,
+      criancas,
+    } = req.body;
+
+    if (!plano || !payerEmail)
+      return res.status(400).json({ error: 'plano e payerEmail são obrigatórios.' });
+
+    const { total, desconto } = await calcularTotalBackend({
+      plano,
+      adultos,
+      criancas,
+      cupom,
+    });
+    if (total < 0.01) return res.status(400).json({ error: 'Valor inválido.' });
+
+    const base = urlRetorno || baseUrl();
+
+    if (plano === 'exp') {
+      const preferencia = await mp.criarPreferencia({
+        total,
+        payerEmail,
+        plano,
+        base,
+        cupom,
+        adultos,
+        criancas,
+        desconto,
+      });
+      return res.json({ url: preferencia.init_point, id: preferencia.id });
+    }
+
+    if (!cardToken)
+      return res.status(400).json({ error: 'cardToken obrigatório para planos de assinatura.' });
+
+    const assinatura = await mp.criarAssinatura({
+      plano,
+      total,
+      payerEmail,
+      payerNome,
+      payerCPF,
+      cardToken,
+      base,
+      cupom,
+      desconto,
+    });
+
+    await notion.upsertAssinante({
+      email: payerEmail,
+      nome: payerNome,
+      plano,
+      status: 'aguardando_pagamento',
+      id_assinatura_mp: assinatura.id,
+      data_inicio: new Date().toISOString(),
+      cupom: cupom || undefined,
+    });
+
+    return res.json({
+      assinatura_id: assinatura.id,
+      status: assinatura.status,
+      aprovado: assinatura.status === 'authorized',
+    });
+  } catch (err) {
+    console.error('POST /api/mp/checkout:', err.message);
+    res.status(500).json({ error: 'Erro ao processar pagamento.' });
+  }
+});
+
+module.exports = router;

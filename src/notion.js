@@ -5,19 +5,38 @@ const notion = new Client({ auth: process.env.NOTION_TOKEN });
 const DB = {
   assinantes: process.env.NOTION_DB_ASSINANTES,
   pagamentos: process.env.NOTION_DB_PAGAMENTOS,
-  cupons:     process.env.NOTION_DB_CUPONS,
+  cupons: process.env.NOTION_DB_CUPONS,
+  planos: process.env.NOTION_DB_PLANOS,
 };
 
 // ── Helpers ────────────────────────────────────────────────────────────────
-function txt(v)    { return { rich_text: [{ text: { content: String(v || '').slice(0, 2000) } }] }; }
-function titulo(v) { return { title:     [{ text: { content: String(v || '').slice(0, 2000) } }] }; }
-function num(v)    { return { number: parseFloat(v) || 0 }; }
-function sel(v)    { return { select: { name: String(v || '') } }; }
-function nstatus(v){ return { status: { name: String(v || '') } }; }
-function eml(v)    { return { email: String(v || '') }; }
-function phone(v)  { return { phone_number: String(v || '') }; }
-function check(v)  { return { checkbox: Boolean(v) }; }
-function date(v)   { return { date: { start: v || new Date().toISOString() } }; }
+function txt(v) {
+  return { rich_text: [{ text: { content: String(v || '').slice(0, 2000) } }] };
+}
+function titulo(v) {
+  return { title: [{ text: { content: String(v || '').slice(0, 2000) } }] };
+}
+function num(v) {
+  return { number: parseFloat(v) || 0 };
+}
+function sel(v) {
+  return { select: { name: String(v || '') } };
+}
+function nstatus(v) {
+  return { status: { name: String(v || '') } };
+}
+function eml(v) {
+  return { email: String(v || '') };
+}
+function phone(v) {
+  return { phone_number: String(v || '') };
+}
+function check(v) {
+  return { checkbox: Boolean(v) };
+}
+function date(v) {
+  return { date: { start: v || new Date().toISOString() } };
+}
 
 // ── Assinantes ─────────────────────────────────────────────────────────────
 
@@ -32,30 +51,42 @@ async function buscarAssinantePorEmail(emailValue) {
 
 async function upsertAssinante(dados) {
   const {
-    nome, email, whats, cpf, plano, status,
-    endereco_rua, endereco_numero, endereco_complemento,
-    endereco_cep, endereco_cidade, endereco_estado,
-    cupom, ref_afiliado,
-    id_assinatura_mp, meses_pagos_delta, data_inicio,
+    nome,
+    email,
+    whats,
+    cpf,
+    plano,
+    status,
+    endereco_rua,
+    endereco_numero,
+    endereco_complemento,
+    endereco_cep,
+    endereco_cidade,
+    endereco_estado,
+    cupom,
+    ref_afiliado,
+    id_assinatura_mp,
+    meses_pagos_delta,
+    data_inicio,
   } = dados;
 
   const props = {};
-  if (nome)                 props['Nome']             = titulo(nome);
-  if (email)                props['Email']            = eml(email);
-  if (whats)                props['WhatsApp']         = phone(whats);
-  if (cpf)                  props['CPF']              = txt(cpf);
-  if (plano)                props['Plano']            = sel(planoLabel(plano));
-  if (status)               props['Status']           = nstatus(statusLabel(status));
-  if (endereco_rua)         props['Endereço']         = txt(endereco_rua);
-  if (endereco_numero)      props['Numero']           = txt(endereco_numero);
-  if (endereco_complemento) props['Complemento']      = txt(endereco_complemento);
-  if (endereco_cep)         props['CEP']              = txt(endereco_cep);
-  if (endereco_cidade)      props['Cidade']           = txt(endereco_cidade);
-  if (endereco_estado)      props['Estado']           = txt(endereco_estado);
-  if (cupom)                props['Cupom']            = txt(cupom);
-  if (ref_afiliado)         props['Ref Afiliado']     = txt(ref_afiliado);
-  if (id_assinatura_mp)     props['ID Assinatura MP'] = txt(id_assinatura_mp);
-  if (data_inicio)          props['Data de início']   = date(data_inicio);
+  if (nome) props['Nome'] = titulo(nome);
+  if (email) props['Email'] = eml(email);
+  if (whats) props['WhatsApp'] = phone(whats);
+  if (cpf) props['CPF'] = txt(cpf);
+  if (plano) props['Plano'] = sel(planoLabel(plano));
+  if (status) props['Status'] = nstatus(statusLabel(status));
+  if (endereco_rua) props['Endereço'] = txt(endereco_rua);
+  if (endereco_numero) props['Numero'] = txt(endereco_numero);
+  if (endereco_complemento) props['Complemento'] = txt(endereco_complemento);
+  if (endereco_cep) props['CEP'] = txt(endereco_cep);
+  if (endereco_cidade) props['Cidade'] = txt(endereco_cidade);
+  if (endereco_estado) props['Estado'] = txt(endereco_estado);
+  if (cupom) props['Cupom'] = txt(cupom);
+  if (ref_afiliado) props['Ref Afiliado'] = txt(ref_afiliado);
+  if (id_assinatura_mp) props['ID Assinatura MP'] = txt(id_assinatura_mp);
+  if (data_inicio) props['Data de início'] = date(data_inicio);
 
   const existente = email ? await buscarAssinantePorEmail(email) : null;
 
@@ -86,13 +117,13 @@ async function criarPagamento({ idMP, emailCliente, valor, status, plano, cupom 
   await notion.pages.create({
     parent: { database_id: DB.pagamentos },
     properties: {
-      'ID MP':  titulo(String(idMP || '')),
+      'ID MP': titulo(String(idMP || '')),
       'E-mail': eml(emailCliente || ''),
-      'Valor':  num(valor),
-      'Status': nstatus(statusPagamentoLabel(status)),
-      'Plano':  sel(planoLabel(plano)),
-      'Cupom':  txt(cupom || ''),
-      'Data':   date(new Date().toISOString()),
+      Valor: num(valor),
+      Status: nstatus(statusPagamentoLabel(status)),
+      Plano: sel(planoLabel(plano)),
+      Cupom: txt(cupom || ''),
+      Data: date(new Date().toISOString()),
     },
   });
 }
@@ -109,7 +140,7 @@ async function buscarPagamentoPorIdMP(idMP) {
 async function atualizarStatusPagamento(pageId, status) {
   await notion.pages.update({
     page_id: pageId,
-    properties: { 'Status': nstatus(statusPagamentoLabel(status)) },
+    properties: { Status: nstatus(statusPagamentoLabel(status)) },
   });
 }
 
@@ -134,7 +165,7 @@ async function usarCupom(codigo) {
       page_id: cupom.id,
       properties: {
         'Usos disponíveis': num(novoUsos),
-        ...(novoUsos === 0 ? { 'Ativo': check(false) } : {}),
+        ...(novoUsos === 0 ? { Ativo: check(false) } : {}),
       },
     });
   }
@@ -143,10 +174,57 @@ async function usarCupom(codigo) {
 // ── Planos ─────────────────────────────────────────────────────────────────
 
 async function listarPlanos() {
+  if (!DB.planos) {
+    console.warn('NOTION_DB_PLANOS não configurado, usando planos padrão');
+    return getPlanosPadrao();
+  }
+
+  try {
+    const res = await notion.databases.query({ database_id: DB.planos });
+    return res.results.map((page) => {
+      const props = page.properties;
+      return {
+        codigo: props.Codigo?.title?.[0]?.plain_text || props.Name?.title?.[0]?.plain_text || '',
+        nome: props.Nome?.rich_text?.[0]?.plain_text || props.Nome?.title?.[0]?.plain_text || '',
+        preco: props.Preco?.number || props.Preço?.number || 0,
+        preco_promo:
+          props['Preço promocional']?.number || props['Preco promocional']?.number || null,
+        frete: props.Frete?.number || 0,
+        frete_gratis: props['Frete grátis']?.checkbox || props['Frete gratis']?.checkbox || false,
+      };
+    });
+  } catch (e) {
+    console.error('Erro ao buscar planos no Notion:', e.message);
+    return getPlanosPadrao();
+  }
+}
+
+function getPlanosPadrao() {
   return [
-    { codigo: 'exp', nome: 'Box Experiência', preco: 199.80, preco_promo: null, frete: 8.00, frete_gratis: false },
-    { codigo: 'men', nome: 'Box Mensal',       preco: 169.00, preco_promo: null, frete: 8.00, frete_gratis: false },
-    { codigo: 'anu', nome: 'Box Anual',        preco: 149.00, preco_promo: null, frete: 0,    frete_gratis: true  },
+    {
+      codigo: 'exp',
+      nome: 'Box Experiência',
+      preco: 199.8,
+      preco_promo: null,
+      frete: 8,
+      frete_gratis: false,
+    },
+    {
+      codigo: 'men',
+      nome: 'Box Mensal',
+      preco: 169,
+      preco_promo: null,
+      frete: 8,
+      frete_gratis: false,
+    },
+    {
+      codigo: 'anu',
+      nome: 'Box Anual',
+      preco: 149,
+      preco_promo: null,
+      frete: 0,
+      frete_gratis: true,
+    },
   ];
 }
 
@@ -159,34 +237,48 @@ function planoLabel(codigo) {
 
 function statusLabel(status) {
   const map = {
-    lead: 'Lead', aguardando_pagamento: 'Lead',
-    ativo: 'Ativo', cancelado: 'Cancelado',
-    inativo: 'Inativo', follow_up_exp: 'Follow up Exp',
+    lead: 'Lead',
+    aguardando_pagamento: 'Lead',
+    ativo: 'Ativo',
+    cancelado: 'Cancelado',
+    inativo: 'Inativo',
+    follow_up_exp: 'Follow up Exp',
   };
   return map[status] || status;
 }
 
 function statusPagamentoLabel(status) {
   const map = {
-    pending: 'Pendente', approved: 'Aprovado', authorized: 'Aprovado',
-    rejected: 'Recusado', refunded: 'Reembolsado',
-    cancelled: 'Recusado', in_process: 'Pendente', charged_back: 'Reembolsado',
+    pending: 'Pendente',
+    approved: 'Aprovado',
+    authorized: 'Aprovado',
+    rejected: 'Recusado',
+    refunded: 'Reembolsado',
+    cancelled: 'Recusado',
+    in_process: 'Pendente',
+    charged_back: 'Reembolsado',
   };
   return map[status] || 'Pendente';
 }
 
 const HIERARQUIA = ['Lead', 'Follow up Exp', 'Ativo', 'Inativo', 'Cancelado'];
 function podeAtualizarStatus(paginaExistente, novoStatus) {
-  const atual  = paginaExistente.properties?.Status?.status?.name || '';
-  const novo   = statusLabel(novoStatus);
+  const atual = paginaExistente.properties?.Status?.status?.name || '';
+  const novo = statusLabel(novoStatus);
   const iAtual = HIERARQUIA.indexOf(atual);
-  const iNovo  = HIERARQUIA.indexOf(novo);
+  const iNovo = HIERARQUIA.indexOf(novo);
   if (iAtual === -1 || iNovo === -1) return true;
   return iNovo > iAtual;
 }
 
 module.exports = {
-  buscarAssinantePorEmail, upsertAssinante,
-  criarPagamento, buscarPagamentoPorIdMP, atualizarStatusPagamento,
-  buscarCupom, usarCupom, listarPlanos, planoLabel,
+  buscarAssinantePorEmail,
+  upsertAssinante,
+  criarPagamento,
+  buscarPagamentoPorIdMP,
+  atualizarStatusPagamento,
+  buscarCupom,
+  usarCupom,
+  listarPlanos,
+  planoLabel,
 };
