@@ -22,6 +22,10 @@ function validarAssinaturaWebhook(req, body) {
   const hash = parts['v1'];
   if (!ts || !hash) return false;
 
+  // A1: Rejeitar webhooks com timestamp > 5 minutos (replay attack)
+  const tsMs = parseInt(ts, 10) * 1000;
+  if (isNaN(tsMs) || Math.abs(Date.now() - tsMs) > 5 * 60 * 1000) return false;
+
   const dataId = body.data?.id;
   if (!dataId) return false;
 
@@ -67,6 +71,11 @@ router.post('/api/mp/webhook', async (req, res) => {
       await processarStatusAssinatura(body.data.id);
       return;
     }
+
+    // M6: Logar tipos de webhook não tratados para auditoria
+    console.warn(
+      `Webhook MP: tipo não tratado type=${body.type} action=${body.action || 'n/a'} id=${body.data?.id || 'n/a'}`,
+    );
   } catch (err) {
     console.error('Webhook MP erro (já respondeu 200):', err.message);
   }

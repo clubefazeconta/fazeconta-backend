@@ -65,17 +65,7 @@ async function criarPreferencia({
 // O frontend envia o cardToken já pronto. Esta função é só referência.
 
 // ── Criar assinatura automática (men / anu) ────────────────────────────────
-async function criarAssinatura({
-  plano,
-  total,
-  payerEmail,
-  _payerNome,
-  _payerCPF,
-  cardToken,
-  base,
-  cupom,
-  desconto,
-}) {
+async function criarAssinatura({ plano, total, payerEmail, cardToken, base, cupom, desconto }) {
   const nomePlano = plano === 'men' ? 'Box Mensal' : 'Box Anual';
 
   // 1. Garante que o plano de assinatura existe no MP
@@ -109,7 +99,7 @@ async function criarAssinatura({
 // O MP exige um "plan" antes de criar assinaturas.
 // Reutiliza se já existir (guardamos o ID nas env vars em runtime).
 const _planCache = {};
-const CACHE_TTL = 30 * 60 * 1000; // 30 minutos
+const CACHE_TTL = 10 * 60 * 1000; // 10 minutos
 
 async function garantirPlanoMP({ plano, total, nomePlano, base }) {
   const cached = _planCache[plano];

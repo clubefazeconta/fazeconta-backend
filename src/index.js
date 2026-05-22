@@ -39,7 +39,37 @@ const PORT = process.env.PORT || 3000;
 // Headers de segurança HTTP
 app.use(
   helmet({
-    contentSecurityPolicy: false, // Desabilitado por enquanto (HTML inline, recursos externos)
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: [
+          "'self'",
+          "'unsafe-inline'",
+          'https://sdk.mercadopago.com',
+          'https://www.clarity.ms',
+          'https://http2.mlstatic.com',
+        ],
+        styleSrc: [
+          "'self'",
+          "'unsafe-inline'",
+          'https://fonts.googleapis.com',
+          'https://http2.mlstatic.com',
+        ],
+        fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+        imgSrc: ["'self'", 'data:', 'https:', 'blob:'],
+        connectSrc: [
+          "'self'",
+          'https://api.mercadopago.com',
+          'https://viacep.com.br',
+          'https://www.clarity.ms',
+          'https://events.mercadopago.com',
+        ],
+        frameSrc: ["'self'", 'https://sdk.mercadopago.com', 'https://http2.mlstatic.com'],
+        objectSrc: ["'none'"],
+        baseUri: ["'self'"],
+        formAction: ["'self'"],
+      },
+    },
     crossOriginEmbedderPolicy: false,
   }),
 );
@@ -69,11 +99,21 @@ app.use(
       cb(new Error(`CORS bloqueado: ${origin}`));
     },
     methods: ['GET', 'POST', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
   }),
 );
 
 app.use(rateLimit({ windowMs: 60_000, max: 100, standardHeaders: true, legacyHeaders: false }));
+
+// A5: Anti-CSRF — exige X-Requested-With em POSTs de API (exceto webhook, que vem do MP)
+app.use('/api', (req, res, next) => {
+  if (req.method === 'POST' && !req.path.startsWith('/mp/webhook')) {
+    if (!req.headers['x-requested-with']) {
+      return res.status(403).json({ error: 'Header X-Requested-With obrigatório.' });
+    }
+  }
+  next();
+});
 
 // Webhook precisa do body raw e CORS específico
 app.use(

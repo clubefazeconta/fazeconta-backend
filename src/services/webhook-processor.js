@@ -94,9 +94,16 @@ async function processarStatusAssinatura(assinaturaId) {
 
   if (status === 'cancelled' && emailCliente) {
     await notion.upsertAssinante({ email: emailCliente, status: 'cancelado' });
-  }
-  if (status === 'paused' && emailCliente) {
+  } else if (status === 'paused' && emailCliente) {
     await notion.upsertAssinante({ email: emailCliente, status: 'inativo' });
+  } else if (status === 'authorized' && emailCliente) {
+    await notion.upsertAssinante({ email: emailCliente, status: 'ativo' });
+  } else if (status === 'pending' && emailCliente) {
+    await notion.upsertAssinante({ email: emailCliente, status: 'aguardando_pagamento' });
+  } else {
+    console.warn(
+      `Status de assinatura não tratado: ${status} para ${emailCliente || assinaturaId}`,
+    );
   }
 }
 

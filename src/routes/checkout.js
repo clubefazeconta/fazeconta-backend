@@ -48,7 +48,7 @@ async function calcularTotalBackend({ plano, adultos, criancas, cupom }) {
   }
 
   return {
-    total: subtotal - desconto + frete,
+    total: Math.max(0, subtotal - desconto) + frete,
     _precoBase: precoBase,
     _valorExtras: valorExtras,
     _frete: frete,

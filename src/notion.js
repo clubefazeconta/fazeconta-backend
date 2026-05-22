@@ -12,6 +12,23 @@ const DB = {
   planos: process.env.NOTION_DB_PLANOS,
 };
 
+// A2/A3: Mutex simples por chave para evitar race conditions
+const _locks = new Map();
+async function withLock(key, fn) {
+  while (_locks.has(key)) await _locks.get(key);
+  let resolve;
+  const p = new Promise((r) => {
+    resolve = r;
+  });
+  _locks.set(key, p);
+  try {
+    return await fn();
+  } finally {
+    _locks.delete(key);
+    resolve();
+  }
+}
+
 // ── Helpers ────────────────────────────────────────────────────────────────
 function txt(v) {
   return { rich_text: [{ text: { content: String(v || '').slice(0, 2000) } }] };
@@ -53,6 +70,11 @@ async function buscarAssinantePorEmail(emailValue) {
 }
 
 async function upsertAssinante(dados) {
+  const lockKey = `assinante:${(dados.email || '').toLowerCase()}`;
+  return withLock(lockKey, () => _upsertAssinanteImpl(dados));
+}
+
+async function _upsertAssinanteImpl(dados) {
   const {
     nome,
     email,
@@ -159,6 +181,10 @@ async function buscarCupom(codigo) {
 }
 
 async function usarCupom(codigo) {
+  return withLock(`cupom:${codigo.toUpperCase()}`, () => _usarCupomImpl(codigo));
+}
+
+async function _usarCupomImpl(codigo) {
   const cupom = await buscarCupom(codigo);
   if (!cupom) return;
   const usosDispo = cupom.properties['Usos disponíveis']?.number ?? null;

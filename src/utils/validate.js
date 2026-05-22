@@ -8,7 +8,6 @@ function handleValidationErrors(req, res, next) {
       detalhes: errors.array().map((e) => ({
         campo: e.path,
         mensagem: e.msg,
-        valor: e.value,
       })),
     });
   }

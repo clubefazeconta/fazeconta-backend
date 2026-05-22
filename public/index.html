@@ -2331,11 +2331,18 @@
                 const badges = document.createElement('div');
                 badges.className = 'promo-bloco';
                 badges.style.cssText = 'display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap';
-                badges.innerHTML =
-                  '<span style="background:#C85A2A;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px;letter-spacing:.03em">✦ PROMOÇÃO LIMITADA</span>' +
-                  (p.frete_gratis
-                    ? '<span style="background:#2B6666;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px;letter-spacing:.03em">FRETE GRÁTIS</span>'
-                    : '');
+                const _bs1 = document.createElement('span');
+                _bs1.style.cssText =
+                  'background:#C85A2A;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px;letter-spacing:.03em';
+                _bs1.textContent = '✦ PROMOÇÃO LIMITADA';
+                badges.appendChild(_bs1);
+                if (p.frete_gratis) {
+                  const _bs2 = document.createElement('span');
+                  _bs2.style.cssText =
+                    'background:#2B6666;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px;letter-spacing:.03em';
+                  _bs2.textContent = 'FRETE GRÁTIS';
+                  badges.appendChild(_bs2);
+                }
                 precoEl.parentNode.insertBefore(badges, precoEl);
 
                 // Preço riscado ao lado
@@ -2356,12 +2363,18 @@
             const freteEl = document.getElementById('frete-' + p.codigo);
             if (freteEl) {
               const tipo = p.tipo === 'unico' ? 'Compra única' : 'Renovação automática';
-              freteEl.innerHTML = p.frete_gratis
-                ? '<strong>Frete grátis</strong> · ' + tipo
-                : 'Frete fixo: <strong>R$' +
-                  Number(p.frete).toFixed(2).replace('.', ',') +
-                  '</strong> · ' +
-                  tipo;
+              freteEl.textContent = '';
+              const _fb = document.createElement('strong');
+              if (p.frete_gratis) {
+                _fb.textContent = 'Frete grátis';
+                freteEl.appendChild(_fb);
+                freteEl.append(' · ' + tipo);
+              } else {
+                freteEl.append('Frete fixo: ');
+                _fb.textContent = 'R$' + Number(p.frete).toFixed(2).replace('.', ',');
+                freteEl.appendChild(_fb);
+                freteEl.append(' · ' + tipo);
+              }
             }
           });
         } catch (e) {
