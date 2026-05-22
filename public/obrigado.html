@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Faz&Conta — Confirmação</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        --T: #c85a2a;
+        --P: #2b6666;
+        --M: #e8a020;
+        --areia: #faf7f0;
+        --areia2: #f0ebe0;
+        --esc: #1a1a1a;
+        --mut: #705d50;
+        --borda: #e0d8ce;
+      }
+      body {
+        font-family: 'DM Sans', sans-serif;
+        background: var(--areia);
+        color: var(--esc);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .nav {
+        background: #fff;
+        border-bottom: 1px solid var(--borda);
+        padding: 0 24px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .nav-logo {
+        font-family: Fraunces, serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: #1a1a1a;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+      }
+      .main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 24px;
+      }
+      .card {
+        background: #fff;
+        border-radius: 20px;
+        border: 1px solid var(--borda);
+        padding: 48px 40px;
+        max-width: 480px;
+        width: 100%;
+        text-align: center;
+      }
+      .icon {
+        font-size: 56px;
+        margin-bottom: 20px;
+        line-height: 1;
+      }
+      .titulo {
+        font-family: Fraunces, serif;
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        line-height: 1.2;
+      }
+      .subtitulo {
+        font-size: 15px;
+        color: var(--mut);
+        line-height: 1.6;
+        margin-bottom: 28px;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 5px 14px;
+        border-radius: 100px;
+        margin-bottom: 28px;
+        letter-spacing: 0.03em;
+      }
+      .badge-aprovado { background: #e8f5e9; color: #2e7d32; }
+      .badge-pendente { background: #fff8e1; color: #f57f17; }
+      .badge-falha    { background: #fce4ec; color: #c62828; }
+      .btn {
+        display: inline-block;
+        padding: 14px 32px;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        transition: opacity 0.15s;
+      }
+      .btn:hover { opacity: 0.85; }
+      .btn-primary { background: var(--P); color: #fff; }
+      .btn-secondary {
+        background: transparent;
+        color: var(--P);
+        border: 1.5px solid var(--P);
+        margin-top: 12px;
+      }
+      .btns { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      .detalhe {
+        font-size: 13px;
+        color: var(--mut);
+        margin-top: 28px;
+        padding-top: 24px;
+        border-top: 1px solid var(--borda);
+        line-height: 1.6;
+      }
+      .detalhe strong { color: var(--esc); }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <a href="/" class="nav-logo">Faz<span style="color:#c85a2a">&amp;</span>Conta</a>
+    </nav>
+
+    <main class="main">
+      <div class="card" id="card-conteudo">
+        <!-- preenchido pelo JS abaixo -->
+      </div>
+    </main>
+
+    <script>
+      const params = new URLSearchParams(location.search);
+      const status = params.get('status') || 'aprovado';
+      const plano  = params.get('plano')  || '';
+
+      const NOMES = { exp: 'Box Experiência', men: 'Box Mensal', anu: 'Box Anual' };
+      const nomePlano = NOMES[plano] || 'sua box';
+
+      const configs = {
+        aprovado: {
+          icon: '🎉',
+          badge: 'Pagamento aprovado',
+          badgeClass: 'badge-aprovado',
+          titulo: 'Pedido confirmado!',
+          subtitulo: `Que alegria! Seu pedido da <strong>${nomePlano}</strong> foi recebido e o pagamento aprovado. Em breve você receberá uma confirmação por e-mail e o WhatsApp da Daiany entrará em contato com os próximos passos.`,
+          btnPrimario: { texto: 'Voltar ao início', href: '/' },
+          detalhe: 'Dúvidas? Entre em contato pelo WhatsApp que aparece no seu e-mail de confirmação.',
+        },
+        pendente: {
+          icon: '⏳',
+          badge: 'Pagamento em análise',
+          badgeClass: 'badge-pendente',
+          titulo: 'Quase lá!',
+          subtitulo: `Recebemos seu pedido da <strong>${nomePlano}</strong>, mas o pagamento ainda está sendo processado pelo Mercado Pago. Isso pode levar alguns instantes.`,
+          btnPrimario: { texto: 'Voltar ao início', href: '/' },
+          detalhe: 'Quando o pagamento for confirmado, você receberá um e-mail e entraremos em contato pelo WhatsApp. Caso não receba em 24h, nos chame.',
+        },
+        falha: {
+          icon: '😕',
+          badge: 'Pagamento não concluído',
+          badgeClass: 'badge-falha',
+          titulo: 'Algo deu errado',
+          subtitulo: 'Não conseguimos processar seu pagamento. Isso pode acontecer por limite do cartão, dados incorretos ou instabilidade temporária.',
+          btnPrimario: { texto: 'Tentar novamente', href: '/carrinho' + (plano ? '?plano=' + plano : '') },
+          btnSecundario: { texto: 'Voltar ao início', href: '/' },
+          detalhe: 'Precisa de ajuda? Entre em contato pelo WhatsApp ou tente com outro cartão.',
+        },
+      };
+
+      const cfg = configs[status] || configs.aprovado;
+      const card = document.getElementById('card-conteudo');
+
+      const iconEl = document.createElement('div');
+      iconEl.className = 'icon';
+      iconEl.textContent = cfg.icon;
+
+      const badgeEl = document.createElement('div');
+      badgeEl.className = 'badge ' + cfg.badgeClass;
+      badgeEl.textContent = cfg.badge;
+
+      const tituloEl = document.createElement('div');
+      tituloEl.className = 'titulo';
+      tituloEl.textContent = cfg.titulo;
+
+      const subEl = document.createElement('p');
+      subEl.className = 'subtitulo';
+      subEl.innerHTML = cfg.subtitulo; // seguro: texto estático do JS, sem dados de usuário
+
+      const btnsEl = document.createElement('div');
+      btnsEl.className = 'btns';
+
+      const btnP = document.createElement('a');
+      btnP.className = 'btn btn-primary';
+      btnP.href = cfg.btnPrimario.href;
+      btnP.textContent = cfg.btnPrimario.texto;
+      btnsEl.appendChild(btnP);
+
+      if (cfg.btnSecundario) {
+        const btnS = document.createElement('a');
+        btnS.className = 'btn btn-secondary';
+        btnS.href = cfg.btnSecundario.href;
+        btnS.textContent = cfg.btnSecundario.texto;
+        btnsEl.appendChild(btnS);
+      }
+
+      const detalheEl = document.createElement('p');
+      detalheEl.className = 'detalhe';
+      detalheEl.textContent = cfg.detalhe;
+
+      card.appendChild(iconEl);
+      card.appendChild(badgeEl);
+      card.appendChild(tituloEl);
+      card.appendChild(subEl);
+      card.appendChild(btnsEl);
+      card.appendChild(detalheEl);
+    </script>
+  </body>
+</html>
