@@ -14,7 +14,7 @@ const validarCheckout = [
   body('adultos').optional().isInt({ min: 1, max: 4 }).withMessage('Número de adultos inválido'),
   body('criancas').optional().isInt({ min: 1, max: 4 }).withMessage('Número de crianças inválido'),
   body('cardToken')
-    .if(body('plano').in(['men', 'anu']))
+    .if((value, { req }) => ['men', 'anu'].includes(req.body.plano))
     .notEmpty()
     .withMessage('cardToken obrigatório para assinaturas'),
 ];
