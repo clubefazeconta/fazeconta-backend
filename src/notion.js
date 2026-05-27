@@ -75,6 +75,7 @@ async function upsertAssinante(dados) {
 }
 
 async function _upsertAssinanteImpl(dados) {
+  console.log(`[NOTION] upsertAssinante: email=${dados.email} plano=${dados.plano} status=${dados.status}`);
   const {
     nome,
     email,
