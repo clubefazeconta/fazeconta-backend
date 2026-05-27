@@ -147,7 +147,7 @@ async function criarPagamentoUnico({
   const body = {
     ...formData,
     transaction_amount: parseFloat(total.toFixed(2)),
-    description: 'Faz&Conta — Box Experiência',
+    description: cupom ? `Faz&Conta — Box Experiência | Cupom: ${cupom}` : 'Faz&Conta — Box Experiência',
     payer: {
       email: payerEmail,
       first_name: payerNome?.split(' ')[0] || '',
