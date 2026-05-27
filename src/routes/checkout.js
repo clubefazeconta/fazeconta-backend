@@ -97,14 +97,10 @@ router.post(
       const base = baseUrl();
 
       if (plano === 'exp') {
-        const { formData, selectedPaymentMethod, payerNome, payerCPF } = req.body;
-        const pagamento = await mp.criarPagamentoUnico({
+        // Cria preferência e retorna preferenceId para o Bricks payment inicializar
+        const preferencia = await mp.criarPreferencia({
           total,
           payerEmail,
-          payerNome,
-          payerCPF,
-          formData,
-          selectedPaymentMethod,
           plano,
           base,
           cupom,
@@ -112,17 +108,9 @@ router.post(
           criancas,
           desconto,
         });
-
-        // Pix / boleto: retorna URL para o cliente finalizar
-        const ticketUrl = pagamento.point_of_interaction?.transaction_data?.ticket_url
-          || pagamento.transaction_details?.external_resource_url
-          || null;
-
         return res.json({
-          id: pagamento.id,
-          status: pagamento.status,
-          aprovado: pagamento.status === 'approved',
-          url: ticketUrl,
+          preferenceId: preferencia.id,
+          init_point: preferencia.init_point,
         });
       }
 
