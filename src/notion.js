@@ -303,8 +303,10 @@ function podeAtualizarStatus(paginaExistente, novoStatus) {
   const novo = statusLabel(novoStatus);
   const iAtual = HIERARQUIA.indexOf(atual);
   const iNovo = HIERARQUIA.indexOf(novo);
+  console.log(`[STATUS] atual="${atual}"(${iAtual}) → novo="${novo}"(${iNovo}) pode=${iAtual === -1 || iNovo === -1 || iNovo !== iAtual}`);
   if (iAtual === -1 || iNovo === -1) return true;
-  return iNovo > iAtual;
+  // Permite qualquer mudança de status exceto para o mesmo status
+  return iNovo !== iAtual;
 }
 
 module.exports = {
