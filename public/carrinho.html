@@ -1584,8 +1584,7 @@
             body: JSON.stringify({
               plano: 'exp',
               payerEmail: dados.emailCliente,
-              adultos: membros.adulto,
-              criancas: membros.crianca,
+              extras: extrasCount,
               cupom: cupomAtivo?.codigo || null,
               total: parseFloat(dados.total.toFixed(2)),
             }),
@@ -1650,8 +1649,7 @@
                       formData,
                       selectedPaymentMethod,
                       cupom: cupomAtivo?.codigo || null,
-                      adultos: membros.adulto,
-                      criancas: membros.crianca,
+                      extras: extrasCount,
                     }),
                   });
                   const data = await res.json();
@@ -1759,10 +1757,7 @@
                       cardToken: cardFormData.token,
                       cupom: cupomAtivo?.codigo || null,
                       desconto_pct: cupomAtivo?.desconto_pct || 0,
-                      adultos: membros.adulto,
-                      criancas: membros.crianca,
-                      pequeninos: membros.pequenino,
-                      extras: extras2,
+                      extras: extrasCount,
                       urlRetorno: window.location.origin,
                     }),
                   });
