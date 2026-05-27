@@ -74,12 +74,14 @@ router.post(
       if (!plano || !payerEmail)
         return res.status(400).json({ error: 'plano e payerEmail são obrigatórios.' });
 
+      console.log(`[CHECKOUT] plano=${plano} cupom=${cupom} adultos=${adultos} criancas=${criancas}`);
       const { total, desconto } = await calcularTotalBackend({
         plano,
         adultos,
         criancas,
         cupom,
       });
+      console.log(`[CHECKOUT] total calculado=${total} desconto=${desconto}`);
       if (total < 0.01) return res.status(400).json({ error: 'Valor inválido.' });
 
       // Logar divergência para auditoria
