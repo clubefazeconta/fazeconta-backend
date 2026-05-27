@@ -3,8 +3,8 @@ const {
   MercadoPagoConfig,
   Preference,
   Payment,
-  Preapproval,
-  PreapprovalPlan,
+  PreApproval,
+  PreApprovalPlan,
   AuthorizedPayment,
 } = require('mercadopago');
 
@@ -71,7 +71,7 @@ async function criarAssinatura({ plano, total, payerEmail, cardToken, base, cupo
   // Cria a assinatura diretamente com o valor final já calculado pelo backend
   // (sem vincular a um PreapprovalPlan, para garantir que cupons e extras
   //  sejam sempre aplicados corretamente no transaction_amount)
-  const preapproval = new Preapproval(client);
+  const preapproval = new PreApproval(client);
 
   const response = await preapproval.create({
     body: {
@@ -103,7 +103,7 @@ async function garantirPlanoMP({ plano, total, nomePlano, base }) {
   const cached = _planCache[plano];
   if (cached && Date.now() - cached.ts < CACHE_TTL) return cached.data;
 
-  const preapprovalPlan = new PreapprovalPlan(client);
+  const preapprovalPlan = new PreApprovalPlan(client);
 
   const response = await preapprovalPlan.create({
     body: {
@@ -171,7 +171,7 @@ async function buscarPagamento(id) {
 
 // ── Busca detalhes de uma assinatura ──────────────────────────────────────
 async function buscarAssinatura(id) {
-  const preapproval = new Preapproval(client);
+  const preapproval = new PreApproval(client);
   const response = await preapproval.get({ id });
   return response;
 }
