@@ -75,7 +75,6 @@ async function upsertAssinante(dados) {
 }
 
 async function _upsertAssinanteImpl(dados) {
-  console.log(`[NOTION] upsertAssinante: email=${dados.email} plano=${dados.plano} status=${dados.status}`);
   const {
     nome,
     email,
@@ -173,13 +172,11 @@ async function atualizarStatusPagamento(pageId, status) {
 // ── Cupons ─────────────────────────────────────────────────────────────────
 
 async function buscarCupom(codigo) {
-  console.log(`[NOTION] buscarCupom: "${codigo}"`);
   const res = await notion.databases.query({
     database_id: DB.cupons,
     filter: { property: 'Código', title: { equals: codigo.toUpperCase() } },
     page_size: 1,
   });
-  console.log(`[NOTION] buscarCupom resultado: ${res.results.length} encontrado(s)`);
   return res.results[0] || null;
 }
 
@@ -303,14 +300,29 @@ function podeAtualizarStatus(paginaExistente, novoStatus) {
   const novo = statusLabel(novoStatus);
   const iAtual = HIERARQUIA.indexOf(atual);
   const iNovo = HIERARQUIA.indexOf(novo);
-  console.log(`[STATUS] atual="${atual}"(${iAtual}) → novo="${novo}"(${iNovo}) pode=${iAtual === -1 || iNovo === -1 || iNovo !== iAtual}`);
   if (iAtual === -1 || iNovo === -1) return true;
   // Permite qualquer mudança de status exceto para o mesmo status
   return iNovo !== iAtual;
 }
 
+async function buscarAssinantePorIdAssinatura(idAssinaturaMP) {
+  const res = await notion.databases.query({
+    database_id: DB.assinantes,
+    filter: { property: 'ID Assinatura MP', rich_text: { equals: String(idAssinaturaMP) } },
+    page_size: 1,
+  });
+  return res.results[0] || null;
+}
+
+function planoFromLabel(label) {
+  const map = { 'Experiência': 'exp', 'Mensal': 'men', 'Anual': 'anu' };
+  return map[label] || null;
+}
+
 module.exports = {
   buscarAssinantePorEmail,
+  buscarAssinantePorIdAssinatura,
+  planoFromLabel,
   upsertAssinante,
   criarPagamento,
   buscarPagamentoPorIdMP,
