@@ -204,6 +204,7 @@ router.post(
 
       return res.json({
         id: pagamento.id,
+        paymentId: pagamento.id,
         status: pagamento.status,
         aprovado: pagamento.status === 'approved',
         ticketUrl,
@@ -214,5 +215,15 @@ router.post(
     }
   },
 );
+
+// ── Polling de status do pagamento ───────────────────────────────────────
+router.get('/api/mp/pagamento/:id/status', async (req, res) => {
+  try {
+    const pagamento = await mp.buscarPagamento(req.params.id);
+    res.json({ status: pagamento.status, aprovado: pagamento.status === 'approved' });
+  } catch (err) {
+    res.status(500).json({ error: 'Erro ao verificar status.' });
+  }
+});
 
 module.exports = router;
