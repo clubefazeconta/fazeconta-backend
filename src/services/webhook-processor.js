@@ -7,15 +7,21 @@ async function processarPagamentoUnico(paymentId) {
 
   // Prioriza email do metadata (mais confiável que payer.email em Pix)
   const emailCliente = metadata?.email_cliente || payer?.email || '';
-  const valor = transaction_amount || 0;
-  const plano = metadata?.plano || 'exp';
+  const valor = transaction_amount || metadata?.total_cobrado || 0;
+  const plano = metadata?.plano || null;
   const cupomUsado = metadata?.cupom || null;
 
-  console.log(`Pagamento único #${paymentId}: ${status} | ${emailCliente} | R$${valor}`);
+  console.log(`Pagamento único #${paymentId}: ${status} | ${emailCliente} | R$${valor} | plano=${plano}`);
 
-  // Só processa se tiver email válido
-  if (!emailCliente) {
-    console.warn(`Pagamento #${paymentId} sem email — ignorado`);
+  // Só processa se tiver email e plano válidos nos metadados
+  if (!emailCliente || !plano) {
+    console.warn(`Pagamento #${paymentId} sem email ou plano nos metadados — ignorado`);
+    return;
+  }
+
+  // Só processa pagamentos únicos (exp), não assinaturas
+  if (plano !== 'exp') {
+    console.log(`Pagamento #${paymentId} é assinatura (${plano}) — tratado pelo webhook de preapproval`);
     return;
   }
 
@@ -93,22 +99,43 @@ async function processarCobrancaRecorrente(invoiceId) {
 async function processarStatusAssinatura(assinaturaId) {
   const assinatura = await mp.buscarAssinatura(assinaturaId);
   const status = assinatura.status;
-  const emailCliente = assinatura.payer_email || '';
+  const emailCliente = assinatura.payer_email || assinatura.metadata?.email_cliente || '';
+  const plano = assinatura.metadata?.plano || 'men';
+  const cupom = assinatura.metadata?.cupom || null;
+  const totalCobrado = assinatura.metadata?.total_cobrado || 0;
 
-  console.log(`Status assinatura ${assinaturaId}: ${status} | ${emailCliente}`);
+  console.log(`Status assinatura ${assinaturaId}: ${status} | ${emailCliente} | R$${totalCobrado}`);
 
-  if (status === 'cancelled' && emailCliente) {
+  if (!emailCliente) {
+    console.warn(`Assinatura ${assinaturaId} sem email — ignorado`);
+    return;
+  }
+
+  // Salva o pagamento na primeira vez que a assinatura é autorizada
+  if (status === 'authorized' || status === 'pending') {
+    const jaExiste = await notion.buscarPagamentoPorIdMP(assinaturaId);
+    if (!jaExiste) {
+      await notion.criarPagamento({
+        idMP: assinaturaId,
+        emailCliente,
+        valor: totalCobrado,
+        status: status === 'authorized' ? 'approved' : 'pending',
+        plano,
+        cupom,
+      });
+    }
+  }
+
+  if (status === 'cancelled') {
     await notion.upsertAssinante({ email: emailCliente, status: 'cancelado' });
-  } else if (status === 'paused' && emailCliente) {
+  } else if (status === 'paused') {
     await notion.upsertAssinante({ email: emailCliente, status: 'inativo' });
-  } else if (status === 'authorized' && emailCliente) {
+  } else if (status === 'authorized') {
     await notion.upsertAssinante({ email: emailCliente, status: 'ativo' });
-  } else if (status === 'pending' && emailCliente) {
+  } else if (status === 'pending') {
     await notion.upsertAssinante({ email: emailCliente, status: 'aguardando_pagamento' });
   } else {
-    console.warn(
-      `Status de assinatura não tratado: ${status} para ${emailCliente || assinaturaId}`,
-    );
+    console.warn(`Status de assinatura não tratado: ${status} para ${emailCliente}`);
   }
 }
 
