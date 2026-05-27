@@ -97,9 +97,14 @@ router.post(
       const base = baseUrl();
 
       if (plano === 'exp') {
-        const preferencia = await mp.criarPreferencia({
+        const { formData, selectedPaymentMethod, payerNome, payerCPF } = req.body;
+        const pagamento = await mp.criarPagamentoUnico({
           total,
           payerEmail,
+          payerNome,
+          payerCPF,
+          formData,
+          selectedPaymentMethod,
           plano,
           base,
           cupom,
@@ -107,7 +112,18 @@ router.post(
           criancas,
           desconto,
         });
-        return res.json({ url: preferencia.init_point, id: preferencia.id });
+
+        // Pix / boleto: retorna URL para o cliente finalizar
+        const ticketUrl = pagamento.point_of_interaction?.transaction_data?.ticket_url
+          || pagamento.transaction_details?.external_resource_url
+          || null;
+
+        return res.json({
+          id: pagamento.id,
+          status: pagamento.status,
+          aprovado: pagamento.status === 'approved',
+          url: ticketUrl,
+        });
       }
 
       if (!cardToken)
