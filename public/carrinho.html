@@ -560,48 +560,30 @@
         <!-- MEMBROS -->
         <div class="section-title">Quem vai participar?</div>
         <div class="membros-box">
-          <div class="membro-row">
+          <div class="membro-row" style="background:var(--bg-card);border-radius:10px;padding:12px 16px;margin-bottom:4px;">
             <div class="membro-info">
-              <div class="membro-nome">🧑 Adultos</div>
-              <div class="membro-desc">13 anos ou mais</div>
+              <div class="membro-nome">🎉 1 Adulto + 1 Criança</div>
+              <div class="membro-desc">Incluso na box</div>
             </div>
             <div class="membro-ctrl">
-              <button class="ctrl-btn" id="btn-adult-menos" onclick="ajustar('adulto', -1)">
-                −
-              </button>
-              <span class="ctrl-num" id="num-adulto">1</span>
-              <button class="ctrl-btn" id="btn-adult-mais" onclick="ajustar('adulto', 1)">+</button>
+              <span class="cortesia-tag">Incluso</span>
             </div>
           </div>
           <div class="membro-row">
             <div class="membro-info">
-              <div class="membro-nome">👧 Crianças</div>
-              <div class="membro-desc">4 a 12 anos</div>
+              <div class="membro-nome">👥 Participantes extras</div>
+              <div class="membro-desc">Kit de atividades + folhas do diário · R$ 30,00 por pessoa</div>
             </div>
             <div class="membro-ctrl">
-              <button class="ctrl-btn" id="btn-cri-menos" onclick="ajustar('crianca', -1)">
-                −
-              </button>
-              <span class="ctrl-num" id="num-crianca">1</span>
-              <button class="ctrl-btn" id="btn-cri-mais" onclick="ajustar('crianca', 1)">+</button>
+              <button class="ctrl-btn" id="btn-extra-menos" onclick="ajustarExtras(-1)">−</button>
+              <span class="ctrl-num" id="num-extras">0</span>
+              <button class="ctrl-btn" id="btn-extra-mais" onclick="ajustarExtras(1)">+</button>
             </div>
           </div>
-          <div class="membro-row">
-            <div class="membro-info">
-              <div class="membro-nome">🍼 Pequeninos</div>
-              <div class="membro-desc">Até 3 anos · Cortesia</div>
-            </div>
-            <div class="membro-ctrl">
-              <button class="ctrl-btn" id="btn-peq-menos" onclick="ajustar('pequenino', -1)">
-                −
-              </button>
-              <span class="ctrl-num" id="num-pequenino">0</span>
-              <button class="ctrl-btn" id="btn-peq-mais" onclick="ajustar('pequenino', 1)">
-                +
-              </button>
-              <span class="cortesia-tag">Cortesia</span>
-            </div>
-          </div>
+        </div>
+
+        <div class="aviso-box" style="margin-top:8px;">
+          💡 Atividades indicadas para crianças a partir de 3 anos. Crianças menores podem participar junto com o adulto — adicione como participante extra apenas se quiser que recebam atividades próprias.
         </div>
 
         <div id="avisos-membros"></div>
@@ -1064,9 +1046,11 @@
     <script>
       // ─── Estado global ────────────────────────────────
       let plano = 'men';
-      let membros = { adulto: 1, crianca: 1, pequenino: 0 };
+      let membros = { adulto: 1, crianca: 1, pequenino: 0 }; // mantido para compatibilidade com backend
+      let extrasCount = 0;
       let cupomAtivo = null; // { codigo, desconto_pct }
       const LIMITES = { adulto: [1, 4], crianca: [1, 4], pequenino: [0, 3] };
+      const EXTRAS_MAX = 8;
 
       // ── Carrega configurações do backend ──
       window.MP_PUBLIC_KEY = null;
@@ -1139,6 +1123,20 @@
       }
 
       // ─── Membros ─────────────────────────────────────
+      function ajustarExtras(delta) {
+        const novo = extrasCount + delta;
+        if (novo < 0 || novo > EXTRAS_MAX) return;
+        extrasCount = novo;
+        // Sincroniza membros para compatibilidade com o cálculo de preço do backend
+        membros.adulto = 1;
+        membros.crianca = 1;
+        membros.pequenino = extrasCount;
+        document.getElementById('btn-extra-menos').disabled = extrasCount <= 0;
+        document.getElementById('btn-extra-mais').disabled = extrasCount >= EXTRAS_MAX;
+        document.getElementById('num-extras').textContent = extrasCount;
+        atualizar();
+      }
+
       function ajustar(tipo, delta) {
         const [min, max] = LIMITES[tipo];
         const novo = membros[tipo] + delta;
@@ -1162,22 +1160,14 @@
       // ─── Atualizar tela ──────────────────────────────
       function atualizar() {
         // Números
-        document.getElementById('num-adulto').textContent = membros.adulto;
-        document.getElementById('num-crianca').textContent = membros.crianca;
-        document.getElementById('num-pequenino').textContent = membros.pequenino;
+        // num-extras já é atualizado em ajustarExtras()
 
         // Botões desabilitados
         const totalAC = membros.adulto + membros.crianca;
         document.getElementById('btn-adult-mais').disabled = totalAC >= 4;
-        document.getElementById('btn-cri-mais').disabled = totalAC >= 4;
-        document.getElementById('btn-adult-menos').disabled = membros.adulto <= LIMITES.adulto[0];
-        document.getElementById('btn-cri-menos').disabled = membros.crianca <= LIMITES.crianca[0];
-        document.getElementById('btn-peq-menos').disabled = membros.pequenino <= LIMITES.pequenino[0];
-        document.getElementById('btn-peq-mais').disabled = membros.pequenino >= LIMITES.pequenino[1];
-
         // Cálculo
         const precoBase = PRECOS[plano];
-        const extras = Math.max(0, totalAC - 2);
+        const extras = extrasCount;
         const valorExtras = extras * 30;
         const frete = FRETE[plano];
         const subtotal = precoBase + valorExtras;
@@ -1185,21 +1175,7 @@
         const total = subtotal - desconto + frete;
 
         // ── Avisos dinâmicos ──
-        const avisos = [];
-        avisos.push(
-          `<div class="aviso-min">✨ A box padrão já inclui materiais para <strong>1 adulto + 1 criança</strong>.</div>`,
-        );
-        if (extras > 0) {
-          avisos.push(
-            `<div class="aviso-min" style="margin-top:6px">👨‍👩‍👧 Cada membro recebe materiais para participar da atividade e folhas da conexão para o Diário da Família.</div>`,
-          );
-        }
-        if (membros.pequenino > 0) {
-          avisos.push(
-            `<div class="aviso-min" style="margin-top:6px">🍼 Nossa box é indicada para crianças de 4 a 10 anos. Pequeninos são inclusos na experiência através de folhas da conexão para o Diário da Família. Não recebem atividade.</div>`,
-          );
-        }
-        document.getElementById('avisos-membros').innerHTML = avisos.join('');
+        document.getElementById('avisos-membros').innerHTML = '';
 
         // Resumo
         const linhas = [];
@@ -1228,27 +1204,10 @@
     <span class="resumo-val" style="font-size:12px;color:var(--mut)">incluído</span>
   </div>`);
 
-        // Adultos extras (além do primeiro incluído)
-        const adultosExtra = Math.max(0, membros.adulto - 1);
-        for (let i = 0; i < adultosExtra; i++) {
+        if (extrasCount > 0) {
           linhas.push(`<div class="resumo-linha">
-      <span class="resumo-item">1 Adulto extra</span>
-      <span class="resumo-val">R$ 30,00</span>
-    </div>`);
-        }
-        // Crianças extras (além da primeira incluída)
-        const criancasExtra = Math.max(0, membros.crianca - 1);
-        for (let i = 0; i < criancasExtra; i++) {
-          linhas.push(`<div class="resumo-linha">
-      <span class="resumo-item">1 Criança extra</span>
-      <span class="resumo-val">R$ 30,00</span>
-    </div>`);
-        }
-
-        if (membros.pequenino > 0) {
-          linhas.push(`<div class="resumo-linha">
-      <span class="resumo-item">${membros.pequenino} pequenino${membros.pequenino > 1 ? 's' : ''}</span>
-      <span class="resumo-val cortesia">🎁 Cortesia</span>
+      <span class="resumo-item">${extrasCount} participante${extrasCount > 1 ? 's' : ''} extra${extrasCount > 1 ? 's' : ''}</span>
+      <span class="resumo-val">R$ ${(extrasCount * 30).toFixed(2).replace('.', ',')}</span>
     </div>`);
         }
 
