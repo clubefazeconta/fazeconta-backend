@@ -4,7 +4,6 @@ const {
   Preference,
   Payment,
   PreApproval,
-  PreApprovalPlan,
   AuthorizedPayment,
 } = require('mercadopago');
 
@@ -21,8 +20,7 @@ async function criarPreferencia({
   plano,
   base,
   cupom,
-  adultos,
-  criancas,
+  extras,
   desconto,
 }) {
   const preference = new Preference(client);
@@ -51,9 +49,9 @@ async function criarPreferencia({
         plano,
         email_cliente: payerEmail,
         cupom: cupom || null,
-        adultos,
-        criancas,
-        desconto,
+        extras: extras || 0,
+        desconto_reais: desconto,
+        total_cobrado: total,
       },
     },
   });
@@ -93,38 +91,6 @@ async function criarAssinatura({ plano, total, payerEmail, cardToken, base, cupo
   return response;
 }
 
-// ── Garante que o plano de assinatura existe no MP ─────────────────────────
-// O MP exige um "plan" antes de criar assinaturas.
-// Reutiliza se já existir (guardamos o ID nas env vars em runtime).
-const _planCache = {};
-const CACHE_TTL = 10 * 60 * 1000; // 10 minutos
-
-async function garantirPlanoMP({ plano, total, nomePlano, base }) {
-  const cached = _planCache[plano];
-  if (cached && Date.now() - cached.ts < CACHE_TTL) return cached.data;
-
-  const preapprovalPlan = new PreApprovalPlan(client);
-
-  const response = await preapprovalPlan.create({
-    body: {
-      reason: `Faz e Conta — ${nomePlano}`,
-      auto_recurring: {
-        frequency: 1,
-        frequency_type: 'months',
-        transaction_amount: parseFloat(total.toFixed(2)),
-        currency_id: 'BRL',
-      },
-      back_url: `${base}/obrigado?status=aprovado&plano=${plano}`,
-      payment_methods_allowed: {
-        payment_types: [{ id: 'credit_card' }],
-      },
-    },
-  });
-
-  const planData = response;
-  _planCache[plano] = { data: planData, ts: Date.now() };
-  return planData;
-}
 
 // ── Pagamento único via Bricks (exp) — cartão, Pix, boleto ──────────────────
 async function criarPagamentoUnico({
@@ -137,8 +103,7 @@ async function criarPagamentoUnico({
   plano,
   base,
   cupom,
-  adultos,
-  criancas,
+  extras,
   desconto,
 }) {
   const payment = new Payment(client);
@@ -155,7 +120,7 @@ async function criarPagamentoUnico({
       identification: payerCPF ? { type: 'CPF', number: payerCPF.replace(/\D/g, '') } : undefined,
     },
     notification_url: `${base}/api/mp/webhook`,
-    metadata: { plano, email_cliente: payerEmail, cupom: cupom || null, adultos, criancas, desconto },
+    metadata: { plano, email_cliente: payerEmail, cupom: cupom || null, extras: extras || 0, desconto_reais: desconto, total_cobrado: total },
   };
 
   const response = await payment.create({ body });
