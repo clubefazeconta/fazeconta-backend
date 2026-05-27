@@ -68,15 +68,13 @@ async function criarPreferencia({
 async function criarAssinatura({ plano, total, payerEmail, cardToken, base, cupom, desconto }) {
   const nomePlano = plano === 'men' ? 'Box Mensal' : 'Box Anual';
 
-  // 1. Garante que o plano de assinatura existe no MP
-  const planMP = await garantirPlanoMP({ plano, total, nomePlano, base });
-
-  // 2. Cria a assinatura vinculando o cartão do cliente
+  // Cria a assinatura diretamente com o valor final já calculado pelo backend
+  // (sem vincular a um PreapprovalPlan, para garantir que cupons e extras
+  //  sejam sempre aplicados corretamente no transaction_amount)
   const preapproval = new Preapproval(client);
 
   const response = await preapproval.create({
     body: {
-      preapproval_plan_id: planMP.id,
       payer_email: payerEmail,
       card_token_id: cardToken,
       auto_recurring: {
