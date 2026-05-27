@@ -126,6 +126,42 @@ async function garantirPlanoMP({ plano, total, nomePlano, base }) {
   return planData;
 }
 
+// ── Pagamento único via Bricks (exp) — cartão, Pix, boleto ──────────────────
+async function criarPagamentoUnico({
+  total,
+  payerEmail,
+  payerNome,
+  payerCPF,
+  formData,
+  selectedPaymentMethod,
+  plano,
+  base,
+  cupom,
+  adultos,
+  criancas,
+  desconto,
+}) {
+  const payment = new Payment(client);
+
+  // formData vem do Bricks e já contém token, payment_method_id, etc.
+  const body = {
+    ...formData,
+    transaction_amount: parseFloat(total.toFixed(2)),
+    description: 'Faz&Conta — Box Experiência',
+    payer: {
+      email: payerEmail,
+      first_name: payerNome?.split(' ')[0] || '',
+      last_name: payerNome?.split(' ').slice(1).join(' ') || '',
+      identification: payerCPF ? { type: 'CPF', number: payerCPF.replace(/\D/g, '') } : undefined,
+    },
+    notification_url: `${base}/api/mp/webhook`,
+    metadata: { plano, email_cliente: payerEmail, cupom: cupom || null, adultos, criancas, desconto },
+  };
+
+  const response = await payment.create({ body });
+  return response;
+}
+
 // ── Busca detalhes de um pagamento avulso ──────────────────────────────────
 async function buscarPagamento(id) {
   const payment = new Payment(client);
@@ -149,6 +185,7 @@ async function buscarCobrancaRecorrente(invoiceId) {
 
 module.exports = {
   criarPreferencia,
+  criarPagamentoUnico,
   criarAssinatura,
   buscarPagamento,
   buscarAssinatura,
