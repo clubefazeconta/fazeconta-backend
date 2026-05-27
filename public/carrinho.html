@@ -356,6 +356,19 @@
         margin-top: 4px;
         text-align: right;
       }
+      .frete-gratis-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: #edf7f0;
+        color: #2a7a4a;
+        border: 1.5px solid #7bc99a;
+        border-radius: 100px;
+        padding: 3px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
       .btn-checkout {
         width: 100%;
         margin-top: 18px;
@@ -1221,8 +1234,10 @@
         document.getElementById('resumo-linhas').innerHTML = linhas.join('');
         document.getElementById('resumo-total').textContent =
           'R$ ' + total.toFixed(2).replace('.', ',');
-        document.getElementById('resumo-frete').textContent =
-          frete > 0 ? '+ Frete fixo: R$ ' + frete.toFixed(2).replace('.', ',') : '✓ Frete grátis';
+        document.getElementById('resumo-frete').innerHTML =
+          frete > 0
+            ? '+ Frete fixo: R$ ' + frete.toFixed(2).replace('.', ',')
+            : '<span class="frete-gratis-tag">🚚 Frete grátis</span>';
       }
 
       // ─── Cupom ───────────────────────────────────────
