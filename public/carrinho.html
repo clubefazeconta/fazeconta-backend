@@ -1547,37 +1547,24 @@
           return;
         }
 
-        // ── Box Experiência: redireciona para Checkout Pro ───────────────────────
+        // ── Box Experiência: Bricks com todos os métodos de pagamento ─────────
         if (plano === 'exp') {
-          try {
-            btn.textContent = 'Redirecionando...';
-            const res = await fetch('/api/mp/checkout', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-              body: JSON.stringify({
-                plano,
-                adultos: membros.adulto,
-                criancas: membros.crianca,
-                pequeninos: membros.pequenino,
-                extras,
-                precoBase: PRECOS[plano],
-                valorExtras: extras * 30,
-                frete: FRETE[plano],
-                total,
-                cupom: cupomAtivo?.codigo || null,
-                desconto_pct: cupomAtivo?.desconto_pct || 0,
-                urlRetorno: window.location.origin,
-                payerEmail: emailCliente,
-              }),
-            });
-            const data = await res.json();
-            if (!res.ok || !data.url) throw new Error(data.error || 'Erro ao criar pagamento');
-            window.location.href = data.url;
-          } catch (err) {
-            btn.disabled = false;
-            btn.textContent = 'Continuar para pagamento →';
-            alert('Erro: ' + err.message);
-          }
+          btn.disabled = false;
+          btn.textContent = 'Continuar para pagamento →';
+          abrirBricksExp({
+            emailCliente,
+            nome,
+            cpf,
+            total,
+            extras,
+            enderecoCompleto,
+            rua,
+            numero,
+            comp,
+            cep,
+            cidade,
+            uf,
+          });
           return;
         }
 
@@ -1600,7 +1587,117 @@
         });
       }
 
-      // ─── Checkout Bricks (assinatura automática) ──────────────────────────────
+      // ─── Checkout Bricks Experiência (pagamento único — todos os métodos) ──────
+      function abrirBricksExp(dados) {
+        _dadosPagamento = dados;
+        document.getElementById('bricks-overlay').classList.add('aberto');
+        document.getElementById('bricks-loading').style.display = 'block';
+        document.getElementById('cardPaymentBrick_container').innerHTML = '';
+        document.getElementById('bricks-erro').style.display = 'none';
+
+        document.getElementById('bricks-modal-sub').textContent =
+          'Box Experiência · R$ ' +
+          dados.total.toFixed(2).replace('.', ',') +
+          ' · Mercado Pago';
+
+        const mp = new MercadoPago(window.MP_PUBLIC_KEY, { locale: 'pt-BR' });
+        const bricksBuilder = mp.bricks();
+
+        const settings = {
+          initialization: {
+            amount: parseFloat(dados.total.toFixed(2)),
+            payer: { email: dados.emailCliente },
+          },
+          customization: {
+            visual: { style: { theme: 'default' } },
+            paymentMethods: {
+              creditCard: 'all',
+              debitCard: 'all',
+              ticket: 'all',      // boleto
+              bankTransfer: 'all', // Pix
+              mercadoPago: 'all',  // saldo MP / parcelado sem cartão
+            },
+          },
+          callbacks: {
+            onReady: () => {
+              document.getElementById('bricks-loading').style.display = 'none';
+            },
+            onSubmit: async ({ selectedPaymentMethod, formData }) => {
+              return new Promise(async (resolve, reject) => {
+                try {
+                  document.getElementById('bricks-erro').style.display = 'none';
+                  const totalAC = membros.adulto + membros.crianca;
+                  const extras2 = Math.max(0, totalAC - 2);
+                  const subtotal2 = PRECOS['exp'] + extras2 * 30;
+                  const desconto2 = cupomAtivo
+                    ? Math.round(subtotal2 * cupomAtivo.desconto_pct) / 100
+                    : 0;
+                  const total2 = subtotal2 - desconto2 + FRETE['exp'];
+
+                  const res = await fetch('/api/mp/checkout', {
+                    method: 'POST',
+                    headers: {
+                      'Content-Type': 'application/json',
+                      'X-Requested-With': 'XMLHttpRequest',
+                    },
+                    body: JSON.stringify({
+                      plano: 'exp',
+                      total: parseFloat(total2.toFixed(2)),
+                      payerEmail: dados.emailCliente,
+                      payerNome: dados.nome,
+                      payerCPF: dados.cpf,
+                      formData,
+                      selectedPaymentMethod,
+                      cupom: cupomAtivo?.codigo || null,
+                      desconto_pct: cupomAtivo?.desconto_pct || 0,
+                      adultos: membros.adulto,
+                      criancas: membros.crianca,
+                    }),
+                  });
+                  const data = await res.json();
+                  if (!res.ok) throw new Error(data.error || 'Erro ao processar pagamento');
+
+                  resolve();
+                  fecharBricks();
+
+                  if (data.aprovado) {
+                    window.location.href = '/obrigado?status=aprovado&plano=exp';
+                  } else if (data.url) {
+                    // Pix / boleto: redireciona para página de pagamento do MP
+                    window.location.href = data.url;
+                  } else {
+                    window.location.href = '/obrigado?status=pendente&plano=exp';
+                  }
+                } catch (err) {
+                  reject(err);
+                  const erroEl = document.getElementById('bricks-erro');
+                  erroEl.style.display = 'block';
+                  erroEl.textContent =
+                    '✕ ' + (err.message || 'Erro ao processar. Tente novamente.');
+                }
+              });
+            },
+            onError: (error) => {
+              console.error('Bricks exp error:', error);
+              const erroEl = document.getElementById('bricks-erro');
+              erroEl.style.display = 'block';
+              const msg = error?.message || error?.cause || (typeof error === 'string' ? error : 'tente novamente');
+              erroEl.textContent = '✕ Erro no formulário: ' + msg;
+            },
+          },
+        };
+
+        bricksBuilder
+          .create('payment', 'cardPaymentBrick_container', settings)
+          .then((c) => { _bricksController = c; })
+          .catch((e) => {
+            document.getElementById('bricks-loading').textContent =
+              'Erro ao carregar formulário. Recarregue a página.';
+            console.error('Bricks exp create error:', e);
+          });
+      }
+
+            // ─── Checkout Bricks (assinatura automática) ──────────────────────────────
       let _bricksController = null;
       let _dadosPagamento = null;
 
