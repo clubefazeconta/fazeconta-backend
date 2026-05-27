@@ -5,12 +5,19 @@ async function processarPagamentoUnico(paymentId) {
   const dados = await mp.buscarPagamento(paymentId);
   const { status, payer, transaction_amount, metadata } = dados;
 
-  const emailCliente = payer?.email || metadata?.email_cliente || '';
+  // Prioriza email do metadata (mais confiável que payer.email em Pix)
+  const emailCliente = metadata?.email_cliente || payer?.email || '';
   const valor = transaction_amount || 0;
   const plano = metadata?.plano || 'exp';
   const cupomUsado = metadata?.cupom || null;
 
   console.log(`Pagamento único #${paymentId}: ${status} | ${emailCliente} | R$${valor}`);
+
+  // Só processa se tiver email válido
+  if (!emailCliente) {
+    console.warn(`Pagamento #${paymentId} sem email — ignorado`);
+    return;
+  }
 
   const pagExistente = await notion.buscarPagamentoPorIdMP(paymentId);
   if (pagExistente) {
@@ -26,13 +33,11 @@ async function processarPagamentoUnico(paymentId) {
     });
   }
 
-  if (emailCliente) {
-    const novoStatus = status === 'approved' ? 'ativo' : status;
-    await notion.upsertAssinante({ email: emailCliente, status: novoStatus });
-  }
-
-  if (status === 'approved' && cupomUsado) {
-    await notion.usarCupom(cupomUsado);
+  if (status === 'approved') {
+    await notion.upsertAssinante({ email: emailCliente, plano, status: 'ativo' });
+    if (cupomUsado) await notion.usarCupom(cupomUsado);
+  } else if (status === 'pending') {
+    await notion.upsertAssinante({ email: emailCliente, plano, status: 'aguardando_pagamento' });
   }
 }
 
