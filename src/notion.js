@@ -172,11 +172,13 @@ async function atualizarStatusPagamento(pageId, status) {
 // ── Cupons ─────────────────────────────────────────────────────────────────
 
 async function buscarCupom(codigo) {
+  console.log(`[NOTION] buscarCupom: "${codigo}"`);
   const res = await notion.databases.query({
     database_id: DB.cupons,
     filter: { property: 'Código', title: { equals: codigo.toUpperCase() } },
     page_size: 1,
   });
+  console.log(`[NOTION] buscarCupom resultado: ${res.results.length} encontrado(s)`);
   return res.results[0] || null;
 }
 
