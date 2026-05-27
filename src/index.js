@@ -39,49 +39,11 @@ const PORT = process.env.PORT || 3000;
 // Headers de segurança HTTP
 app.use(
   helmet({
-    contentSecurityPolicy: {
-      directives: {
-        defaultSrc: ["'self'"],
-        scriptSrc: [
-          "'self'",
-          "'unsafe-inline'",
-          'https://sdk.mercadopago.com',
-          'https://www.clarity.ms',
-          'https://http2.mlstatic.com',
-          'https://*.mercadolibre.com',
-          'https://*.mlstatic.com',
-        ],
-        scriptSrcAttr: ["'unsafe-inline'"],
-        styleSrc: [
-          "'self'",
-          "'unsafe-inline'",
-          'https://fonts.googleapis.com',
-          'https://http2.mlstatic.com',
-        ],
-        fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
-        imgSrc: ["'self'", 'data:', 'https:', 'blob:'],
-        connectSrc: [
-          "'self'",
-          'https://api.mercadopago.com',
-          'https://viacep.com.br',
-          'https://www.clarity.ms',
-          'https://events.mercadopago.com',
-          'https://*.mercadolibre.com',
-          'https://*.mlstatic.com',
-          'https://api.mercadolibre.com',
-        ],
-        frameSrc: [
-          "'self'",
-          'https://sdk.mercadopago.com',
-          'https://http2.mlstatic.com',
-          'https://*.mercadolibre.com',
-          'https://*.mlstatic.com',
-        ],
-        objectSrc: ["'none'"],
-        baseUri: ["'self'"],
-        formAction: ["'self'"],
-      },
-    },
+    // CSP desabilitado: o SDK do Mercado Pago (Bricks) usa dezenas de
+    // subdomínios dinâmicos de mercadopago.com, mercadolibre.com e mlstatic.com
+    // que não podem ser enumerados estaticamente. A segurança da transação
+    // é garantida pelo próprio SDK do MP (iframe isolado + tokenização).
+    contentSecurityPolicy: false,
     crossOriginEmbedderPolicy: false,
   }),
 );
