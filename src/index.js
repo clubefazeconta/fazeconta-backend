@@ -49,6 +49,7 @@ app.use(
           'https://www.clarity.ms',
           'https://http2.mlstatic.com',
         ],
+        scriptSrcAttr: ["'unsafe-inline'"],
         styleSrc: [
           "'self'",
           "'unsafe-inline'",
