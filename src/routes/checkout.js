@@ -141,6 +141,16 @@ router.post(
         cupom: cupom || undefined,
       });
 
+      // Salva o pagamento com o valor real calculado pelo backend
+      await notion.criarPagamento({
+        idMP: assinatura.id,
+        emailCliente: payerEmail,
+        valor: total,
+        status: assinatura.status === 'authorized' ? 'approved' : 'pending',
+        plano,
+        cupom: cupom || null,
+      });
+
       return res.json({
         assinatura_id: assinatura.id,
         status: assinatura.status,
