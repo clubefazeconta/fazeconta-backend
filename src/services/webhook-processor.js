@@ -55,9 +55,21 @@ async function processarCobrancaRecorrente(invoiceId) {
   const valor = invoice.transaction_amount || 0;
 
   const assinatura = await mp.buscarAssinatura(assinaturaId);
-  const emailCliente = assinatura.payer_email || '';
-  const plano = assinatura.metadata?.plano || 'men';
-  const cupomUsado = assinatura.metadata?.cupom || null;
+  let emailCliente = assinatura.payer_email || '';
+  let plano = assinatura.metadata?.plano || null;
+  let cupomUsado = assinatura.metadata?.cupom || null;
+
+  // SDK v3 não retorna payer_email/metadata — busca pelo Notion via ID da assinatura
+  if (!emailCliente || !plano) {
+    const assinanteNotion = await notion.buscarAssinantePorIdAssinatura(assinaturaId);
+    if (!assinanteNotion) {
+      console.warn(`Cobrança #${invoiceId}: assinatura ${assinaturaId} não encontrada no Notion — ignorado`);
+      return;
+    }
+    emailCliente = emailCliente || assinanteNotion.properties?.Email?.email || '';
+    plano = plano || notion.planoFromLabel(assinanteNotion.properties?.Plano?.select?.name) || 'men';
+    cupomUsado = cupomUsado || assinanteNotion.properties?.Cupom?.rich_text?.[0]?.plain_text || null;
+  }
 
   console.log(
     `Cobrança recorrente #${invoiceId} (assinatura ${assinaturaId}): ${status} | ${emailCliente}`,
@@ -99,12 +111,29 @@ async function processarCobrancaRecorrente(invoiceId) {
 async function processarStatusAssinatura(assinaturaId) {
   const assinatura = await mp.buscarAssinatura(assinaturaId);
   const status = assinatura.status;
-  const emailCliente = assinatura.payer_email || assinatura.metadata?.email_cliente || '';
-  const plano = assinatura.metadata?.plano || 'men';
-  const cupom = assinatura.metadata?.cupom || null;
-  const totalCobrado = assinatura.metadata?.total_cobrado || 0;
 
-  console.log(`Status assinatura ${assinaturaId}: ${status} | ${emailCliente} | R$${totalCobrado}`);
+  let emailCliente = assinatura.payer_email || '';
+  let plano = assinatura.metadata?.plano || null;
+  let cupom = assinatura.metadata?.cupom || null;
+  let totalCobrado = assinatura.metadata?.total_cobrado || 0;
+
+  // SDK v3 não retorna payer_email/metadata — busca pelo Notion via ID da assinatura
+  if (!emailCliente || !plano) {
+    const assinanteNotion = await notion.buscarAssinantePorIdAssinatura(assinaturaId);
+    if (!assinanteNotion) {
+      console.warn(`Assinatura ${assinaturaId} não encontrada no Notion — ignorado`);
+      return;
+    }
+    emailCliente = emailCliente || assinanteNotion.properties?.Email?.email || '';
+    plano = plano || notion.planoFromLabel(assinanteNotion.properties?.Plano?.select?.name) || 'men';
+    cupom = cupom || assinanteNotion.properties?.Cupom?.rich_text?.[0]?.plain_text || null;
+    if (!totalCobrado) {
+      const pagExistente = await notion.buscarPagamentoPorIdMP(assinaturaId);
+      totalCobrado = pagExistente?.properties?.Valor?.number || 0;
+    }
+  }
+
+  console.log(`Status assinatura ${assinaturaId}: ${status} | ${emailCliente} | plano=${plano} | R$${totalCobrado}`);
 
   if (!emailCliente) {
     console.warn(`Assinatura ${assinaturaId} sem email — ignorado`);
