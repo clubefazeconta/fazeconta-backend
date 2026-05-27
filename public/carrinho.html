@@ -1693,8 +1693,8 @@
               console.error('Bricks error:', error);
               const erroEl = document.getElementById('bricks-erro');
               erroEl.style.display = 'block';
-              erroEl.textContent =
-                '✕ Erro no formulário: ' + (error.message || error.cause || 'tente novamente');
+              const msg = error?.message || error?.cause || (typeof error === 'string' ? error : 'tente novamente');
+              erroEl.textContent = '✕ Erro no formulário: ' + msg;
             },
           },
         };
