@@ -1649,10 +1649,56 @@
               document.getElementById('bricks-loading').style.display = 'none';
             },
             onSubmit: async ({ selectedPaymentMethod, formData }) => {
-              // O Bricks payment com preferenceId processa diretamente via MP
-              // O webhook do backend receberá a confirmação automaticamente
-              fecharBricks();
-              window.location.href = '/obrigado?status=pendente&plano=exp';
+              return new Promise(async (resolve, reject) => {
+                try {
+                  document.getElementById('bricks-erro').style.display = 'none';
+                  const totalAC = membros.adulto + membros.crianca;
+                  const extras2 = Math.max(0, totalAC - 2);
+                  const subtotal2 = PRECOS['exp'] + extras2 * 30;
+                  const desconto2 = cupomAtivo
+                    ? Math.round(subtotal2 * cupomAtivo.desconto_pct) / 100
+                    : 0;
+                  const total2 = subtotal2 - desconto2 + FRETE['exp'];
+
+                  const res = await fetch('/api/mp/checkout/exp', {
+                    method: 'POST',
+                    headers: {
+                      'Content-Type': 'application/json',
+                      'X-Requested-With': 'XMLHttpRequest',
+                    },
+                    body: JSON.stringify({
+                      plano: 'exp',
+                      total: parseFloat(total2.toFixed(2)),
+                      payerEmail: _dadosPagamento.emailCliente,
+                      payerNome: _dadosPagamento.nome,
+                      payerCPF: _dadosPagamento.cpf,
+                      formData,
+                      selectedPaymentMethod,
+                      cupom: cupomAtivo?.codigo || null,
+                      adultos: membros.adulto,
+                      criancas: membros.crianca,
+                    }),
+                  });
+                  const data = await res.json();
+                  if (!res.ok) throw new Error(data.error || 'Erro ao processar pagamento');
+
+                  resolve();
+                  fecharBricks();
+
+                  if (data.aprovado) {
+                    window.location.href = '/obrigado?status=aprovado&plano=exp';
+                  } else if (data.ticketUrl) {
+                    window.location.href = data.ticketUrl;
+                  } else {
+                    window.location.href = '/obrigado?status=pendente&plano=exp';
+                  }
+                } catch (err) {
+                  reject(err);
+                  const erroEl = document.getElementById('bricks-erro');
+                  erroEl.style.display = 'block';
+                  erroEl.textContent = '✕ ' + (err.message || 'Erro ao processar. Tente novamente.');
+                }
+              });
             },
             onError: (error) => {
               console.error('Bricks exp error:', error);
