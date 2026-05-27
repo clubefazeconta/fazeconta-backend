@@ -1062,7 +1062,12 @@
     </div>
 
     <script>
-      // ─── Estado ───────────────────────────────────────
+      // ─── Estado global ────────────────────────────────
+      let plano = 'men';
+      let membros = { adulto: 1, crianca: 1, pequenino: 0 };
+      let cupomAtivo = null; // { codigo, desconto_pct }
+      const LIMITES = { adulto: [1, 4], crianca: [1, 4], pequenino: [0, 3] };
+
       // ── Carrega configurações do backend ──
       window.MP_PUBLIC_KEY = null;
       window.CUPOM_TOKEN = null;
@@ -1125,12 +1130,6 @@
         }
       })();
 
-      // Integração com Mercado Pago via API — sem links fixos
-
-      let plano = 'men';
-      let membros = { adulto: 1, crianca: 1, pequenino: 0 };
-      let cupomAtivo = null; // { codigo, desconto_pct }
-
       // ─── Plano ───────────────────────────────────────
       function selecionarPlano(p) {
         plano = p;
@@ -1140,8 +1139,6 @@
       }
 
       // ─── Membros ─────────────────────────────────────
-      const LIMITES = { adulto: [1, 4], crianca: [1, 4], pequenino: [0, 3] };
-
       function ajustar(tipo, delta) {
         const [min, max] = LIMITES[tipo];
         const novo = membros[tipo] + delta;
@@ -1151,6 +1148,14 @@
           if (membros.adulto + membros.crianca >= 4) return;
         }
         membros[tipo] = novo;
+        // Desabilita botões imediatamente (evita clique duplo e estado inconsistente)
+        const totalAC_tmp = membros.adulto + membros.crianca;
+        document.getElementById('btn-adult-mais').disabled = totalAC_tmp >= 4;
+        document.getElementById('btn-cri-mais').disabled = totalAC_tmp >= 4;
+        document.getElementById('btn-adult-menos').disabled = membros.adulto <= LIMITES.adulto[0];
+        document.getElementById('btn-cri-menos').disabled = membros.crianca <= LIMITES.crianca[0];
+        document.getElementById('btn-peq-menos').disabled = membros.pequenino <= LIMITES.pequenino[0];
+        document.getElementById('btn-peq-mais').disabled = membros.pequenino >= LIMITES.pequenino[1];
         atualizar();
       }
 
@@ -1165,10 +1170,10 @@
         const totalAC = membros.adulto + membros.crianca;
         document.getElementById('btn-adult-mais').disabled = totalAC >= 4;
         document.getElementById('btn-cri-mais').disabled = totalAC >= 4;
-        document.getElementById('btn-adult-menos').disabled = membros.adulto <= 1;
-        document.getElementById('btn-cri-menos').disabled = membros.crianca <= 1;
-        document.getElementById('btn-peq-menos').disabled = membros.pequenino <= 0;
-        document.getElementById('btn-peq-mais').disabled = membros.pequenino >= 3;
+        document.getElementById('btn-adult-menos').disabled = membros.adulto <= LIMITES.adulto[0];
+        document.getElementById('btn-cri-menos').disabled = membros.crianca <= LIMITES.crianca[0];
+        document.getElementById('btn-peq-menos').disabled = membros.pequenino <= LIMITES.pequenino[0];
+        document.getElementById('btn-peq-mais').disabled = membros.pequenino >= LIMITES.pequenino[1];
 
         // Cálculo
         const precoBase = PRECOS[plano];
