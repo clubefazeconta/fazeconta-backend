@@ -11,23 +11,20 @@ const limiterRestrito = rateLimit({ windowMs: 60_000, max: 20 });
 const validarCheckout = [
   body('plano').isIn(['exp', 'men', 'anu']).withMessage('Plano inválido'),
   body('payerEmail').isEmail().withMessage('E-mail inválido'),
-  body('adultos').optional().isInt({ min: 1, max: 4 }).withMessage('Número de adultos inválido'),
-  body('criancas').optional().isInt({ min: 1, max: 4 }).withMessage('Número de crianças inválido'),
+  body('extras').optional().isInt({ min: 0, max: 8 }).withMessage('Número de participantes extras inválido'),
   body('cardToken')
     .if((value, { req }) => ['men', 'anu'].includes(req.body.plano))
     .notEmpty()
     .withMessage('cardToken obrigatório para assinaturas'),
 ];
 
-async function calcularTotalBackend({ plano, adultos, criancas, cupom }) {
+async function calcularTotalBackend({ plano, extras, cupom }) {
   const planos = await notion.listarPlanos();
   const planoInfo = planos.find((p) => p.codigo === plano);
   if (!planoInfo) throw new Error('Plano inválido');
 
   const precoBase = parseFloat(planoInfo.preco_promo || planoInfo.preco);
-  const totalAC = (adultos || 1) + (criancas || 1);
-  const extras = Math.max(0, totalAC - 2);
-  const valorExtras = extras * 30;
+  const valorExtras = (extras || 0) * 30;
   const subtotal = precoBase + valorExtras;
   const frete = planoInfo.frete_gratis ? 0 : parseFloat(planoInfo.frete || 0);
 
@@ -68,17 +65,16 @@ router.post(
   handleValidationErrors,
   async (req, res) => {
     try {
-      const { plano, cupom, payerEmail, payerNome, payerCPF, cardToken, adultos, criancas } =
+      const { plano, cupom, payerEmail, payerNome, payerCPF, cardToken, extras } =
         req.body;
 
       if (!plano || !payerEmail)
         return res.status(400).json({ error: 'plano e payerEmail são obrigatórios.' });
 
-      console.log(`[CHECKOUT] plano=${plano} cupom=${cupom} adultos=${adultos} criancas=${criancas}`);
+      console.log(`[CHECKOUT] plano=${plano} cupom=${cupom} extras=${extras}`);
       const { total, desconto } = await calcularTotalBackend({
         plano,
-        adultos,
-        criancas,
+        extras,
         cupom,
       });
       console.log(`[CHECKOUT] total calculado=${total} desconto=${desconto}`);
@@ -106,8 +102,7 @@ router.post(
           plano,
           base,
           cupom,
-          adultos,
-          criancas,
+          extras,
           desconto,
         });
         return res.json({
@@ -170,11 +165,11 @@ router.post(
   handleValidationErrors,
   async (req, res) => {
     try {
-      const { plano, payerEmail, payerNome, payerCPF, formData, selectedPaymentMethod, cupom, adultos, criancas } = req.body;
+      const { plano, payerEmail, payerNome, payerCPF, formData, selectedPaymentMethod, cupom, extras } = req.body;
 
       console.log(`[CHECKOUT/EXP] email=${payerEmail} method=${selectedPaymentMethod} cupom=${cupom}`);
 
-      const { total, desconto } = await calcularTotalBackend({ plano: 'exp', adultos, criancas, cupom });
+      const { total, desconto } = await calcularTotalBackend({ plano: 'exp', extras, cupom });
 
       const base = baseUrl();
       const pagamento = await mp.criarPagamentoUnico({
@@ -187,8 +182,7 @@ router.post(
         plano: 'exp',
         base,
         cupom,
-        adultos,
-        criancas,
+        extras,
         desconto,
       });
 
