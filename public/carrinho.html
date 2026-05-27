@@ -1588,7 +1588,7 @@
       }
 
       // ─── Checkout Bricks Experiência (pagamento único — todos os métodos) ──────
-      function abrirBricksExp(dados) {
+      async function abrirBricksExp(dados) {
         _dadosPagamento = dados;
         document.getElementById('bricks-overlay').classList.add('aberto');
         document.getElementById('bricks-loading').style.display = 'block';
@@ -1600,12 +1600,38 @@
           dados.total.toFixed(2).replace('.', ',') +
           ' · Mercado Pago';
 
+        // 1. Busca preferenceId do backend (necessário para o Bricks payment)
+        let preferenceId;
+        try {
+          const res = await fetch('/api/mp/checkout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+            body: JSON.stringify({
+              plano: 'exp',
+              payerEmail: dados.emailCliente,
+              adultos: membros.adulto,
+              criancas: membros.crianca,
+              cupom: cupomAtivo?.codigo || null,
+              total: parseFloat(dados.total.toFixed(2)),
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.preferenceId) throw new Error(data.error || 'Erro ao criar preferência');
+          preferenceId = data.preferenceId;
+        } catch (err) {
+          document.getElementById('bricks-overlay').classList.remove('aberto');
+          alert('Erro ao iniciar pagamento: ' + err.message);
+          return;
+        }
+
+        // 2. Inicializa o Bricks com o preferenceId
         const mp = new MercadoPago(window.MP_PUBLIC_KEY, { locale: 'pt-BR' });
         const bricksBuilder = mp.bricks();
 
         const settings = {
           initialization: {
             amount: parseFloat(dados.total.toFixed(2)),
+            preferenceId,
             payer: { email: dados.emailCliente },
           },
           customization: {
@@ -1613,9 +1639,9 @@
             paymentMethods: {
               creditCard: 'all',
               debitCard: 'all',
-              ticket: 'all',      // boleto
-              bankTransfer: 'all', // Pix
-              mercadoPago: 'all',  // saldo MP / parcelado sem cartão
+              ticket: 'all',
+              bankTransfer: 'all',
+              mercadoPago: 'all',
             },
           },
           callbacks: {
@@ -1623,59 +1649,10 @@
               document.getElementById('bricks-loading').style.display = 'none';
             },
             onSubmit: async ({ selectedPaymentMethod, formData }) => {
-              return new Promise(async (resolve, reject) => {
-                try {
-                  document.getElementById('bricks-erro').style.display = 'none';
-                  const totalAC = membros.adulto + membros.crianca;
-                  const extras2 = Math.max(0, totalAC - 2);
-                  const subtotal2 = PRECOS['exp'] + extras2 * 30;
-                  const desconto2 = cupomAtivo
-                    ? Math.round(subtotal2 * cupomAtivo.desconto_pct) / 100
-                    : 0;
-                  const total2 = subtotal2 - desconto2 + FRETE['exp'];
-
-                  const res = await fetch('/api/mp/checkout', {
-                    method: 'POST',
-                    headers: {
-                      'Content-Type': 'application/json',
-                      'X-Requested-With': 'XMLHttpRequest',
-                    },
-                    body: JSON.stringify({
-                      plano: 'exp',
-                      total: parseFloat(total2.toFixed(2)),
-                      payerEmail: dados.emailCliente,
-                      payerNome: dados.nome,
-                      payerCPF: dados.cpf,
-                      formData,
-                      selectedPaymentMethod,
-                      cupom: cupomAtivo?.codigo || null,
-                      desconto_pct: cupomAtivo?.desconto_pct || 0,
-                      adultos: membros.adulto,
-                      criancas: membros.crianca,
-                    }),
-                  });
-                  const data = await res.json();
-                  if (!res.ok) throw new Error(data.error || 'Erro ao processar pagamento');
-
-                  resolve();
-                  fecharBricks();
-
-                  if (data.aprovado) {
-                    window.location.href = '/obrigado?status=aprovado&plano=exp';
-                  } else if (data.url) {
-                    // Pix / boleto: redireciona para página de pagamento do MP
-                    window.location.href = data.url;
-                  } else {
-                    window.location.href = '/obrigado?status=pendente&plano=exp';
-                  }
-                } catch (err) {
-                  reject(err);
-                  const erroEl = document.getElementById('bricks-erro');
-                  erroEl.style.display = 'block';
-                  erroEl.textContent =
-                    '✕ ' + (err.message || 'Erro ao processar. Tente novamente.');
-                }
-              });
+              // O Bricks payment com preferenceId processa diretamente via MP
+              // O webhook do backend receberá a confirmação automaticamente
+              fecharBricks();
+              window.location.href = '/obrigado?status=pendente&plano=exp';
             },
             onError: (error) => {
               console.error('Bricks exp error:', error);
