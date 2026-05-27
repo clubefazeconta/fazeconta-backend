@@ -32,7 +32,7 @@ async function criarPreferencia({
       items: [
         {
           id: plano,
-          title: 'Faz&Conta — Box Experiência',
+          title: 'Faz e Conta — Box Experiência',
           quantity: 1,
           unit_price: parseFloat(total.toFixed(2)),
           currency_id: 'BRL',
@@ -84,7 +84,7 @@ async function criarAssinatura({ plano, total, payerEmail, cardToken, base, cupo
         currency_id: 'BRL',
       },
       back_url: `${base}/obrigado?status=aprovado&plano=${plano}`,
-      reason: `Faz&Conta — ${nomePlano}`,
+      reason: `Faz e Conta — ${nomePlano}`,
       status: 'authorized',
       metadata: { plano, email_cliente: payerEmail, cupom: cupom || null, desconto },
     },
@@ -107,7 +107,7 @@ async function garantirPlanoMP({ plano, total, nomePlano, base }) {
 
   const response = await preapprovalPlan.create({
     body: {
-      reason: `Faz&Conta — ${nomePlano}`,
+      reason: `Faz e Conta — ${nomePlano}`,
       auto_recurring: {
         frequency: 1,
         frequency_type: 'months',
@@ -147,7 +147,7 @@ async function criarPagamentoUnico({
   const body = {
     ...formData,
     transaction_amount: parseFloat(total.toFixed(2)),
-    description: cupom ? `Faz&Conta — Box Experiência | Cupom: ${cupom}` : 'Faz&Conta — Box Experiência',
+    description: cupom ? `Faz e Conta — Box Experiência | Cupom: ${cupom}` : 'Faz e Conta — Box Experiência',
     payer: {
       email: payerEmail,
       first_name: payerNome?.split(' ')[0] || '',
