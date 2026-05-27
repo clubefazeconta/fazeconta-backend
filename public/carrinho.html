@@ -1688,7 +1688,9 @@
                   if (data.aprovado) {
                     window.location.href = '/obrigado?status=aprovado&plano=exp';
                   } else if (data.ticketUrl) {
-                    window.location.href = data.ticketUrl;
+                    // Pix/boleto: abre a página do MP em nova aba e faz polling do status
+                    window.open(data.ticketUrl, '_blank');
+                    iniciarPollingPagamento(data.paymentId);
                   } else {
                     window.location.href = '/obrigado?status=pendente&plano=exp';
                   }
@@ -1829,6 +1831,35 @@
               'Erro ao carregar formulário. Recarregue a página.';
             console.error('Bricks create error:', e);
           });
+      }
+
+      // ─── Polling de status do pagamento Pix/boleto ───────────────────────────
+      function iniciarPollingPagamento(paymentId) {
+        // Mostra banner informativo
+        const banner = document.createElement('div');
+        banner.id = 'pix-banner';
+        banner.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a1a2e;color:#fff;padding:16px 24px;border-radius:12px;font-size:14px;z-index:9999;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.3);max-width:360px;width:90%';
+        banner.innerHTML = '⏳ Aguardando confirmação do pagamento Pix...<br><small style="opacity:0.7">Esta página atualizará automaticamente</small>';
+        document.body.appendChild(banner);
+
+        let tentativas = 0;
+        const maxTentativas = 36; // 3 minutos (36 × 5s)
+        const intervalo = setInterval(async () => {
+          tentativas++;
+          try {
+            const res = await fetch(`/api/mp/pagamento/${paymentId}/status`);
+            const data = await res.json();
+            if (data.aprovado) {
+              clearInterval(intervalo);
+              window.location.href = '/obrigado?status=aprovado&plano=exp';
+            } else if (tentativas >= maxTentativas) {
+              clearInterval(intervalo);
+              banner.innerHTML = '⏱ Tempo expirado. <a href="/obrigado?status=pendente&plano=exp" style="color:#7eb3ff">Clique aqui</a> para continuar.';
+            }
+          } catch (e) {
+            console.warn('Polling erro:', e);
+          }
+        }, 5000);
       }
 
       function fecharBricks() {
