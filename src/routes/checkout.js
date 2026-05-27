@@ -153,4 +153,66 @@ router.post(
   },
 );
 
+// ── Pagamento único exp via Bricks (Pix, boleto, cartão) ─────────────────
+router.post(
+  '/api/mp/checkout/exp',
+  limiterRestrito,
+  handleValidationErrors,
+  async (req, res) => {
+    try {
+      const { plano, payerEmail, payerNome, payerCPF, formData, selectedPaymentMethod, cupom, adultos, criancas } = req.body;
+
+      console.log(`[CHECKOUT/EXP] email=${payerEmail} method=${selectedPaymentMethod} cupom=${cupom}`);
+
+      const { total, desconto } = await calcularTotalBackend({ plano: 'exp', adultos, criancas, cupom });
+
+      const base = baseUrl();
+      const pagamento = await mp.criarPagamentoUnico({
+        total,
+        payerEmail,
+        payerNome,
+        payerCPF,
+        formData,
+        selectedPaymentMethod,
+        plano: 'exp',
+        base,
+        cupom,
+        adultos,
+        criancas,
+        desconto,
+      });
+
+      console.log(`[CHECKOUT/EXP] pagamento id=${pagamento.id} status=${pagamento.status}`);
+
+      // Salva no Notion imediatamente
+      await notion.upsertAssinante({
+        email: payerEmail,
+        nome: payerNome,
+        plano: 'exp',
+        status: pagamento.status === 'approved' ? 'ativo' : 'aguardando_pagamento',
+        cupom: cupom || undefined,
+      });
+
+      if (pagamento.status === 'approved' && cupom) {
+        await notion.usarCupom(cupom);
+      }
+
+      const ticketUrl =
+        pagamento.point_of_interaction?.transaction_data?.ticket_url ||
+        pagamento.transaction_details?.external_resource_url ||
+        null;
+
+      return res.json({
+        id: pagamento.id,
+        status: pagamento.status,
+        aprovado: pagamento.status === 'approved',
+        ticketUrl,
+      });
+    } catch (err) {
+      console.error('POST /api/mp/checkout/exp:', err.message, err.cause || '');
+      res.status(500).json({ error: 'Erro ao processar pagamento.' });
+    }
+  },
+);
+
 module.exports = router;
