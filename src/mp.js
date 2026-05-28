@@ -4,7 +4,7 @@ const {
   Preference,
   Payment,
   PreApproval,
-  AuthorizedPayment,
+  Invoice,
 } = require('mercadopago');
 
 // Configura o SDK com o token e timeout de 15s
@@ -143,8 +143,8 @@ async function buscarAssinatura(id) {
 
 // ── Busca detalhes de uma cobrança recorrente ────────────────────────────
 async function buscarCobrancaRecorrente(invoiceId) {
-  const authorizedPayment = new AuthorizedPayment(client);
-  const response = await authorizedPayment.get({ id: invoiceId });
+  const invoice = new Invoice(client);
+  const response = await invoice.get({ id: invoiceId });
   return response;
 }
 
