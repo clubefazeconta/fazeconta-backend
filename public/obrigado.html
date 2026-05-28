@@ -104,6 +104,12 @@
       }
       .btn:hover { opacity: 0.85; }
       .btn-primary { background: var(--P); color: #fff; }
+      .btn-whats {
+        background: #25D366;
+        color: #fff;
+        border: none;
+      }
+      .btn-whats:hover { background: #1ebe5d; }
       .btn-secondary {
         background: transparent;
         color: var(--P);
@@ -147,9 +153,10 @@
           badge: 'Pagamento aprovado',
           badgeClass: 'badge-aprovado',
           titulo: 'Pedido confirmado!',
-          subtitulo: `Que alegria! Seu pedido da <strong>${nomePlano}</strong> foi recebido e o pagamento aprovado. Em breve você receberá uma confirmação por e-mail e o WhatsApp da Daiany entrará em contato com os próximos passos.`,
+          subtitulo: `Bem-vindos a Faz&Conta! Seu pedido da <strong>${nomePlano}</strong> foi recebido e o pagamento aprovado. Em breve você receberá uma confirmação por e-mail e a Faz&Conta entrará em contato pelo WhatsApp com os próximos passos.`,
           btnPrimario: { texto: 'Voltar ao início', href: '/' },
-          detalhe: 'Dúvidas? Entre em contato pelo WhatsApp que aparece no seu e-mail de confirmação.',
+          btnWhats: { texto: 'Suporte via WhatsApp', href: 'https://wa.me/5511947239640' },
+          detalhe: 'Dúvidas? Entre em contato pelo WhatsApp.',
         },
         pendente: {
           icon: '⏳',
@@ -158,7 +165,8 @@
           titulo: 'Quase lá!',
           subtitulo: `Recebemos seu pedido da <strong>${nomePlano}</strong>, mas o pagamento ainda está sendo processado pelo Mercado Pago. Isso pode levar alguns instantes.`,
           btnPrimario: { texto: 'Voltar ao início', href: '/' },
-          detalhe: 'Quando o pagamento for confirmado, você receberá um e-mail e entraremos em contato pelo WhatsApp. Caso não receba em 24h, nos chame.',
+          btnWhats: { texto: 'Suporte via WhatsApp', href: 'https://wa.me/5511947239640' },
+          detalhe: 'Dúvidas? Entre em contato pelo WhatsApp.',
         },
         falha: {
           icon: '😕',
@@ -168,7 +176,8 @@
           subtitulo: 'Não conseguimos processar seu pagamento. Isso pode acontecer por limite do cartão, dados incorretos ou instabilidade temporária.',
           btnPrimario: { texto: 'Tentar novamente', href: '/carrinho' + (plano ? '?plano=' + plano : '') },
           btnSecundario: { texto: 'Voltar ao início', href: '/' },
-          detalhe: 'Precisa de ajuda? Entre em contato pelo WhatsApp ou tente com outro cartão.',
+          btnWhats: { texto: 'Suporte via WhatsApp', href: 'https://wa.me/5511947239640' },
+          detalhe: 'Dúvidas? Entre em contato pelo WhatsApp.',
         },
       };
 
@@ -206,6 +215,16 @@
         btnS.href = cfg.btnSecundario.href;
         btnS.textContent = cfg.btnSecundario.texto;
         btnsEl.appendChild(btnS);
+      }
+
+      if (cfg.btnWhats) {
+        const btnW = document.createElement('a');
+        btnW.className = 'btn btn-whats';
+        btnW.href = cfg.btnWhats.href;
+        btnW.target = '_blank';
+        btnW.rel = 'noopener';
+        btnW.textContent = cfg.btnWhats.texto;
+        btnsEl.appendChild(btnW);
       }
 
       const detalheEl = document.createElement('p');
