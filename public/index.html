@@ -119,13 +119,15 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .ppv{font-family:"Fraunces",serif;font-size:54px;font-weight:700;color:var(--esc);line-height:1}
 .ppct{font-family:"Fraunces",serif;font-size:24px;font-weight:700;color:var(--esc)}
 .pfrete{font-size:12px;color:var(--mut);margin-bottom:6px}
-.tag-promo{display:inline-flex;align-items:center;gap:5px;background:rgba(255,107,53,.12);
-  color:var(--laranja);border:1.5px solid rgba(255,107,53,.35);border-radius:100px;
-  font-size:11px;font-weight:700;padding:4px 12px;margin-bottom:10px;letter-spacing:.3px;text-transform:uppercase}
-.tag-frete{display:inline-flex;align-items:center;gap:5px;background:rgba(46,139,139,.1);
+.tag-promo{display:inline-flex;align-items:center;gap:6px;background:rgba(255,107,53,.1);
+  color:var(--laranja);border:1.5px solid rgba(255,107,53,.3);border-radius:100px;
+  font-size:11px;font-weight:700;padding:4px 12px;letter-spacing:.3px;text-transform:uppercase}
+.tag-promo::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--laranja);flex-shrink:0}
+.tag-frete{display:inline-flex;align-items:center;gap:6px;background:rgba(46,139,139,.1);
   color:var(--verde);border:1.5px solid rgba(46,139,139,.3);border-radius:100px;
-  font-size:11px;font-weight:700;padding:4px 12px;margin-bottom:10px;letter-spacing:.3px;text-transform:uppercase}
-.pcard-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:4px}
+  font-size:11px;font-weight:700;padding:4px 12px;letter-spacing:.3px;text-transform:uppercase}
+.tag-frete::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--verde);flex-shrink:0}
+.pcard-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px;margin-bottom:6px}
 .ppreco-orig{font-size:13px;color:var(--mut);text-decoration:line-through;margin-bottom:2px}
 .pcancela{font-size:12px;font-weight:500;margin-bottom:24px}
 .pbtn{width:100%;padding:15px;border-radius:100px;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:"Inter",sans-serif;text-decoration:none;display:block;text-align:center}
@@ -421,13 +423,13 @@ footer{background:var(--esc);padding:56px 52px 32px}
     <div class="pgrid" style="margin-top:40px">
 
       <div class="pcard">
-        <div class="pcard-tags">
-          <span id="tag-promo-exp" class="tag-promo" style="display:none">🔥 Promoção limitada</span>
-        </div>
         <div class="pnome">Box Experiência</div>
         <div class="pdesc">Para quem quer conhecer a experiência antes de assinar. Uma compra única, sem compromisso.</div>
         <div id="preco-de-exp" class="ppreco-orig" style="display:none"></div>
         <div id="preco-exp" class="ppreco"><span class="ppc">R$</span><span class="ppv">199</span><span class="ppct">,80</span></div>
+        <div class="pcard-tags">
+          <span id="tag-promo-exp" class="tag-promo" style="display:none">Promoção limitada</span>
+        </div>
         <div id="frete-exp" class="pfrete">Frete fixo: R$8,00</div>
         
         <a href="/carrinho?plano=exp" class="pbtn pbtn-o">Comprar agora</a>
@@ -436,13 +438,13 @@ footer{background:var(--esc);padding:56px 52px 32px}
 
       <div class="pcard dest">
         <div class="pbadge">Mais popular</div>
-        <div class="pcard-tags">
-          <span id="tag-frete-men" class="tag-frete" style="display:none">🚚 Frete grátis</span>
-        </div>
         <div class="pnome">Box Mensal</div>
         <div class="pdesc">Para quem quer flexibilidade. Cancele quando quiser, sem multa.</div>
         <div id="preco-de-men" class="ppreco-orig" style="display:none"></div>
         <div id="preco-men" class="ppreco"><span class="ppc">R$</span><span class="ppv">169</span><span class="ppct">,00</span></div>
+        <div class="pcard-tags">
+          <span id="tag-frete-men" class="tag-frete" style="display:none">Frete grátis</span>
+        </div>
         <div id="frete-men" class="pfrete">Frete fixo: R$8,00 · Renovação automática</div>
         
         <a href="/carrinho?plano=men" class="pbtn pbtn-f">Assinar agora</a>
@@ -450,13 +452,13 @@ footer{background:var(--esc);padding:56px 52px 32px}
       </div>
 
       <div class="pcard">
-        <div class="pcard-tags">
-          <span class="tag-frete">🚚 Frete grátis</span>
-        </div>
         <div class="pnome">Box Anual</div>
         <div class="pdesc">Para quem quer criar uma tradição de verdade. O melhor custo com frete grátis e brindes.</div>
         <div id="preco-de-anu" class="ppreco-orig" style="display:none"></div>
         <div id="preco-anu" class="ppreco"><span class="ppc">R$</span><span class="ppv">149</span><span class="ppct">,00</span></div>
+        <div class="pcard-tags">
+          <span class="tag-frete">Frete grátis</span>
+        </div>
         <div id="frete-anu" class="pfrete"><strong>Frete grátis</strong> · Renovação automática</div>
         
         <a href="/carrinho?plano=anu" class="pbtn pbtn-o">Assinar anual</a>
