@@ -1062,10 +1062,8 @@
     <script>
       // ─── Estado global ────────────────────────────────
       let plano = 'men';
-      let membros = { adulto: 1, crianca: 1, pequenino: 0 }; // mantido para compatibilidade com backend
       let extrasCount = 0;
       let cupomAtivo = null; // { codigo, desconto_pct }
-      const LIMITES = { adulto: [1, 4], crianca: [1, 4], pequenino: [0, 3] };
       const EXTRAS_MAX = 8;
 
       // ── Carrega configurações do backend ──
@@ -1143,33 +1141,9 @@
         const novo = extrasCount + delta;
         if (novo < 0 || novo > EXTRAS_MAX) return;
         extrasCount = novo;
-        // Sincroniza membros para compatibilidade com o cálculo de preço do backend
-        membros.adulto = 1;
-        membros.crianca = 1;
-        membros.pequenino = extrasCount;
         document.getElementById('btn-extra-menos').disabled = extrasCount <= 0;
         document.getElementById('btn-extra-mais').disabled = extrasCount >= EXTRAS_MAX;
         document.getElementById('num-extras').textContent = extrasCount;
-        atualizar();
-      }
-
-      function ajustar(tipo, delta) {
-        const [min, max] = LIMITES[tipo];
-        const novo = membros[tipo] + delta;
-        if (novo < min || novo > max) return;
-        // Adultos + crianças não passam de 4 total
-        if ((tipo === 'adulto' || tipo === 'crianca') && delta > 0) {
-          if (membros.adulto + membros.crianca >= 4) return;
-        }
-        membros[tipo] = novo;
-        // Desabilita botões imediatamente (evita clique duplo e estado inconsistente)
-        const totalAC_tmp = membros.adulto + membros.crianca;
-        document.getElementById('btn-adult-mais').disabled = totalAC_tmp >= 4;
-        document.getElementById('btn-cri-mais').disabled = totalAC_tmp >= 4;
-        document.getElementById('btn-adult-menos').disabled = membros.adulto <= LIMITES.adulto[0];
-        document.getElementById('btn-cri-menos').disabled = membros.crianca <= LIMITES.crianca[0];
-        document.getElementById('btn-peq-menos').disabled = membros.pequenino <= LIMITES.pequenino[0];
-        document.getElementById('btn-peq-mais').disabled = membros.pequenino >= LIMITES.pequenino[1];
         atualizar();
       }
 
@@ -1454,8 +1428,7 @@
           return;
         }
 
-        const totalAC = membros.adulto + membros.crianca;
-        const extras = Math.max(0, totalAC - 2);
+        const extras = extrasCount;
         const subtotal = PRECOS[plano] + extras * 30;
         const desconto = cupomAtivo ? Math.round(subtotal * cupomAtivo.desconto_pct) / 100 : 0;
         const total = subtotal - desconto + FRETE[plano];
@@ -1626,8 +1599,7 @@
               return new Promise(async (resolve, reject) => {
                 try {
                   document.getElementById('bricks-erro').style.display = 'none';
-                  const totalAC = membros.adulto + membros.crianca;
-                  const extras2 = Math.max(0, totalAC - 2);
+                  const extras2 = extrasCount;
                   const subtotal2 = PRECOS['exp'] + extras2 * 30;
                   const desconto2 = cupomAtivo
                     ? Math.round(subtotal2 * cupomAtivo.desconto_pct) / 100
@@ -1734,8 +1706,7 @@
               return new Promise(async (resolve, reject) => {
                 try {
                   document.getElementById('bricks-erro').style.display = 'none';
-                  const totalAC = membros.adulto + membros.crianca;
-                  const extras2 = Math.max(0, totalAC - 2);
+                  const extras2 = extrasCount;
                   const subtotal2 = PRECOS[plano] + extras2 * 30;
                   const desconto2 = cupomAtivo
                     ? Math.round(subtotal2 * cupomAtivo.desconto_pct) / 100
@@ -1871,11 +1842,11 @@
       if (urlP && PRECOS[urlP]) selecionarPlano(urlP);
       else atualizar();
 
-      // Se veio com membros definidos do site (ex: ?membros=3 = 2 adultos + 1 criança extra)
-      if (urlM >= 2 && urlM <= 5) {
-        const extras = urlM - 2;
-        for (let i = 0; i < extras; i++) {
-          ajustar('adulto', 1);
+      // Se veio com membros definidos via URL (?membros=3 = 1 participante extra)
+      if (urlM >= 2 && urlM <= 9) {
+        const extrasViaUrl = urlM - 2;
+        for (let i = 0; i < extrasViaUrl; i++) {
+          ajustarExtras(1);
         }
       }
 
