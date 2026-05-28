@@ -119,6 +119,7 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .ppv{font-family:"Fraunces",serif;font-size:54px;font-weight:700;color:var(--esc);line-height:1}
 .ppct{font-family:"Fraunces",serif;font-size:24px;font-weight:700;color:var(--esc)}
 .pfrete{font-size:12px;color:var(--mut);margin-bottom:6px}
+.ppreco-orig{font-size:13px;color:var(--mut);text-decoration:line-through;margin-bottom:2px}
 .pcancela{font-size:12px;font-weight:500;margin-bottom:24px}
 .pbtn{width:100%;padding:15px;border-radius:100px;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:"Inter",sans-serif;text-decoration:none;display:block;text-align:center}
 .pbtn-o{background:transparent;color:var(--verde);border:2px solid var(--verde)}
@@ -415,8 +416,9 @@ footer{background:var(--esc);padding:56px 52px 32px}
       <div class="pcard">
         <div class="pnome">Box Experiência</div>
         <div class="pdesc">Para quem quer conhecer a experiência antes de assinar. Uma compra única, sem compromisso.</div>
-        <div class="ppreco"><span class="ppc">R$</span><span class="ppv">199</span><span class="ppct">,80</span></div>
-        <div class="pfrete">Frete fixo: R$8,00</div>
+        <div id="preco-de-exp" class="ppreco-orig" style="display:none"></div>
+        <div id="preco-exp" class="ppreco"><span class="ppc">R$</span><span class="ppv">199</span><span class="ppct">,80</span></div>
+        <div id="frete-exp" class="pfrete">Frete fixo: R$8,00</div>
         
         <a href="/carrinho?plano=exp" class="pbtn pbtn-o">Comprar agora</a>
         <p class="pwapp">Mais pessoas? <a href="https://wa.me/5511947239640" target="_blank">Fale no WhatsApp</a></p>
@@ -426,8 +428,9 @@ footer{background:var(--esc);padding:56px 52px 32px}
         <div class="pbadge">Mais popular</div>
         <div class="pnome">Box Mensal</div>
         <div class="pdesc">Para quem quer flexibilidade. Cancele quando quiser, sem multa.</div>
-        <div class="ppreco"><span class="ppc">R$</span><span class="ppv">169</span><span class="ppct">,00</span></div>
-        <div class="pfrete">Frete fixo: R$8,00 · Renovação automática</div>
+        <div id="preco-de-men" class="ppreco-orig" style="display:none"></div>
+        <div id="preco-men" class="ppreco"><span class="ppc">R$</span><span class="ppv">169</span><span class="ppct">,00</span></div>
+        <div id="frete-men" class="pfrete">Frete fixo: R$8,00 · Renovação automática</div>
         
         <a href="/carrinho?plano=men" class="pbtn pbtn-f">Assinar agora</a>
         <p class="pwapp">Mais pessoas? <a href="https://wa.me/5511947239640" target="_blank">Fale no WhatsApp</a></p>
@@ -436,8 +439,9 @@ footer{background:var(--esc);padding:56px 52px 32px}
       <div class="pcard">
         <div class="pnome">Box Anual</div>
         <div class="pdesc">Para quem quer criar uma tradição de verdade. O melhor custo com frete grátis e brindes.</div>
-        <div class="ppreco"><span class="ppc">R$</span><span class="ppv">149</span><span class="ppct">,00</span></div>
-        <div class="pfrete"><strong>Frete grátis</strong> · Renovação automática</div>
+        <div id="preco-de-anu" class="ppreco-orig" style="display:none"></div>
+        <div id="preco-anu" class="ppreco"><span class="ppc">R$</span><span class="ppv">149</span><span class="ppct">,00</span></div>
+        <div id="frete-anu" class="pfrete"><strong>Frete grátis</strong> · Renovação automática</div>
         
         <a href="/carrinho?plano=anu" class="pbtn pbtn-o">Assinar anual</a>
         <p class="pwapp">Mais pessoas? <a href="https://wa.me/5511947239640" target="_blank">Fale no WhatsApp</a></p>
@@ -516,6 +520,49 @@ footer{background:var(--esc);padding:56px 52px 32px}
 function to(e,id){e.preventDefault();document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
 function to2(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
 function toggleF(q){q.parentElement.classList.toggle('open')}
+
+// Carrega preços do Notion via API
+(async () => {
+  try {
+    const res = await fetch('/api/planos');
+    if (!res.ok) return;
+    const planos = await res.json();
+    planos.forEach(p => {
+      const precoExibir = p.preco_promo || p.preco;
+      const partes = Number(precoExibir).toFixed(2).split('.');
+
+      // Atualiza valor exibido no card
+      const el = document.getElementById('preco-' + p.codigo);
+      if (el) {
+        const ppv = el.querySelector('.ppv');
+        const ppct = el.querySelector('.ppct');
+        if (ppv) ppv.textContent = partes[0];
+        if (ppct) ppct.textContent = ',' + partes[1];
+      }
+
+      // Mostra preço original riscado se tiver promoção
+      if (p.preco_promo) {
+        const deEl = document.getElementById('preco-de-' + p.codigo);
+        if (deEl) {
+          deEl.textContent = 'De R$ ' + Number(p.preco).toFixed(2).replace('.', ',');
+          deEl.style.display = 'block';
+        }
+      }
+
+      // Atualiza texto de frete
+      const freteEl = document.getElementById('frete-' + p.codigo);
+      if (freteEl && p.frete_gratis) {
+        freteEl.innerHTML = '<strong>Frete grátis</strong>' +
+          (p.codigo !== 'exp' ? ' · Renovação automática' : '');
+      } else if (freteEl && p.frete) {
+        freteEl.textContent = 'Frete fixo: R$' + Number(p.frete).toFixed(2).replace('.', ',') +
+          (p.codigo !== 'exp' ? ' · Renovação automática' : '');
+      }
+    });
+  } catch(e) {
+    console.warn('Não foi possível carregar preços da API.', e);
+  }
+})();
 </script>
 </body>
 </html>
