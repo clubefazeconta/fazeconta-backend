@@ -141,6 +141,15 @@ app.get('/politica-de-privacidade', (_req, res) => {
 app.get('/trocas-e-cancelamento', (_req, res) => {
   res.sendFile(path.join(__dirname, '../public/trocas-e-cancelamento.html'));
 });
+app.get('/blog', (_req, res) => {
+  res.sendFile(path.join(__dirname, '../public/blog.html'));
+});
+app.get('/blog/:slug', (req, res) => {
+  const file = path.join(__dirname, '../public/blog-' + req.params.slug + '.html');
+  res.sendFile(file, err => {
+    if (err) res.status(404).json({ error: 'Post não encontrado.' });
+  });
+});
 
 // ── 404 / Error ────────────────────────────────────────────────────────────
 app.use((_req, res) => res.status(404).json({ error: 'Rota não encontrada.' }));
