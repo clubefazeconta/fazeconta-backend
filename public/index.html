@@ -150,6 +150,12 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .faq-bloco-conta .faq-bloco-title{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#9a7000;margin-bottom:6px}
 .faq-bloco-body{font-size:13px;color:var(--mut);line-height:1.65}
 .faq-bloco-intro{font-size:14px;color:var(--mut);margin-bottom:10px}
+.faq-row{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--mut);line-height:1.65;margin-bottom:5px}
+.faq-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.faq-bloco-exp{border-color:var(--laranja)}
+.faq-bloco-exp .faq-bloco-title{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--laranja);margin-bottom:6px}
+.faq-bloco-ass{border-color:var(--verde)}
+.faq-bloco-ass .faq-bloco-title{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--verde);margin-bottom:6px}
 .faq-bullet{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px}
 .faq-bullet li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--mut);line-height:1.55}
 .faq-bullet li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#c8960a;flex-shrink:0;margin-top:5px}
@@ -489,7 +495,7 @@ footer{background:var(--esc);padding:56px 52px 32px}
           </span>
         </div>
         <div style="margin-top:14px;text-align:center">
-          <a href="https://chat.whatsapp.com/CKlzg9lO5gIGOEX8WBo00Y" target="_blank" rel="noopener"
+          <a href="https://chat.whatsapp.com/Fn2ZES4IRAP857rVvr8MHO" target="_blank" rel="noopener"
             style="display:inline-block;background:#c8960a;color:#fff;font-size:13px;font-weight:600;padding:10px 22px;border-radius:100px;text-decoration:none;font-family:'Inter',sans-serif">
             Quero saber quando a box pequeninos vai chegar
           </a>
@@ -528,14 +534,14 @@ footer{background:var(--esc);padding:56px 52px 32px}
         </div></div>
         <div class="fi"><div class="fq" onclick="toggleF(this)">Qual a diferença entre Box Experiência e Box Assinatura?<div class="farr">↓</div></div><div class="fa">
           <p class="faq-bloco-intro">A Box Experiência é uma versão adaptada da assinatura para você entender a proposta da caixinha e depois determinar se quer assinar.</p>
-          <div class="faq-bloco" style="border-color:var(--laranja)">
-            <div class="faq-bloco-title" style="color:var(--laranja)">Experiência</div>
+          <div class="faq-bloco faq-bloco-exp">
+            <div class="faq-bloco-title">Experiência</div>
             <div class="faq-row"><span class="faq-dot" style="background:var(--laranja)"></span><span>Compra única, sem compromisso</span></div>
             <div class="faq-row"><span class="faq-dot" style="background:var(--laranja)"></span><span>Uma atividade surpresa</span></div>
             <div class="faq-row"><span class="faq-dot" style="background:var(--laranja)"></span><span>Diário da Família com 4 capítulos — o equivalente a 4 meses de assinatura de uma vez</span></div>
           </div>
-          <div class="faq-bloco" style="border-color:var(--verde)">
-            <div class="faq-bloco-title" style="color:var(--verde)">Assinatura</div>
+          <div class="faq-bloco faq-bloco-ass">
+            <div class="faq-bloco-title">Assinatura</div>
             <div class="faq-row"><span class="faq-dot" style="background:var(--verde)"></span><span>Mensal ou Anual</span></div>
             <div class="faq-row"><span class="faq-dot" style="background:var(--verde)"></span><span>Nova atividade surpresa todo mês</span></div>
             <div class="faq-row"><span class="faq-dot" style="background:var(--verde)"></span><span>Um novo capítulo do Diário da Família por mês</span></div>
