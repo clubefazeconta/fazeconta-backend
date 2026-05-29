@@ -135,6 +135,9 @@ app.get('/carrinho', (_req, res) => {
 app.get('/obrigado', (_req, res) => {
   res.sendFile(path.join(__dirname, '../public/obrigado.html'));
 });
+app.get('/politica-de-privacidade', (_req, res) => {
+  res.sendFile(path.join(__dirname, '../public/politica-de-privacidade.html'));
+});
 
 // ── 404 / Error ────────────────────────────────────────────────────────────
 app.use((_req, res) => res.status(404).json({ error: 'Rota não encontrada.' }));
