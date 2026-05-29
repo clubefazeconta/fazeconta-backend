@@ -436,7 +436,7 @@
         t.src = 'https://www.clarity.ms/tag/' + i;
         y = l.getElementsByTagName(r)[0];
         y.parentNode.insertBefore(t, y);
-      })(window, document, 'clarity', 'script', 'ws5n6oox2y');
+      })(window, document, 'clarity', 'script', 'wyn81w6rig');
     </script>
     <script src="https://sdk.mercadopago.com/js/v2"></script>
     <style>
@@ -551,20 +551,23 @@
         <div class="planos-grid">
           <div class="plano-card" id="card-exp" onclick="selecionarPlano('exp')">
             <div class="plano-nome">Box Experiência</div>
-            <div class="plano-preco"><span>R$</span>199<span>,80</span></div>
+            <div id="preco-de-exp" style="display:none;font-size:11px;color:#aaa;text-decoration:line-through;margin-bottom:2px"></div>
+            <div class="plano-preco" id="preco-exp"><span class="ppc">R$</span><span class="ppv">199</span><span class="ppct">,80</span></div>
             <div class="plano-tipo">Compra única</div>
             <div class="plano-sel-dot"></div>
           </div>
           <div class="plano-card sel" id="card-men" onclick="selecionarPlano('men')">
             <div class="dest-badge">Mais popular</div>
             <div class="plano-nome">Box Mensal</div>
-            <div class="plano-preco"><span>R$</span>169<span>,00</span></div>
+            <div id="preco-de-men" style="display:none;font-size:11px;color:#aaa;text-decoration:line-through;margin-bottom:2px"></div>
+            <div class="plano-preco" id="preco-men"><span class="ppc">R$</span><span class="ppv">169</span><span class="ppct">,00</span></div>
             <div class="plano-tipo">Assinatura mensal</div>
             <div class="plano-sel-dot"></div>
           </div>
           <div class="plano-card" id="card-anu" onclick="selecionarPlano('anu')">
             <div class="plano-nome">Box Anual</div>
-            <div class="plano-preco"><span>R$</span>149<span>,00</span></div>
+            <div id="preco-de-anu" style="display:none;font-size:11px;color:#aaa;text-decoration:line-through;margin-bottom:2px"></div>
+            <div class="plano-preco" id="preco-anu"><span class="ppc">R$</span><span class="ppv">149</span><span class="ppct">,00</span></div>
             <div class="plano-tipo">Assinatura anual</div>
             <div class="plano-sel-dot"></div>
           </div>
