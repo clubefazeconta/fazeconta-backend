@@ -143,6 +143,16 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .fwrap{max-width:700px;margin:0 auto}
 .flist{margin-top:40px}
 .fi{border-bottom:1px solid rgba(0,0,0,.07)}
+.faq-bloco{border-left:3px solid;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:8px}
+.faq-bloco-faz{border-color:var(--laranja)}
+.faq-bloco-faz .faq-bloco-title{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--laranja);margin-bottom:6px}
+.faq-bloco-conta{border-color:#c8960a}
+.faq-bloco-conta .faq-bloco-title{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#9a7000;margin-bottom:6px}
+.faq-bloco-body{font-size:13px;color:var(--mut);line-height:1.65}
+.faq-bloco-intro{font-size:14px;color:var(--mut);margin-bottom:10px}
+.faq-bullet{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px}
+.faq-bullet li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--mut);line-height:1.55}
+.faq-bullet li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#c8960a;flex-shrink:0;margin-top:5px}
 .fq{display:flex;justify-content:space-between;align-items:center;padding:20px 0;cursor:pointer;font-size:15px;font-weight:500;gap:16px;user-select:none;color:var(--esc)}
 .farr{width:26px;height:26px;border-radius:50%;background:var(--areia2);border:1px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:transform .2s,background .2s}
 .fi.open .farr{transform:rotate(180deg);background:var(--verde);color:#fff;border-color:var(--verde)}
@@ -499,7 +509,23 @@ footer{background:var(--esc);padding:56px 52px 32px}
       <div class="eyc ey">Dúvidas</div>
       <h2 class="sh2" style="text-align:center">Perguntas frequentes</h2>
       <div class="flist">
-        <div class="fi open"><div class="fq" onclick="toggleF(this)">O que vem na caixinha?<div class="farr">↓</div></div><div class="fa">A caixinha é composta pelos itens: atividade surpresa (que varia mês a mês), Diário da Família (caderno de discos personalizado), folhas que compõem o diário, cartinhas de jogos rápidos, pacote de figurinhas com peças de quebra-cabeça e moedinhas para atividade de colagem, Jornal Faz&Conta com passatempo e guia.</div></div>
+        <div class="fi open"><div class="fq" onclick="toggleF(this)">O que vem na caixinha?<div class="farr">↓</div></div><div class="fa">
+          <p class="faq-bloco-intro">Todas as caixinhas são compostas por dois momentos:</p>
+          <div class="faq-bloco faq-bloco-faz">
+            <div class="faq-bloco-title">FAZ</div>
+            <div class="faq-bloco-body">Uma atividade surpresa todos os meses. Um kit por participante.</div>
+          </div>
+          <div class="faq-bloco faq-bloco-conta">
+            <div class="faq-bloco-title">CONTA</div>
+            <ul class="faq-bullet">
+              <li>Diário da Família — caderno de discos personalizado</li>
+              <li>Folhas que compõem o diário</li>
+              <li>Cartinhas de jogos rápidos</li>
+              <li>Pacote de figurinhas com peças de quebra-cabeça e moedinhas para colagem</li>
+              <li>Jornal Faz&amp;Conta — passatempo e guia</li>
+            </ul>
+          </div>
+        </div></div>
         <div class="fi"><div class="fq" onclick="toggleF(this)">Qual a diferença entre Box Experiência e Box Assinatura?<div class="farr">↓</div></div><div class="fa">A Box Experiência é uma versão adaptada da assinatura para você entender a proposta da caixinha e depois determinar se quer assinar. A diferença é que você compra a experiência uma única vez e ela vem com uma única atividade surpresa e com mais capítulos do Diário da Família para completá-lo de uma vez só. Diferente da assinatura, em que você vai completando mês a mês e recebendo uma nova caixinha com novas atividades.</div></div>
         <div class="fi"><div class="fq" onclick="toggleF(this)">Qual a faixa etária?<div class="farr">↓</div></div><div class="fa">Recomendamos para crianças a partir de 3 anos por conta das atividades de escrita do Diário da Família. A caixinha funciona também para pré-adolescentes e adolescentes.</div></div>
         <div class="fi"><div class="fq" onclick="toggleF(this)">Posso cancelar quando quiser?<div class="farr">↓</div></div><div class="fa">Na Box Mensal, sim, a qualquer momento sem multa. Na Box Anual, é necessário aviso prévio conforme os termos do plano.</div></div>
