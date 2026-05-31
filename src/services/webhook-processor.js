@@ -36,6 +36,7 @@ async function processarPagamentoUnico(paymentId) {
       status,
       plano,
       cupom: cupomUsado,
+      external_reference: pagamento?.external_reference || undefined,
     });
   }
 
@@ -86,6 +87,7 @@ async function processarCobrancaRecorrente(invoiceId) {
       status,
       plano,
       cupom: cupomUsado,
+      external_reference: assinatura?.external_reference || undefined,
     });
   }
 
