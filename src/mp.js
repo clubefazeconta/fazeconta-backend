@@ -121,6 +121,7 @@ async function criarPagamentoUnico({
       last_name: payerNome?.split(' ').slice(1).join(' ') || '',
       identification: payerCPF ? { type: 'CPF', number: payerCPF.replace(/\D/g, '') } : undefined,
     },
+    statement_descriptor: 'FAZ E CONTA',
     notification_url: `${base}/api/mp/webhook`,
     external_reference: `${plano}-${payerEmail}-${Date.now()}`,
     metadata: { plano, email_cliente: payerEmail, cupom: cupom || null, extras: extras || 0, desconto_reais: desconto, total_cobrado: total },
