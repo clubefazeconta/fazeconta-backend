@@ -31,6 +31,7 @@ async function criarPreferencia({
         {
           id: plano,
           title: 'Faz e Conta — Box Experiência',
+          description: 'Box temática com atividades e materiais para a família curtir junto',
           quantity: 1,
           unit_price: parseFloat(total.toFixed(2)),
           currency_id: 'BRL',
