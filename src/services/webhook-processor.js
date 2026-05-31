@@ -36,7 +36,7 @@ async function processarPagamentoUnico(paymentId) {
       status,
       plano,
       cupom: cupomUsado,
-      external_reference: pagamento?.external_reference || undefined,
+      external_reference: dados?.external_reference || undefined,
     });
   }
 
