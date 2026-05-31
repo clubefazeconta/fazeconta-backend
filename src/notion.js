@@ -272,7 +272,7 @@ function planoLabel(codigo) {
 function statusLabel(status) {
   const map = {
     lead: 'Lead',
-    aguardando_pagamento: 'Lead',
+    aguardando_pagamento: 'Aguardando pagamento',
     ativo: 'Ativo',
     cancelado: 'Cancelado',
     inativo: 'Inativo',
@@ -295,7 +295,7 @@ function statusPagamentoLabel(status) {
   return map[status] || 'Pendente';
 }
 
-const HIERARQUIA = ['Lead', 'Follow up Exp', 'Ativo', 'Inativo', 'Cancelado'];
+const HIERARQUIA = ['Lead', 'Aguardando pagamento', 'Follow up Exp', 'Ativo', 'Inativo', 'Cancelado'];
 function podeAtualizarStatus(paginaExistente, novoStatus) {
   const atual = paginaExistente.properties?.Status?.status?.name || '';
   const novo = statusLabel(novoStatus);
