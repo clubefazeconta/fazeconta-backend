@@ -45,6 +45,7 @@ async function criarPreferencia({
       auto_return: 'approved',
       notification_url: `${base}/api/mp/webhook`,
       statement_descriptor: 'FAZ E CONTA',
+      external_reference: `${plano}-${payerEmail}-${Date.now()}`,
       metadata: {
         plano,
         email_cliente: payerEmail,
@@ -84,6 +85,7 @@ async function criarAssinatura({ plano, total, payerEmail, cardToken, base, cupo
       back_url: `${base}/obrigado?status=aprovado&plano=${plano}`,
       reason: `Faz e Conta — ${nomePlano}`,
       status: 'authorized',
+      external_reference: `${plano}-${payerEmail}-${Date.now()}`,
       metadata: { plano, email_cliente: payerEmail, cupom: cupom || null, desconto },
     },
   });
@@ -120,6 +122,7 @@ async function criarPagamentoUnico({
       identification: payerCPF ? { type: 'CPF', number: payerCPF.replace(/\D/g, '') } : undefined,
     },
     notification_url: `${base}/api/mp/webhook`,
+    external_reference: `${plano}-${payerEmail}-${Date.now()}`,
     metadata: { plano, email_cliente: payerEmail, cupom: cupom || null, extras: extras || 0, desconto_reais: desconto, total_cobrado: total },
   };
 
