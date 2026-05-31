@@ -138,7 +138,7 @@ async function _upsertAssinanteImpl(dados) {
 
 // ── Pagamentos ─────────────────────────────────────────────────────────────
 
-async function criarPagamento({ idMP, emailCliente, valor, status, plano, cupom }) {
+async function criarPagamento({ idMP, emailCliente, valor, status, plano, cupom, external_reference }) {
   await notion.pages.create({
     parent: { database_id: DB.pagamentos },
     properties: {
@@ -149,6 +149,7 @@ async function criarPagamento({ idMP, emailCliente, valor, status, plano, cupom 
       Plano: sel(planoLabel(plano)),
       Cupom: txt(cupom || ''),
       Data: date(new Date().toISOString()),
+      ...(external_reference ? { 'Ref Externa MP': txt(external_reference) } : {}),
     },
   });
 }
