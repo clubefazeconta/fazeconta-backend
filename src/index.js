@@ -123,7 +123,20 @@ app.use(webhookRouter);
 app.use(cuponsRouter);
 
 // ── Arquivos estáticos (DEPOIS das rotas /api) ─────────────────────────────
-app.use(express.static(path.join(__dirname, '../public')));
+app.use(express.static(path.join(__dirname, '../public'), {
+  maxAge: '7d',
+  etag: true,
+  setHeaders: (res, filePath) => {
+    // Imagens: cache longo (30 dias)
+    if (/\.(webp|jpg|jpeg|png|gif|svg|ico)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=2592000');
+    }
+    // HTML: sem cache (sempre atualizado)
+    if (/\.html$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
+  },
+}));
 
 // Rotas explícitas para páginas HTML
 app.get('/', (_req, res) => {
