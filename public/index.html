@@ -267,6 +267,63 @@ footer{background:var(--esc);padding:56px 52px 32px}
   </div>
 </nav>
 
+<!-- FAIXA PROMOCIONAL -->
+<div style="width:100%;overflow:hidden;background:#E8521A;padding:11px 0;position:sticky;top:64px;z-index:299;">
+  <div id="faixa-track" style="display:flex;width:max-content;animation:faixaRolar 18s linear infinite;"></div>
+</div>
+<style>
+  @keyframes faixaRolar {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  #faixa-track:hover { animation-play-state: paused; }
+  .faixa-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 32px; white-space: nowrap;
+    font-family: 'Inter', sans-serif; font-size: 13px;
+    font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: #fff;
+  }
+  .faixa-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255,255,255,0.55); flex-shrink: 0;
+  }
+  @media(max-width:768px) {
+    #faixa-track { animation-duration: 14s; }
+    .faixa-item { font-size: 11px; padding: 0 20px; }
+  }
+</style>
+<script>
+(function() {
+  var msgs = [
+    'Assine e ganhe 2 brindes exclusivos',
+    'Confira as promoções',
+    'Todo mês um novo tema'
+  ];
+  var track = document.getElementById('faixa-track');
+  function mkItem(txt) {
+    var d = document.createElement('div');
+    d.className = 'faixa-item';
+    d.textContent = txt;
+    return d;
+  }
+  function mkDot() {
+    var d = document.createElement('div');
+    d.className = 'faixa-item';
+    var dot = document.createElement('span');
+    dot.className = 'faixa-dot';
+    d.appendChild(dot);
+    return d;
+  }
+  for (var r = 0; r < 2; r++) {
+    msgs.forEach(function(m) {
+      track.appendChild(mkItem(m));
+      track.appendChild(mkDot());
+    });
+  }
+})();
+</script>
+
 <!-- HERO -->
 <div class="hero">
   <div class="hero-inner">
