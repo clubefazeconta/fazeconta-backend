@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Faz&Conta — Faça juntos. Conte para sempre.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -298,52 +298,65 @@ footer{background:var(--esc);padding:56px 52px 32px}
   display: none;
   background: #1a3a5c;
   color: #fff;
-  padding: 14px 32px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  padding: 18px 32px;
+  flex-direction: column;
+  gap: 10px;
   position: sticky;
   top: 100px;
   z-index: 298;
+  overflow: hidden;
 }
 #banner-oferta.visivel { display: flex; }
-.banner-esquerda { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.banner-bg-layer { position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; }
+.banner-bolinha { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.06); }
+.banner-estrela { position: absolute; }
+.banner-linha1 { display: flex; align-items: center; gap: 12px; position: relative; z-index: 2; flex-wrap: wrap; }
 .banner-tag {
   background: #E8521A; color: #fff;
   font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
-  text-transform: uppercase; padding: 4px 10px; border-radius: 20px;
+  text-transform: uppercase; padding: 5px 12px; border-radius: 20px;
   white-space: nowrap;
+  animation: banner-pulsa 1.6s ease-in-out infinite;
 }
-.banner-nome { font-size: 16px; font-weight: 700; }
-.banner-texto { font-size: 13px; color: rgba(255,255,255,0.75); }
-.banner-precos { display: flex; align-items: baseline; gap: 8px; }
-.banner-preco-original {
-  font-size: 13px; color: rgba(255,255,255,0.5);
-  text-decoration: line-through;
-}
-.banner-preco-promo { font-size: 26px; font-weight: 800; color: #fff; }
-.banner-contador { display: flex; align-items: center; gap: 8px; }
-.banner-contador-label { font-size: 12px; color: rgba(255,255,255,0.6); margin-right: 4px; }
+@keyframes banner-pulsa { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+.banner-nome { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #fff; }
+.banner-texto { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+.banner-linha2 { position: relative; z-index: 2; }
+.banner-preco-original { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: line-through; display: block; }
+.banner-preco-promo { font-size: 32px; font-weight: 800; color: #fff; line-height: 1.1; display: block; }
+.banner-linha3 { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; position: relative; z-index: 2; }
+.banner-contador { display: flex; align-items: center; gap: 6px; }
+.banner-contador-label { font-size: 10px; color: rgba(255,255,255,0.55); letter-spacing: 0.07em; margin-right: 4px; }
 .banner-bloco {
   background: #E8521A; border-radius: 6px;
-  padding: 4px 8px; text-align: center; min-width: 40px;
+  padding: 5px 8px; text-align: center; min-width: 40px;
 }
-.banner-bloco span { display: block; font-size: 18px; font-weight: 800; line-height: 1.2; }
-.banner-bloco small { font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
-.banner-sep { font-size: 20px; font-weight: 700; color: #E8521A; }
+.banner-bloco span { display: block; font-size: 17px; font-weight: 800; line-height: 1.2; color: #fff; }
+.banner-bloco small { font-size: 9px; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
+.banner-sep { font-size: 18px; font-weight: 700; color: #E8521A; animation: banner-pisca 1s step-end infinite; }
+@keyframes banner-pisca { 0%,100%{opacity:1} 50%{opacity:0} }
+.banner-btn-wrap { position: relative; display: inline-flex; }
 .banner-btn {
-  background: #E8DFA8; color: #1a3a5c;
+  background: #ffffff; color: #1a3a5c;
   font-size: 13px; font-weight: 700;
-  padding: 10px 20px; border-radius: 100px;
+  padding: 11px 22px; border-radius: 100px;
   border: none; cursor: pointer; white-space: nowrap;
   text-decoration: none; display: inline-block;
+  position: relative; z-index: 1;
 }
-.banner-btn:hover { background: #fff; }
+.banner-btn:hover { background: #E8DFA8; }
+.banner-anel {
+  position: absolute;
+  border-radius: 100px;
+  border: 1.5px solid rgba(255,255,255,0.45);
+  pointer-events: none; z-index: 0; opacity: 0;
+}
+.banner-anel.go { animation: banner-anel-go 2.2s ease-out infinite; }
+@keyframes banner-anel-go { 0%{opacity:0.5;transform:scale(1)} 100%{opacity:0;transform:scale(1.2)} }
 @media(max-width: 768px) {
-  #banner-oferta { padding: 12px 16px; top: 86px; }
-  .banner-nome { font-size: 14px; }
-  .banner-preco-promo { font-size: 20px; }
+  #banner-oferta { padding: 14px 16px; top: 86px; }
+  .banner-nome { font-size: 18px; }
+  .banner-preco-promo { font-size: 24px; }
   .banner-bloco span { font-size: 15px; }
 }
 
@@ -381,28 +394,34 @@ footer{background:var(--esc);padding:56px 52px 32px}
 
 <!-- BANNER OFERTA RELÂMPAGO -->
 <div id="banner-oferta">
-  <div class="banner-esquerda">
+  <div class="banner-bg-layer" id="banner-bg-layer"></div>
+  <div class="banner-linha1">
     <span class="banner-tag">⚡ Por tempo limitado</span>
     <div>
       <div class="banner-nome" id="banner-nome"></div>
       <div class="banner-texto" id="banner-texto"></div>
     </div>
-    <div class="banner-precos">
-      <span class="banner-preco-original" id="banner-preco-original"></span>
-      <span class="banner-preco-promo" id="banner-preco-promo"></span>
+  </div>
+  <div class="banner-linha2">
+    <span class="banner-preco-original" id="banner-preco-original"></span>
+    <span class="banner-preco-promo" id="banner-preco-promo"></span>
+  </div>
+  <div class="banner-linha3">
+    <div class="banner-contador">
+      <span class="banner-contador-label">TERMINA EM</span>
+      <div class="banner-bloco"><span id="b-dias">00</span><small>dias</small></div>
+      <span class="banner-sep">:</span>
+      <div class="banner-bloco"><span id="b-horas">00</span><small>horas</small></div>
+      <span class="banner-sep">:</span>
+      <div class="banner-bloco"><span id="b-min">00</span><small>min</small></div>
+      <span class="banner-sep">:</span>
+      <div class="banner-bloco"><span id="b-seg">00</span><small>seg</small></div>
+    </div>
+    <div class="banner-btn-wrap" id="banner-btn-wrap">
+      <div class="banner-anel" id="banner-anel"></div>
+      <a class="banner-btn" id="banner-btn" href="#planos">✦ Aproveitar oferta</a>
     </div>
   </div>
-  <div class="banner-contador">
-    <span class="banner-contador-label">TERMINA EM</span>
-    <div class="banner-bloco"><span id="b-dias">00</span><small>dias</small></div>
-    <span class="banner-sep">:</span>
-    <div class="banner-bloco"><span id="b-horas">00</span><small>horas</small></div>
-    <span class="banner-sep">:</span>
-    <div class="banner-bloco"><span id="b-min">00</span><small>min</small></div>
-    <span class="banner-sep">:</span>
-    <div class="banner-bloco"><span id="b-seg">00</span><small>seg</small></div>
-  </div>
-  <a class="banner-btn" id="banner-btn" href="#planos">Aproveitar oferta</a>
 </div>
 <script>
 (function() {
@@ -429,6 +448,43 @@ footer{background:var(--esc);padding:56px 52px 32px}
     document.getElementById('b-seg').textContent   = pad(seg);
   }
 
+  function inicializarDecoracoes() {
+    var bg = document.getElementById('banner-bg-layer');
+    if (!bg) return;
+    for (var i = 0; i < 12; i++) {
+      var b = document.createElement('div');
+      b.className = 'banner-bolinha';
+      var sz = 15 + Math.random() * 55;
+      b.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;left:' + (Math.random()*100) + '%;top:' + (Math.random()*100) + '%';
+      bg.appendChild(b);
+    }
+    var shapes = ['✦','✧','◆','◇'];
+    for (var j = 0; j < 18; j++) {
+      var s = document.createElement('div');
+      s.className = 'banner-estrela';
+      s.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+      var cor = Math.random() > 0.5 ? 'rgba(232,82,26,0.3)' : 'rgba(255,255,255,0.15)';
+      s.style.cssText = 'left:' + (Math.random()*100) + '%;top:' + (Math.random()*100) + '%;font-size:' + (10+Math.random()*14) + 'px;color:' + cor;
+      bg.appendChild(s);
+    }
+  }
+
+  function inicializarAnel() {
+    var btn = document.getElementById('banner-btn');
+    var anel = document.getElementById('banner-anel');
+    var wrap = document.getElementById('banner-btn-wrap');
+    if (!btn || !anel || !wrap) return;
+    var r = btn.getBoundingClientRect();
+    var wr = wrap.getBoundingClientRect();
+    anel.style.width = r.width + 'px';
+    anel.style.height = r.height + 'px';
+    anel.style.left = (r.left - wr.left) + 'px';
+    anel.style.top = (r.top - wr.top) + 'px';
+    anel.classList.add('go');
+  }
+
+  inicializarDecoracoes();
+
   fetch('/api/oferta')
     .then(function(r) { return r.json(); })
     .then(function(data) {
@@ -440,12 +496,13 @@ footer{background:var(--esc);padding:56px 52px 32px}
       document.getElementById('banner-preco-promo').textContent =
         'R$' + data.preco_promo.toFixed(2).replace('.', ',');
       var btn = document.getElementById('banner-btn');
-      btn.textContent = data.texto_botao;
+      btn.textContent = '✦ ' + data.texto_botao;
       btn.href = '/carrinho?plano=' + data.codigo;
       bannerTerminaEm = data.termina_em;
       atualizarContador();
       bannerInterval = setInterval(atualizarContador, 1000);
       document.getElementById('banner-oferta').classList.add('visivel');
+      setTimeout(inicializarAnel, 50);
     })
     .catch(function() { /* sem oferta, silencioso */ });
 })();
