@@ -225,6 +225,10 @@ async function listarPlanos() {
           props['Preço promocional']?.number || props['Preco promocional']?.number || null,
         frete: props.Frete?.number || 0,
         frete_gratis: props['Frete grátis']?.checkbox || props['Frete gratis']?.checkbox || false,
+        oferta_ativa: props['Oferta Ativa']?.checkbox || false,
+        oferta_termina_em: props['Oferta Termina Em']?.date?.start || null,
+        oferta_texto: props['Oferta Texto']?.rich_text?.[0]?.plain_text || null,
+        oferta_texto_botao: props['Oferta Texto Botão']?.rich_text?.[0]?.plain_text || null,
       };
     });
   } catch (e) {
