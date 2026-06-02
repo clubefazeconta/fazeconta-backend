@@ -298,9 +298,12 @@ footer{background:var(--esc);padding:56px 52px 32px}
   display: none;
   background: #1a3a5c;
   color: #fff;
-  padding: 18px 32px;
-  flex-direction: column;
-  gap: 10px;
+  padding: 14px 32px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
   position: sticky;
   top: 100px;
   z-index: 298;
@@ -319,12 +322,12 @@ footer{background:var(--esc);padding:56px 52px 32px}
   animation: banner-pulsa 1.6s ease-in-out infinite;
 }
 @keyframes banner-pulsa { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
-.banner-nome { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #fff; }
+.banner-nome { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #fff; }
 .banner-texto { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 2px; }
-.banner-linha2 { position: relative; z-index: 2; }
-.banner-preco-original { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: line-through; display: block; }
-.banner-preco-promo { font-size: 32px; font-weight: 800; color: #fff; line-height: 1.1; display: block; }
-.banner-linha3 { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; position: relative; z-index: 2; }
+.banner-linha2 { display: flex; align-items: baseline; gap: 8px; position: relative; z-index: 2; }
+.banner-preco-original { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: line-through; }
+.banner-preco-promo { font-size: 26px; font-weight: 800; color: #fff; line-height: 1; }
+.banner-linha3 { display: flex; align-items: center; gap: 12px; position: relative; z-index: 2; }
 .banner-contador { display: flex; align-items: center; gap: 6px; }
 .banner-contador-label { font-size: 10px; color: rgba(255,255,255,0.55); letter-spacing: 0.07em; margin-right: 4px; }
 .banner-bloco {
@@ -401,10 +404,10 @@ footer{background:var(--esc);padding:56px 52px 32px}
       <div class="banner-nome" id="banner-nome"></div>
       <div class="banner-texto" id="banner-texto"></div>
     </div>
-  </div>
-  <div class="banner-linha2">
-    <span class="banner-preco-original" id="banner-preco-original"></span>
-    <span class="banner-preco-promo" id="banner-preco-promo"></span>
+    <div class="banner-linha2">
+      <span class="banner-preco-original" id="banner-preco-original"></span>
+      <span class="banner-preco-promo" id="banner-preco-promo"></span>
+    </div>
   </div>
   <div class="banner-linha3">
     <div class="banner-contador">
@@ -417,10 +420,10 @@ footer{background:var(--esc);padding:56px 52px 32px}
       <span class="banner-sep">:</span>
       <div class="banner-bloco"><span id="b-seg">00</span><small>seg</small></div>
     </div>
-    <div class="banner-btn-wrap" id="banner-btn-wrap">
-      <div class="banner-anel" id="banner-anel"></div>
-      <a class="banner-btn" id="banner-btn" href="#planos">✦ Aproveitar oferta</a>
-    </div>
+  </div>
+  <div class="banner-btn-wrap" id="banner-btn-wrap">
+    <div class="banner-anel" id="banner-anel"></div>
+    <a class="banner-btn" id="banner-btn" href="#planos">✦ Aproveitar oferta</a>
   </div>
 </div>
 <script>
