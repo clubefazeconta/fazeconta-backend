@@ -360,11 +360,41 @@ footer{background:var(--esc);padding:56px 52px 32px}
 .banner-anel.go { animation: banner-anel-go 2.2s ease-out infinite; }
 @keyframes banner-anel-go { 0%{opacity:0.5;transform:scale(1)} 100%{opacity:0;transform:scale(1.2)} }
 @media(max-width: 768px) {
-  #banner-oferta { padding: 14px 16px; top: 86px; }
-  .banner-nome { font-size: 18px; }
-  .banner-preco-promo { font-size: 24px; }
-  .banner-bloco span { font-size: 15px; }
+  #banner-oferta {
+    padding: 10px 14px;
+    top: 56px;
+    flex-wrap: nowrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .banner-linha1 { gap: 8px; flex-wrap: nowrap; }
+  .banner-tag { font-size: 9px; padding: 3px 8px; }
+  .banner-nome { font-size: 13px; }
+  .banner-texto { display: none; }
+  .banner-linha2 { gap: 4px; }
+  .banner-preco-original { font-size: 10px; }
+  .banner-preco-promo { font-size: 16px; }
+  .banner-linha3 { display: none; }
+  .banner-btn-wrap { display: none; }
+  .banner-mobile-btn {
+    display: inline-block !important;
+    background: #fff; color: #1a3a5c;
+    font-size: 11px; font-weight: 700;
+    padding: 7px 14px; border-radius: 100px;
+    text-decoration: none; white-space: nowrap; flex-shrink: 0;
+  }
+  .banner-fechar {
+    display: flex !important;
+  }
 }
+.banner-mobile-btn { display: none; }
+.banner-fechar {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  color: rgba(255,255,255,0.6); font-size: 18px; line-height: 1;
+  padding: 0 0 0 4px; flex-shrink: 0; z-index: 3; position: relative;
+}
+.banner-fechar:hover { color: #fff; }
 
 </style>
 <script>
@@ -424,10 +454,8 @@ footer{background:var(--esc);padding:56px 52px 32px}
       <div class="banner-bloco"><span id="b-seg">00</span><small>seg</small></div>
     </div>
   </div>
-  <div class="banner-btn-wrap" id="banner-btn-wrap">
-    <div class="banner-anel" id="banner-anel"></div>
-    <a class="banner-btn" id="banner-btn" href="#planos">✦ Aproveitar oferta</a>
-  </div>
+  <a class="banner-mobile-btn" id="banner-mobile-btn" href="#planos">Ver oferta</a>
+  <button class="banner-fechar" id="banner-fechar" aria-label="Fechar banner">×</button>
 </div>
 <script>
 (function() {
@@ -508,6 +536,12 @@ footer{background:var(--esc);padding:56px 52px 32px}
       atualizarContador();
       bannerInterval = setInterval(atualizarContador, 1000);
       document.getElementById('banner-oferta').classList.add('visivel');
+      var mobileBtn = document.getElementById('banner-mobile-btn');
+      if (mobileBtn) mobileBtn.href = '/carrinho?plano=' + data.codigo;
+      var fechar = document.getElementById('banner-fechar');
+      if (fechar) fechar.addEventListener('click', function() {
+        document.getElementById('banner-oferta').classList.remove('visivel');
+      });
       setTimeout(inicializarAnel, 50);
     })
     .catch(function() { /* sem oferta, silencioso */ });
