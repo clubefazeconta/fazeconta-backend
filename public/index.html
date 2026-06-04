@@ -360,55 +360,71 @@ footer{background:var(--esc);padding:56px 52px 32px}
 .banner-anel.go { animation: banner-anel-go 2.2s ease-out infinite; }
 @keyframes banner-anel-go { 0%{opacity:0.5;transform:scale(1)} 100%{opacity:0;transform:scale(1.2)} }
 @media(max-width: 768px) {
-  /* Faixa laranja — não desce junto */
+  /* Faixa laranja — não sticky */
   #faixa-wrapper {
     position: relative !important;
     top: auto !important;
   }
 
-  /* Banner azul — 2 linhas */
+  /* Banner azul — 3 colunas */
   #banner-oferta {
-    padding: 10px 14px 10px 14px;
+    padding: 10px 12px;
     top: 64px;
-    flex-direction: column;
+    flex-direction: row;
     align-items: stretch;
-    gap: 6px;
+    flex-wrap: nowrap;
+    gap: 0;
     position: relative;
   }
   .banner-linha1 {
-    gap: 8px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
     flex-wrap: nowrap;
-    align-items: center;
   }
   .banner-tag { font-size: 9px; padding: 3px 8px; white-space: nowrap; }
-  .banner-nome { font-size: 12px; }
+  .banner-nome { font-size: 12px; font-weight: 700; white-space: nowrap; }
   .banner-texto { display: none; }
 
   .banner-linha2 {
+    flex: 1;
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 2px;
   }
-  .banner-preco-original { font-size: 11px; }
-  .banner-preco-promo { font-size: 18px; }
+  .banner-preco-original { font-size: 11px; display: block; }
+  .banner-preco-promo { font-size: 18px; display: block; }
 
   .banner-linha3 { display: none; }
   .banner-btn-wrap { display: none; }
 
-  .banner-mobile-btn {
-    display: inline-block !important;
-    background: #fff; color: #1a3a5c;
-    font-size: 12px; font-weight: 700;
-    padding: 7px 16px; border-radius: 100px;
-    text-decoration: none; white-space: nowrap;
-    align-self: center;
+  /* Coluna direita */
+  .banner-direita-mobile {
+    flex: 1;
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 4px;
   }
   .banner-fechar {
     display: flex !important;
-    position: absolute;
-    top: 8px; right: 10px;
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,0.7); font-size: 16px; line-height: 1;
+    padding: 2px 4px; z-index: 3;
+  }
+  .banner-mobile-btn {
+    display: inline-block !important;
+    background: #fff; color: #1a3a5c;
+    font-size: 11px; font-weight: 700;
+    padding: 6px 12px; border-radius: 100px;
+    text-decoration: none; white-space: nowrap;
+    text-align: center;
   }
 }
 .banner-mobile-btn { display: none; }
@@ -457,15 +473,12 @@ footer{background:var(--esc);padding:56px 52px 32px}
   <div class="banner-bg-layer" id="banner-bg-layer"></div>
   <div class="banner-linha1">
     <span class="banner-tag">⚡ Por tempo limitado</span>
-    <div>
-      <div class="banner-nome" id="banner-nome"></div>
-      <div class="banner-texto" id="banner-texto"></div>
-    </div>
+    <div class="banner-nome" id="banner-nome"></div>
+    <div class="banner-texto" id="banner-texto"></div>
   </div>
   <div class="banner-linha2">
     <span class="banner-preco-original" id="banner-preco-original"></span>
     <span class="banner-preco-promo" id="banner-preco-promo"></span>
-    <a class="banner-mobile-btn" id="banner-mobile-btn" href="#planos">Ver oferta</a>
   </div>
   <div class="banner-linha3">
     <div class="banner-contador">
@@ -483,7 +496,10 @@ footer{background:var(--esc);padding:56px 52px 32px}
     <div class="banner-anel" id="banner-anel"></div>
     <a class="banner-btn" id="banner-btn" href="#planos">✦ Aproveitar oferta</a>
   </div>
-  <button class="banner-fechar" id="banner-fechar" aria-label="Fechar banner">×</button>
+  <div class="banner-direita-mobile" style="display:none;">
+    <button class="banner-fechar" id="banner-fechar" aria-label="Fechar banner">×</button>
+    <a class="banner-mobile-btn" id="banner-mobile-btn" href="#planos">Ver oferta</a>
+  </div>
 </div>
 <script>
 (function() {
@@ -565,7 +581,10 @@ footer{background:var(--esc);padding:56px 52px 32px}
       bannerInterval = setInterval(atualizarContador, 1000);
       document.getElementById('banner-oferta').classList.add('visivel');
       var mobileBtn = document.getElementById('banner-mobile-btn');
-      if (mobileBtn) mobileBtn.href = '/carrinho?plano=' + data.codigo;
+      if (mobileBtn) {
+        mobileBtn.href = '/carrinho?plano=' + data.codigo;
+        mobileBtn.textContent = data.texto_botao;
+      }
       var fechar = document.getElementById('banner-fechar');
       if (fechar) fechar.addEventListener('click', function() {
         document.getElementById('banner-oferta').classList.remove('visivel');
