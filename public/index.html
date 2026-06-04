@@ -307,10 +307,12 @@ footer{background:var(--esc);padding:56px 52px 32px}
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  position: sticky;
-  top: 100px;
+  position: relative;
   z-index: 298;
   overflow: hidden;
+}
+@media(min-width: 769px) {
+  #banner-oferta { position: sticky; top: 100px; }
 }
 #banner-oferta.visivel { display: flex; }
 .banner-bg-layer { position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; }
