@@ -139,6 +139,15 @@ async function _upsertAssinanteImpl(dados) {
 // ── Pagamentos ─────────────────────────────────────────────────────────────
 
 async function criarPagamento({ idMP, emailCliente, valor, status, plano, cupom, external_reference }) {
+  // Tenta vincular ao assinante via relation — falha silenciosa se não encontrar
+  let assinanteId = null;
+  try {
+    const assinante = await buscarAssinantePorEmail(emailCliente);
+    if (assinante) assinanteId = assinante.id;
+  } catch (e) {
+    console.warn(`criarPagamento: não foi possível vincular assinante (${emailCliente}):`, e.message);
+  }
+
   await notion.pages.create({
     parent: { database_id: DB.pagamentos },
     properties: {
@@ -149,6 +158,7 @@ async function criarPagamento({ idMP, emailCliente, valor, status, plano, cupom,
       Plano: sel(planoLabel(plano)),
       Cupom: txt(cupom || ''),
       Data: date(new Date().toISOString()),
+      ...(assinanteId ? { Assinante: { relation: [{ id: assinanteId }] } } : {}),
       ...(external_reference ? { 'Ref Externa MP': txt(external_reference) } : {}),
     },
   });
