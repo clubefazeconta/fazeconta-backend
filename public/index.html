@@ -1218,6 +1218,21 @@ function toggleF(q){q.parentElement.classList.toggle('open')}
   ];
 
   var idx = 0;
+  var fila = [];
+
+  function embaralhar(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function proxima() {
+    if (fila.length === 0) fila = embaralhar(msgs);
+    return fila.shift();
+  }
   var el = document.getElementById('social-proof');
   var elIcone = document.getElementById('sp-icon');
   var elTexto = document.getElementById('sp-texto');
@@ -1225,8 +1240,7 @@ function toggleF(q){q.parentElement.classList.toggle('open')}
   var INTERVALO = 15000; // 15 segundos entre notificações
 
   function mostrar() {
-    var m = msgs[idx % msgs.length];
-    idx++;
+    var m = proxima();
     elIcone.textContent = m.icon;
     elTexto.textContent = m.texto;
     el.classList.remove('sp-sair');
