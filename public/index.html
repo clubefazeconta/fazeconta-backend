@@ -143,6 +143,85 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .planos-idade-wrap{display:flex;justify-content:center;margin-top:24px}
 
 /* FAQ */
+/* ── Depoimentos ── */
+.sec-dep { background: #fff; }
+.dep-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 48px;
+  align-items: stretch;
+}
+.dep-col-dir {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+/* Card base */
+.dep-card {
+  background: var(--areia2);
+  border-radius: 18px;
+  padding: 28px 26px 24px;
+  position: relative;
+  border: 1px solid rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dep-card-principal {
+  height: 100%;
+  box-sizing: border-box;
+  border: 2px solid var(--laranja);
+  box-shadow: 0 4px 24px rgba(232,82,26,0.08);
+}
+.dep-aspas {
+  font-family: 'Fraunces', serif;
+  font-size: 72px;
+  line-height: 0.6;
+  color: var(--laranja);
+  opacity: 0.2;
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  user-select: none;
+}
+.dep-estrelas { font-size: 14px; color: #f5a623; letter-spacing: 2px; }
+.dep-foto-wrap {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 4px 0;
+  flex-shrink: 0;
+}
+.dep-foto-wrap img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+.dep-texto {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #4a4a4a;
+  flex: 1;
+}
+.dep-autor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0,0,0,0.07);
+  margin-top: auto;
+}
+.dep-autor-info { display: flex; flex-direction: column; gap: 2px; }
+.dep-autor-info strong { font-size: 14px; font-weight: 600; color: #1a3a5c; }
+.dep-autor-info span  { font-size: 12px; color: var(--mut); }
+@media(max-width: 768px) {
+  .dep-grid { grid-template-columns: 1fr; }
+  .dep-foto-wrap img { height: 260px; }
+}
+
 .sec-faq{background:#fff}
 .fwrap{max-width:700px;margin:0 auto}
 .flist{margin-top:40px}
@@ -974,6 +1053,65 @@ footer{background:var(--esc);padding:56px 52px 32px}
       </div>
     </div>
 
+  </div>
+</section>
+
+
+
+<!-- DEPOIMENTOS -->
+<section class="sec sec-dep" id="depoimentos">
+  <div class="si">
+    <div class="eyc ey">Momentos reais</div>
+    <h2 class="sh2" style="text-align:center;margin:0 auto 0">Famílias que já fazem <em>parte do clube</em></h2>
+
+    <div class="dep-grid">
+
+      <!-- Coluna esquerda: foto + depoimento principal -->
+      <div class="dep-card dep-card-principal">
+        <div class="dep-aspas">"</div>
+        <div class="dep-estrelas">★★★★★</div>
+        <div class="dep-foto-wrap">
+          <img src="/img/depoimentos/duda-maju.webp" alt="Duda e Maju" loading="lazy">
+        </div>
+        <p class="dep-texto">"Foi uma experiência muito especial pra nós 🫶🏻 Eu e a Maju amamos fazer juntas as atividades! Preencher o diário, responder as perguntas e viver cada momento tornou tudo ainda mais divertido e significativo. Nossa atividade favorita foi a de pintura — decidimos pintar uma à outra e demos muitas risadas 😂🎨 Já estamos ansiosas pela próxima box!"</p>
+        <div class="dep-autor">
+          <div class="dep-autor-info">
+            <strong>Duda e Maju</strong>
+            <span>Rio de Janeiro</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna direita: 2 depoimentos sem foto -->
+      <div class="dep-col-dir">
+
+        <div class="dep-card">
+          <div class="dep-aspas">"</div>
+          <div class="dep-estrelas">★★★★★</div>
+          <p class="dep-texto">"Minha filha ficou ansiosa esperando a caixinha! Quando chegou, ela queria abrir tudo de uma vez. O Diário da Família foi o que mais nos surpreendeu, ela guarda com um cuidado que não guarda nem os brinquedos dela e quer muito completar o quebra-cabeças adesivo 😄"</p>
+          <div class="dep-autor">
+            <div class="dep-autor-info">
+              <strong>Ana Paula</strong>
+              <span>São Paulo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dep-card">
+          <div class="dep-aspas">"</div>
+          <div class="dep-estrelas">★★★★★</div>
+          <p class="dep-texto">"Nunca imaginei que uma caixinha ia fazer meu filho pedir pra desligar a TV. A atividade de pintura ele mostrou pra todo mundo que veio em casa. Já assinamos o mensal!"</p>
+          <div class="dep-autor">
+            <div class="dep-autor-info">
+              <strong>Mariana</strong>
+              <span>Belo Horizonte</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
   </div>
 </section>
 
