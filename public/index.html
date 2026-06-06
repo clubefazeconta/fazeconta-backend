@@ -145,21 +145,40 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 /* FAQ */
 /* ── Depoimentos ── */
 .sec-dep { background: #fff; }
+.dep-wrap { margin-top: 48px; display: flex; flex-direction: column; gap: 20px; }
 
-/* Layout 2 linhas */
 .dep-linha1 {
+  display: flex;
+  justify-content: center;
+}
+
+/* Linha 2 — 2 cards lado a lado */
+.dep-linha2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0;
+  gap: 20px;
+}
+
+/* Card base */
+.dep-card {
+  background: var(--areia2);
   border-radius: 18px;
+  border: 1px solid rgba(0,0,0,0.06);
+  position: relative;
   overflow: hidden;
+  width: 100%;
+}
+
+/* Card principal — mesmo tamanho dos outros mas com foto */
+.dep-card-principal {
+  display: grid;
+  grid-template-columns: 180px 1fr;
   border: 2px solid var(--laranja);
   box-shadow: 0 4px 24px rgba(232,82,26,0.08);
-  margin-top: 48px;
+  max-width: calc(50% - 10px);
 }
 .dep-foto-col {
   overflow: hidden;
-  max-height: 520px;
 }
 .dep-foto-col img {
   width: 100%;
@@ -169,30 +188,20 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
   display: block;
 }
 .dep-texto-col {
-  background: var(--areia2);
-  padding: 36px 32px;
+  padding: 24px 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 16px;
-  position: relative;
+  gap: 12px;
 }
-.dep-linha2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-top: 20px;
-}
-.dep-card {
-  background: var(--areia2);
-  border-radius: 18px;
+
+.dep-card-simples {
   padding: 28px 26px 24px;
-  position: relative;
-  border: 1px solid rgba(0,0,0,0.06);
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
+
 .dep-aspas {
   font-family: 'Fraunces', serif;
   font-size: 64px;
@@ -205,16 +214,10 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
   user-select: none;
 }
 .dep-estrelas { font-size: 14px; color: #f5a623; letter-spacing: 2px; }
-.dep-texto {
-  font-size: 15px;
-  line-height: 1.75;
-  color: #4a4a4a;
-  flex: 1;
-}
+.dep-texto { font-size: 14px; line-height: 1.75; color: #4a4a4a; flex: 1; }
 .dep-autor {
   display: flex;
   align-items: center;
-  gap: 10px;
   padding-top: 14px;
   border-top: 1px solid rgba(0,0,0,0.07);
   margin-top: auto;
@@ -222,9 +225,10 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .dep-autor-info { display: flex; flex-direction: column; gap: 2px; }
 .dep-autor-info strong { font-size: 14px; font-weight: 600; color: #1a3a5c; }
 .dep-autor-info span  { font-size: 12px; color: var(--mut); }
+
 @media(max-width: 768px) {
-  .dep-linha1 { grid-template-columns: 1fr; }
-  .dep-foto-col { max-height: 300px; }
+  .dep-card-principal { max-width: 100%; grid-template-columns: 1fr; }
+  .dep-foto-col { height: 240px; }
   .dep-linha2 { grid-template-columns: 1fr; }
 }
   .dep-card-principal { flex-direction: column; align-items: center; text-align: center; }
@@ -1075,48 +1079,54 @@ footer{background:var(--esc);padding:56px 52px 32px}
     <div class="eyc ey">Momentos reais</div>
     <h2 class="sh2" style="text-align:center;margin:0 auto 0">Famílias que já fazem <em>parte do clube</em></h2>
 
-    <!-- Linha 1: foto + depoimento principal -->
-    <div class="dep-linha1">
-      <div class="dep-foto-col">
-        <img src="/img/depoimentos/duda-maju.webp" alt="Duda e Maju" loading="lazy">
-      </div>
-      <div class="dep-texto-col">
-        <div class="dep-aspas">"</div>
-        <div class="dep-estrelas">★★★★★</div>
-        <p class="dep-texto">"Foi uma experiência muito especial pra nós 🫶🏻 Eu e a Maju amamos fazer juntas as atividades! Preencher o diário, responder as perguntas e viver cada momento tornou tudo ainda mais divertido e significativo. Nossa atividade favorita foi a de pintura — decidimos pintar uma à outra e demos muitas risadas 😂🎨 Já estamos ansiosas pela próxima box!"</p>
-        <div class="dep-autor">
-          <div class="dep-autor-info">
-            <strong>Duda e Maju</strong>
-            <span>Rio de Janeiro</span>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div class="dep-wrap">
 
-    <!-- Linha 2: 2 cards sem foto -->
-    <div class="dep-linha2">
-      <div class="dep-card">
-        <div class="dep-aspas">"</div>
-        <div class="dep-estrelas">★★★★★</div>
-        <p class="dep-texto">"Minha filha ficou ansiosa esperando a caixinha! Quando chegou, ela queria abrir tudo de uma vez. O Diário da Família foi o que mais nos surpreendeu, ela guarda com um cuidado que não guarda nem os brinquedos dela e quer muito completar o quebra-cabeças adesivo 😄"</p>
-        <div class="dep-autor">
-          <div class="dep-autor-info">
-            <strong>Ana Paula</strong>
-            <span>São Paulo</span>
+      <!-- Linha 1: card centralizado com foto -->
+      <div class="dep-linha1">
+        <div class="dep-card dep-card-principal">
+          <div class="dep-foto-col">
+            <img src="/img/depoimentos/duda-maju.webp" alt="Duda e Maju" loading="lazy">
+          </div>
+          <div class="dep-texto-col">
+            <div class="dep-aspas">"</div>
+            <div class="dep-estrelas">★★★★★</div>
+            <p class="dep-texto">"Foi uma experiência muito especial pra nós 🫶🏻 Eu e a Maju amamos fazer juntas as atividades! Preencher o diário, responder as perguntas e viver cada momento foi muito divertido e significativo. Nossa atividade favorita foi a de pintura — demos muitas risadas 😂🎨 Já estamos ansiosas pela próxima box!"</p>
+            <div class="dep-autor">
+              <div class="dep-autor-info">
+                <strong>Duda e Maju</strong>
+                <span>Rio de Janeiro</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      <div class="dep-card">
-        <div class="dep-aspas">"</div>
-        <div class="dep-estrelas">★★★★★</div>
-        <p class="dep-texto">"Nunca imaginei que uma caixinha ia fazer meu filho pedir pra desligar a TV. A atividade de pintura ele mostrou pra todo mundo que veio em casa. Já assinamos o mensal!"</p>
-        <div class="dep-autor">
-          <div class="dep-autor-info">
-            <strong>Mariana</strong>
-            <span>Belo Horizonte</span>
+
+      <!-- Linha 2: 2 cards simples -->
+      <div class="dep-linha2">
+        <div class="dep-card dep-card-simples">
+          <div class="dep-aspas">"</div>
+          <div class="dep-estrelas">★★★★★</div>
+          <p class="dep-texto">"Minha filha ficou ansiosa esperando a caixinha! Quando chegou, ela queria abrir tudo de uma vez. O Diário da Família foi o que mais nos surpreendeu, ela guarda com um cuidado que não guarda nem os brinquedos dela e quer muito completar o quebra-cabeças adesivo 😄"</p>
+          <div class="dep-autor">
+            <div class="dep-autor-info">
+              <strong>Ana Paula</strong>
+              <span>São Paulo</span>
+            </div>
+          </div>
+        </div>
+        <div class="dep-card dep-card-simples">
+          <div class="dep-aspas">"</div>
+          <div class="dep-estrelas">★★★★★</div>
+          <p class="dep-texto">"Nunca imaginei que uma caixinha ia fazer meu filho pedir pra desligar a TV. A atividade de pintura ele mostrou pra todo mundo que veio em casa. Já assinamos o mensal!"</p>
+          <div class="dep-autor">
+            <div class="dep-autor-info">
+              <strong>Mariana</strong>
+              <span>Belo Horizonte</span>
+            </div>
           </div>
         </div>
       </div>
+
     </div>
   </div>
 </section>
