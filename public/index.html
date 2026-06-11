@@ -486,127 +486,7 @@ footer{background:var(--esc);padding:56px 52px 32px}
   padding: 0 0 0 4px; flex-shrink: 0; z-index: 3; position: relative;
 }
 .banner-fechar:hover { color: #fff; }
-
-/* ── Banner Amarelo ─────────────────────────────────────────────────────── */
-#banner-amarelo {
-  display: flex;
-  align-items: stretch;
-  background: #f7c842;
-  color: #1a3a5c;
-  padding: 12px 32px;
-  position: sticky;
-  top: 100px;
-  z-index: 297;
-  gap: 0;
-}
-/* Coluna esquerda */
-.ba-esq {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-}
-.ba-tag {
-  background: #1a3a5c; color: #f7c842;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.07em;
-  text-transform: uppercase; padding: 4px 10px; border-radius: 20px;
-  white-space: nowrap; width: fit-content;
-}
-.ba-texto {
-  font-size: 15px; font-weight: 800; color: #1a3a5c; line-height: 1.3;
-}
-/* Coluna centro */
-.ba-centro {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-.ba-contador-label {
-  font-size: 10px; color: #1a3a5c; opacity: 0.6;
-  letter-spacing: 0.07em; margin-right: 4px;
-}
-.ba-bloco {
-  background: #1a3a5c; border-radius: 6px;
-  padding: 5px 8px; text-align: center; min-width: 40px;
-}
-.ba-bloco span { display: block; font-size: 17px; font-weight: 800; line-height: 1.2; color: #f7c842; }
-.ba-bloco small { font-size: 9px; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(247,200,66,0.8); }
-.ba-sep { font-size: 18px; font-weight: 700; color: #1a3a5c; animation: ba-pisca 1s step-end infinite; }
-@keyframes ba-pisca { 0%,100%{opacity:1} 50%{opacity:0} }
-/* Coluna direita */
-.ba-dir {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 6px;
-}
-.ba-fechar {
-  background: none; border: none; cursor: pointer;
-  color: #1a3a5c; font-size: 18px; line-height: 1;
-  padding: 0; opacity: 0.5; align-self: flex-end;
-}
-.ba-fechar:hover { opacity: 1; }
-.ba-btn {
-  background: #1a3a5c; color: #f7c842;
-  font-size: 13px; font-weight: 700;
-  padding: 10px 22px; border-radius: 100px;
-  border: none; cursor: pointer; white-space: nowrap;
-  text-decoration: none; display: inline-block;
-}
-.ba-btn:hover { background: #0f2540; }
-
-@media(max-width: 768px) {
-  #banner-amarelo {
-    position: static;
-    padding: 10px 14px;
-    align-items: stretch;
-  }
-  /* Esconder contador no mobile */
-  .ba-centro { display: none; }
-  /* Esquerda ocupa mais espaço */
-  .ba-esq { flex: 1.5; }
-  .ba-tag { font-size: 10px; }
-  .ba-texto { font-size: 13px; }
-  .ba-dir { flex: 1; }
-  .ba-btn { font-size: 12px; padding: 8px 14px; }
-}
 </style>
-
-<script>
-(function() {
-  var msgs = [
-    'Assine e ganhe 2 brindes exclusivos',
-    'Confira as promoções',
-    'Todo mês um novo tema'
-  ];
-  var track = document.getElementById('faixa-track');
-  function mkItem(txt) {
-    var d = document.createElement('div');
-    d.className = 'faixa-item';
-    d.textContent = txt;
-    return d;
-  }
-  function mkDot() {
-    var d = document.createElement('div');
-    d.className = 'faixa-item';
-    var dot = document.createElement('span');
-    dot.className = 'faixa-dot';
-    d.appendChild(dot);
-    return d;
-  }
-  for (var r = 0; r < 2; r++) {
-    msgs.forEach(function(m) {
-      track.appendChild(mkItem(m));
-      track.appendChild(mkDot());
-    });
-  }
-})();
-</script>
 
 <!-- BANNER OFERTA RELÂMPAGO -->
 <div id="banner-oferta">
@@ -642,30 +522,6 @@ footer{background:var(--esc);padding:56px 52px 32px}
   </div>
 </div>
 
-<!-- BANNER AMARELO PROMOCIONAL -->
-<div id="banner-amarelo">
-  <!-- Esquerda -->
-  <div class="ba-esq">
-    <span class="ba-tag">🎉 Oferta especial</span>
-    <span class="ba-texto">10% OFF + FRETE GRÁTIS + BRINDE</span>
-  </div>
-  <!-- Centro: contador -->
-  <div class="ba-centro">
-    <span class="ba-contador-label">TERMINA EM</span>
-    <div class="ba-bloco"><span id="ba-dias">06</span><small>dias</small></div>
-    <span class="ba-sep">:</span>
-    <div class="ba-bloco"><span id="ba-horas">00</span><small>horas</small></div>
-    <span class="ba-sep">:</span>
-    <div class="ba-bloco"><span id="ba-min">00</span><small>min</small></div>
-    <span class="ba-sep">:</span>
-    <div class="ba-bloco"><span id="ba-seg">00</span><small>seg</small></div>
-  </div>
-  <!-- Direita: X em cima, botão embaixo -->
-  <div class="ba-dir">
-    <button class="ba-fechar" id="ba-fechar" aria-label="Fechar">×</button>
-    <a class="ba-btn" href="#planos">Eu quero →</a>
-  </div>
-</div>
 <script>
 (function() {
   var bannerTerminaEm = null;
@@ -757,26 +613,6 @@ footer{background:var(--esc);padding:56px 52px 32px}
       setTimeout(inicializarAnel, 50);
     })
     .catch(function() { /* sem oferta, silencioso */ });
-})();
-</script>
-
-<script>
-(function() {
-  var deadline = new Date('2026-06-10T21:00:00-03:00');
-  function pad(n) { return String(n).padStart(2, '0'); }
-  function tick() {
-    var diff = Math.max(0, deadline - new Date());
-    document.getElementById('ba-dias').textContent  = pad(Math.floor(diff / 86400000));
-    document.getElementById('ba-horas').textContent = pad(Math.floor((diff % 86400000) / 3600000));
-    document.getElementById('ba-min').textContent   = pad(Math.floor((diff % 3600000) / 60000));
-    document.getElementById('ba-seg').textContent   = pad(Math.floor((diff % 60000) / 1000));
-  }
-  tick();
-  setInterval(tick, 1000);
-  var fechar = document.getElementById('ba-fechar');
-  if (fechar) fechar.addEventListener('click', function() {
-    document.getElementById('banner-amarelo').style.display = 'none';
-  });
 })();
 </script>
 
