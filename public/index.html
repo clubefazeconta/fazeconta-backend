@@ -14,7 +14,7 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 :root{
   --sol:#F7C842;--mel:#F7C842;--laranja:#FF6B35;
   --verde:#2E8B8B;--rosa:#E8659A;--marinho:#1E3A5F;
-  --areia:#FAF7F0;--areia2:#F0EBE0;--esc:#1A1A1A;--mut:#705D50;
+  --areia:#FAF7F0;--areia2:#F5F0E8;--esc:#1A1A1A;--mut:#705D50;
 }
 
 /* NAV */
@@ -57,7 +57,7 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .sh2 em{font-style:italic;color:var(--verde)}
 
 /* ESPELHO EMOCIONAL */
-.sec-espelho{background:var(--areia)}
+.sec-espelho{background:#FAF7F0}
 .espelho-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:48px}
 .espelho-txt p{font-size:17px;color:var(--mut);line-height:1.82;margin-bottom:18px}
 .espelho-txt p strong{color:var(--esc);font-weight:600}
@@ -72,18 +72,18 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .ec p{font-size:13px;color:var(--mut);line-height:1.6;margin:0}
 
 /* HISTÓRIA */
-.sec-hist{background:var(--marinho)}
+.sec-hist{background:#F5F0E8}
 .hist-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.hist-ey{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:rgba(255,255,255,.4);margin-bottom:14px}
-.hist-h2{font-family:"Fraunces",serif;font-size:40px;font-weight:700;color:#fff;line-height:1.15;margin-bottom:0}
+.hist-ey{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--laranja);margin-bottom:14px}
+.hist-h2{font-family:"Fraunces",serif;font-size:40px;font-weight:700;color:#1a3a5c;line-height:1.15;margin-bottom:0}
 .hist-h2 em{font-style:italic;color:var(--sol)}
-.hist-quote{font-family:"Fraunces",serif;font-style:italic;font-size:16px;color:rgba(255,255,255,.55);line-height:1.72;border-left:3px solid var(--sol);padding-left:18px;margin:22px 0}
-.hist-p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.82;margin-bottom:14px}
-.hist-p strong{color:#fff;font-weight:600}
-.hist-assin{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
-.hist-av{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-size:17px;font-weight:700;color:#fff;flex-shrink:0}
-.hist-nome{font-size:14px;font-weight:600;color:#fff}
-.hist-cargo{font-size:12px;color:rgba(255,255,255,.4)}
+.hist-quote{font-family:"Fraunces",serif;font-style:italic;font-size:16px;color:#705D50;line-height:1.72;border-left:3px solid var(--laranja);padding-left:18px;margin:22px 0}
+.hist-p{font-size:15px;color:#705D50;line-height:1.82;margin-bottom:14px}
+.hist-p strong{color:#1a3a5c;font-weight:600}
+.hist-assin{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(0,0,0,.1)}
+.hist-av{width:46px;height:46px;border-radius:50%;background:#e8521a;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-size:17px;font-weight:700;color:#fff;flex-shrink:0}
+.hist-nome{font-size:14px;font-weight:600;color:#1a3a5c}
+.hist-cargo{font-size:12px;color:#705D50}
 .hist-vis{display:flex;flex-direction:column;gap:14px}
 .hv{background:rgba(255,255,255,.07);border-radius:16px;padding:24px;border:1px solid rgba(255,255,255,.08)}
 .hv-q{font-family:"Fraunces",serif;font-style:italic;font-size:16px;color:rgba(255,255,255,.8);line-height:1.6;margin:0}
@@ -93,7 +93,7 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .hv-lbl strong{color:rgba(255,255,255,.82);font-weight:500}
 
 /* COMO FUNCIONA */
-.sec-como{background:#fff}
+.sec-como{background:#FAF7F0}
 .fazeconta-blocos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px}
 .fb{border-radius:24px;padding:44px 40px;position:relative;overflow:hidden}
 .fb-faz{background:var(--laranja)}
@@ -110,7 +110,7 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .cs p{font-size:13px;color:var(--mut);line-height:1.65}
 
 /* PLANOS */
-.sec-planos{background:var(--areia2)}
+.sec-planos{background:#F5F0E8}
 .planos-nota{text-align:center;font-size:13px;color:var(--mut);margin-top:8px;margin-bottom:48px}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .pcard{background:#fff;border-radius:22px;padding:36px 28px;border:2px solid transparent;position:relative}
@@ -142,10 +142,15 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .planos-idade{text-align:center;margin-top:28px;background:rgba(245,166,35,.1);border:1.5px solid rgba(245,166,35,.3);border-radius:14px;padding:14px 24px;display:inline-flex;align-items:center;gap:10px;max-width:520px}
 .planos-idade-wrap{display:flex;justify-content:center;margin-top:24px}
 
+
+/* ── Ondinhas divisoras ── */
+.onda-div { display: block; width: 100%; overflow: hidden; line-height: 0; margin: 0; }
+.onda-div svg { display: block; width: 100%; }
+
 /* FAQ */
 
 /* ── Depoimentos ── */
-.sec-dep { background: #1a3a5c; }
+.sec-dep { background: #FAF7F0; }
 .dep-header { text-align: center; margin-bottom: 40px; }
 .dep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
 .dep-col-esq { display: flex; justify-content: center; }
@@ -167,8 +172,8 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .polaroid-nome { font-size: 12px; font-weight: 600; color: #222; padding-top: 10px; border-top: 0.5px solid #e0ddd8; }
 .dep-col-dir { display: flex; flex-direction: column; gap: 16px; }
 .dep-card {
-  background: rgba(255,255,255,0.08);
-  border: 0.5px solid rgba(255,255,255,0.12);
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.07);
   border-radius: 14px;
   padding: 20px;
   position: relative;
@@ -181,16 +186,16 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
   user-select: none;
 }
 .dep-stars { color: #f5a623; font-size: 12px; margin-bottom: 10px; }
-.dep-card p { font-size: 13px; color: rgba(255,255,255,0.78); line-height: 1.65; margin: 0 0 12px; }
-.dep-autor { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.9); padding-top: 10px; border-top: 0.5px solid rgba(255,255,255,0.1); }
-.dep-cidade { font-size: 11px; color: rgba(255,255,255,0.5); }
+.dep-card p { font-size: 13px; color: #4a4a4a; line-height: 1.65; margin: 0 0 12px; }
+.dep-autor { font-size: 12px; font-weight: 600; color: #1a3a5c; padding-top: 10px; border-top: 0.5px solid rgba(255,255,255,0.1); }
+.dep-cidade { font-size: 11px; color: #888; }
 @media(max-width:768px) {
   .dep-grid { grid-template-columns: 1fr; }
   .polaroid { width: 220px; }
   .polaroid-img { width: 192px; height: 240px; }
 }
 
-.sec-faq{background:#fff}
+.sec-faq{background:#F5F0E8}
 .fwrap{max-width:700px;margin:0 auto}
 .flist{margin-top:40px}
 .fi{border-bottom:1px solid rgba(0,0,0,.07)}
@@ -218,16 +223,16 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .btn-faq{display:block;margin:32px auto 0;background:var(--sol);color:var(--esc);padding:13px 32px;border-radius:100px;font-size:14px;font-weight:600;border:none;cursor:pointer}
 
 /* FOOTER */
-footer{background:var(--esc);padding:56px 52px 32px}
-.ftin{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:24px}
+footer{background:var(--laranja);padding:56px 52px 32px}
+.ftin{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.25);margin-bottom:24px}
 .ftlogo img{height:36px;width:auto;margin-bottom:10px;display:block}
-.ftslogan{font-size:12px;font-style:italic;color:rgba(255,255,255,.3);font-family:"Fraunces",serif;margin-bottom:10px}
-.ftdesc{font-size:13px;color:rgba(255,255,255,.3);line-height:1.65}
-.ftcol h4{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.22);margin-bottom:14px}
-.ftcol a{display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.48);text-decoration:none;margin-bottom:9px}
-.ftcol a:hover{color:rgba(255,255,255,.85)}
+.ftslogan{font-size:12px;font-style:italic;color:rgba(255,255,255,.75);font-family:"Fraunces",serif;margin-bottom:10px}
+.ftdesc{font-size:13px;color:rgba(255,255,255,.75);line-height:1.65}
+.ftcol h4{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.55);margin-bottom:14px}
+.ftcol a{display:flex;align-items:center;gap:6px;font-size:13px;color:#fff;text-decoration:none;margin-bottom:9px}
+.ftcol a:hover{color:rgba(255,255,255,.75)}
 .ftbot{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.ftcopy{font-size:12px;color:rgba(255,255,255,.18)}
+.ftcopy{font-size:12px;color:rgba(255,255,255,.55)}
 
 /* MOBILE */
 @media(max-width:768px){
@@ -273,7 +278,12 @@ footer{background:var(--esc);padding:56px 52px 32px}
   .pcard{padding:28px 22px}
   .ppv{font-size:44px}
 
-  /* FAQ */
+  
+/* ── Ondinhas divisoras ── */
+.onda-div { display: block; width: 100%; overflow: hidden; line-height: 0; margin: 0; }
+.onda-div svg { display: block; width: 100%; }
+
+/* FAQ */
   .fwrap{max-width:100%}
   .fq{font-size:14px}
 
@@ -633,11 +643,21 @@ footer{background:var(--esc);padding:56px 52px 32px}
     </div>
   </div>
 </div>
-<div class="hero-bar">
-  <div class="hero-bar-t"></div>
-  <div class="hero-bar-p"></div>
-</div>
 
+
+<div class="onda-div">
+<svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" height="56">
+  <defs>
+    <linearGradient id="bg4161" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5F0E8"/>
+      <stop offset="100%" stop-color="#FAF7F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="56" fill="url(#bg4161)"/>
+  <path d="M0,28 C60,4 120,52 180,28 C240,4 300,52 360,28" fill="none" stroke="#E8521A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M360,28 C420,4 480,52 540,28 C600,4 660,52 720,28 C780,4 840,52 900,28 C960,4 1020,52 1080,28 C1140,4 1200,52 1260,28 C1320,4 1380,52 1440,28" fill="none" stroke="#2A7A6F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
 <!-- ESPELHO EMOCIONAL -->
 <section class="sec sec-espelho" id="porque">
   <div class="si">
@@ -673,6 +693,19 @@ footer{background:var(--esc);padding:56px 52px 32px}
   </div>
 </section>
 
+<div class="onda-div">
+<svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" height="56">
+  <defs>
+    <linearGradient id="bg9512" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="100%" stop-color="#F5F0E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="56" fill="url(#bg9512)"/>
+  <path d="M0,28 C60,4 120,52 180,28 C240,4 300,52 360,28 C420,4 480,52 540,28" fill="none" stroke="#1a3a5c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M540,28 C600,4 660,52 720,28 C780,4 840,52 900,28 C960,4 1020,52 1080,28 C1140,4 1200,52 1260,28 C1320,4 1380,52 1440,28" fill="none" stroke="#f7c842" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
 <!-- NOSSA HISTÓRIA -->
 <section class="sec sec-hist" id="historia">
   <div class="si">
@@ -694,7 +727,7 @@ footer{background:var(--esc);padding:56px 52px 32px}
       </div>
       <div class="hist-vis">
         <div style="background:#FF6B35;border-radius:16px;padding:24px 26px">
-          <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.6);margin-bottom:10px">Propósito</div>
+          <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(26,26,26,.45);margin-bottom:10px">Propósito</div>
           <p style="font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:#fff;line-height:1.55;margin:0">Ajudar famílias a continuar brincando e registrando suas histórias.</p>
         </div>
         <div style="background:#F7C842;border-radius:16px;padding:24px 26px">
@@ -706,6 +739,19 @@ footer{background:var(--esc);padding:56px 52px 32px}
   </div>
 </section>
 
+<div class="onda-div">
+<svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" height="56">
+  <defs>
+    <linearGradient id="bg4161" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5F0E8"/>
+      <stop offset="100%" stop-color="#FAF7F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="56" fill="url(#bg4161)"/>
+  <path d="M0,28 C60,4 120,52 180,28 C240,4 300,52 360,28 C420,4 480,52 540,28 C600,4 660,52 720,28" fill="none" stroke="#2A7A6F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M720,28 C780,4 840,52 900,28 C960,4 1020,52 1080,28 C1140,4 1200,52 1260,28 C1320,4 1380,52 1440,28" fill="none" stroke="#E8521A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
 <!-- COMO FUNCIONA -->
 <section class="sec sec-como" id="como">
   <div class="si">
@@ -724,15 +770,15 @@ footer{background:var(--esc);padding:56px 52px 32px}
         <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(255,255,255,.15);padding-top:16px">
           <div style="display:flex;justify-content:space-between;align-items:baseline">
             <span style="font-size:13px;font-weight:600;color:#fff">Atividade surpresa</span>
-            <span style="font-size:11px;color:rgba(255,255,255,.6)">Diferente todo mês</span>
+            <span style="font-size:11px;color:rgba(26,26,26,.45)">Diferente todo mês</span>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:baseline">
             <span style="font-size:13px;font-weight:600;color:#fff">Cartinhas da interação</span>
-            <span style="font-size:11px;color:rgba(255,255,255,.6)">Jogos rápidos</span>
+            <span style="font-size:11px;color:rgba(26,26,26,.45)">Jogos rápidos</span>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:baseline">
             <span style="font-size:13px;font-weight:600;color:#fff">Jornal Faz&amp;Conta</span>
-            <span style="font-size:11px;color:rgba(255,255,255,.6)">Passatempo mensal</span>
+            <span style="font-size:11px;color:rgba(26,26,26,.45)">Passatempo mensal</span>
           </div>
         </div>
       </div>
@@ -746,15 +792,15 @@ footer{background:var(--esc);padding:56px 52px 32px}
         <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(255,255,255,.15);padding-top:16px">
           <div style="display:flex;justify-content:space-between;align-items:baseline">
             <span style="font-size:13px;font-weight:600;color:#fff">Diário da Família</span>
-            <span style="font-size:11px;color:rgba(255,255,255,.6)">Caderno personalizado (1ª box)</span>
+            <span style="font-size:11px;color:rgba(26,26,26,.45)">Caderno personalizado (1ª box)</span>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:baseline">
             <span style="font-size:13px;font-weight:600;color:#fff">Folhas de conexão</span>
-            <span style="font-size:11px;color:rgba(255,255,255,.6)">Perguntas guiadas</span>
+            <span style="font-size:11px;color:rgba(26,26,26,.45)">Perguntas guiadas</span>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:baseline">
             <span style="font-size:13px;font-weight:600;color:#fff">Figurinhas colecionáveis</span>
-            <span style="font-size:11px;color:rgba(255,255,255,.6)">Moedinhas e quebra-cabeça</span>
+            <span style="font-size:11px;color:rgba(26,26,26,.45)">Moedinhas e quebra-cabeça</span>
           </div>
         </div>
       </div>
@@ -782,6 +828,19 @@ footer{background:var(--esc);padding:56px 52px 32px}
 
 
 
+<div class="onda-div">
+<svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" height="56">
+  <defs>
+    <linearGradient id="bg9512" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="100%" stop-color="#F5F0E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="56" fill="url(#bg9512)"/>
+  <path d="M0,28 C60,4 120,52 180,28 C240,4 300,52 360,28 C420,4 480,52 540,28 C600,4 660,52 720,28 C780,4 840,52 900,28" fill="none" stroke="#f7c842" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M900,28 C960,4 1020,52 1080,28 C1140,4 1200,52 1260,28 C1320,4 1380,52 1440,28" fill="none" stroke="#1a3a5c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
 <!-- PLANOS -->
 <section class="sec sec-planos" id="planos">
   <div class="si" style="text-align:center">
@@ -862,6 +921,19 @@ footer{background:var(--esc);padding:56px 52px 32px}
 
 
 
+<div class="onda-div">
+<svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" height="56">
+  <defs>
+    <linearGradient id="bg4161" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5F0E8"/>
+      <stop offset="100%" stop-color="#FAF7F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="56" fill="url(#bg4161)"/>
+  <path d="M0,28 C60,4 120,52 180,28 C240,4 300,52 360,28 C420,4 480,52 540,28" fill="none" stroke="#E8521A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M540,28 C600,4 660,52 720,28 C780,4 840,52 900,28 C960,4 1020,52 1080,28 C1140,4 1200,52 1260,28 C1320,4 1380,52 1440,28" fill="none" stroke="#2A7A6F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
 <!-- DEPOIMENTOS -->
 <section class="sec sec-dep" id="depoimentos">
   <div class="si">
@@ -882,8 +954,8 @@ footer{background:var(--esc);padding:56px 52px 32px}
 
       <div class="dep-col-dir">
         <div style="margin-bottom:8px">
-          <div class="eyc ey" style="color:rgba(255,255,255,0.5)">Momentos reais</div>
-          <h2 class="sh2" style="margin:0;color:#fff">Famílias que já fazem <em style="color:#E8521A">parte do clube</em></h2>
+          <div class="eyc ey" style="color:var(--laranja)">Momentos reais</div>
+          <h2 class="sh2" style="margin:0;color:#1a3a5c">Famílias que já fazem <em style="color:#E8521A">parte do clube</em></h2>
         </div>
         <div class="dep-card">
           <div class="dep-aspas">"</div>
@@ -905,6 +977,19 @@ footer{background:var(--esc);padding:56px 52px 32px}
   </div>
 </section>
 
+<div class="onda-div">
+<svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" height="56">
+  <defs>
+    <linearGradient id="bg9512" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="100%" stop-color="#F5F0E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="56" fill="url(#bg9512)"/>
+  <path d="M0,28 C60,4 120,52 180,28 C240,4 300,52 360,28 C420,4 480,52 540,28 C600,4 660,52 720,28" fill="none" stroke="#1a3a5c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M720,28 C780,4 840,52 900,28 C960,4 1020,52 1080,28 C1140,4 1200,52 1260,28 C1320,4 1380,52 1440,28" fill="none" stroke="#f7c842" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
 <!-- FAQ -->
 <section class="sec sec-faq" id="faq">
   <div class="si">
@@ -1194,7 +1279,7 @@ function toggleF(q){q.parentElement.classList.toggle('open')}
   var elIcone = document.getElementById('sp-icon');
   var elTexto = document.getElementById('sp-texto');
   var VISIVEL = 5000;   // 5 segundos visível
-  var INTERVALO = 15000; // 15 segundos entre notificações
+  var INTERVALO = 20000; // 20 segundos entre notificações
 
   function mostrar() {
     var m = proxima();
