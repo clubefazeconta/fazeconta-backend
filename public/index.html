@@ -362,8 +362,7 @@ footer{background:var(--esc);padding:56px 52px 32px}
 }
 @media(min-width: 769px) {
   #banner-oferta { position: sticky; top: 100px; }
-}
-#banner-oferta.visivel { display: flex; }
+}#banner-oferta.visivel { display: flex; }
 .banner-bg-layer { position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; z-index: 0; }
 .banner-bolinha { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.06); z-index: 0; }
 .banner-estrela { position: absolute; z-index: 0; }
@@ -1118,6 +1117,37 @@ function toggleF(q){q.parentElement.classList.toggle('open')}
   #sp-texto { font-size: 12px; }
 }
 </style>
+
+<script>
+(function() {
+  var msgs = [
+    'Assine e ganhe 2 brindes exclusivos',
+    'Confira as promoções',
+    'Todo mês um novo tema'
+  ];
+  var track = document.getElementById('faixa-track');
+  function mkItem(txt) {
+    var d = document.createElement('div');
+    d.className = 'faixa-item';
+    d.textContent = txt;
+    return d;
+  }
+  function mkDot() {
+    var d = document.createElement('div');
+    d.className = 'faixa-item';
+    var dot = document.createElement('span');
+    dot.className = 'faixa-dot';
+    d.appendChild(dot);
+    return d;
+  }
+  for (var r = 0; r < 2; r++) {
+    msgs.forEach(function(m) {
+      track.appendChild(mkItem(m));
+      track.appendChild(mkDot());
+    });
+  }
+})();
+</script>
 
 <script>
 (function() {
