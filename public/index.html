@@ -94,6 +94,55 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 
 /* COMO FUNCIONA */
 .sec-como{background:#FAF7F0}
+.momento-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 56px;
+}
+.momento-wrap-inv { direction: rtl; }
+.momento-wrap-inv > * { direction: ltr; }
+.momento-foto {
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 1/1;
+}
+.momento-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.momento-tag {
+  display: inline-block;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 100px;
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.momento-titulo {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--azul-esc, #1a3a5c);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.momento-desc {
+  font-size: 15px;
+  color: var(--mut);
+  line-height: 1.75;
+}
+@media(max-width:768px) {
+  .momento-wrap { grid-template-columns: 1fr; gap: 20px; }
+  .momento-wrap-inv { direction: ltr; }
+  .momento-titulo { font-size: 22px; }
+}
 .fazeconta-blocos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px}
 .fb{border-radius:24px;padding:44px 40px;position:relative;overflow:hidden}
 .fb-faz{background:var(--laranja)}
@@ -756,68 +805,35 @@ footer{background:var(--laranja);padding:56px 52px 32px}
 <section class="sec sec-como" id="como">
   <div class="si">
     <div class="eyc ey">Conheça o clube</div>
-    <h2 class="sh2" style="text-align:center;margin:0 auto 16px">O que vem na sua caixinha</h2>
-    <p style="text-align:center;font-size:16px;color:var(--mut);max-width:560px;margin:0 auto 0">Tudo pensado para criar conexão e registrar memórias.</p>
+    <h2 class="sh2" style="text-align:center;margin:0 auto 8px">O que vem na sua caixinha</h2>
+    <p style="text-align:center;font-size:16px;color:var(--mut);max-width:520px;margin:0 auto 56px">Tudo pensado para criar conexão e registrar memórias.</p>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px">
-
-      <!-- FAZ -->
-      <div style="background:#FF6B35;border-radius:20px;padding:28px 26px;position:relative;overflow:hidden">
-        <div style="position:absolute;top:-12px;right:12px;font-family:'Fraunces',serif;font-size:100px;font-weight:700;color:rgba(255,255,255,.07);line-height:1;pointer-events:none">F</div>
-        <div style="display:inline-block;background:rgba(255,255,255,.2);color:#fff;font-size:10px;font-weight:600;padding:3px 12px;border-radius:100px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.6px">FAZ</div>
-        <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:8px">Fazer juntos.</div>
-        <p style="font-size:13px;color:rgba(255,255,255,.8);line-height:1.65;margin-bottom:18px">Atividades surpresa super divertidas, guiadas e pensadas para adultos e crianças fazerem juntos. Imagine virarem cientistas, pintores de tela ou personalizarem um objeto juntos.</p>
-        <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(255,255,255,.15);padding-top:16px">
-          <div style="display:flex;justify-content:space-between;align-items:baseline">
-            <span style="font-size:13px;font-weight:600;color:#fff">Atividade surpresa</span>
-            <span style="font-size:11px;color:rgba(26,26,26,.45)">Diferente todo mês</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:baseline">
-            <span style="font-size:13px;font-weight:600;color:#fff">Cartinhas da interação</span>
-            <span style="font-size:11px;color:rgba(26,26,26,.45)">Jogos rápidos</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:baseline">
-            <span style="font-size:13px;font-weight:600;color:#fff">Jornal Faz&amp;Conta</span>
-            <span style="font-size:11px;color:rgba(26,26,26,.45)">Passatempo mensal</span>
-          </div>
-        </div>
+    <!-- MOMENTO FAZ -->
+    <div class="momento-wrap">
+      <div class="momento-foto">
+        <img src="/img/foto-faz.webp" alt="Momento FAZ — família fazendo atividade juntos" loading="lazy">
       </div>
-
-      <!-- CONTA -->
-      <div style="background:#2E8B8B;border-radius:20px;padding:28px 26px;position:relative;overflow:hidden">
-        <div style="position:absolute;top:-12px;right:12px;font-family:'Fraunces',serif;font-size:100px;font-weight:700;color:rgba(255,255,255,.07);line-height:1;pointer-events:none">C</div>
-        <div style="display:inline-block;background:rgba(255,255,255,.2);color:#fff;font-size:10px;font-weight:600;padding:3px 12px;border-radius:100px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.6px">CONTA</div>
-        <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:8px">Contar suas histórias.</div>
-        <p style="font-size:13px;color:rgba(255,255,255,.8);line-height:1.65;margin-bottom:18px">Atividades de interação entre adulto e criança em volta do Diário da Família: o lugar onde vocês contam as histórias das suas vidas e registram para eternizar.</p>
-        <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(255,255,255,.15);padding-top:16px">
-          <div style="display:flex;justify-content:space-between;align-items:baseline">
-            <span style="font-size:13px;font-weight:600;color:#fff">Diário da Família</span>
-            <span style="font-size:11px;color:rgba(26,26,26,.45)">Caderno personalizado (1ª box)</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:baseline">
-            <span style="font-size:13px;font-weight:600;color:#fff">Folhas de conexão</span>
-            <span style="font-size:11px;color:rgba(26,26,26,.45)">Perguntas guiadas</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:baseline">
-            <span style="font-size:13px;font-weight:600;color:#fff">Figurinhas colecionáveis</span>
-            <span style="font-size:11px;color:rgba(26,26,26,.45)">Moedinhas e quebra-cabeça</span>
-          </div>
-        </div>
+      <div class="momento-texto">
+        <span class="momento-tag" style="background:#E8521A">Momento FAZ</span>
+        <h3 class="momento-titulo">Criar e descobrir novas experiências.</h3>
+        <p class="momento-desc">Todo mês uma atividade surpresa chega pronta pra família toda — um kit por pessoa, sem planejar nada. Só abrir, sentar junto e fazer. Criativa, sensorial, lúdica. Do jeito que momento em família tem que ser.</p>
       </div>
     </div>
 
-    <!-- FOTO + PRIMEIRA BOX -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;align-items:center">
-      <div style="border-radius:20px;overflow:hidden">
-        <img src="/img/foto-3.webp" loading="lazy" alt="Itens da box Faz&Conta" style="width:100%;height:100%;object-fit:cover;display:block;max-height:320px"/>
+    <!-- MOMENTO CONTA -->
+    <div class="momento-wrap momento-wrap-inv">
+      <div class="momento-texto">
+        <span class="momento-tag" style="background:#f7c842;color:#1a3a5c">Momento CONTA</span>
+        <h3 class="momento-titulo">Compartilhar histórias e guardar para sempre.</h3>
+        <p class="momento-desc">Nada é mais lindo do que um dia abrir um diário e encontrar a história da sua família contada por quem mais ama você. Perguntas que abrem conversas, atividades que guardam respostas — para que vocês nunca esqueçam quem foram.</p>
       </div>
-      <div style="background:#1E3A5F;border-radius:20px;padding:28px 26px;height:100%;display:flex;flex-direction:column;justify-content:center">
-        <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.4);margin-bottom:10px">Primeira box</div>
-        <div style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:#F7C842;margin-bottom:10px;line-height:1.3">O começo da jornada.</div>
-        <p style="font-size:14px;color:rgba(255,255,255,.65);line-height:1.65;margin:0">A primeira caixinha vem com o Diário da Família personalizado completo e uma caneta especial para começar a história de vocês.</p>
+      <div class="momento-foto">
+        <img src="/img/foto-conta.webp" alt="Momento CONTA — família preenchendo o diário" loading="lazy">
       </div>
     </div>
-    <div class="como-steps" style="margin-top:52px">
+
+    <!-- PASSO A PASSO -->
+    <div class="como-steps" style="margin-top:64px">
       <div class="cs"><div class="cs-num sn1">1</div><h4>Escolha seu plano</h4><p>O plano que combina com a sua família.</p></div>
       <div class="cs"><div class="cs-num sn2">2</div><h4>Escolha os participantes</h4><p>Você pode incluir mais membros da família se quiser.</p></div>
       <div class="cs"><div class="cs-num sn3">3</div><h4>Personalize</h4><p>Escolha as cores do seu Diário da Família.</p></div>
