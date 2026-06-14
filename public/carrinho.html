@@ -755,7 +755,7 @@ async function iniciarMercadoPago(){
       const mp=new MercadoPago(estado.mpKey,{locale:'pt-BR'});
       container.innerHTML='<div id="mp-payment-brick"></div>';
       await mp.bricks().create('payment','mp-payment-brick',{
-        initialization:{amount:total,preferenceId:d.preferenceId,payer:{email:estado.email}},
+        initialization:{amount:total,preferenceId:d.preferenceId,payer:{email:estado.email,entityType:'individual'}},
         customization:{paymentMethods:{creditCard:'all',debitCard:'all',ticket:'all',bankTransfer:'all',mercadoPago:'all'}},
         callbacks:{
           onReady:()=>{},
@@ -784,7 +784,6 @@ async function iniciarMercadoPago(){
           onSubmit:(formData)=>{
             return new Promise(async(resolve,reject)=>{
               try{
-                console.log('[MP formData]', JSON.stringify(formData));
                 const cardToken=formData?.token||formData?.formData?.token||'';
                 if(!cardToken){console.error('[MP] token não encontrado',formData);reject();return;}
                 const cpf=estado.cpf||(formData?.payer?.identification?.number||'');
