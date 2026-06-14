@@ -25,6 +25,8 @@ body{font-family:'Inter',sans-serif;background:#FAF7F0;color:#1A1A1A;min-height:
 .ps-circle{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#e8e4de;color:#999;transition:.2s;z-index:1}
 .ps.active .ps-circle{background:var(--laranja);color:#fff}
 .ps.done .ps-circle{background:var(--verde);color:#fff}
+.ps.done:hover .ps-circle{background:#236b6b;transform:scale(1.08)}
+.ps.done .ps-label{color:var(--marinho)}
 .ps-label{font-size:10px;font-weight:600;color:#aaa;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
 .ps.active .ps-label,.ps.done .ps-label{color:var(--marinho)}
 .ps-line{flex:1;height:2px;background:#e8e4de;position:relative;top:-12px;z-index:0}
@@ -185,22 +187,8 @@ input:focus,select:focus{border-color:var(--laranja)}
   <div class="etapa" id="etapa2">
     <h1 class="etapa-titulo">Quem vai participar? 👨‍👩‍👧‍👦</h1>
     <p class="etapa-sub">Cada membro recebe um kit de atividade completo. Preencha os dados de todos que vão participar.</p>
-    <div class="aviso-kit">
-      <span>🎁</span>
-      <span>O plano já inclui <strong>1 adulto + 1 criança</strong>. Membros adicionais custam <strong>R$ 25,00 cada</strong> — você vê o total antes de pagar.</span>
-    </div>
     <div id="membros-lista"></div>
     <button class="btn-add-membro" onclick="adicionarMembro()">+ Adicionar mais um membro</button>
-    <div class="aviso-extra" id="aviso-extras" style="display:none"><strong id="txt-extras"></strong></div>
-    <div class="card email-bloco">
-      <div class="card-titulo">Seu e-mail</div>
-      <p>Usaremos para enviar confirmação e acompanhamento do pedido.</p>
-      <div class="form-group" style="margin-top:12px">
-        <label for="email-input">E-mail *</label>
-        <input type="email" id="email-input" placeholder="seu@email.com">
-        <div class="erro-msg" id="erro-email"></div>
-      </div>
-    </div>
     <div class="nav-btns">
       <button class="btn-voltar-etapa" onclick="irEtapa(1)">← Voltar</button>
       <button class="btn-prox" id="btn-e2" onclick="irEtapa3()">Próximo: Dados →</button>
@@ -382,7 +370,17 @@ function atualizarProgress(e){
   for(let i=1;i<=4;i++){
     const ps=document.getElementById('ps'+i);const pl=document.getElementById('pl'+(i-1));
     ps.classList.remove('active','done');
-    if(i<e)ps.classList.add('done');else if(i===e)ps.classList.add('active');
+    if(i<e){
+      ps.classList.add('done');
+      ps.style.cursor='pointer';
+      ps.onclick=((n)=>()=>irEtapa(n))(i);
+      ps.title='Voltar para esta etapa';
+    } else {
+      ps.style.cursor='default';
+      ps.onclick=null;
+      ps.title='';
+      if(i===e)ps.classList.add('active');
+    }
     if(pl)pl.classList.toggle('done',i<=e);
   }
 }
@@ -439,8 +437,8 @@ function criarCardMembro(m,idx){
   const card=document.createElement('div');
   card.className='membro-card'+(m.fixo?' fixo':'');card.id='membro-card-'+idx;
   const tipoBadge=m.tipo==='adulto'?'badge-adulto':m.tipo==='crianca'?'badge-crianca':'badge-extra';
-  const tipoLabel=m.tipo==='adulto'?'👤 Adulto':m.tipo==='crianca'?'🧒 Criança':'➕ Extra';
-  const tituloCard=m.fixo?(m.tipo==='adulto'?'Adulto principal (incluso)':'Criança principal (inclusa)'):'Membro extra';
+  const tipoLabel=m.tipo==='adulto'?'👤 Adulto (incluso)':m.tipo==='crianca'?'🧒 Criança (inclusa)':'➕ Membro Extra';
+  const tituloCard=m.fixo?(m.tipo==='adulto'?'Adulto principal':'Criança principal'):'+R$ 25,00';
   card.innerHTML=`
     <div class="membro-header">
       <span class="membro-badge ${tipoBadge}">${tipoLabel}</span>
@@ -450,7 +448,7 @@ function criarCardMembro(m,idx){
     <div class="form-row">
       <div class="form-group full">
         <label>Nome completo *</label>
-        <input type="text" id="m-nome-${idx}" value="${m.nome||''}" placeholder="${m.tipo==='adulto'?'Seu nome':'Nome da criança'}" oninput="atualizarMembro(${idx},'nome',this.value)">
+        <input type="text" id="m-nome-${idx}" value="${m.nome||''}" placeholder="${m.tipo==='adulto'?'Seu nome':m.tipo==='crianca'?'Nome da criança':'Nome do participante extra'}" oninput="atualizarMembro(${idx},'nome',this.value)">
         <div class="erro-msg" id="m-err-nome-${idx}"></div>
       </div>
       <div class="form-group">
@@ -478,14 +476,7 @@ function adicionarMembro(){
   setTimeout(()=>{const n=document.getElementById('membro-card-'+(estado.membros.length-1));if(n)n.scrollIntoView({behavior:'smooth',block:'center'});},100);
 }
 function removerMembro(idx){estado.membros.splice(idx,1);renderizarMembros();}
-function atualizarAvisoExtras(){
-  const extras=estado.membros.filter(m=>!m.fixo).length;
-  const aviso=document.getElementById('aviso-extras');
-  if(extras>0){
-    aviso.style.display='block';
-    document.getElementById('txt-extras').textContent=`${extras} membro${extras>1?'s':''} extra${extras>1?'s':''} adicionado${extras>1?'s':''} · + R$ ${(extras*25).toFixed(2).replace('.',',')} no total`;
-  } else aviso.style.display='none';
-}
+function atualizarAvisoExtras(){}
 async function irEtapa3(){
   let ok=true;
   estado.membros.forEach((m,idx)=>{
@@ -496,28 +487,8 @@ async function irEtapa3(){
     if(!m.genero){document.getElementById('m-err-gen-'+idx).textContent='Selecione o gênero';ok=false;}
     else document.getElementById('m-err-gen-'+idx).textContent='';
   });
-  const email=document.getElementById('email-input').value.trim();
-  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('erro-email').textContent='E-mail inválido';ok=false;}
-  else document.getElementById('erro-email').textContent='';
   if(!ok){mostrarToast('Preencha todos os campos');return;}
-
-  const btn=document.getElementById('btn-e2');btn.disabled=true;btn.textContent='Verificando...';
-  try{
-    const r=await fetch('/api/assinantes',{
-      method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
-      body:JSON.stringify({nome:estado.membros[0].nome,email,cor_disco:estado.cor_disco,cor_elastico:estado.cor_elastico,status:'lead',ref_afiliado:new URLSearchParams(location.search).get('ref')||null,checar_duplicado:true}),
-    });
-    const d=await r.json();
-    if(r.status===409){document.getElementById('erro-email').textContent='E-mail já cadastrado. Entre em contato via WhatsApp.';return;}
-    if(!r.ok)throw new Error(d.error||'Erro');
-    estado.email=email;estado.assinanteId=d.id;
-    if(estado.assinanteId){
-      try{await Promise.all(estado.membros.map(m=>fetch('/api/membros',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({assinanteId:estado.assinanteId,nome:m.nome,data_nascimento:m.data_nascimento,genero:m.genero})})));}
-      catch(e){console.warn('Membros:',e.message);}
-    }
-    irEtapa(3);
-  }catch(e){mostrarToast('Erro ao salvar. Tente novamente.');console.error(e);}
-  finally{btn.disabled=false;btn.textContent='Próximo: Dados →';}
+  irEtapa(3);
 }
 
 // ── ETAPA 3: DADOS + PLANO ────────────────────────────────────────
