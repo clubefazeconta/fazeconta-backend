@@ -779,9 +779,37 @@ async function iniciarMercadoPago(){
                     callbacks:{
                       onReady:()=>{},
                       onError:(e)=>console.error('[STATUS SCREEN ERROR]',e),
+                      onPaymentSubmit:(data)=>{
+                        if(data?.status==='approved'){
+                          window.location.href='/obrigado?status=aprovado&plano=exp';
+                        }
+                      },
+                    },
+                    customization:{
+                      backUrls:{
+                        error:'/carrinho?plano=exp',
+                        return:'/',
+                      },
                     },
                   });
                   container.scrollIntoView({behavior:'smooth',block:'start'});
+                  // Polling: verifica status a cada 5s por até 10 minutos
+                  let tentativas=0;
+                  const maxTentativas=120;
+                  const poll=setInterval(async()=>{
+                    tentativas++;
+                    if(tentativas>maxTentativas){clearInterval(poll);return;}
+                    try{
+                      const rs=await fetch(`/api/mp/pagamento/${pid}/status`,{headers:{'X-Requested-With':'XMLHttpRequest'}});
+                      if(rs.ok){
+                        const ds=await rs.json();
+                        if(ds.status==='approved'){
+                          clearInterval(poll);
+                          window.location.href='/obrigado?status=aprovado&plano=exp';
+                        }
+                      }
+                    }catch(e){}
+                  },5000);
                 }
               }catch(e){console.error('[MP SUBMIT ERROR]',e);reject();}
             });
