@@ -329,7 +329,6 @@ input:focus,select:focus{border-color:var(--laranja)}
         <div class="cupom-err" id="cupom-err" style="display:none"></div>
       </div>
     </div>
-    <div id="mp-bricks-container"></div>
     <div id="card-dados-pessoais" class="card">
       <div class="card-titulo">Seus dados</div>
       <p style="font-size:13px;color:var(--mut);margin-bottom:16px;line-height:1.5">Precisamos dessas informações para finalizar seu pedido.</p>
@@ -352,6 +351,7 @@ input:focus,select:focus{border-color:var(--laranja)}
       </div>
       <button class="btn-prox" style="width:100%;margin-top:8px" onclick="confirmarDadosEPagar()">Continuar para pagamento →</button>
     </div>
+    <div id="mp-bricks-container"></div>
     <div style="margin-top:16px;text-align:center">
       <div style="font-size:12px;color:var(--mut);margin-bottom:10px">Pagamento processado com segurança via Mercado Pago.</div>
       <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
@@ -734,6 +734,11 @@ async function confirmarDadosEPagar(){
   const cardDados=document.getElementById('card-dados-pessoais');
   if(cardDados)cardDados.style.display='none';
   iniciarMercadoPago();
+  // Scroll para o brick de pagamento
+  setTimeout(()=>{
+    const c=document.getElementById('mp-bricks-container');
+    if(c)c.scrollIntoView({behavior:'smooth',block:'start'});
+  },200);
 }
 function mascaraWhats(el){let v=el.value.replace(/\D/g,'').substring(0,11);if(v.length>6)v=v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');else if(v.length>2)v=v.replace(/(\d{2})(\d{0,5})/,'($1) $2');else if(v.length)v=v.replace(/(\d{0,2})/,'($1');el.value=v;}
 async function iniciarMercadoPago(){
