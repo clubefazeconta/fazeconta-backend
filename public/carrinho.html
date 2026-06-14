@@ -437,8 +437,8 @@ function criarCardMembro(m,idx){
   const card=document.createElement('div');
   card.className='membro-card'+(m.fixo?' fixo':'');card.id='membro-card-'+idx;
   const tipoBadge=m.tipo==='adulto'?'badge-adulto':m.tipo==='crianca'?'badge-crianca':'badge-extra';
-  const tipoLabel=m.tipo==='adulto'?'👤 Adulto (incluso)':m.tipo==='crianca'?'🧒 Criança (inclusa)':'➕ Membro Extra';
-  const tituloCard=m.fixo?(m.tipo==='adulto'?'Adulto principal':'Criança principal'):'+R$ 25,00';
+  const tipoLabel=m.tipo==='adulto'?'👤 Adulto':m.tipo==='crianca'?'🧒 Criança':'➕ Membro Extra';
+  const tituloCard=m.fixo?(m.tipo==='adulto'?'(incluso)':'(inclusa)'):'+R$ 25,00';
   card.innerHTML=`
     <div class="membro-header">
       <span class="membro-badge ${tipoBadge}">${tipoLabel}</span>
