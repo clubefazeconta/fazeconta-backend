@@ -41,7 +41,7 @@ body{font-family:'Inter',sans-serif;background:#FAF7F0;color:#1A1A1A;min-height:
 .cor-btn:hover{transform:scale(1.1)}
 .cor-btn.sel{border-color:var(--marinho);transform:scale(1.12)}
 .cor-btn.sel::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-.cor-sortido{background:conic-gradient(#41a8b7,#ff6b35,#f6d7ef,#ffbd59,#523d6d,#ff5757,#41a8b7)}
+.cor-sortido{background:repeating-linear-gradient(90deg,#41a8b7 0px,#41a8b7 6px,#ff6b35 6px,#ff6b35 12px,#523d6d 12px,#523d6d 18px,#ff5757 18px,#ff5757 24px,#f6d7ef 24px,#f6d7ef 30px,#ffbd59 30px,#ffbd59 36px)}
 .cor-nome{font-size:11px;color:var(--mut);text-align:center;margin-top:4px;font-weight:500}
 .cor-item{display:flex;flex-direction:column;align-items:center;gap:2px}
 .cor-sel-display{font-size:13px;color:var(--marinho);font-weight:600;margin-top:8px;min-height:20px}
@@ -316,15 +316,10 @@ input:focus,select:focus{border-color:var(--laranja)}
         <div class="cupom-err" id="cupom-err" style="display:none"></div>
       </div>
     </div>
-    <div style="margin-bottom:16px">
-      <div style="text-align:center;font-size:12px;color:var(--mut);margin-bottom:12px">Pagamento processado com segurança via</div>
-      <div style="display:flex;align-items:center;justify-content:center;margin-bottom:16px">
-        <svg width="120" height="24" viewBox="0 0 120 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="18" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#009EE3">Mercado</text>
-          <text x="68" y="18" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#009EE3">Pago</text>
-        </svg>
-      </div>
-      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+    <div id="mp-bricks-container"></div>
+    <div style="margin-top:16px;text-align:center">
+      <div style="font-size:12px;color:var(--mut);margin-bottom:10px">Pagamento processado com segurança via Mercado Pago.</div>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
         <span style="display:inline-flex;align-items:center;gap:5px;background:#f0faf0;border:1px solid #c3e6cb;border-radius:100px;padding:5px 12px;font-size:11px;font-weight:600;color:#1a5c2a">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
           Compra segura
@@ -339,7 +334,6 @@ input:focus,select:focus{border-color:var(--laranja)}
         </span>
       </div>
     </div>
-    <div id="mp-bricks-container"></div>
     <div class="nav-btns" style="margin-top:16px">
       <button class="btn-voltar-etapa" onclick="irEtapa(3)">← Voltar e editar</button>
     </div>
