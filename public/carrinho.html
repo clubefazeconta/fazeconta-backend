@@ -759,12 +759,16 @@ async function iniciarMercadoPago(){
         customization:{paymentMethods:{creditCard:'all',debitCard:'all',ticket:'all',bankTransfer:'all',mercadoPago:'all'}},
         callbacks:{
           onReady:()=>{},
-          onSubmit:async({selectedPaymentMethod,formData})=>{
-            const r2=await fetch('/api/mp/checkout/exp',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'exp',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:estado.cpf,formData,selectedPaymentMethod,cupom:estado.cupomAtivo?.codigo||null,extras})});
-            const d2=await r2.json();
-            if(d2.aprovado){window.location.href='/obrigado?status=aprovado&plano=exp';return;}
-            // Retorna paymentId para o Bricks exibir QR/boleto nativamente
-            return{paymentId:d2.paymentId||d2.id};
+          onSubmit:({selectedPaymentMethod,formData})=>{
+            return new Promise(async(resolve,reject)=>{
+              try{
+                const r2=await fetch('/api/mp/checkout/exp',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'exp',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:estado.cpf,formData,selectedPaymentMethod,cupom:estado.cupomAtivo?.codigo||null,extras})});
+                const d2=await r2.json();
+                if(d2.aprovado){resolve();window.location.href='/obrigado?status=aprovado&plano=exp';return;}
+                resolve();
+                return{paymentId:d2.paymentId||d2.id};
+              }catch(e){console.error('[MP SUBMIT ERROR]',e);reject();}
+            });
           },
           onError:(e)=>console.error(e),
         },
@@ -777,14 +781,19 @@ async function iniciarMercadoPago(){
         customization:{paymentMethods:{minInstallments:1,maxInstallments:1}},
         callbacks:{
           onReady:()=>{},
-          onSubmit:async({formData})=>{
-            const cardToken=formData.token;
-            if(!cardToken)throw new Error('Token não gerado');
-            const cpf=estado.cpf||(formData.payer?.identification?.number||'');
-            const r=await fetch('/api/mp/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'men',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:cpf,cardToken,extras,cupom:estado.cupomAtivo?.codigo||null,total})});
-            const d=await r.json();
-            if(d.aprovado||d.status==='authorized')window.location.href='/obrigado?status=aprovado&plano=men';
-            else window.location.href='/obrigado?status=pendente&plano=men';
+          onSubmit:({formData})=>{
+            return new Promise(async(resolve,reject)=>{
+              try{
+                const cardToken=formData.token;
+                if(!cardToken){reject();return;}
+                const cpf=estado.cpf||(formData.payer?.identification?.number||'');
+                const r=await fetch('/api/mp/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'men',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:cpf,cardToken,extras,cupom:estado.cupomAtivo?.codigo||null,total})});
+                const d=await r.json();
+                resolve();
+                if(d.aprovado||d.status==='authorized')window.location.href='/obrigado?status=aprovado&plano=men';
+                else window.location.href='/obrigado?status=pendente&plano=men';
+              }catch(e){console.error('[MP SUBMIT ERROR]',e);reject();}
+            });
           },
           onError:(e)=>{console.error('[MP ERROR]',e);mostrarToast('Erro no cartão. Verifique os dados e tente novamente.');},
         },
