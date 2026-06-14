@@ -11,6 +11,8 @@ function sanitizarAssinante(body) {
     cpf: trunc(body.cpf, 14),
     plano: trunc(body.plano, 10),
     status: trunc(body.status, 30),
+    cor_disco: trunc(body.cor_disco, 50),
+    cor_elastico: trunc(body.cor_elastico, 50),
     endereco_rua: trunc(body.endereco_rua || body.rua, 200),
     endereco_numero: trunc(body.endereco_numero || body.numero, 20),
     endereco_complemento: trunc(body.endereco_complemento || body.complemento, 100),
@@ -22,4 +24,13 @@ function sanitizarAssinante(body) {
   };
 }
 
-module.exports = { trunc, sanitizarAssinante };
+function sanitizarMembro(body) {
+  return {
+    assinanteId: trunc(body.assinanteId, 100),
+    nome: trunc(body.nome, 100),
+    data_nascimento: trunc(body.data_nascimento, 10), // YYYY-MM-DD
+    genero: trunc(body.genero, 30),
+  };
+}
+
+module.exports = { trunc, sanitizarAssinante, sanitizarMembro };
