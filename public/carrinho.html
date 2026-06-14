@@ -735,6 +735,7 @@ async function confirmarDadosEPagar(){
   iniciarMercadoPago();
 }
 function mascaraWhats(el){let v=el.value.replace(/\D/g,'').substring(0,11);if(v.length>6)v=v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');else if(v.length>2)v=v.replace(/(\d{2})(\d{0,5})/,'($1) $2');else if(v.length)v=v.replace(/(\d{0,2})/,'($1');el.value=v;}
+async function iniciarMercadoPago(){
   const container=document.getElementById('mp-bricks-container');
   // Limpa instância anterior para evitar bug ao voltar e retornar
   container.innerHTML='<div style="text-align:center;padding:32px;color:var(--mut);font-size:14px">Carregando pagamento seguro...</div>';
