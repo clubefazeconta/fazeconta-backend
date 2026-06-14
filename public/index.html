@@ -616,7 +616,8 @@ footer{background:var(--laranja);padding:56px 52px 32px}
     if (!bannerTerminaEm) return;
     var diff = new Date(bannerTerminaEm) - new Date();
     if (diff <= 0) {
-      document.getElementById('banner-oferta').classList.remove('visivel');
+      var bEl = document.getElementById('banner-oferta');
+      if (bEl) bEl.classList.remove('visivel');
       clearInterval(bannerInterval);
       return;
     }
@@ -624,10 +625,14 @@ footer{background:var(--laranja);padding:56px 52px 32px}
     var horas = Math.floor((diff % 86400000) / 3600000);
     var min   = Math.floor((diff % 3600000) / 60000);
     var seg   = Math.floor((diff % 60000) / 1000);
-    document.getElementById('b-dias').textContent  = pad(dias);
-    document.getElementById('b-horas').textContent = pad(horas);
-    document.getElementById('b-min').textContent   = pad(min);
-    document.getElementById('b-seg').textContent   = pad(seg);
+    var eDias  = document.getElementById('b-dias');
+    var eHoras = document.getElementById('b-horas');
+    var eMin   = document.getElementById('b-min');
+    var eSeg   = document.getElementById('b-seg');
+    if (eDias)  eDias.textContent  = pad(dias);
+    if (eHoras) eHoras.textContent = pad(horas);
+    if (eMin)   eMin.textContent   = pad(min);
+    if (eSeg)   eSeg.textContent   = pad(seg);
   }
 
   function inicializarDecoracoes() {
@@ -656,42 +661,49 @@ footer{background:var(--laranja);padding:56px 52px 32px}
     var anel = document.getElementById('banner-anel');
     var wrap = document.getElementById('banner-btn-wrap');
     if (!btn || !anel || !wrap) return;
-    var r = btn.getBoundingClientRect();
-    var wr = wrap.getBoundingClientRect();
-    anel.style.width = r.width + 'px';
-    anel.style.height = r.height + 'px';
-    anel.style.left = (r.left - wr.left) + 'px';
-    anel.style.top = (r.top - wr.top) + 'px';
-    anel.classList.add('go');
+    try {
+      var r = btn.getBoundingClientRect();
+      var wr = wrap.getBoundingClientRect();
+      anel.style.width = r.width + 'px';
+      anel.style.height = r.height + 'px';
+      anel.style.left = (r.left - wr.left) + 'px';
+      anel.style.top = (r.top - wr.top) + 'px';
+      anel.classList.add('go');
+    } catch(e) {}
   }
 
   inicializarDecoracoes();
 
   fetch('/api/oferta')
-    .then(function(r) { return r.json(); })
+    .then(function(r) { return r.ok ? r.json() : null; })
     .then(function(data) {
-      if (!data.ativa) return;
-      document.getElementById('banner-nome').textContent = data.nome;
-      document.getElementById('banner-texto').textContent = data.texto;
-      document.getElementById('banner-preco-original').textContent =
-        'De R$' + data.preco_original.toFixed(2).replace('.', ',');
-      document.getElementById('banner-preco-promo').textContent =
-        'R$' + data.preco_promo.toFixed(2).replace('.', ',');
-      var btn = document.getElementById('banner-btn');
-      btn.textContent = '✦ ' + data.texto_botao;
-      btn.href = '/carrinho?plano=' + data.codigo;
+      if (!data || !data.ativa) return;
+      var eNome     = document.getElementById('banner-nome');
+      var eTexto    = document.getElementById('banner-texto');
+      var ePrecoOri = document.getElementById('banner-preco-original');
+      var ePrecoP   = document.getElementById('banner-preco-promo');
+      var btn       = document.getElementById('banner-btn');
+      var banner    = document.getElementById('banner-oferta');
+      if (eNome)     eNome.textContent     = data.nome;
+      if (eTexto)    eTexto.textContent    = data.texto;
+      if (ePrecoOri) ePrecoOri.textContent = 'De R$' + Number(data.preco_original).toFixed(2).replace('.', ',');
+      if (ePrecoP)   ePrecoP.textContent   = 'R$'    + Number(data.preco_promo).toFixed(2).replace('.', ',');
+      if (btn) {
+        btn.textContent = '✦ ' + (data.texto_botao || 'Quero aproveitar');
+        btn.href = '/carrinho?plano=' + data.codigo;
+      }
       bannerTerminaEm = data.termina_em;
       atualizarContador();
       bannerInterval = setInterval(atualizarContador, 1000);
-      document.getElementById('banner-oferta').classList.add('visivel');
+      if (banner) banner.classList.add('visivel');
       var mobileBtn = document.getElementById('banner-mobile-btn');
       if (mobileBtn) {
         mobileBtn.href = '/carrinho?plano=' + data.codigo;
-        mobileBtn.textContent = data.texto_botao;
+        mobileBtn.textContent = data.texto_botao || 'Quero aproveitar';
       }
       var fechar = document.getElementById('banner-fechar');
       if (fechar) fechar.addEventListener('click', function() {
-        document.getElementById('banner-oferta').classList.remove('visivel');
+        if (banner) banner.classList.remove('visivel');
       });
       setTimeout(inicializarAnel, 50);
     })
@@ -1333,6 +1345,7 @@ function toggleF(q){q.parentElement.classList.toggle('open')}
     'Todo mês um novo tema'
   ];
   var track = document.getElementById('faixa-track');
+  if (!track) return;
   function mkItem(txt) {
     var d = document.createElement('div');
     d.className = 'faixa-item';
@@ -1397,9 +1410,10 @@ function toggleF(q){q.parentElement.classList.toggle('open')}
     if (fila.length === 0) fila = embaralhar(msgs);
     return fila.shift();
   }
-  var el = document.getElementById('social-proof');
+  var el      = document.getElementById('social-proof');
   var elIcone = document.getElementById('sp-icon');
   var elTexto = document.getElementById('sp-texto');
+  if (!el || !elIcone || !elTexto) return;
   var VISIVEL = 5000;   // 5 segundos visível
   var INTERVALO = 15000; // 15 segundos entre notificações
 
