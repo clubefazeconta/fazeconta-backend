@@ -9,11 +9,11 @@ const { handleValidationErrors } = require('../utils/validate');
 const limiterRestrito = rateLimit({ windowMs: 60_000, max: 20 });
 
 const validarCheckout = [
-  body('plano').isIn(['exp', 'men', 'anu']).withMessage('Plano inválido'),
+  body('plano').isIn(['exp', 'men']).withMessage('Plano inválido'),
   body('payerEmail').isEmail().withMessage('E-mail inválido'),
   body('extras').optional().isInt({ min: 0, max: 8 }).withMessage('Número de participantes extras inválido'),
   body('cardToken')
-    .if((value, { req }) => ['men', 'anu'].includes(req.body.plano))
+    .if((value, { req }) => ['men'].includes(req.body.plano))
     .notEmpty()
     .withMessage('cardToken obrigatório para assinaturas'),
 ];
