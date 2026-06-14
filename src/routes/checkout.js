@@ -199,12 +199,17 @@ router.post(
         pagamento.transaction_details?.external_resource_url ||
         null;
 
+      const qrCode = pagamento.point_of_interaction?.transaction_data?.qr_code || null;
+      const qrCodeBase64 = pagamento.point_of_interaction?.transaction_data?.qr_code_base64 || null;
+
       return res.json({
         id: pagamento.id,
         paymentId: pagamento.id,
         status: pagamento.status,
         aprovado: pagamento.status === 'approved',
         ticketUrl,
+        qrCode,
+        qrCodeBase64,
       });
     } catch (err) {
       console.error('POST /api/mp/checkout/exp:', err.message, err.cause || '');
