@@ -1,656 +1,1510 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","wyn81w6rig");</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Assinar — Faz&Conta</title>
+<title>Faz&Conta — Faça juntos. Conte para sempre.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:#FAF7F0;color:#1A1A1A;min-height:100vh}
+body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:hidden}
 :root{
-  --laranja:#FF6B35;--verde:#2E8B8B;--sol:#F7C842;--rosa:#E8659A;
-  --marinho:#1E3A5F;--areia:#FAF7F0;--areia2:#F5F0E8;--mut:#705D50;
-  --borda:rgba(0,0,0,.1);--P:#FF6B35;--bg-card:#fff;
+  --sol:#F7C842;--mel:#F7C842;--laranja:#FF6B35;
+  --verde:#2E8B8B;--rosa:#E8659A;--marinho:#1E3A5F;
+  --areia:#FAF7F0;--areia2:#F5F0E8;--esc:#1A1A1A;--mut:#705D50;
 }
-.nav{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 32px;height:60px;border-bottom:1px solid var(--borda);position:sticky;top:0;z-index:300}
-.nav-logo{height:32px;width:auto}
-.nav-voltar{font-size:13px;color:var(--mut);text-decoration:none;display:flex;align-items:center;gap:6px}
-.nav-voltar:hover{color:var(--marinho)}
-.progress-wrap{background:#fff;border-bottom:1px solid var(--borda);padding:16px 32px}
-.progress-steps{display:flex;align-items:center;max-width:600px;margin:0 auto}
-.ps{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;position:relative}
-.ps-circle{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#e8e4de;color:#999;transition:.2s;z-index:1}
-.ps.active .ps-circle{background:var(--laranja);color:#fff}
-.ps.done .ps-circle{background:var(--verde);color:#fff}
-.ps-label{font-size:10px;font-weight:600;color:#aaa;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
-.ps.active .ps-label,.ps.done .ps-label{color:var(--marinho)}
-.ps-line{flex:1;height:2px;background:#e8e4de;position:relative;top:-12px;z-index:0}
-.ps-line.done{background:var(--verde)}
-.container{max-width:680px;margin:0 auto;padding:32px 20px 80px}
-.etapa{display:none}
-.etapa.ativa{display:block}
-.etapa-titulo{font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:var(--marinho);margin-bottom:6px}
-.etapa-sub{font-size:14px;color:var(--mut);margin-bottom:32px;line-height:1.6}
-.card{background:#fff;border-radius:16px;padding:24px;border:1px solid var(--borda);margin-bottom:20px}
-.card-titulo{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-bottom:16px}
-.cores-grid{display:flex;gap:10px;flex-wrap:wrap}
-.cor-btn{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:.15s;position:relative;outline:none}
-.cor-btn:hover{transform:scale(1.1)}
-.cor-btn.sel{border-color:var(--marinho);transform:scale(1.12)}
-.cor-btn.sel::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-.cor-sortido{background:repeating-linear-gradient(90deg,#41a8b7 0px,#41a8b7 6px,#ff6b35 6px,#ff6b35 12px,#523d6d 12px,#523d6d 18px,#ff5757 18px,#ff5757 24px,#f6d7ef 24px,#f6d7ef 30px,#ffbd59 30px,#ffbd59 36px)}
-.cor-nome{font-size:11px;color:var(--mut);text-align:center;margin-top:4px;font-weight:500}
-.cor-item{display:flex;flex-direction:column;align-items:center;gap:2px}
-.cor-sel-display{font-size:13px;color:var(--marinho);font-weight:600;margin-top:8px;min-height:20px}
-.diario-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.diario-foto{border-radius:14px;overflow:hidden;background:var(--areia2);aspect-ratio:3/4}
-.diario-foto img{width:100%;height:100%;object-fit:cover;display:block}
-.diario-opcoes{display:flex;flex-direction:column;gap:20px}
-.campo-label{font-size:12px;font-weight:700;color:var(--marinho);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
-.membro-card{background:var(--areia2);border-radius:14px;padding:20px;margin-bottom:14px;position:relative;border:1px solid var(--borda)}
-.membro-card.fixo{background:#fff;border:1.5px solid var(--verde)}
-.membro-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.membro-badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:3px 10px;border-radius:100px}
-.badge-adulto{background:rgba(46,139,139,.12);color:var(--verde)}
-.badge-crianca{background:rgba(255,107,53,.12);color:var(--laranja)}
-.badge-extra{background:rgba(30,58,95,.1);color:var(--marinho)}
-.membro-titulo{font-size:14px;font-weight:600;color:var(--marinho)}
-.membro-remover{position:absolute;top:16px;right:16px;background:none;border:none;color:#ccc;font-size:18px;cursor:pointer;line-height:1;padding:2px 6px;border-radius:6px}
-.membro-remover:hover{background:#fee;color:#e55}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-group{display:flex;flex-direction:column;gap:5px}
-.form-group.full{grid-column:1/-1}
-label{font-size:12px;font-weight:600;color:var(--mut)}
-input,select{width:100%;padding:10px 13px;border:1.5px solid #ddd;border-radius:9px;font-size:14px;font-family:'Inter',sans-serif;color:var(--marinho);background:#fff;outline:none;transition:.15s}
-input:focus,select:focus{border-color:var(--laranja)}
-.erro-msg{font-size:11px;color:#e55;margin-top:3px}
-.aviso-kit{background:rgba(255,107,53,.07);border:1px solid rgba(255,107,53,.2);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--laranja);font-weight:500;margin-bottom:20px;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
-.btn-add-membro{width:100%;padding:13px;border:2px dashed rgba(30,58,95,.2);background:transparent;border-radius:12px;font-size:14px;font-weight:600;color:var(--marinho);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s;margin-bottom:20px}
-.btn-add-membro:hover{border-color:var(--laranja);color:var(--laranja);background:rgba(255,107,53,.04)}
-.aviso-extra{background:rgba(30,58,95,.06);border-radius:10px;padding:12px 16px;font-size:12px;color:var(--mut);text-align:center;margin-bottom:20px}
-.aviso-extra strong{color:var(--marinho)}
-.email-bloco p{font-size:13px;color:var(--mut);margin-bottom:12px;line-height:1.5}
-.planos-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:0}
-.plano-card{background:#fff;border:2px solid var(--borda);border-radius:14px;padding:20px;cursor:pointer;transition:.15s;position:relative}
-.plano-card:hover{border-color:rgba(255,107,53,.3)}
-.plano-card.sel{border-color:var(--laranja);background:rgba(255,107,53,.03)}
-.plano-dest{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--laranja);color:#fff;font-size:10px;font-weight:700;padding:3px 12px;border-radius:100px;white-space:nowrap;text-transform:uppercase;letter-spacing:.4px}
-.plano-nome{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin-bottom:4px}
-.plano-tipo{font-size:11px;color:var(--mut);margin-bottom:10px}
-.plano-preco{display:flex;align-items:baseline;gap:2px;line-height:1}
-.plano-rs{font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:var(--marinho)}
-.plano-val{font-family:'Fraunces',serif;font-size:36px;font-weight:700;color:var(--marinho);line-height:1;letter-spacing:-1px}
-.plano-ct{font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--marinho)}
-.plano-preco-de{font-size:12px;color:#aaa;text-decoration:line-through;margin-bottom:4px}
-.plano-frete{font-size:11px;color:var(--mut);margin-top:6px}
-.plano-dot{width:18px;height:18px;border-radius:50%;border:2px solid #ccc;position:absolute;top:16px;right:16px;display:flex;align-items:center;justify-content:center;transition:.15s}
-.plano-card.sel .plano-dot{border-color:var(--laranja);background:var(--laranja)}
-.plano-card.sel .plano-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff}
-.dados-grid{display:flex;flex-direction:column;gap:14px}
-.cupom-row{display:flex;gap:10px;margin-bottom:4px}
-.cupom-row input{flex:1}
-.btn-cupom{background:var(--marinho);color:#fff;border:none;padding:10px 18px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif}
-.btn-cupom:hover{background:#1a3254}
-.cupom-ok{font-size:12px;color:var(--verde);font-weight:600;margin-top:4px}
-.cupom-err{font-size:12px;color:#e55;margin-top:4px}
-.resumo-header{text-align:center;margin-bottom:24px}
-.resumo-titulo{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--marinho);margin-bottom:4px}
-.resumo-sub{font-size:13px;color:var(--mut)}
-.resumo-membros-lista{list-style:none;padding:0;margin:12px 0 16px;display:flex;flex-direction:column;gap:10px}
-.resumo-membro{display:flex;align-items:center;gap:10px}
-.resumo-membro-avatar{width:34px;height:34px;border-radius:50%;background:var(--areia2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;border:1.5px solid var(--borda)}
-.resumo-membro-nome{font-weight:600;font-size:14px;color:var(--marinho)}
-.resumo-membro-detalhe{font-size:11px;color:var(--mut)}
-.resumo-kit-aviso{font-size:12px;color:var(--mut);font-style:italic;padding-top:12px;border-top:1px solid var(--borda)}
-.resumo-valor-por-membro{text-align:center;padding:14px;background:var(--areia2);border-radius:10px;margin-bottom:16px}
-.resumo-valor-por-membro .val{font-family:'Fraunces',serif;font-size:30px;font-weight:700;color:var(--laranja)}
-.resumo-valor-por-membro .lbl{font-size:11px;color:var(--mut);margin-top:2px}
-.resumo-financeiro{background:var(--areia2);border-radius:14px;padding:20px}
-.resumo-linha{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:8px}
-.resumo-linha.total{font-size:16px;font-weight:700;color:var(--marinho);border-top:1px solid rgba(0,0,0,.1);padding-top:12px;margin-top:4px;margin-bottom:0}
-.resumo-linha.desconto{color:var(--verde);font-weight:600}
-.nav-btns{display:flex;gap:12px;margin-top:28px}
-.btn-prox{flex:1;background:var(--laranja);color:#fff;border:none;padding:16px;border-radius:100px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:.15s}
-.btn-prox:hover{background:#d4521e}
-.btn-prox:disabled{background:#ccc;cursor:not-allowed}
-.btn-voltar-etapa{background:transparent;color:var(--mut);border:1.5px solid #ddd;padding:16px 24px;border-radius:100px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
-.btn-voltar-etapa:hover{border-color:var(--mut);color:var(--marinho)}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--marinho);color:#fff;padding:12px 24px;border-radius:100px;font-size:13px;font-weight:600;z-index:9999;transition:transform .3s;pointer-events:none;white-space:nowrap}
-.toast.show{transform:translateX(-50%) translateY(0)}
-@media(max-width:600px){
-  .diario-wrap{grid-template-columns:1fr}
-  .diario-foto{display:none}
-  .planos-grid{grid-template-columns:1fr}
-  .form-row{grid-template-columns:1fr}
-  .nav-btns{flex-direction:column}
-  .btn-voltar-etapa{order:2}
-  .container{padding:20px 16px 80px}
-  .nav{padding:0 16px}
-  .progress-wrap{padding:12px 16px}
+
+/* NAV */
+.nav{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 48px;height:64px;border-bottom:1px solid rgba(0,0,0,.06);position:sticky;top:0;z-index:300;gap:16px}
+.nav-logo img{height:36px;width:auto;display:block}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{font-size:12px;font-weight:500;color:#555;text-decoration:none}
+.nav-links a:hover{color:var(--verde)}
+.nav-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.nav-ig{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:#555;text-decoration:none}
+.nav-icon{background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center}
+.nav-cta{background:var(--verde);color:#fff;padding:10px 22px;border-radius:100px;font-size:13px;font-weight:600;border:none;cursor:pointer}
+.nav-cta:hover{background:#236060}
+
+/* HERO */
+.hero{background:var(--areia2);padding:52px 28px 0;position:relative;overflow:hidden;min-height:520px}
+
+/* Bolinhas de fundo */
+.hb{position:absolute;border-radius:50%;pointer-events:none}
+.hb1{width:300px;height:300px;background:rgba(46,139,139,.1);top:-80px;right:-80px;opacity:.7}
+.hb2{width:160px;height:160px;background:rgba(247,200,66,.15);bottom:60px;left:-50px}
+.hb3{width:80px;height:80px;background:rgba(232,101,154,.12);top:40%;right:6%}
+
+/* Layout */
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px;position:relative;z-index:2}
+.hero-left{padding-bottom:48px}
+
+/* Eyebrow */
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(46,139,139,.1);color:var(--verde);font-size:12px;font-weight:800;padding:6px 16px;border-radius:100px;margin-bottom:20px;border:1.5px solid rgba(46,139,139,.18)}
+
+/* Título */
+.hero-h1{font-family:"Nunito",sans-serif;font-size:clamp(32px,4.5vw,52px);font-weight:900;color:var(--marinho);line-height:1.1;margin-bottom:14px}
+.hero-h1 .hi{color:var(--verde)}
+.hero-h1 .ho{color:var(--laranja)}
+
+/* Subtítulo */
+.hero-sub1{font-size:16px;color:var(--mut);line-height:1.7;font-weight:600;margin-bottom:24px;max-width:420px}
+
+/* Pills */
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.hero-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--marinho);font-size:13px;font-weight:700;padding:8px 16px;border-radius:100px;border:1.5px solid rgba(0,0,0,.1);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+
+/* Prova social */
+.hero-proof{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.hero-avs{display:flex}
+.hero-av{width:30px;height:30px;border-radius:50%;border:2px solid #fff;margin-left:-7px;font-size:11px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hero-av:first-child{margin-left:0}
+.hero-proof-lbl{font-size:13px;color:var(--mut);font-weight:700}
+.hero-proof-lbl strong{color:var(--marinho)}
+
+/* CTA */
+.hero-cta{background:var(--laranja);color:#fff;padding:16px 36px;border-radius:100px;font-size:16px;font-weight:800;text-decoration:none;display:inline-block;box-shadow:0 4px 18px rgba(255,107,53,.3);transition:transform .15s,opacity .15s;font-family:"Inter",sans-serif}
+.hero-cta:hover{transform:translateY(-2px);opacity:.92}
+
+/* Foto — moldura orgânica */
+.hero-right{display:flex;align-items:flex-end;justify-content:center;position:relative}
+.hpbg{position:absolute;width:92%;height:92%;background:rgba(46,139,139,.1);border-radius:60% 40% 55% 45% / 50% 50% 50% 50%;bottom:0;left:4%;z-index:0;animation:morph 8s ease-in-out infinite}
+@keyframes morph{0%,100%{border-radius:60% 40% 55% 45% / 50% 50% 50% 50%}50%{border-radius:40% 60% 45% 55% / 50% 50% 50% 50%}}
+.hphoto{position:relative;z-index:1;width:90%;border-radius:55% 45% 50% 50% / 50% 50% 46% 54%;overflow:hidden;box-shadow:0 14px 44px rgba(46,139,139,.18);animation:morph2 8s ease-in-out infinite}
+@keyframes morph2{0%,100%{border-radius:55% 45% 50% 50% / 50% 50% 46% 54%}50%{border-radius:45% 55% 50% 50% / 54% 46% 50% 50%}}
+.hphoto img{width:100%;object-fit:cover;object-position:center top;height:480px;display:block}
+
+/* Partículas */
+.hd{position:absolute;border-radius:50%;z-index:3;pointer-events:none;animation:hd-fl 4s ease-in-out infinite}
+@keyframes hd-fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.hs{position:absolute;z-index:3;font-weight:900;pointer-events:none;animation:hs-sf 5s ease-in-out infinite}
+@keyframes hs-sf{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(18deg)}}
+
+/* Garantias */
+.hero-garantias{background:var(--areia2);padding:0 28px 40px}
+.hero-garantias-inner{max-width:1100px;margin:0 auto;display:flex;align-items:stretch;justify-content:center;gap:16px}
+.hero-garantia{display:flex;align-items:center;gap:12px;background:var(--verde);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:16px 28px;border-radius:12px;flex:1;max-width:340px;justify-content:center}
+.hero-garantia svg{flex-shrink:0;opacity:.9}
+
+/* Mobile */
+@media(max-width:768px){
+  .hero{padding:40px 20px 0}
+  .hero-inner{grid-template-columns:1fr;gap:0}
+  .hero-left{padding-bottom:24px}
+  .hero-h1{font-size:32px}
+  .hero-right{margin-bottom:0}
+  .hpbg{display:none}
+  .hb,.hd,.hs{display:none}
+  .hero-garantias{padding:0 20px 32px}
+  .hero-garantias-inner{gap:10px;flex-wrap:wrap}
+  .hero-garantia{font-size:10px;padding:14px 16px;flex:1 1 100%}
+}
+@media(max-width:480px){
+  .hero-h1{font-size:26px}
+  .hero-pill{font-size:12px;padding:6px 12px}
+}
+
+/* SEÇÕES */
+.sec{padding:88px 52px}
+.si{max-width:1080px;margin:0 auto}
+.ey{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--laranja);margin-bottom:12px}
+.eyc{text-align:center}
+.sh2{font-family:"Nunito",sans-serif;font-size:42px;font-weight:700;line-height:1.12;margin-bottom:16px}
+.sh2 em{font-style:italic;color:var(--verde)}
+
+/* ESPELHO EMOCIONAL */
+.sec-espelho{background:#FAF7F0}
+.espelho-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:48px}
+.espelho-txt p{font-size:17px;color:var(--mut);line-height:1.82;margin-bottom:18px}
+.espelho-txt p strong{color:var(--esc);font-weight:600}
+.espelho-resolucao{margin-top:32px;background:var(--verde);border-radius:18px;padding:28px 36px;display:flex;align-items:center;gap:24px}
+.er-icon{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.15);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.er-txt h3{font-family:"Nunito",sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;line-height:1.3}
+.er-txt p{font-size:14px;color:rgba(255,255,255,.7);line-height:1.65;margin:0}
+.espelho-cards{display:flex;flex-direction:column;gap:14px}
+.ec{background:#fff;border-radius:16px;padding:22px 24px;border:1px solid rgba(0,0,0,.06);display:flex;gap:16px;align-items:flex-start}
+.ec-icon{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ec h4{font-family:"Nunito",sans-serif;font-size:16px;font-weight:700;margin-bottom:5px}
+.ec p{font-size:13px;color:var(--mut);line-height:1.6;margin:0}
+
+/* HISTÓRIA */
+.sec-hist{background:#F5F0E8}
+.hist-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.hist-ey{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--laranja);margin-bottom:14px}
+.hist-h2{font-family:"Nunito",sans-serif;font-size:40px;font-weight:700;color:#1a3a5c;line-height:1.15;margin-bottom:0}
+.hist-h2 em{font-style:italic;color:var(--sol)}
+.hist-quote{font-family:"Nunito",sans-serif;font-style:italic;font-size:16px;color:#705D50;line-height:1.72;border-left:3px solid var(--laranja);padding-left:18px;margin:22px 0}
+.hist-p{font-size:15px;color:#705D50;line-height:1.82;margin-bottom:14px}
+.hist-p strong{color:#1a3a5c;font-weight:600}
+.hist-assin{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(0,0,0,.1)}
+.hist-av{width:46px;height:46px;border-radius:50%;background:#e8521a;display:flex;align-items:center;justify-content:center;font-family:"Nunito",sans-serif;font-size:17px;font-weight:700;color:#fff;flex-shrink:0}
+.hist-nome{font-size:14px;font-weight:600;color:#1a3a5c}
+.hist-cargo{font-size:12px;color:#705D50}
+.hist-vis{display:flex;flex-direction:column;gap:14px}
+.hv{background:rgba(255,255,255,.07);border-radius:16px;padding:24px;border:1px solid rgba(255,255,255,.08)}
+.hv-q{font-family:"Nunito",sans-serif;font-style:italic;font-size:16px;color:rgba(255,255,255,.8);line-height:1.6;margin:0}
+.hv-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hv-num{font-family:"Nunito",sans-serif;font-size:40px;font-weight:700;color:var(--sol);line-height:1;margin-bottom:5px}
+.hv-lbl{font-size:13px;color:rgba(255,255,255,.5);line-height:1.5}
+.hv-lbl strong{color:rgba(255,255,255,.82);font-weight:500}
+
+/* COMO FUNCIONA */
+.sec-como{background:#FAF7F0}
+
+/* Grid de 2 cards lado a lado */
+.momentos-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-bottom:56px;padding:0 32px}
+.momento-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,.06)}
+
+/* Foto com tag sobreposta */
+.momento-card-foto{position:relative;aspect-ratio:1/1;overflow:hidden}
+.momento-card-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.momento-card-tag{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:11px;font-weight:700;padding:5px 13px;border-radius:100px;letter-spacing:.05em;text-transform:uppercase}
+.momento-card-tag::before{content:'★';font-size:11px;font-weight:900}
+
+/* Conteúdo textual */
+.momento-card-body{padding:24px 28px 28px}
+.momento-card-titulo{font-family:'Nunito',sans-serif;font-size:22px;font-weight:700;color:#1a3a5c;line-height:1.2;margin-bottom:10px}
+.momento-card-desc{font-size:14px;color:var(--mut);line-height:1.72;margin-bottom:18px}
+
+/* Bullets */
+.momento-card-lista{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.momento-card-lista li{display:flex;align-items:center;gap:9px;font-size:13px;color:#1a3a5c;font-weight:500;line-height:1.4}
+.momento-card-lista li::before{content:'';width:18px;height:18px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background-size:10px;background-repeat:no-repeat;background-position:center}
+.momento-bullet-faz li::before{background-color:var(--laranja);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='5' x2='12' y2='19'/%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E")}
+.momento-bullet-conta li::before{background-color:var(--verde);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='5' x2='12' y2='19'/%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E")}
+
+@media(max-width:768px){
+  .momentos-grid{grid-template-columns:1fr;gap:20px}
+  .momento-card-titulo{font-size:20px}
+}
+
+/* legados — mantidos para não quebrar nada */
+.fazeconta-blocos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px}
+.fb{border-radius:24px;padding:44px 40px;position:relative;overflow:hidden}
+.fb-faz{background:var(--laranja)}
+.fb-conta{background:var(--verde)}
+.fb-letra{font-family:"Nunito",sans-serif;font-size:120px;font-weight:700;color:rgba(255,255,255,.08);position:absolute;top:-20px;right:16px;line-height:1;pointer-events:none}
+.fb-tag{display:inline-block;background:rgba(255,255,255,.2);color:#fff;font-size:11px;font-weight:600;padding:4px 14px;border-radius:100px;margin-bottom:16px;text-transform:uppercase;letter-spacing:.6px}
+.fb h3{font-family:"Nunito",sans-serif;font-size:32px;font-weight:700;color:#fff;margin-bottom:12px}
+.fb p{font-size:15px;color:rgba(255,255,255,.78);line-height:1.72;max-width:340px}
+.como-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:52px}
+.cs{text-align:center}
+.cs-num{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:"Nunito",sans-serif;font-size:22px;font-weight:700;color:#fff}
+.sn1{background:var(--laranja)}.sn2{background:var(--verde)}.sn3{background:var(--sol);color:var(--esc)}.sn4{background:var(--rosa)}
+.cs h4{font-family:"Nunito",sans-serif;font-size:16px;font-weight:700;margin-bottom:6px}
+.cs p{font-size:13px;color:var(--mut);line-height:1.65}
+
+/* PLANOS */
+.sec-planos{background:#F5F0E8}
+.planos-nota{text-align:center;font-size:13px;color:var(--mut);margin-top:8px;margin-bottom:48px}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:680px;margin-left:auto;margin-right:auto}
+.pcard{background:#fff;border-radius:22px;padding:36px 28px;border:2px solid transparent;position:relative}
+.pcard.dest{border-color:var(--laranja)}
+.pbadge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--laranja);color:#fff;font-size:11px;font-weight:600;padding:4px 16px;border-radius:100px;white-space:nowrap;text-transform:uppercase;letter-spacing:.5px}
+.pnome{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--mut);margin-bottom:6px}
+.pdesc{font-size:13px;color:var(--mut);margin-bottom:18px;line-height:1.55}
+.ppreco{display:flex;align-items:baseline;gap:2px;margin-bottom:4px}
+.ppc{font-family:"Nunito",sans-serif;font-size:18px;font-weight:700;color:var(--esc);margin-top:10px}
+.ppv{font-family:"Nunito",sans-serif;font-size:54px;font-weight:700;color:var(--esc);line-height:1}
+.ppct{font-family:"Nunito",sans-serif;font-size:24px;font-weight:700;color:var(--esc)}
+.pfrete{font-size:12px;color:var(--mut);margin-bottom:6px}
+.tag-promo{display:inline-flex;align-items:center;background:var(--laranja);
+  color:#fff;border-radius:100px;font-size:10px;font-weight:700;padding:4px 11px;
+  letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.tag-frete{display:inline-flex;align-items:center;background:var(--verde);
+  color:#fff;border-radius:100px;font-size:10px;font-weight:700;padding:4px 11px;
+  letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.pcard-tags{display:flex;flex-wrap:nowrap;gap:6px;justify-content:flex-start;margin-top:16px;margin-bottom:4px}
+.ppreco-orig{font-size:13px;color:var(--mut);text-decoration:line-through;margin-bottom:2px}
+.pcancela{font-size:12px;font-weight:500;margin-bottom:24px}
+.pbtn{width:100%;padding:15px;border-radius:100px;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:"Inter",sans-serif;text-decoration:none;display:block;text-align:center}
+.pbtn-o{background:transparent;color:var(--verde);border:2px solid var(--verde)}
+.pbtn-o:hover{background:var(--verde);color:#fff}
+.pbtn-f{background:var(--laranja);color:#fff}
+.pbtn-f:hover{background:#d4521e}
+.pwapp{text-align:center;margin-top:10px;font-size:12px;color:var(--mut)}
+.pwapp a{color:var(--verde);font-weight:500;text-decoration:none}
+.planos-idade{text-align:center;margin-top:28px;background:rgba(245,166,35,.1);border:1.5px solid rgba(245,166,35,.3);border-radius:14px;padding:14px 24px;display:inline-flex;align-items:center;gap:10px;max-width:520px}
+.planos-idade-wrap{display:flex;justify-content:center;margin-top:24px}
+
+
+/* ── Ondinhas divisoras ── */
+.onda-div { display: block; width: 100%; overflow: hidden; line-height: 0; margin: 0; }
+.onda-div svg { display: block; width: 100%; }
+
+/* FAQ */
+
+/* ── Depoimentos ── */
+.sec-dep { background: #FAF7F0; }
+.dep-header { text-align: center; margin-bottom: 40px; }
+.dep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.dep-col-esq { display: flex; justify-content: center; }
+.polaroid {
+  background: #fff;
+  padding: 14px 14px 0 14px;
+  box-shadow: 4px 6px 24px rgba(0,0,0,0.45);
+  transform: rotate(-1.5deg);
+  width: 280px;
+}
+.polaroid-img {
+  width: 252px; height: 320px;
+  overflow: hidden;
+}
+.polaroid-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.polaroid-legenda { padding: 14px 10px 16px; display: flex; flex-direction: column; gap: 7px; }
+.polaroid-stars { color: #f5a623; font-size: 13px; }
+.polaroid-texto { font-size: 12px; color: #444; line-height: 1.6; }
+.polaroid-nome { font-size: 12px; font-weight: 600; color: #222; padding-top: 10px; border-top: 0.5px solid #e0ddd8; }
+.dep-col-dir { display: flex; flex-direction: column; gap: 16px; }
+.dep-card {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.07);
+  border-radius: 14px;
+  padding: 20px;
+  position: relative;
+}
+.dep-aspas {
+  font-family: 'Nunito', sans-serif;
+  font-size: 48px; line-height: 0.6;
+  color: #E8521A; opacity: 0.25;
+  position: absolute; top: 12px; right: 14px;
+  user-select: none;
+}
+.dep-stars { color: #f5a623; font-size: 12px; margin-bottom: 10px; }
+.dep-card p { font-size: 13px; color: #4a4a4a; line-height: 1.65; margin: 0 0 12px; }
+.dep-autor { font-size: 12px; font-weight: 600; color: #1a3a5c; padding-top: 10px; border-top: 0.5px solid rgba(255,255,255,0.1); }
+.dep-cidade { font-size: 11px; color: #888; }
+@media(max-width:768px) {
+  .dep-grid { grid-template-columns: 1fr; }
+  .polaroid { width: 220px; }
+  .polaroid-img { width: 192px; height: 240px; }
+}
+
+.sec-faq{background:#F5F0E8}
+.fwrap{max-width:700px;margin:0 auto}
+.flist{margin-top:40px}
+.fi{border-bottom:1px solid rgba(0,0,0,.07)}
+.faq-bloco{border-left:3px solid;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:8px}
+.faq-bloco-faz{border-color:var(--laranja)}
+.faq-bloco-faz .faq-bloco-title{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--laranja);margin-bottom:6px}
+.faq-bloco-conta{border-color:#c8960a}
+.faq-bloco-conta .faq-bloco-title{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#9a7000;margin-bottom:6px}
+.faq-bloco-body{font-size:13px;color:var(--mut);line-height:1.65}
+.faq-bloco-intro{font-size:14px;color:var(--mut);margin-bottom:10px}
+.faq-row{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--mut);line-height:1.65;margin-bottom:5px}
+.faq-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.faq-bloco-exp{border-color:var(--laranja)}
+.faq-bloco-exp .faq-bloco-title{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--laranja);margin-bottom:6px}
+.faq-bloco-ass{border-color:var(--verde)}
+.faq-bloco-ass .faq-bloco-title{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--verde);margin-bottom:6px}
+.faq-bullet{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px}
+.faq-bullet li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--mut);line-height:1.55}
+.faq-bullet li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#c8960a;flex-shrink:0;margin-top:5px}
+.fq{display:flex;justify-content:space-between;align-items:center;padding:20px 0;cursor:pointer;font-size:15px;font-weight:500;gap:16px;user-select:none;color:var(--esc)}
+.farr{width:26px;height:26px;border-radius:50%;background:var(--areia2);border:1px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:transform .2s,background .2s}
+.fi.open .farr{transform:rotate(180deg);background:var(--verde);color:#fff;border-color:var(--verde)}
+.fa{font-size:14px;color:var(--mut);line-height:1.78;padding:0 0 20px;display:none;max-width:580px}
+.fi.open .fa{display:block}
+.btn-faq{display:block;margin:32px auto 0;background:var(--sol);color:var(--esc);padding:13px 32px;border-radius:100px;font-size:14px;font-weight:600;border:none;cursor:pointer}
+
+/* FOOTER */
+footer{background:var(--laranja);padding:56px 52px 32px}
+.ftin{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.25);margin-bottom:24px}
+.ftlogo img{height:36px;width:auto;margin-bottom:10px;display:block}
+.ftslogan{font-size:12px;font-style:italic;color:rgba(255,255,255,.75);font-family:"Nunito",sans-serif;margin-bottom:10px}
+.ftdesc{font-size:13px;color:rgba(255,255,255,.75);line-height:1.65}
+.ftcol h4{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.55);margin-bottom:14px}
+.ftcol a{display:flex;align-items:center;gap:6px;font-size:13px;color:#fff;text-decoration:none;margin-bottom:9px}
+.ftcol a:hover{color:rgba(255,255,255,.75)}
+.ftbot{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.ftcopy{font-size:12px;color:rgba(255,255,255,.55)}
+
+/* MOBILE */
+@media(max-width:768px){
+  .nav{padding:0 18px;height:56px}
+  .nav-logo img{height:26px}
+  .nav-links{display:none}
+  .nav-ig{display:none}
+  .nav-icon{display:none}
+  .nav-cta{padding:8px 14px;font-size:12px}
+
+  /* hero mobile já definido no bloco hero acima */
+
+  .sec{padding:48px 20px}
+  .sh2{font-size:26px;line-height:1.15}
+
+  /* DOR */
+  .sec-espelho .si > div[style*="grid-template-columns:repeat(3"]{grid-template-columns:1fr!important}
+  .sec-espelho .si > div[style*="padding:32px 44px"]{padding:24px 22px!important}
+
+  /* HISTÓRIA */
+  .hist-grid{grid-template-columns:1fr;gap:32px}
+  #familia .si > div{grid-template-columns:1fr!important;gap:32px!important}
+  .hist-h2{font-size:28px}
+  .hist-vis{display:flex;flex-direction:column;gap:12px}
+
+  /* CAIXINHA */
+  .fazeconta-blocos{grid-template-columns:1fr;gap:16px}
+  #como .si > div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
+  #como .si > div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
+  .fb{padding:32px 28px}
+  .fb h3{font-size:26px}
+  .como-steps{grid-template-columns:1fr 1fr;gap:16px}
+
+  /* PLANOS */
+  .pgrid{grid-template-columns:1fr;max-width:100%}
+  .pcard{padding:28px 22px}
+  .ppv{font-size:44px}
+
+  
+/* ── Ondinhas divisoras ── */
+.onda-div { display: block; width: 100%; overflow: hidden; line-height: 0; margin: 0; }
+.onda-div svg { display: block; width: 100%; }
+
+/* FAQ */
+  .fwrap{max-width:100%}
+  .fq{font-size:14px}
+
+  /* FOOTER */
+  .ftin{grid-template-columns:1fr 1fr;gap:24px}
+  footer{padding:40px 20px 24px}
+}
+@media(max-width:480px){
+  .sh2{font-size:22px}
+  .como-steps{grid-template-columns:1fr}
+  .ftin{grid-template-columns:1fr}
+  .fb-letra{font-size:80px}
+  .ftbot{flex-direction:column;gap:4px;text-align:center}
 }
 </style>
 </head>
 <body>
 
+<!-- NAV -->
 <nav class="nav">
-  <a href="/" class="nav-voltar">← Voltar ao site</a>
-  <img src="/img/foto-1.webp" class="nav-logo" alt="Faz&Conta">
-  <div style="width:100px"></div>
+  <a class="nav-logo" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">
+    <img src="/img/foto-1.webp" alt="Faz &amp; Conta"/>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#historia" onclick="to(event,'historia')">Nossa história</a></li>
+    <li><a href="#como" onclick="to(event,'como')">Como funciona</a></li>
+    <li><a href="#planos" onclick="to(event,'planos')">Planos</a></li>
+    <li><a href="#faq" onclick="to(event,'faq')">Dúvidas</a></li>
+    <li><a href="/blog">Blog</a></li>
+  </ul>
+  <div class="nav-right">
+    <a class="nav-ig" href="https://www.instagram.com/boxfazeconta" target="_blank">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+      @boxfazeconta
+    </a>
+    <button class="nav-icon" onclick="window.open('https://wa.me/5511947239640','_blank')" aria-label="WhatsApp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </button>
+    <button class="nav-cta" onclick="to2('planos')">Assinar agora</button>
+  </div>
 </nav>
 
-<div class="progress-wrap">
-  <div class="progress-steps">
-    <div class="ps active" id="ps1"><div class="ps-circle">1</div><div class="ps-label">Diário</div></div>
-    <div class="ps-line" id="pl1"></div>
-    <div class="ps" id="ps2"><div class="ps-circle">2</div><div class="ps-label">Família</div></div>
-    <div class="ps-line" id="pl2"></div>
-    <div class="ps" id="ps3"><div class="ps-circle">3</div><div class="ps-label">Dados</div></div>
-    <div class="ps-line" id="pl3"></div>
-    <div class="ps" id="ps4"><div class="ps-circle">4</div><div class="ps-label">Pagamento</div></div>
-  </div>
+<!-- FAIXA PROMOCIONAL -->
+<div id="faixa-wrapper" style="width:100%;overflow:hidden;background:#E8521A;padding:11px 0;position:sticky;top:64px;z-index:299;">
+  <div id="faixa-track" style="display:flex;width:max-content;animation:faixaRolar 18s linear infinite;"></div>
 </div>
+<style>
+  @keyframes faixaRolar {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  #faixa-track:hover { animation-play-state: paused; }
+  .faixa-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 32px; white-space: nowrap;
+    font-family: 'Inter', sans-serif; font-size: 13px;
+    font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: #fff;
+  }
+  .faixa-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255,255,255,0.55); flex-shrink: 0;
+  }
+  @media(max-width:768px) {
+    #faixa-track { animation-duration: 14s; }
+    .faixa-item { font-size: 11px; padding: 0 20px; }
+  }
+</style>
 
-<div class="container">
+<style>
+/* ── Banner Oferta ─────────────────────────────────────────────────────── */
+#banner-oferta {
+  display: none;
+  background: #1a3a5c;
+  color: #fff;
+  padding: 14px 32px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 298;
+  overflow: hidden;
+}
+@media(min-width: 769px) {
+  #banner-oferta { position: sticky; top: 100px; }
+}#banner-oferta.visivel { display: flex; }
+.banner-bg-layer { position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; z-index: 0; }
+.banner-bolinha { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.06); z-index: 0; }
+.banner-estrela { position: absolute; z-index: 0; }
+.banner-linha1 { display: flex; align-items: center; gap: 12px; position: relative; z-index: 2; flex-wrap: wrap; }
+.banner-tag {
+  background: #E8521A; color: #fff;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 5px 12px; border-radius: 20px;
+  white-space: nowrap;
+  animation: banner-pulsa 1.6s ease-in-out infinite;
+}
+@keyframes banner-pulsa { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+.banner-nome { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #fff; }
+.banner-texto { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+.banner-linha2 { display: flex; align-items: baseline; gap: 8px; position: relative; z-index: 2; }
+.banner-preco-original { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: line-through; }
+.banner-preco-promo { font-size: 26px; font-weight: 800; color: #fff; line-height: 1; }
+.banner-linha3 { display: flex; align-items: center; gap: 12px; position: relative; z-index: 2; }
+.banner-contador { display: flex; align-items: center; gap: 6px; }
+.banner-contador-label { font-size: 10px; color: rgba(255,255,255,0.55); letter-spacing: 0.07em; margin-right: 4px; }
+.banner-bloco {
+  background: #E8521A; border-radius: 6px;
+  padding: 5px 8px; text-align: center; min-width: 40px;
+}
+.banner-bloco span { display: block; font-size: 17px; font-weight: 800; line-height: 1.2; color: #fff; }
+.banner-bloco small { font-size: 9px; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
+.banner-sep { font-size: 18px; font-weight: 700; color: #E8521A; animation: banner-pisca 1s step-end infinite; }
+@keyframes banner-pisca { 0%,100%{opacity:1} 50%{opacity:0} }
+.banner-btn-wrap { position: relative; display: inline-flex; }
+.banner-btn {
+  background: #ffffff; color: #1a3a5c;
+  font-size: 13px; font-weight: 700;
+  padding: 11px 22px; border-radius: 100px;
+  border: none; cursor: pointer; white-space: nowrap;
+  text-decoration: none; display: inline-block;
+  position: relative; z-index: 1;
+}
+.banner-btn:hover { background: #E8DFA8; }
+.banner-anel {
+  position: absolute;
+  border-radius: 100px;
+  border: 1.5px solid rgba(255,255,255,0.45);
+  pointer-events: none; z-index: 0; opacity: 0;
+}
+.banner-anel.go { animation: banner-anel-go 2.2s ease-out infinite; }
+@keyframes banner-anel-go { 0%{opacity:0.5;transform:scale(1)} 100%{opacity:0;transform:scale(1.2)} }
+@media(max-width: 768px) {
+  /* Faixa laranja — não sticky */
+  #faixa-wrapper {
+    position: relative !important;
+    top: auto !important;
+  }
 
-  <!-- ETAPA 1 — DIÁRIO -->
-  <div class="etapa ativa" id="etapa1">
-    <h1 class="etapa-titulo">Personalize seu Diário ✨</h1>
-    <p class="etapa-sub">O Diário da Família é personalizado do jeito de vocês. Escolha as cores que mais gostam.</p>
-    <div class="card">
-      <div class="diario-wrap">
-        <div class="diario-foto"><img src="/img/diario-carrinho.webp" alt="Diário da Família" loading="lazy"></div>
-        <div class="diario-opcoes">
-          <div>
-            <div class="campo-label" style="font-size:13px">Cor do Disco</div>
-            <div class="cores-grid" id="cores-disco"></div>
-            <div class="cor-sel-display" id="sel-disco">Nenhuma cor selecionada</div>
-          </div>
-          <div>
-            <div class="campo-label" style="font-size:13px">Cor do Elástico</div>
-            <div class="cores-grid" id="cores-elastico"></div>
-            <div class="cor-sel-display" id="sel-elastico">Nenhuma cor selecionada</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="nav-btns">
-      <button class="btn-prox" onclick="irEtapa2()">Próximo: Família →</button>
-    </div>
-  </div>
+  /* Banner azul — sem sticky no mobile */
+  #banner-oferta {
+    padding: 10px 12px;
+    position: static !important;
+    top: auto !important;
+    flex-direction: row;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+  .banner-linha1 {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .banner-tag { font-size: 9px; padding: 3px 8px; white-space: nowrap; }
+  .banner-nome { font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .banner-texto { display: none; }
 
-  <!-- ETAPA 2 — FAMÍLIA + EMAIL -->
-  <div class="etapa" id="etapa2">
-    <h1 class="etapa-titulo">Quem vai participar? 👨‍👩‍👧‍👦</h1>
-    <p class="etapa-sub">Cada membro recebe um kit de atividade completo. Preencha os dados de todos que vão participar.</p>
-    <div id="membros-lista"></div>
-    <button class="btn-add-membro" onclick="adicionarMembro()">+ Adicionar mais um membro</button>
-    <div class="nav-btns">
-      <button class="btn-voltar-etapa" onclick="irEtapa(1)">← Voltar</button>
-      <button class="btn-prox" id="btn-e2" onclick="irEtapa3()">Próximo: Dados →</button>
-    </div>
-  </div>
+  .banner-linha2 {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .banner-preco-original { font-size: 11px; display: block; }
+  .banner-preco-promo { font-size: 18px; display: block; }
 
-  <!-- ETAPA 3 — DADOS + PLANO -->
-  <div class="etapa" id="etapa3">
-    <h1 class="etapa-titulo">Dados e plano 📋</h1>
-    <p class="etapa-sub">Escolha seu plano e preencha os dados para entrega.</p>
-    <div class="card">
-      <div class="card-titulo">Escolha seu plano</div>
-      <div class="planos-grid" id="planos-grid">
-        <div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--mut);font-size:13px">Carregando planos...</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-titulo">Seus dados</div>
-      <div class="dados-grid">
-        <div class="form-group">
-          <label for="dados-whats">WhatsApp *</label>
-          <input type="tel" id="dados-whats" placeholder="(11) 99999-9999">
-          <div class="erro-msg" id="erro-whats"></div>
-        </div>
-        <div class="form-group">
-          <label for="dados-cpf">CPF *</label>
-          <input type="text" id="dados-cpf" placeholder="000.000.000-00" oninput="mascaraCPF(this)" maxlength="14">
-          <div class="erro-msg" id="erro-cpf"></div>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-titulo">Endereço de entrega</div>
-      <div class="dados-grid">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="dados-cep">CEP *</label>
-            <input type="text" id="dados-cep" placeholder="00000-000" oninput="mascaraCEP(this)" onblur="buscarCEP()">
-            <div class="erro-msg" id="erro-cep"></div>
-          </div>
-          <div class="form-group" style="align-self:flex-end">
-            <button onclick="buscarCEP()" style="padding:10px 14px;background:var(--areia2);border:1.5px solid var(--borda);border-radius:9px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--marinho);font-weight:600">Buscar CEP</button>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="dados-rua">Rua / Avenida *</label>
-          <input type="text" id="dados-rua" placeholder="Rua das Flores">
-          <div class="erro-msg" id="erro-rua"></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="dados-numero">Número *</label>
-            <input type="text" id="dados-numero" placeholder="123">
-            <div class="erro-msg" id="erro-numero"></div>
-          </div>
-          <div class="form-group">
-            <label for="dados-comp">Complemento</label>
-            <input type="text" id="dados-comp" placeholder="Apto 42">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="dados-cidade">Cidade *</label>
-            <input type="text" id="dados-cidade" placeholder="São Paulo">
-            <div class="erro-msg" id="erro-cidade"></div>
-          </div>
-          <div class="form-group">
-            <label for="dados-uf">Estado *</label>
-            <input type="text" id="dados-uf" placeholder="SP" maxlength="2" style="text-transform:uppercase">
-            <div class="erro-msg" id="erro-uf"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="nav-btns">
-      <button class="btn-voltar-etapa" onclick="irEtapa(2)">← Voltar</button>
-      <button class="btn-prox" onclick="irEtapa4()">Ver resumo →</button>
-    </div>
-  </div>
+  .banner-linha3 { display: none; }
+  .banner-btn-wrap { display: none; }
 
-  <!-- ETAPA 4 — RESUMO + PAGAMENTO -->
-  <div class="etapa" id="etapa4">
-    <h1 class="etapa-titulo">Quase lá! 🎉</h1>
-    <p class="etapa-sub">Confira o resumo antes de pagar.</p>
-    <div class="card">
-      <div class="resumo-header">
-        <div class="resumo-titulo" id="resumo-titulo-plano"></div>
-        <div class="resumo-sub">Membros da experiência:</div>
-      </div>
-      <ul class="resumo-membros-lista" id="resumo-membros-lista"></ul>
-      <div class="resumo-valor-por-membro">
-        <div class="val" id="resumo-val-por-membro">—</div>
-        <div class="lbl">por membro · cada um recebe um kit completo de atividade</div>
-      </div>
-      <p class="resumo-kit-aviso">Cada membro recebe um kit de atividade completo 🎨</p>
-    </div>
-    <div class="card">
-      <div class="card-titulo">Resumo financeiro</div>
-      <div class="resumo-financeiro">
-        <div class="resumo-linha" id="rl-plano"><span></span><span></span></div>
-        <div class="resumo-linha" id="rl-extras" style="display:none"><span></span><span></span></div>
-        <div class="resumo-linha"><span>Frete</span><span id="rl-frete-val"></span></div>
-        <div class="resumo-linha desconto" id="rl-desconto" style="display:none"><span>Desconto</span><span id="rl-desconto-val"></span></div>
-        <div class="resumo-linha total"><span>Total</span><span id="rl-total"></span></div>
-      </div>
-      <div style="margin-top:20px">
-        <div class="campo-label">Cupom de desconto</div>
-        <div class="cupom-row">
-          <input type="text" id="cupom-input" placeholder="SEUCUPOM" style="text-transform:uppercase">
-          <button class="btn-cupom" onclick="aplicarCupom()">Aplicar</button>
-        </div>
-        <div class="cupom-ok" id="cupom-ok" style="display:none"></div>
-        <div class="cupom-err" id="cupom-err" style="display:none"></div>
-      </div>
-    </div>
-    <div id="mp-bricks-container"></div>
-    <div style="margin-top:16px;text-align:center">
-      <div style="font-size:12px;color:var(--mut);margin-bottom:10px">Pagamento processado com segurança via Mercado Pago.</div>
-      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
-        <span style="display:inline-flex;align-items:center;gap:5px;background:#f0faf0;border:1px solid #c3e6cb;border-radius:100px;padding:5px 12px;font-size:11px;font-weight:600;color:#1a5c2a">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
-          Compra segura
-        </span>
-        <span style="display:inline-flex;align-items:center;gap:5px;background:#f0f4ff;border:1px solid #c3cff5;border-radius:100px;padding:5px 12px;font-size:11px;font-weight:600;color:#1a2e7a">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          Dados protegidos
-        </span>
-        <span style="display:inline-flex;align-items:center;gap:5px;background:#fff8f0;border:1px solid #f5d9b8;border-radius:100px;padding:5px 12px;font-size:11px;font-weight:600;color:#7a3a00">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          7 dias de garantia
-        </span>
-      </div>
-    </div>
-    <div class="nav-btns" style="margin-top:16px">
-      <button class="btn-voltar-etapa" onclick="irEtapa(3)">← Voltar e editar</button>
-    </div>
-  </div>
-
-</div>
-
-<div class="toast" id="toast"></div>
-<script src="https://sdk.mercadopago.com/js/v2"></script>
-<script>
-// ── ESTADO ────────────────────────────────────────────────────────
-const estado = {
-  etapa:1, cor_disco:null, cor_elastico:null,
-  membros:[
-    {tipo:'adulto',nome:'',data_nascimento:'',genero:'',fixo:true},
-    {tipo:'crianca',nome:'',data_nascimento:'',genero:'',fixo:true},
-  ],
-  email:null, plano:'men', whats:null, cpf:null, endereco:{},
-  planos:[], cores:[], cupomAtivo:null, assinanteId:null, mpKey:null,
-};
-
-// ── INIT ──────────────────────────────────────────────────────────
-(async()=>{try{const r=await fetch('/api/config');if(r.ok){const d=await r.json();estado.mpKey=d.mp_public_key;}}catch(e){}})();
-
-(async()=>{
-  try{const r=await fetch('/api/planos');if(r.ok)estado.planos=await r.json();}catch(e){}
-  renderizarPlanos();
-})();
-
-(async()=>{
-  try{const r=await fetch('/api/cores');if(r.ok)estado.cores=await r.json();}
-  catch(e){estado.cores=[
-    {nome:'Azul',hex:'#41a8b7',tipo:'Ambos'},{nome:'Laranja',hex:'#ff6b35',tipo:'Ambos'},
-    {nome:'Branco',hex:'#fafafa',tipo:'Ambos'},{nome:'Rosa',hex:'#f6d7ef',tipo:'Ambos'},
-    {nome:'Vermelho',hex:'#ff5757',tipo:'Ambos'},{nome:'Roxo',hex:'#523d6d',tipo:'Ambos'},
-    {nome:'Amarelo',hex:'#ffbd59',tipo:'Elástico'},{nome:'Sortido',hex:null,tipo:'Disco'},
-  ];}
-  renderizarCores();
-})();
-
-const urlP=new URLSearchParams(location.search).get('plano');
-if(urlP&&['exp','men'].includes(urlP))estado.plano=urlP;
-
-// ── PROGRESS ──────────────────────────────────────────────────────
-function atualizarProgress(e){
-  for(let i=1;i<=4;i++){
-    const ps=document.getElementById('ps'+i);const pl=document.getElementById('pl'+(i-1));
-    ps.classList.remove('active','done');
-    if(i<e)ps.classList.add('done');else if(i===e)ps.classList.add('active');
-    if(pl)pl.classList.toggle('done',i<=e);
+  /* Coluna direita */
+  .banner-direita-mobile {
+    flex: 1;
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .banner-fechar {
+    display: flex !important;
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,0.7); font-size: 16px; line-height: 1;
+    padding: 2px 4px; z-index: 3;
+  }
+  .banner-mobile-btn {
+    display: inline-block !important;
+    background: #fff; color: #1a3a5c;
+    font-size: 11px; font-weight: 700;
+    padding: 6px 12px; border-radius: 100px;
+    text-decoration: none; white-space: nowrap;
+    text-align: center;
   }
 }
-function irEtapa(n){
-  document.getElementById('etapa'+estado.etapa).classList.remove('ativa');
-  estado.etapa=n;
-  document.getElementById('etapa'+n).classList.add('ativa');
-  atualizarProgress(n);
-  window.scrollTo({top:0,behavior:'smooth'});
+.banner-mobile-btn { display: none; }
+.banner-fechar {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  color: rgba(255,255,255,0.6); font-size: 18px; line-height: 1;
+  padding: 0 0 0 4px; flex-shrink: 0; z-index: 3; position: relative;
 }
+.banner-fechar:hover { color: #fff; }
+</style>
 
-// ── ETAPA 1: CORES ────────────────────────────────────────────────
-function renderizarCores(){
-  const dc=document.getElementById('cores-disco');const el=document.getElementById('cores-elastico');
-  dc.innerHTML='';el.innerHTML='';
-  estado.cores.forEach(cor=>{
-    if(cor.tipo==='Ambos'||cor.tipo==='Disco')dc.appendChild(criarBotaoCor(cor,'disco'));
-    if(cor.tipo==='Ambos'||cor.tipo==='Elástico')el.appendChild(criarBotaoCor(cor,'elastico'));
-  });
-}
-function criarBotaoCor(cor,campo){
-  const wrap=document.createElement('div');wrap.className='cor-item';
-  const btn=document.createElement('button');btn.className='cor-btn';btn.title=cor.nome;
-  btn.setAttribute('data-nome',cor.nome);btn.setAttribute('data-campo',campo);
-  if(cor.hex){
-    btn.style.background=cor.hex;
-    if(['#fafafa','#f6d7ef','#ffbd59'].includes(cor.hex.toLowerCase()))
-      btn.style.boxShadow='inset 0 0 0 1px rgba(0,0,0,.15)';
-  } else btn.classList.add('cor-sortido');
-  btn.onclick=()=>selecionarCor(cor,campo);
-  const nome=document.createElement('div');nome.className='cor-nome';nome.textContent=cor.nome;
-  wrap.appendChild(btn);wrap.appendChild(nome);return wrap;
-}
-function selecionarCor(cor,campo){
-  estado['cor_'+campo]=cor.nome;
-  const container=document.getElementById('cores-'+campo);
-  container.querySelectorAll('.cor-btn').forEach(b=>b.classList.remove('sel'));
-  container.querySelectorAll('[data-nome="'+cor.nome+'"]').forEach(b=>b.classList.add('sel'));
-  document.getElementById('sel-'+campo).textContent='✓ '+cor.nome+' selecionado';
-}
-function irEtapa2(){
-  if(!estado.cor_disco){mostrarToast('Escolha uma cor para o disco');return;}
-  if(!estado.cor_elastico){mostrarToast('Escolha uma cor para o elástico');return;}
-  renderizarMembros();irEtapa(2);
-}
-
-// ── ETAPA 2: MEMBROS ──────────────────────────────────────────────
-function renderizarMembros(){
-  const lista=document.getElementById('membros-lista');lista.innerHTML='';
-  estado.membros.forEach((m,idx)=>lista.appendChild(criarCardMembro(m,idx)));
-  atualizarAvisoExtras();
-}
-function criarCardMembro(m,idx){
-  const card=document.createElement('div');
-  card.className='membro-card'+(m.fixo?' fixo':'');card.id='membro-card-'+idx;
-  const tipoBadge=m.tipo==='adulto'?'badge-adulto':m.tipo==='crianca'?'badge-crianca':'badge-extra';
-  const tipoLabel=m.tipo==='adulto'?'👤 Adulto (incluso)':m.tipo==='crianca'?'🧒 Criança (inclusa)':'➕ Membro Extra';
-  const tituloCard=m.fixo?(m.tipo==='adulto'?'Adulto principal':'Criança principal'):'+R$ 25,00';
-  card.innerHTML=`
-    <div class="membro-header">
-      <span class="membro-badge ${tipoBadge}">${tipoLabel}</span>
-      <span class="membro-titulo">${tituloCard}</span>
+<!-- BANNER OFERTA RELÂMPAGO -->
+<div id="banner-oferta">
+  <div class="banner-bg-layer" id="banner-bg-layer"></div>
+  <div class="banner-linha1">
+    <span class="banner-tag">⚡ Por tempo limitado</span>
+    <div class="banner-nome" id="banner-nome"></div>
+    <div class="banner-texto" id="banner-texto"></div>
+  </div>
+  <div class="banner-linha2">
+    <span class="banner-preco-original" id="banner-preco-original"></span>
+    <span class="banner-preco-promo" id="banner-preco-promo"></span>
+  </div>
+  <div class="banner-linha3">
+    <div class="banner-contador">
+      <span class="banner-contador-label">TERMINA EM</span>
+      <div class="banner-bloco"><span id="b-dias">00</span><small>dias</small></div>
+      <span class="banner-sep">:</span>
+      <div class="banner-bloco"><span id="b-horas">00</span><small>horas</small></div>
+      <span class="banner-sep">:</span>
+      <div class="banner-bloco"><span id="b-min">00</span><small>min</small></div>
+      <span class="banner-sep">:</span>
+      <div class="banner-bloco"><span id="b-seg">00</span><small>seg</small></div>
     </div>
-    ${!m.fixo?`<button class="membro-remover" onclick="removerMembro(${idx})" title="Remover">✕</button>`:''}
-    <div class="form-row">
-      <div class="form-group full">
-        <label>Nome completo *</label>
-        <input type="text" id="m-nome-${idx}" value="${m.nome||''}" placeholder="${m.tipo==='adulto'?'Seu nome':m.tipo==='crianca'?'Nome da criança':'Nome do participante extra'}" oninput="atualizarMembro(${idx},'nome',this.value)">
-        <div class="erro-msg" id="m-err-nome-${idx}"></div>
-      </div>
-      <div class="form-group">
-        <label>Data de nascimento *</label>
-        <input type="date" id="m-nasc-${idx}" value="${m.data_nascimento||''}" max="${new Date().toISOString().split('T')[0]}" oninput="atualizarMembro(${idx},'data_nascimento',this.value)">
-        <div class="erro-msg" id="m-err-nasc-${idx}"></div>
-      </div>
-      <div class="form-group">
-        <label>Gênero *</label>
-        <select id="m-gen-${idx}" onchange="atualizarMembro(${idx},'genero',this.value)">
-          <option value="">Selecionar</option>
-          <option value="Feminino" ${m.genero==='Feminino'?'selected':''}>Feminino</option>
-          <option value="Masculino" ${m.genero==='Masculino'?'selected':''}>Masculino</option>
-          <option value="Prefiro não dizer" ${m.genero==='Prefiro não dizer'?'selected':''}>Prefiro não dizer</option>
-        </select>
-        <div class="erro-msg" id="m-err-gen-${idx}"></div>
-      </div>
-    </div>`;
-  return card;
-}
-function atualizarMembro(idx,campo,valor){estado.membros[idx][campo]=valor;}
-function adicionarMembro(){
-  estado.membros.push({tipo:'extra',nome:'',data_nascimento:'',genero:'',fixo:false});
-  renderizarMembros();
-  setTimeout(()=>{const n=document.getElementById('membro-card-'+(estado.membros.length-1));if(n)n.scrollIntoView({behavior:'smooth',block:'center'});},100);
-}
-function removerMembro(idx){estado.membros.splice(idx,1);renderizarMembros();}
-function atualizarAvisoExtras(){}
-async function irEtapa3(){
-  let ok=true;
-  estado.membros.forEach((m,idx)=>{
-    if(!m.nome||!m.nome.trim()){document.getElementById('m-err-nome-'+idx).textContent='Nome obrigatório';ok=false;}
-    else document.getElementById('m-err-nome-'+idx).textContent='';
-    if(!m.data_nascimento){document.getElementById('m-err-nasc-'+idx).textContent='Data obrigatória';ok=false;}
-    else document.getElementById('m-err-nasc-'+idx).textContent='';
-    if(!m.genero){document.getElementById('m-err-gen-'+idx).textContent='Selecione o gênero';ok=false;}
-    else document.getElementById('m-err-gen-'+idx).textContent='';
-  });
-  if(!ok){mostrarToast('Preencha todos os campos');return;}
-  irEtapa(3);
-}
+  </div>
+  <div class="banner-btn-wrap" id="banner-btn-wrap">
+    <div class="banner-anel" id="banner-anel"></div>
+    <a class="banner-btn" id="banner-btn" href="#planos">✦ Aproveitar oferta</a>
+  </div>
+  <div class="banner-direita-mobile" style="display:none;">
+    <button class="banner-fechar" id="banner-fechar" aria-label="Fechar banner">×</button>
+    <a class="banner-mobile-btn" id="banner-mobile-btn" href="#planos">Ver oferta</a>
+  </div>
+</div>
 
-// ── ETAPA 3: DADOS + PLANO ────────────────────────────────────────
-function renderizarPlanos(){
-  const grid=document.getElementById('planos-grid');
-  if(!estado.planos.length)return;
-  grid.innerHTML='';
-  estado.planos.forEach(p=>{
-    const temPromo=p.oferta_ativa&&p.preco_promo;
-    const preco=temPromo?p.preco_promo:p.preco;
-    const reais=Math.floor(preco);
-    const cents=Math.round((preco-reais)*100).toString().padStart(2,'0');
-    const card=document.createElement('div');
-    card.className='plano-card'+(p.codigo===estado.plano?' sel':'');
-    card.onclick=()=>selecionarPlano(p.codigo);
-    card.innerHTML=`
-      ${p.codigo==='men'?'<div class="plano-dest">Mais popular</div>':''}
-      <div class="plano-nome">${p.nome}</div>
-      <div class="plano-tipo">${p.codigo==='exp'?'Compra única':'Assinatura mensal'}</div>
-      ${temPromo?`<div class="plano-preco-de">R$ ${p.preco.toFixed(2).replace('.',',')}</div>`:''}
-      <div style="font-size:10px;color:var(--mut);margin-bottom:2px;text-transform:uppercase;letter-spacing:.4px;font-weight:600">A partir de</div>
-      <div class="plano-preco"><span class="plano-rs">R$</span><span class="plano-val">${reais}</span><span class="plano-ct">,${cents}</span></div>
-      <div class="plano-frete">${p.frete_gratis?'✓ Frete grátis':'Frete: R$ '+p.frete.toFixed(2).replace('.',',')}
-      <div style="font-size:10px;color:var(--mut);margin-top:4px">A partir de · membros extras aumentam o valor</div></div>
-      <div class="plano-dot"></div>`;
-    grid.appendChild(card);
-  });
-}
-function selecionarPlano(codigo){
-  estado.plano=codigo;
-  document.querySelectorAll('#planos-grid .plano-card').forEach((c,i)=>{
-    c.classList.toggle('sel',estado.planos[i]&&estado.planos[i].codigo===codigo);
-  });
-}
-async function irEtapa4(){
-  let ok=true;
-  const whats=document.getElementById('dados-whats').value.trim();
-  const cpf=document.getElementById('dados-cpf').value.trim();
-  const rua=document.getElementById('dados-rua').value.trim();
-  const numero=document.getElementById('dados-numero').value.trim();
-  const cidade=document.getElementById('dados-cidade').value.trim();
-  const uf=document.getElementById('dados-uf').value.trim().toUpperCase();
-  const cep=document.getElementById('dados-cep').value.replace(/\D/g,'');
-  if(!whats||whats.replace(/\D/g,'').length<10){document.getElementById('erro-whats').textContent='WhatsApp inválido';ok=false;}else document.getElementById('erro-whats').textContent='';
-  if(cpf.replace(/\D/g,'').length!==11){document.getElementById('erro-cpf').textContent='CPF inválido';ok=false;}else document.getElementById('erro-cpf').textContent='';
-  if(!rua){document.getElementById('erro-rua').textContent='Obrigatório';ok=false;}else document.getElementById('erro-rua').textContent='';
-  if(!numero){document.getElementById('erro-numero').textContent='Obrigatório';ok=false;}else document.getElementById('erro-numero').textContent='';
-  if(!cidade){document.getElementById('erro-cidade').textContent='Obrigatório';ok=false;}else document.getElementById('erro-cidade').textContent='';
-  if(!uf||uf.length!==2){document.getElementById('erro-uf').textContent='Ex: SP';ok=false;}else document.getElementById('erro-uf').textContent='';
-  if(!ok){mostrarToast('Preencha todos os campos obrigatórios');return;}
-  estado.whats=whats;estado.cpf=cpf;
-  estado.endereco={rua,numero,comp:document.getElementById('dados-comp').value.trim(),cidade,uf,cep};
-  try{
-    await fetch('/api/assinantes',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
-      body:JSON.stringify({email:estado.email,plano:estado.plano,whats,cpf,status:'lead',
-        endereco_rua:rua,endereco_numero:numero,endereco_complemento:estado.endereco.comp,
-        endereco_cep:cep?cep.replace(/(\d{5})(\d{3})/,'$1-$2'):'',endereco_cidade:cidade,endereco_estado:uf})});
-  }catch(e){console.warn(e);}
-  renderizarResumo();irEtapa(4);iniciarMercadoPago();
-}
+<script>
+(function() {
+  var bannerTerminaEm = null;
+  var bannerInterval = null;
 
-// ── ETAPA 4: RESUMO + PAGAMENTO ───────────────────────────────────
-function calcularTotal(){
-  const p=estado.planos.find(x=>x.codigo===estado.plano)||{};
-  const precoBase=parseFloat(p.preco_promo||p.preco||0);
-  const extras=estado.membros.filter(m=>!m.fixo).length;
-  const valorExtras=extras*25;
-  const frete=p.frete_gratis?0:parseFloat(p.frete||0);
-  const subtotal=precoBase+valorExtras;
-  const desconto=estado.cupomAtivo?Math.round(subtotal*estado.cupomAtivo.desconto_pct)/100:0;
-  const total=Math.max(0,subtotal-desconto)+frete;
-  return{precoBase,valorExtras,frete,subtotal,desconto,total,extras};
-}
-function calcularIdade(dn){
-  if(!dn)return null;
-  const hoje=new Date();const nasc=new Date(dn);
-  let idade=hoje.getFullYear()-nasc.getFullYear();
-  const m=hoje.getMonth()-nasc.getMonth();
-  if(m<0||(m===0&&hoje.getDate()<nasc.getDate()))idade--;
-  return idade;
-}
-function renderizarResumo(){
-  const p=estado.planos.find(x=>x.codigo===estado.plano)||{};
-  const{precoBase,valorExtras,frete,desconto,total,extras}=calcularTotal();
-  document.getElementById('resumo-titulo-plano').textContent=p.nome||'';
-  const lista=document.getElementById('resumo-membros-lista');lista.innerHTML='';
-  estado.membros.forEach(m=>{
-    const idade=calcularIdade(m.data_nascimento);
-    const emoji='👤';
-    const avatarBg='#523d6d';
-    const li=document.createElement('li');li.className='resumo-membro';
-    li.innerHTML=`<div class="resumo-membro-avatar" style="background:${avatarBg};border-color:${avatarBg}">${emoji}</div><div><div class="resumo-membro-nome">${m.nome}</div><div class="resumo-membro-detalhe">${idade!==null?idade+' anos':''} ${m.genero?'· '+m.genero:''}</div></div>`;
-    lista.appendChild(li);
-  });
-  const vpm=estado.membros.length>0?total/estado.membros.length:0;
-  document.getElementById('resumo-val-por-membro').textContent='R$ '+vpm.toFixed(2).replace('.',',');
-  const rlp=document.getElementById('rl-plano');rlp.children[0].textContent=p.nome;rlp.children[1].textContent='R$ '+precoBase.toFixed(2).replace('.',',');
-  const rle=document.getElementById('rl-extras');
-  if(extras>0){rle.style.display='flex';rle.children[0].textContent=extras+' membro'+(extras>1?'s':'')+' extra'+(extras>1?'s':'');rle.children[1].textContent='R$ '+valorExtras.toFixed(2).replace('.',',');}
-  else rle.style.display='none';
-  document.getElementById('rl-frete-val').textContent=frete===0?'Grátis':'R$ '+frete.toFixed(2).replace('.',',');
-  const rld=document.getElementById('rl-desconto');
-  if(desconto>0){rld.style.display='flex';document.getElementById('rl-desconto-val').textContent='- R$ '+desconto.toFixed(2).replace('.',',');}
-  else rld.style.display='none';
-  document.getElementById('rl-total').textContent='R$ '+total.toFixed(2).replace('.',',');
-}
-async function aplicarCupom(){
-  const codigo=document.getElementById('cupom-input').value.trim().toUpperCase();
-  if(!codigo)return;
-  const ok=document.getElementById('cupom-ok');const err=document.getElementById('cupom-err');
-  ok.style.display='none';err.style.display='none';
-  try{
-    const r=await fetch('/api/cupons/validar',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({codigo,plano:estado.plano})});
-    const d=await r.json();
-    if(r.ok&&d.desconto_pct){estado.cupomAtivo={codigo,desconto_pct:d.desconto_pct};ok.textContent='✓ Cupom aplicado — '+d.desconto_pct+'% de desconto';ok.style.display='block';renderizarResumo();}
-    else{err.textContent=d.error||d.mensagem||'Cupom inválido ou expirado';err.style.display='block';estado.cupomAtivo=null;}
-  }catch(e){err.textContent='Erro ao validar cupom';err.style.display='block';}
-}
-async function iniciarMercadoPago(){
-  const container=document.getElementById('mp-bricks-container');
-  container.innerHTML='<div style="text-align:center;padding:32px;color:var(--mut);font-size:14px">Carregando pagamento seguro...</div>';
-  if(!estado.mpKey){container.innerHTML='<div style="color:#e55;padding:16px">Erro ao carregar pagamento. Recarregue a página.</div>';return;}
-  const{total,extras}=calcularTotal();
-  try{
-    if(estado.plano==='exp'){
-      const r=await fetch('/api/mp/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'exp',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',extras,cupom:estado.cupomAtivo?.codigo||null,total})});
-      const d=await r.json();if(!r.ok)throw new Error(d.error||'Erro');
-      const mp=new MercadoPago(estado.mpKey,{locale:'pt-BR'});
-      container.innerHTML='<div id="mp-payment-brick"></div>';
-      await mp.bricks().create('payment','mp-payment-brick',{
-        initialization:{amount:total,preferenceId:d.preferenceId,payer:{email:estado.email}},
-        customization:{paymentMethods:{creditCard:'all',debitCard:'all',ticket:'all',bankTransfer:'all',mercadoPago:'all'}},
-        callbacks:{
-          onReady:()=>{},
-          onSubmit:async({selectedPaymentMethod,formData})=>{
-            const r2=await fetch('/api/mp/checkout/exp',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'exp',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:estado.cpf,formData,selectedPaymentMethod,cupom:estado.cupomAtivo?.codigo||null,extras})});
-            const d2=await r2.json();
-            if(d2.aprovado)window.location.href='/obrigado?status=aprovado&plano=exp';
-            else if(d2.ticketUrl)window.location.href='/obrigado?status=pendente&plano=exp&ticket='+encodeURIComponent(d2.ticketUrl);
-            else window.location.href='/obrigado?status=pendente&plano=exp';
-          },
-          onError:(e)=>console.error(e),
-        },
-      });
-    } else {
-      const mp=new MercadoPago(estado.mpKey,{locale:'pt-BR'});
-      container.innerHTML='<div id="mp-card-brick"></div>';
-      await mp.bricks().create('cardPayment','mp-card-brick',{
-        initialization:{amount:total,payer:{email:estado.email}},
-        callbacks:{
-          onReady:()=>{},
-          onSubmit:async({formData})=>{
-            const r=await fetch('/api/mp/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'men',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:estado.cpf,cardToken:formData.token,extras,cupom:estado.cupomAtivo?.codigo||null,total})});
-            const d=await r.json();
-            if(d.aprovado)window.location.href='/obrigado?status=aprovado&plano=men';
-            else window.location.href='/obrigado?status=pendente&plano=men';
-          },
-          onError:(e)=>console.error(e),
-        },
-      });
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function atualizarContador() {
+    if (!bannerTerminaEm) return;
+    var diff = new Date(bannerTerminaEm) - new Date();
+    if (diff <= 0) {
+      var bEl = document.getElementById('banner-oferta');
+      if (bEl) bEl.classList.remove('visivel');
+      clearInterval(bannerInterval);
+      return;
     }
-  }catch(e){container.innerHTML=`<div style="color:#e55;font-size:13px;padding:16px;background:#fee;border-radius:10px">Erro ao iniciar pagamento: ${e.message}. Tente recarregar.</div>`;console.error(e);}
-}
-// ── UTILS ─────────────────────────────────────────────────────────
-function mascaraCPF(el){let v=el.value.replace(/\D/g,'').substring(0,11);v=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');el.value=v;}
-function mascaraCEP(el){let v=el.value.replace(/\D/g,'').substring(0,8);v=v.replace(/(\d{5})(\d)/,'$1-$2');el.value=v;}
-async function buscarCEP(){
-  const cep=document.getElementById('dados-cep').value.replace(/\D/g,'');
-  if(cep.length!==8)return;
-  try{const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),5000);const r=await fetch(`https://viacep.com.br/ws/${cep}/json/`,{signal:ctrl.signal});clearTimeout(t);const d=await r.json();
-    if(!d.erro){document.getElementById('dados-rua').value=d.logradouro||'';document.getElementById('dados-cidade').value=d.localidade||'';document.getElementById('dados-uf').value=d.uf||'';}
-  }catch(e){}
-}
-function mostrarToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+    var dias  = Math.floor(diff / 86400000);
+    var horas = Math.floor((diff % 86400000) / 3600000);
+    var min   = Math.floor((diff % 3600000) / 60000);
+    var seg   = Math.floor((diff % 60000) / 1000);
+    var eDias  = document.getElementById('b-dias');
+    var eHoras = document.getElementById('b-horas');
+    var eMin   = document.getElementById('b-min');
+    var eSeg   = document.getElementById('b-seg');
+    if (eDias)  eDias.textContent  = pad(dias);
+    if (eHoras) eHoras.textContent = pad(horas);
+    if (eMin)   eMin.textContent   = pad(min);
+    if (eSeg)   eSeg.textContent   = pad(seg);
+  }
+
+  function inicializarDecoracoes() {
+    var bg = document.getElementById('banner-bg-layer');
+    if (!bg) return;
+    for (var i = 0; i < 12; i++) {
+      var b = document.createElement('div');
+      b.className = 'banner-bolinha';
+      var sz = 15 + Math.random() * 55;
+      b.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;left:' + (Math.random()*100) + '%;top:' + (Math.random()*100) + '%';
+      bg.appendChild(b);
+    }
+    var shapes = ['✦','✧','◆','◇'];
+    for (var j = 0; j < 18; j++) {
+      var s = document.createElement('div');
+      s.className = 'banner-estrela';
+      s.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+      var cor = Math.random() > 0.5 ? 'rgba(232,82,26,0.3)' : 'rgba(255,255,255,0.15)';
+      s.style.cssText = 'left:' + (Math.random()*100) + '%;top:' + (Math.random()*100) + '%;font-size:' + (10+Math.random()*14) + 'px;color:' + cor;
+      bg.appendChild(s);
+    }
+  }
+
+  function inicializarAnel() {
+    var btn = document.getElementById('banner-btn');
+    var anel = document.getElementById('banner-anel');
+    var wrap = document.getElementById('banner-btn-wrap');
+    if (!btn || !anel || !wrap) return;
+    try {
+      var r = btn.getBoundingClientRect();
+      var wr = wrap.getBoundingClientRect();
+      anel.style.width = r.width + 'px';
+      anel.style.height = r.height + 'px';
+      anel.style.left = (r.left - wr.left) + 'px';
+      anel.style.top = (r.top - wr.top) + 'px';
+      anel.classList.add('go');
+    } catch(e) {}
+  }
+
+  inicializarDecoracoes();
+
+  fetch('/api/oferta')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      if (!data || !data.ativa) return;
+      var eNome     = document.getElementById('banner-nome');
+      var eTexto    = document.getElementById('banner-texto');
+      var ePrecoOri = document.getElementById('banner-preco-original');
+      var ePrecoP   = document.getElementById('banner-preco-promo');
+      var btn       = document.getElementById('banner-btn');
+      var banner    = document.getElementById('banner-oferta');
+      if (eNome)     eNome.textContent     = data.nome;
+      if (eTexto)    eTexto.textContent    = data.texto;
+      if (ePrecoOri) ePrecoOri.textContent = 'De R$' + Number(data.preco_original).toFixed(2).replace('.', ',');
+      if (ePrecoP)   ePrecoP.textContent   = 'R$'    + Number(data.preco_promo).toFixed(2).replace('.', ',');
+      if (btn) {
+        btn.textContent = '✦ ' + (data.texto_botao || 'Quero aproveitar');
+        btn.href = '/carrinho?plano=' + data.codigo;
+      }
+      bannerTerminaEm = data.termina_em;
+      atualizarContador();
+      bannerInterval = setInterval(atualizarContador, 1000);
+      if (banner) banner.classList.add('visivel');
+      var mobileBtn = document.getElementById('banner-mobile-btn');
+      if (mobileBtn) {
+        mobileBtn.href = '/carrinho?plano=' + data.codigo;
+        mobileBtn.textContent = data.texto_botao || 'Quero aproveitar';
+      }
+      var fechar = document.getElementById('banner-fechar');
+      if (fechar) fechar.addEventListener('click', function() {
+        if (banner) banner.classList.remove('visivel');
+      });
+      setTimeout(inicializarAnel, 50);
+    })
+    .catch(function() { /* sem oferta, silencioso */ });
+})();
 </script>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hb hb1"></div>
+  <div class="hb hb2"></div>
+  <div class="hb hb3"></div>
+
+  <div class="hero-inner">
+
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Para mães e filhos
+      </div>
+
+      <h1 class="hero-h1">Momentos <span class="hi">incríveis</span><br>para a sua<br><span class="ho">família.</span></h1>
+
+      <p class="hero-sub1">Todo mês uma caixinha com atividades e memórias para fazer juntos.</p>
+
+      <div class="hero-pills">
+        <div class="hero-pill">🎁 Atividade surpresa</div>
+        <div class="hero-pill">🎨 Experiência personalizada</div>
+        <div class="hero-pill">💛 Para toda a família</div>
+      </div>
+
+      <div class="hero-proof">
+        <div class="hero-avs">
+          <div class="hero-av" style="background:var(--laranja)">M</div>
+          <div class="hero-av" style="background:var(--verde)">A</div>
+          <div class="hero-av" style="background:var(--rosa)">L</div>
+          <div class="hero-av" style="background:var(--sol);color:#111">C</div>
+        </div>
+        <div class="hero-proof-lbl"><strong>+150 famílias</strong> já vivem essa experiência</div>
+      </div>
+
+      <a href="/carrinho?plano=men" class="hero-cta">Quero minha caixinha →</a>
+    </div>
+
+    <div class="hero-right">
+      <div class="hpbg"></div>
+      <div class="hphoto">
+        <img src="/img/foto-hero.webp" alt="Mãe e filhos felizes com a caixa Faz &amp; Conta" loading="eager"/>
+      </div>
+      <!-- Partículas flutuantes -->
+      <div class="hd" style="width:18px;height:18px;background:var(--laranja);top:8%;right:4%;animation-delay:.4s"></div>
+      <div class="hd" style="width:12px;height:12px;background:var(--sol);bottom:20%;left:1%;animation-delay:1s"></div>
+      <div class="hs" style="top:5%;left:7%;font-size:20px;color:var(--sol);animation-delay:.2s">✦</div>
+      <div class="hs" style="bottom:24%;right:2%;font-size:14px;color:var(--verde);animation-delay:1.3s">★</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Garantias -->
+<div class="hero-garantias">
+  <div class="hero-garantias-inner">
+    <div class="hero-garantia">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
+      Compra 100% Segura
+    </div>
+    <div class="hero-garantia">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      Cancelamento Fácil e Sem Burocracia
+    </div>
+  </div>
+</div>
+
+
+<div class="onda-div">
+<svg viewBox="0 0 3080 60" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:100%;display:block">
+  <defs>
+    <linearGradient id="bg9592" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5F0E8"/>
+      <stop offset="100%" stop-color="#FAF7F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="3080" height="60" fill="url(#bg9592)"/>
+  <path d="M0,30 C23,8 47,52 70,30 C93,8 117,52 140,30 C163,8 187,52 210,30 C233,8 257,52 280,30 C303,8 327,52 350,30" fill="none" stroke="#E8521A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M350,30 C373,8 397,52 420,30 C443,8 467,52 490,30 C513,8 537,52 560,30 C583,8 607,52 630,30 C653,8 677,52 700,30 C723,8 747,52 770,30 C793,8 817,52 840,30 C863,8 887,52 910,30 C933,8 957,52 980,30 C1003,8 1027,52 1050,30 C1073,8 1097,52 1120,30 C1143,8 1167,52 1190,30 C1213,8 1237,52 1260,30 C1283,8 1307,52 1330,30 C1353,8 1377,52 1400,30 C1423,8 1447,52 1470,30 C1493,8 1517,52 1540,30 C1563,8 1587,52 1610,30 C1633,8 1657,52 1680,30 C1703,8 1727,52 1750,30 C1773,8 1797,52 1820,30 C1843,8 1867,52 1890,30 C1913,8 1937,52 1960,30 C1983,8 2007,52 2030,30 C2053,8 2077,52 2100,30 C2123,8 2147,52 2170,30 C2193,8 2217,52 2240,30 C2263,8 2287,52 2310,30 C2333,8 2357,52 2380,30 C2403,8 2427,52 2450,30 C2473,8 2497,52 2520,30 C2543,8 2567,52 2590,30 C2613,8 2637,52 2660,30 C2683,8 2707,52 2730,30 C2753,8 2777,52 2800,30 C2823,8 2847,52 2870,30 C2893,8 2917,52 2940,30 C2963,8 2987,52 3010,30 C3033,8 3057,52 3080,30" fill="none" stroke="#2A7A6F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<!-- ESPELHO EMOCIONAL -->
+<section class="sec sec-espelho" id="porque">
+  <div class="si">
+    <div class="ey">Por que a Faz&Conta</div>
+    <h2 class="sh2" style="margin-bottom:48px;color:#1E3A5F">Tudo que a sua família precisa<br>para criar <span style="color:#FF6B35;font-style:italic">momentos que ficam.</span></h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:24px">
+      <div style="background:#fff;border-radius:20px;padding:32px 28px;border:1px solid rgba(0,0,0,.06)">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(255,107,53,.1);display:flex;align-items:center;justify-content:center;margin-bottom:18px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div style="font-family:'Nunito',sans-serif;font-size:17px;font-weight:700;color:#1A1A1A;margin-bottom:8px;line-height:1.3">Uma nova atividade todo mês</div>
+        <div style="font-size:13px;color:#705D50;line-height:1.65">Pintura, história, descoberta. Todo mês uma surpresa diferente pra fazer junto.</div>
+      </div>
+      <div style="background:#fff;border-radius:20px;padding:32px 28px;border:1px solid rgba(0,0,0,.06)">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(46,139,139,.1);display:flex;align-items:center;justify-content:center;margin-bottom:18px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E8B8B" stroke-width="1.8"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        </div>
+        <div style="font-family:'Nunito',sans-serif;font-size:17px;font-weight:700;color:#1A1A1A;margin-bottom:8px;line-height:1.3">Sem planejar, sem improvisar</div>
+        <div style="font-size:13px;color:#705D50;line-height:1.65">Chegou, abriu, fez. Tudo pronto pra vocês só aproveitarem o momento juntos.</div>
+      </div>
+      <div style="background:#fff;border-radius:20px;padding:32px 28px;border:1px solid rgba(0,0,0,.06)">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(247,200,66,.15);display:flex;align-items:center;justify-content:center;margin-bottom:18px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F7C842" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div style="font-family:'Nunito',sans-serif;font-size:17px;font-weight:700;color:#1A1A1A;margin-bottom:8px;line-height:1.3">Personalizado pra cada família</div>
+        <div style="font-size:13px;color:#705D50;line-height:1.65">Adicione mais participantes — irmãos, papai, vovó — e monte o Diário da Família do jeito de vocês.</div>
+      </div>
+    </div>
+    <div style="background:#1E3A5F;border-radius:20px;padding:32px 44px;display:flex;align-items:center;gap:32px">
+      <div style="width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F7C842" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <div>
+        <div style="font-family:'Nunito',sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.3">Cada caixinha, uma memória.</div>
+        <div style="font-size:15px;color:rgba(255,255,255,.75);line-height:1.72">Daqui a 10 anos, seu filho vai lembrar dessas tardes juntos. A Faz&Conta é pensada para ser vivida em família — de verdade.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="onda-div">
+<svg viewBox="0 0 3080 60" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:100%;display:block">
+  <defs>
+    <linearGradient id="bg86" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="100%" stop-color="#F5F0E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="3080" height="60" fill="url(#bg86)"/>
+  <path d="M0,30 C23,8 47,52 70,30 C93,8 117,52 140,30 C163,8 187,52 210,30 C233,8 257,52 280,30 C303,8 327,52 350,30 C373,8 397,52 420,30 C443,8 467,52 490,30 C513,8 537,52 560,30 C583,8 607,52 630,30" fill="none" stroke="#1a3a5c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M630,30 C653,8 677,52 700,30 C723,8 747,52 770,30 C793,8 817,52 840,30 C863,8 887,52 910,30 C933,8 957,52 980,30 C1003,8 1027,52 1050,30 C1073,8 1097,52 1120,30 C1143,8 1167,52 1190,30 C1213,8 1237,52 1260,30 C1283,8 1307,52 1330,30 C1353,8 1377,52 1400,30 C1423,8 1447,52 1470,30 C1493,8 1517,52 1540,30 C1563,8 1587,52 1610,30 C1633,8 1657,52 1680,30 C1703,8 1727,52 1750,30 C1773,8 1797,52 1820,30 C1843,8 1867,52 1890,30 C1913,8 1937,52 1960,30 C1983,8 2007,52 2030,30 C2053,8 2077,52 2100,30 C2123,8 2147,52 2170,30 C2193,8 2217,52 2240,30 C2263,8 2287,52 2310,30 C2333,8 2357,52 2380,30 C2403,8 2427,52 2450,30 C2473,8 2497,52 2520,30 C2543,8 2567,52 2590,30 C2613,8 2637,52 2660,30 C2683,8 2707,52 2730,30 C2753,8 2777,52 2800,30 C2823,8 2847,52 2870,30 C2893,8 2917,52 2940,30 C2963,8 2987,52 3010,30 C3033,8 3057,52 3080,30" fill="none" stroke="#f7c842" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<!-- NOSSA HISTÓRIA -->
+<section class="sec sec-hist" id="historia">
+  <div class="si">
+    <div class="hist-grid">
+      <div>
+        <div class="hist-ey">Nossa história</div>
+        <h2 class="hist-h2">Do luto nasceu <em>um propósito.</em></h2>
+        <blockquote class="hist-quote">"Essa história parece triste, mas tudo acaba num lugar lindo, eu te juro."</blockquote>
+        <p class="hist-p">No começo de uma gravidez tão sonhada, a fundadora Daiany descobriu o câncer da sua mãe. Comprou um livro para ela registrar as memórias da família. Para que seu filho Otto a conhecesse um dia.</p>
+        <p class="hist-p"><strong>O livrinho nunca foi terminado.</strong> Otto tinha 4 meses quando ela partiu.</p>
+        <p class="hist-p">Daquele luto nasceu um propósito. E um movimento.</p>
+        <div class="hist-assin">
+          <div class="hist-av">D</div>
+          <div>
+            <div class="hist-nome">Daiany Pedrozo</div>
+            <div class="hist-cargo">Fundadora · Mãe do Otto</div>
+          </div>
+        </div>
+      </div>
+      <div class="hist-vis">
+        <div style="background:#FF6B35;border-radius:16px;padding:24px 26px">
+          <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(26,26,26,.45);margin-bottom:10px">Propósito</div>
+          <p style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;color:#fff;line-height:1.55;margin:0">Ajudar famílias a continuar brincando e registrando suas histórias.</p>
+        </div>
+        <div style="background:#F7C842;border-radius:16px;padding:24px 26px">
+          <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(26,26,26,.45);margin-bottom:10px">O movimento</div>
+          <p style="font-family:'Nunito',sans-serif;font-size:15px;color:#1A1A1A;line-height:1.6;margin:0">Cada família que escolhe a Faz&Conta continua a história que o livrinho da mãe de Daiany não pôde terminar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="onda-div">
+<svg viewBox="0 0 3080 60" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:100%;display:block">
+  <defs>
+    <linearGradient id="bg9592" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5F0E8"/>
+      <stop offset="100%" stop-color="#FAF7F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="3080" height="60" fill="url(#bg9592)"/>
+  <path d="M0,30 C23,8 47,52 70,30 C93,8 117,52 140,30 C163,8 187,52 210,30 C233,8 257,52 280,30 C303,8 327,52 350,30 C373,8 397,52 420,30 C443,8 467,52 490,30 C513,8 537,52 560,30 C583,8 607,52 630,30 C653,8 677,52 700,30 C723,8 747,52 770,30" fill="none" stroke="#2A7A6F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M770,30 C793,8 817,52 840,30 C863,8 887,52 910,30 C933,8 957,52 980,30 C1003,8 1027,52 1050,30 C1073,8 1097,52 1120,30 C1143,8 1167,52 1190,30 C1213,8 1237,52 1260,30 C1283,8 1307,52 1330,30 C1353,8 1377,52 1400,30 C1423,8 1447,52 1470,30 C1493,8 1517,52 1540,30 C1563,8 1587,52 1610,30 C1633,8 1657,52 1680,30 C1703,8 1727,52 1750,30 C1773,8 1797,52 1820,30 C1843,8 1867,52 1890,30 C1913,8 1937,52 1960,30 C1983,8 2007,52 2030,30 C2053,8 2077,52 2100,30 C2123,8 2147,52 2170,30 C2193,8 2217,52 2240,30 C2263,8 2287,52 2310,30 C2333,8 2357,52 2380,30 C2403,8 2427,52 2450,30 C2473,8 2497,52 2520,30 C2543,8 2567,52 2590,30 C2613,8 2637,52 2660,30 C2683,8 2707,52 2730,30 C2753,8 2777,52 2800,30 C2823,8 2847,52 2870,30 C2893,8 2917,52 2940,30 C2963,8 2987,52 3010,30 C3033,8 3057,52 3080,30" fill="none" stroke="#E8521A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<!-- COMO FUNCIONA -->
+<section class="sec sec-como" id="como">
+  <div class="si">
+    <div class="eyc ey">Conheça o clube</div>
+    <h2 class="sh2" style="text-align:center;margin:0 auto 4px">Dois momentos.<br><em>Uma tradição.</em></h2>
+    <p style="text-align:center;font-size:15px;color:var(--mut);max-width:480px;margin:0 auto 48px">Todo mês, uma caixinha com dois momentos pensados para vocês.</p>
+
+    <div class="momentos-grid">
+
+      <!-- CARD FAZ -->
+      <div class="momento-card">
+        <div class="momento-card-foto">
+          <img src="/img/foto-faz.webp" alt="Momento FAZ — família fazendo atividade juntos" loading="lazy">
+          <span class="momento-card-tag" style="background:var(--laranja)">FAZ</span>
+        </div>
+        <div class="momento-card-body">
+          <h3 class="momento-card-titulo">Fazer juntos.</h3>
+          <p class="momento-card-desc">Uma atividade surpresa diferente todo mês, guiada e pronta. Só abrir e criar juntos.</p>
+          <ul class="momento-card-lista momento-bullet-faz">
+            <li>Atividade surpresa mensal</li>
+            <li>Atividades criativas, lúdicas e de desenvolvimento.</li>
+            <li>Do tamanho da sua família, um kit por pessoa.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CARD CONTA -->
+      <div class="momento-card">
+        <div class="momento-card-foto">
+          <img src="/img/foto-conta.webp" alt="Momento CONTA — família preenchendo o diário" loading="lazy">
+          <span class="momento-card-tag" style="background:var(--verde)">CONTA</span>
+        </div>
+        <div class="momento-card-body">
+          <h3 class="momento-card-titulo">Contar suas histórias.</h3>
+          <p class="momento-card-desc">O Diário da Família: o lugar onde vocês registram memórias para não esquecer quem foram.</p>
+          <ul class="momento-card-lista momento-bullet-conta">
+            <li>Diário personalizado</li>
+            <li>Perguntas que guiam a conversa</li>
+            <li>Registros para a vida toda</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PASSO A PASSO -->
+    <div class="como-steps" style="margin-top:64px">
+      <div class="cs"><div class="cs-num sn1">1</div><h4>Escolha seu plano</h4><p>O plano que combina com a sua família.</p></div>
+      <div class="cs"><div class="cs-num sn2">2</div><h4>Escolha os participantes</h4><p>Você pode incluir mais membros da família se quiser.</p></div>
+      <div class="cs"><div class="cs-num sn3">3</div><h4>Personalize</h4><p>Escolha as cores do seu Diário da Família.</p></div>
+      <div class="cs"><div class="cs-num sn4">4</div><h4>Receba em casa</h4><p>Sua caixinha chega pronta para criar o momento.</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+<div class="onda-div">
+<svg viewBox="0 0 3080 60" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:100%;display:block">
+  <defs>
+    <linearGradient id="bg86" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="100%" stop-color="#F5F0E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="3080" height="60" fill="url(#bg86)"/>
+  <path d="M0,30 C23,8 47,52 70,30 C93,8 117,52 140,30 C163,8 187,52 210,30 C233,8 257,52 280,30 C303,8 327,52 350,30 C373,8 397,52 420,30 C443,8 467,52 490,30 C513,8 537,52 560,30 C583,8 607,52 630,30 C653,8 677,52 700,30 C723,8 747,52 770,30 C793,8 817,52 840,30 C863,8 887,52 910,30 C933,8 957,52 980,30" fill="none" stroke="#f7c842" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M980,30 C1003,8 1027,52 1050,30 C1073,8 1097,52 1120,30 C1143,8 1167,52 1190,30 C1213,8 1237,52 1260,30 C1283,8 1307,52 1330,30 C1353,8 1377,52 1400,30 C1423,8 1447,52 1470,30 C1493,8 1517,52 1540,30 C1563,8 1587,52 1610,30 C1633,8 1657,52 1680,30 C1703,8 1727,52 1750,30 C1773,8 1797,52 1820,30 C1843,8 1867,52 1890,30 C1913,8 1937,52 1960,30 C1983,8 2007,52 2030,30 C2053,8 2077,52 2100,30 C2123,8 2147,52 2170,30 C2193,8 2217,52 2240,30 C2263,8 2287,52 2310,30 C2333,8 2357,52 2380,30 C2403,8 2427,52 2450,30 C2473,8 2497,52 2520,30 C2543,8 2567,52 2590,30 C2613,8 2637,52 2660,30 C2683,8 2707,52 2730,30 C2753,8 2777,52 2800,30 C2823,8 2847,52 2870,30 C2893,8 2917,52 2940,30 C2963,8 2987,52 3010,30 C3033,8 3057,52 3080,30" fill="none" stroke="#1a3a5c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<!-- PLANOS -->
+<section class="sec sec-planos" id="planos">
+  <div class="si" style="text-align:center">
+    <div class="eyc ey">Planos</div>
+    <h2 class="sh2" style="text-align:center;margin:0 auto 8px">Escolha o que combina<br>com a sua família</h2>
+    <div class="pgrid" style="margin-top:40px">
+
+      <div class="pcard">
+        <div class="pnome">Box Experiência</div>
+        <div class="pdesc">Para quem quer conhecer antes de assinar. Uma compra única, sem compromisso.</div>
+        <div class="pcard-tags">
+          <span id="tag-promo-exp" class="tag-promo" style="display:none">Promoção limitada</span>
+          <span id="tag-frete-exp" class="tag-frete" style="display:none">Frete grátis</span>
+        </div>
+        <div id="preco-de-exp" class="ppreco-orig" style="display:none;margin-top:12px"></div>
+        <div id="preco-exp" class="ppreco"><span class="ppc">R$</span><span class="ppv">199</span><span class="ppct">,80</span></div>
+        <div id="frete-exp" class="pfrete">Frete fixo: R$8,00</div>
+        
+        <a href="/carrinho?plano=exp" class="pbtn pbtn-o">Comprar agora</a>
+        <p class="pwapp">Mais pessoas? Adicione no carrinho.</p>
+      </div>
+
+      <div class="pcard dest">
+        <div class="pbadge">Mais popular</div>
+        <div class="pnome">Box Mensal</div>
+        <div class="pdesc">Para quem quer flexibilidade. Cancele quando quiser, sem multa.</div>
+        <div class="pcard-tags">
+          <span id="tag-promo-men" class="tag-promo" style="display:none">Promoção limitada</span>
+          <span id="tag-frete-men" class="tag-frete" style="display:none">Frete grátis</span>
+        </div>
+        <div id="preco-de-men" class="ppreco-orig" style="display:none;margin-top:12px"></div>
+        <div id="preco-men" class="ppreco"><span class="ppc">R$</span><span class="ppv">169</span><span class="ppct">,00</span></div>
+        <div id="frete-men" class="pfrete">Frete fixo: R$8,00 · Renovação automática</div>
+        
+        <a href="/carrinho?plano=men" class="pbtn pbtn-f">Assinar agora</a>
+        <p class="pwapp">Mais pessoas? Adicione no carrinho.</p>
+      </div>
+
+    </div>
+
+    <!-- AVISO FAIXA ETÁRIA -->
+    <div style="display:flex;justify-content:center;margin-top:32px">
+      <div style="background:rgba(245,166,35,.1);border:1.5px solid rgba(245,166,35,.35);border-radius:16px;padding:16px 24px;max-width:560px">
+        <div style="display:flex;align-items:flex-start;gap:12px">
+          <svg style="flex-shrink:0;margin-top:2px" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span style="font-size:14px;color:#6b5000;line-height:1.6">
+            <strong>Box recomendada para famílias com crianças acima de 1 ano.</strong>
+            Sempre com a supervisão de um adulto.
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<div class="onda-div">
+<svg viewBox="0 0 3080 60" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:100%;display:block">
+  <defs>
+    <linearGradient id="bg9592" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5F0E8"/>
+      <stop offset="100%" stop-color="#FAF7F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="3080" height="60" fill="url(#bg9592)"/>
+  <path d="M0,30 C23,8 47,52 70,30 C93,8 117,52 140,30 C163,8 187,52 210,30 C233,8 257,52 280,30 C303,8 327,52 350,30 C373,8 397,52 420,30 C443,8 467,52 490,30" fill="none" stroke="#E8521A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M490,30 C513,8 537,52 560,30 C583,8 607,52 630,30 C653,8 677,52 700,30 C723,8 747,52 770,30 C793,8 817,52 840,30 C863,8 887,52 910,30 C933,8 957,52 980,30 C1003,8 1027,52 1050,30 C1073,8 1097,52 1120,30 C1143,8 1167,52 1190,30 C1213,8 1237,52 1260,30 C1283,8 1307,52 1330,30 C1353,8 1377,52 1400,30 C1423,8 1447,52 1470,30 C1493,8 1517,52 1540,30 C1563,8 1587,52 1610,30 C1633,8 1657,52 1680,30 C1703,8 1727,52 1750,30 C1773,8 1797,52 1820,30 C1843,8 1867,52 1890,30 C1913,8 1937,52 1960,30 C1983,8 2007,52 2030,30 C2053,8 2077,52 2100,30 C2123,8 2147,52 2170,30 C2193,8 2217,52 2240,30 C2263,8 2287,52 2310,30 C2333,8 2357,52 2380,30 C2403,8 2427,52 2450,30 C2473,8 2497,52 2520,30 C2543,8 2567,52 2590,30 C2613,8 2637,52 2660,30 C2683,8 2707,52 2730,30 C2753,8 2777,52 2800,30 C2823,8 2847,52 2870,30 C2893,8 2917,52 2940,30 C2963,8 2987,52 3010,30 C3033,8 3057,52 3080,30" fill="none" stroke="#2A7A6F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<!-- DEPOIMENTOS -->
+<section class="sec sec-dep" id="depoimentos">
+  <div class="si">
+    <div class="dep-grid">
+
+      <div class="dep-col-esq">
+        <div class="polaroid">
+          <div class="polaroid-img">
+            <img src="/img/depoimentos/duda-maju.webp" alt="Duda e Maju" loading="lazy">
+          </div>
+          <div class="polaroid-legenda">
+            <div class="polaroid-stars">★★★★★</div>
+            <p class="polaroid-texto">"Foi uma experiência muito especial pra nós 🫶🏻 Amamos fazer juntas as atividades! Nossa favorita foi a de pintura — demos muitas risadas 😂🎨 Já estamos ansiosas pela próxima box!"</p>
+            <div class="polaroid-nome">Duda e Maju · Rio de Janeiro</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dep-col-dir">
+        <div style="margin-bottom:8px">
+          <div class="eyc ey" style="color:var(--laranja)">Momentos reais</div>
+          <h2 class="sh2" style="margin:0;color:#1a3a5c">Famílias que já fazem <em style="color:#E8521A">parte do clube</em></h2>
+        </div>
+        <div class="dep-card">
+          <div class="dep-aspas">"</div>
+          <div class="dep-stars">★★★★★</div>
+          <p>"Minha filha ficou ansiosa esperando a caixinha! Quando chegou, ela queria abrir tudo de uma vez. O Diário da Família foi o que mais nos surpreendeu, ela guarda com um cuidado que não guarda nem os brinquedos dela e quer muito completar o quebra-cabeças adesivo 😄"</p>
+          <div class="dep-autor">Ana Paula e Mel</div>
+          <div class="dep-cidade">São Paulo</div>
+        </div>
+        <div class="dep-card">
+          <div class="dep-aspas">"</div>
+          <div class="dep-stars">★★★★★</div>
+          <p>"Nunca imaginei que uma caixinha ia fazer meu filho pedir pra desligar a TV. A atividade de pintura ele mostrou pra todo mundo que veio em casa. Já assinamos o mensal!"</p>
+          <div class="dep-autor">Mariana e Davi</div>
+          <div class="dep-cidade">Belo Horizonte</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="onda-div">
+<svg viewBox="0 0 3080 60" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:100%;display:block">
+  <defs>
+    <linearGradient id="bg86" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="100%" stop-color="#F5F0E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="3080" height="60" fill="url(#bg86)"/>
+  <path d="M0,30 C23,8 47,52 70,30 C93,8 117,52 140,30 C163,8 187,52 210,30 C233,8 257,52 280,30 C303,8 327,52 350,30 C373,8 397,52 420,30 C443,8 467,52 490,30 C513,8 537,52 560,30 C583,8 607,52 630,30 C653,8 677,52 700,30 C723,8 747,52 770,30 C793,8 817,52 840,30" fill="none" stroke="#1a3a5c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M840,30 C863,8 887,52 910,30 C933,8 957,52 980,30 C1003,8 1027,52 1050,30 C1073,8 1097,52 1120,30 C1143,8 1167,52 1190,30 C1213,8 1237,52 1260,30 C1283,8 1307,52 1330,30 C1353,8 1377,52 1400,30 C1423,8 1447,52 1470,30 C1493,8 1517,52 1540,30 C1563,8 1587,52 1610,30 C1633,8 1657,52 1680,30 C1703,8 1727,52 1750,30 C1773,8 1797,52 1820,30 C1843,8 1867,52 1890,30 C1913,8 1937,52 1960,30 C1983,8 2007,52 2030,30 C2053,8 2077,52 2100,30 C2123,8 2147,52 2170,30 C2193,8 2217,52 2240,30 C2263,8 2287,52 2310,30 C2333,8 2357,52 2380,30 C2403,8 2427,52 2450,30 C2473,8 2497,52 2520,30 C2543,8 2567,52 2590,30 C2613,8 2637,52 2660,30 C2683,8 2707,52 2730,30 C2753,8 2777,52 2800,30 C2823,8 2847,52 2870,30 C2893,8 2917,52 2940,30 C2963,8 2987,52 3010,30 C3033,8 3057,52 3080,30" fill="none" stroke="#f7c842" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<!-- FAQ -->
+<section class="sec sec-faq" id="faq">
+  <div class="si">
+    <div class="fwrap">
+      <div class="eyc ey">Dúvidas</div>
+      <h2 class="sh2" style="text-align:center">Perguntas frequentes</h2>
+      <div class="flist">
+        <div class="fi open"><div class="fq" onclick="toggleF(this)">O que vem na caixinha?<div class="farr">↓</div></div><div class="fa">
+          <p class="faq-bloco-intro">Todas as caixinhas são compostas por dois momentos:</p>
+          <div class="faq-bloco faq-bloco-faz">
+            <div class="faq-bloco-title">FAZ</div>
+            <div class="faq-bloco-body">Uma nova atividade surpresa todo mês. A box já vem com 2 kits (1 adulto + 1 criança). Participantes extras recebem um kit adicional cada.</div>
+          </div>
+          <div class="faq-bloco faq-bloco-conta">
+            <div class="faq-bloco-title">CONTA</div>
+            <ul class="faq-bullet">
+              <li>Diário da Família — Caderno de discos personalizado (Apenas na primeira box)</li>
+              <li>Folhas que compõem o diário (Novas folhas todo mês)</li>
+              <li>Cartinhas de jogos rápidos</li>
+              <li>Pacote de figurinhas com peças de quebra-cabeça e moedinhas para colagem</li>
+              <li>Jornal Faz&amp;Conta — passatempo e guia</li>
+            </ul>
+          </div>
+        </div></div>
+        <div class="fi"><div class="fq" onclick="toggleF(this)">Qual a diferença entre Box Experiência e Box Assinatura?<div class="farr">↓</div></div><div class="fa">
+          <p class="faq-bloco-intro">A Box Experiência é uma versão adaptada da assinatura para você entender a proposta da caixinha e depois determinar se quer assinar.</p>
+          <div class="faq-bloco faq-bloco-exp">
+            <div class="faq-bloco-title">Experiência</div>
+            <div class="faq-row"><span class="faq-dot" style="background:var(--laranja)"></span><span>Compra única, sem compromisso</span></div>
+            <div class="faq-row"><span class="faq-dot" style="background:var(--laranja)"></span><span>Uma atividade surpresa</span></div>
+            <div class="faq-row"><span class="faq-dot" style="background:var(--laranja)"></span><span>Diário da Família com 4 capítulos — o equivalente a 4 meses de assinatura de uma vez</span></div>
+          </div>
+          <div class="faq-bloco faq-bloco-ass">
+            <div class="faq-bloco-title">Assinatura</div>
+            <div class="faq-row"><span class="faq-dot" style="background:var(--verde)"></span><span>Mensal</span></div>
+            <div class="faq-row"><span class="faq-dot" style="background:var(--verde)"></span><span>Nova atividade surpresa todo mês</span></div>
+            <div class="faq-row"><span class="faq-dot" style="background:var(--verde)"></span><span>Um novo capítulo do Diário da Família por mês</span></div>
+          </div>
+        </div></div>
+        <div class="fi"><div class="fq" onclick="toggleF(this)">Qual a faixa etária?<div class="farr">↓</div></div><div class="fa">As atividades são indicadas para crianças a partir de 3 anos. A caixinha funciona também para pré-adolescentes e adolescentes.<br><br><strong>Crianças menores de 3 anos podem participar junto com o adulto</strong> — nesse caso, não é necessário adicionar como participante extra. Adicione um participante extra apenas se quiser que ela receba um kit da atividade surpresa e folhas do Diário próprias.</div></div>
+        <div class="fi"><div class="fq" onclick="toggleF(this)">Posso cancelar quando quiser?<div class="farr">↓</div></div><div class="fa">Na Box Mensal, sim, a qualquer momento sem multa e sem burocracia.</div></div>
+        <div class="fi"><div class="fq" onclick="toggleF(this)">Posso incluir mais pessoas na caixinha?<div class="farr">↓</div></div><div class="fa">Sim! No carrinho você pode adicionar participantes extras por R$30,00 por pessoa. Cada participante extra recebe atividade do mês e folhas do Diário da Família.</div></div>
+        <div class="fi"><div class="fq" onclick="toggleF(this)">Posso personalizar meu Diário da Família?<div class="farr">↓</div></div><div class="fa">Sim. Após a assinatura você escolhe a cor dos discos e do elástico do seu Diário.</div></div>
+      </div>
+      <button class="btn-faq" onclick="window.open('https://wa.me/5511947239640','_blank')">Tem mais dúvidas? Fale conosco</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftin">
+    <div>
+      <div class="ftlogo"><img src="/img/foto-4.webp" loading="lazy" alt="Faz &amp; Conta"/></div>
+      <div class="ftslogan">Faça momentos. Conte histórias.</div>
+      <p class="ftdesc">Um clube de assinatura mensal para famílias que valorizam o tempo de verdade.</p>
+    </div>
+    <div class="ftcol">
+      <h4>Institucional</h4>
+      <a href="/politica-de-privacidade">Política de Privacidade</a>
+      <a href="/trocas-e-cancelamento">Trocas e Cancelamento</a>
+    </div>
+    <div class="ftcol">
+      <h4>Navegue</h4>
+      <a href="#historia" onclick="to(event,'historia')">Nossa história</a>
+      <a href="#como" onclick="to(event,'como')">Como funciona</a>
+      <a href="#planos" onclick="to(event,'planos')">Planos</a>
+      <a href="/blog">Blog</a>
+    </div>
+    <div class="ftcol">
+      <h4>Atendimento</h4>
+      <a href="https://wa.me/5511947239640">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        (11) 94723-9640
+      </a>
+      <a href="mailto:contato@clubefazeconta.com.br">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        contato@clubefazeconta.com.br
+      </a>
+      <a href="https://www.instagram.com/boxfazeconta" target="_blank">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+        @boxfazeconta
+      </a>
+    </div>
+  </div>
+  <div class="ftbot">
+    <span class="ftcopy">© 2025 Faz&Conta · CNPJ 51.681.859/0001-44</span>
+    
+  </div>
+</footer>
+
+<script>
+function to(e,id){e.preventDefault();document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+function to2(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+function toggleF(q){q.parentElement.classList.toggle('open')}
+
+// Carrega preços do Notion via API
+(async () => {
+  try {
+    const res = await fetch('/api/planos');
+    if (!res.ok) return;
+    const planos = await res.json();
+    planos.forEach(p => {
+      const precoExibir = p.preco_promo || p.preco;
+      const partes = Number(precoExibir).toFixed(2).split('.');
+
+      // Atualiza valor exibido no card
+      const el = document.getElementById('preco-' + p.codigo);
+      if (el) {
+        const ppv = el.querySelector('.ppv');
+        const ppct = el.querySelector('.ppct');
+        if (ppv) ppv.textContent = partes[0];
+        if (ppct) ppct.textContent = ',' + partes[1];
+      }
+
+      // Mostra preço original riscado e tag de promoção se tiver promoção
+      if (p.preco_promo) {
+        const deEl = document.getElementById('preco-de-' + p.codigo);
+        if (deEl) {
+          deEl.textContent = 'De R$ ' + Number(p.preco).toFixed(2).replace('.', ',');
+          deEl.style.display = 'block';
+        }
+        const tagPromo = document.getElementById('tag-promo-' + p.codigo);
+        if (tagPromo) tagPromo.style.display = 'inline-flex';
+      }
+      // Esconde tag de promoção se não tiver promo
+      else {
+        const tagPromo = document.getElementById('tag-promo-' + p.codigo);
+        if (tagPromo) tagPromo.style.display = 'none';
+      }
+
+      // Atualiza texto de frete e mostra/esconde tag
+      const freteEl = document.getElementById('frete-' + p.codigo);
+      const tagFrete = document.getElementById('tag-frete-' + p.codigo);
+      if (p.frete_gratis) {
+        if (freteEl) freteEl.innerHTML = '<strong>Frete grátis</strong>' +
+          (p.codigo !== 'exp' ? ' · Renovação automática' : '');
+        if (tagFrete) tagFrete.style.display = 'inline-flex';
+      } else {
+        if (freteEl) freteEl.textContent = 'Frete fixo: R$' + Number(p.frete || 0).toFixed(2).replace('.', ',') +
+          (p.codigo !== 'exp' ? ' · Renovação automática' : '');
+        if (tagFrete) tagFrete.style.display = 'none';
+      }
+    });
+  } catch(e) {
+    console.warn('Não foi possível carregar preços da API.', e);
+  }
+})();
+</script>
+<!-- NOTIFICAÇÕES DE PROVA SOCIAL -->
+<div id="social-proof" style="display:none;">
+  <div id="sp-icon">👩</div>
+  <div id="sp-texto"></div>
+</div>
+
+<style>
+#social-proof {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 9999;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.13);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 300px;
+  min-width: 220px;
+  border-left: 4px solid #E8521A;
+  animation: sp-entrar 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+#social-proof.sp-sair {
+  animation: sp-sair 0.35s ease-in forwards;
+}
+#sp-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+  background: #FFF3EC;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+#sp-texto {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #2d2d2d;
+  line-height: 1.45;
+  font-weight: 500;
+}
+@keyframes sp-entrar {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes sp-sair {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(20px) scale(0.95); }
+}
+@media(max-width: 768px) {
+  #social-proof {
+    bottom: 16px;
+    left: 12px;
+    right: 12px;
+    max-width: calc(100% - 24px);
+    min-width: unset;
+    padding: 10px 14px;
+  }
+  #sp-icon { font-size: 22px; width: 36px; height: 36px; }
+  #sp-texto { font-size: 12px; }
+}
+</style>
+
+<script>
+(function() {
+  var msgs = [
+    'Assine e ganhe 2 brindes exclusivos',
+    'Confira as promoções',
+    'Todo mês um novo tema'
+  ];
+  var track = document.getElementById('faixa-track');
+  if (!track) return;
+  function mkItem(txt) {
+    var d = document.createElement('div');
+    d.className = 'faixa-item';
+    d.textContent = txt;
+    return d;
+  }
+  function mkDot() {
+    var d = document.createElement('div');
+    d.className = 'faixa-item';
+    var dot = document.createElement('span');
+    dot.className = 'faixa-dot';
+    d.appendChild(dot);
+    return d;
+  }
+  for (var r = 0; r < 2; r++) {
+    msgs.forEach(function(m) {
+      track.appendChild(mkItem(m));
+      track.appendChild(mkDot());
+    });
+  }
+})();
+</script>
+
+<script>
+(function() {
+  var msgs = [
+    { icon: '👩', texto: 'Géssica de São Paulo acabou de assinar ✨' },
+    { icon: '👩', texto: 'Camila de Fortaleza assinou há 3 minutos' },
+    { icon: '🔥', texto: '6 pessoas estão vendo essa página agora' },
+    { icon: '💬', texto: "Thais de Campinas disse: 'minha filha amou!' ⭐" },
+    { icon: '👩', texto: 'Rochelle de Feira de Santana garantiu a promoção agora 🎁' },
+    { icon: '👩', texto: 'Sandra de Ribeirão Preto assinou há pouco' },
+    { icon: '🔥', texto: '8 pessoas estão vendo essa página agora' },
+    { icon: '💬', texto: "Fernanda do Rio de Janeiro disse: 'quanta coisa vem na box!' ⭐" },
+    { icon: '👩', texto: 'Maria Júlia de Juiz de Fora assinou há 8 minutos' },
+    { icon: '💬', texto: "Patrícia de Londrina disse: 'amei a atividade!' ⭐" },
+    { icon: '🔥', texto: '5 pessoas estão vendo essa página agora' },
+    { icon: '👩', texto: 'Renata de Uberlândia acabou de assinar ✨' },
+    { icon: '💬', texto: "Mariane de Sorocaba disse: 'o diário é lindo!' ⭐" },
+    { icon: '👩', texto: 'Beatriz de Maringá assinou há 26 minutos' },
+    { icon: '👩', texto: 'Carolina de São José dos Campos acabou de garantir a Box 🎁' },
+    { icon: '🔥', texto: '9 pessoas estão vendo essa página agora' },
+    { icon: '💬', texto: "Rosilene de Anápolis disse: 'meus filhos amaram as figurinhas!' ⭐" },
+    { icon: '👩', texto: 'Priscila de Caruaru assinou há 41 minutos' },
+    { icon: '💬', texto: "Gabriela de Joinville disse: 'vale cada centavo!' ⭐" },
+    { icon: '👩', texto: 'Valdirene de Mogi das Cruzes assinou há 7 minutos' },
+  ];
+
+  var idx = 0;
+  var fila = [];
+
+  function embaralhar(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function proxima() {
+    if (fila.length === 0) fila = embaralhar(msgs);
+    return fila.shift();
+  }
+  var el      = document.getElementById('social-proof');
+  var elIcone = document.getElementById('sp-icon');
+  var elTexto = document.getElementById('sp-texto');
+  if (!el || !elIcone || !elTexto) return;
+  var VISIVEL = 5000;   // 5 segundos visível
+  var INTERVALO = 15000; // 15 segundos entre notificações
+
+  function mostrar() {
+    var m = proxima();
+    elIcone.textContent = m.icon;
+    elTexto.textContent = m.texto;
+    el.classList.remove('sp-sair');
+    el.style.display = 'flex';
+
+    setTimeout(function() {
+      el.classList.add('sp-sair');
+      setTimeout(function() {
+        el.style.display = 'none';
+      }, 350);
+    }, VISIVEL);
+  }
+
+  // Começa após 4 segundos para não aparecer imediatamente
+  setTimeout(function() {
+    mostrar();
+    setInterval(mostrar, INTERVALO);
+  }, 4000);
+})();
+</script>
+
+<!-- BOTÃO WHATSAPP FLUTUANTE -->
+<a id="whats-float" href="https://wa.me/5511947239640?text=Ol%C3%A1!%20Estou%20no%20site%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." target="_blank" aria-label="Falar no WhatsApp">
+  <div id="whats-avatar">
+    <span>💬</span>
+    <div id="whats-dot"></div>
+  </div>
+  <div id="whats-txt">
+    <strong>Faz &amp; Conta</strong>
+    <span>Online · Falar agora</span>
+  </div>
+</a>
+
+<style>
+#whats-float {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9998;
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px 18px 12px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.13);
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
+}
+#whats-float:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 32px rgba(0,0,0,0.18);
+}
+#whats-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  position: relative;
+}
+#whats-dot {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #4ade80;
+  border: 2px solid #fff;
+  animation: wpp-pulse 2s ease-in-out infinite;
+}
+@keyframes wpp-pulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+}
+#whats-txt strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a1a;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.3;
+}
+#whats-txt span {
+  font-size: 12px;
+  color: #888;
+  font-family: 'Inter', sans-serif;
+}
+@media(max-width: 768px) {
+  #whats-float {
+    bottom: 16px;
+    right: 16px;
+    padding: 0;
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+    justify-content: center;
+    background: #25D366;
+    border: none;
+    box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+  }
+  #whats-avatar {
+    width: 52px;
+    height: 52px;
+    background: transparent;
+  }
+  #whats-dot { bottom: 4px; right: 4px; }
+  #whats-txt { display: none; }
+}
+</style>
+
 </body>
 </html>
