@@ -770,15 +770,21 @@ async function iniciarMercadoPago(){
       container.innerHTML='<div id="mp-card-brick"></div>';
       await mp.bricks().create('cardPayment','mp-card-brick',{
         initialization:{amount:total,payer:{email:estado.email}},
+        customization:{
+          paymentMethods:{maxInstallments:1},
+          visual:{hidePaymentButton:false},
+        },
         callbacks:{
           onReady:()=>{},
           onSubmit:async({formData})=>{
-            const r=await fetch('/api/mp/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'men',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:estado.cpf,cardToken:formData.token,extras,cupom:estado.cupomAtivo?.codigo||null,total})});
+            const cardToken=formData.token;
+            if(!cardToken)throw new Error('Token do cartão não gerado');
+            const r=await fetch('/api/mp/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'men',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:estado.cpf||formData.payer?.identification?.number||'',cardToken,extras,cupom:estado.cupomAtivo?.codigo||null,total})});
             const d=await r.json();
-            if(d.aprovado)window.location.href='/obrigado?status=aprovado&plano=men';
+            if(d.aprovado||d.status==='authorized')window.location.href='/obrigado?status=aprovado&plano=men';
             else window.location.href='/obrigado?status=pendente&plano=men';
           },
-          onError:(e)=>console.error(e),
+          onError:(e)=>{console.error('[MP ERROR]',e);mostrarToast('Erro no cartão. Verifique os dados e tente novamente.');},
         },
       });
     }
