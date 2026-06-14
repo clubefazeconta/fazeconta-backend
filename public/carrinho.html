@@ -781,13 +781,13 @@ async function iniciarMercadoPago(){
         customization:{paymentMethods:{minInstallments:1,maxInstallments:1}},
         callbacks:{
           onReady:()=>{},
-          onSubmit:({formData})=>{
+          onSubmit:(formData)=>{
             return new Promise(async(resolve,reject)=>{
               try{
                 console.log('[MP formData]', JSON.stringify(formData));
-                const cardToken=formData.token||formData.card?.token||formData.cardToken||'';
-                if(!cardToken){console.error('[MP] token não encontrado em formData',formData);reject();return;}
-                const cpf=estado.cpf||(formData.payer?.identification?.number||'');
+                const cardToken=formData?.token||formData?.formData?.token||'';
+                if(!cardToken){console.error('[MP] token não encontrado',formData);reject();return;}
+                const cpf=estado.cpf||(formData?.payer?.identification?.number||'');
                 const r=await fetch('/api/mp/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'men',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:cpf,cardToken,extras,cupom:estado.cupomAtivo?.codigo||null,total})});
                 const d=await r.json();
                 resolve();
