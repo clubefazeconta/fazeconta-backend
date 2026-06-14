@@ -258,23 +258,63 @@ input:focus,select:focus{border-color:var(--laranja)}
   <div class="etapa" id="etapa4">
     <h1 class="etapa-titulo">Quase lá! 🎉</h1>
     <p class="etapa-sub">Confira o resumo antes de pagar.</p>
+
+    <!-- Sobre sua box -->
     <div class="card">
-      <div class="resumo-header">
-        <div class="resumo-titulo" id="resumo-titulo-plano"></div>
-        <div class="resumo-sub">Membros da experiência:</div>
+      <div class="card-titulo">Sobre sua box</div>
+
+      <!-- Plano -->
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--borda)">
+        <div style="width:38px;height:38px;border-radius:10px;background:rgba(255,107,53,.1);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📦</div>
+        <div>
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin-bottom:2px">Plano</div>
+          <div style="font-size:14px;font-weight:700;color:var(--marinho)" id="resumo-titulo-plano"></div>
+        </div>
       </div>
-      <ul class="resumo-membros-lista" id="resumo-membros-lista"></ul>
-      <div class="resumo-valor-por-membro">
-        <div class="val" id="resumo-val-por-membro">—</div>
-        <div class="lbl">por membro · cada um recebe um kit completo de atividade</div>
+
+      <!-- Diário -->
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--borda)">
+        <div style="width:38px;height:38px;border-radius:10px;background:rgba(46,139,139,.1);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📒</div>
+        <div>
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin-bottom:4px">Diário personalizado</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div style="display:flex;align-items:center;gap:5px">
+              <div id="resumo-disco-cor" style="width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(0,0,0,.1)"></div>
+              <span style="font-size:13px;color:var(--marinho)" id="resumo-disco-nome">—</span>
+            </div>
+            <span style="color:var(--mut);font-size:12px">·</span>
+            <div style="display:flex;align-items:center;gap:5px">
+              <div id="resumo-elastico-cor" style="width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(0,0,0,.1)"></div>
+              <span style="font-size:13px;color:var(--marinho)" id="resumo-elastico-nome">—</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <p class="resumo-kit-aviso">Cada membro recebe um kit de atividade completo 🎨</p>
+
+      <!-- Família -->
+      <div style="padding:14px 0;border-bottom:1px solid var(--borda)">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+          <div style="width:38px;height:38px;border-radius:10px;background:rgba(247,200,66,.15);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">👨‍👩‍👧</div>
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)">Família na experiência</div>
+        </div>
+        <ul class="resumo-membros-lista" id="resumo-membros-lista" style="margin:0"></ul>
+      </div>
+
+      <!-- Endereço -->
+      <div style="display:flex;align-items:flex-start;gap:12px;padding:14px 0 0">
+        <div style="width:38px;height:38px;border-radius:10px;background:rgba(30,58,95,.08);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📍</div>
+        <div>
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin-bottom:4px">Endereço de entrega</div>
+          <div style="font-size:13px;color:var(--marinho);line-height:1.5" id="resumo-endereco">—</div>
+        </div>
+      </div>
     </div>
     <div class="card">
       <div class="card-titulo">Resumo financeiro</div>
       <div class="resumo-financeiro">
         <div class="resumo-linha" id="rl-plano"><span></span><span></span></div>
         <div class="resumo-linha" id="rl-extras" style="display:none"><span></span><span></span></div>
+        <div class="resumo-linha" id="rl-por-membro" style="display:none;font-size:11px;color:var(--mut);padding:2px 0 8px"><span id="rl-por-membro-txt"></span><span></span></div>
         <div class="resumo-linha"><span>Frete</span><span id="rl-frete-val"></span></div>
         <div class="resumo-linha desconto" id="rl-desconto" style="display:none"><span>Desconto</span><span id="rl-desconto-val"></span></div>
         <div class="resumo-linha total"><span>Total</span><span id="rl-total"></span></div>
@@ -556,27 +596,67 @@ function calcularIdade(dn){
 function renderizarResumo(){
   const p=estado.planos.find(x=>x.codigo===estado.plano)||{};
   const{precoBase,valorExtras,frete,desconto,total,extras}=calcularTotal();
-  document.getElementById('resumo-titulo-plano').textContent=p.nome||'';
+
+  // Plano
+  const elPlano=document.getElementById('resumo-titulo-plano');
+  if(elPlano)elPlano.textContent=p.nome||'';
+
+  // Cores do diário
+  const discoCor=document.getElementById('resumo-disco-cor');
+  const discoNome=document.getElementById('resumo-disco-nome');
+  const elasticoCor=document.getElementById('resumo-elastico-cor');
+  const elasticoNome=document.getElementById('resumo-elastico-nome');
+  if(discoCor&&estado.cor_disco){discoCor.style.background=estado.cor_disco.hex||'#ccc';discoNome.textContent='Disco '+estado.cor_disco.nome;}
+  if(elasticoCor&&estado.cor_elastico){elasticoCor.style.background=estado.cor_elastico.hex||'#ccc';elasticoNome.textContent='Elástico '+estado.cor_elastico.nome;}
+
+  // Membros
   const lista=document.getElementById('resumo-membros-lista');lista.innerHTML='';
   estado.membros.forEach(m=>{
     const idade=calcularIdade(m.data_nascimento);
-    const emoji='👤';
-    const avatarBg='#523d6d';
+    const avatarBg=m.tipo==='adulto'?'var(--verde)':m.tipo==='crianca'?'var(--laranja)':'var(--sol)';
+    const avatarColor=m.tipo==='crianca'||m.tipo==='adulto'?'#fff':'#111';
+    const inicial=(m.nome||'?')[0].toUpperCase();
     const li=document.createElement('li');li.className='resumo-membro';
-    li.innerHTML=`<div class="resumo-membro-avatar" style="background:${avatarBg};border-color:${avatarBg}">${emoji}</div><div><div class="resumo-membro-nome">${m.nome}</div><div class="resumo-membro-detalhe">${idade!==null?idade+' anos':''} ${m.genero?'· '+m.genero:''}</div></div>`;
+    li.innerHTML=`<div class="resumo-membro-avatar" style="background:${avatarBg};color:${avatarColor};border-color:${avatarBg};font-size:13px;font-weight:700">${inicial}</div><div><div class="resumo-membro-nome">${m.nome}</div><div class="resumo-membro-detalhe">${idade!==null?idade+' anos':''} ${m.genero?'· '+m.genero:''}</div></div>`;
     lista.appendChild(li);
   });
-  const vpm=estado.membros.length>0?total/estado.membros.length:0;
-  document.getElementById('resumo-val-por-membro').textContent='R$ '+vpm.toFixed(2).replace('.',',');
-  const rlp=document.getElementById('rl-plano');rlp.children[0].textContent=p.nome;rlp.children[1].textContent='R$ '+precoBase.toFixed(2).replace('.',',');
+
+  // Endereço
+  const elEnd=document.getElementById('resumo-endereco');
+  if(elEnd&&estado.endereco){
+    const e=estado.endereco;
+    const linhas=[
+      e.rua&&e.numero?e.rua+', '+e.numero+(e.comp?' — '+e.comp:''):'',
+      e.cidade&&e.uf?e.cidade+' — '+e.uf+(e.cep?' · CEP '+e.cep.replace(/(\d{5})(\d{3})/,'$1-$2'):''):'',
+    ].filter(Boolean);
+    elEnd.innerHTML=linhas.join('<br>')||'—';
+  }
+
+  // Financeiro
+  const rlp=document.getElementById('rl-plano');
+  if(rlp){rlp.children[0].textContent=p.nome;rlp.children[1].textContent='R$ '+precoBase.toFixed(2).replace('.',',');}
   const rle=document.getElementById('rl-extras');
-  if(extras>0){rle.style.display='flex';rle.children[0].textContent=extras+' membro'+(extras>1?'s':'')+' extra'+(extras>1?'s':'');rle.children[1].textContent='R$ '+valorExtras.toFixed(2).replace('.',',');}
-  else rle.style.display='none';
-  document.getElementById('rl-frete-val').textContent=frete===0?'Grátis':'R$ '+frete.toFixed(2).replace('.',',');
+  if(rle){
+    if(extras>0){rle.style.display='flex';rle.children[0].textContent=extras+' membro'+(extras>1?'s':'')+' extra'+(extras>1?'s':'');rle.children[1].textContent='R$ '+valorExtras.toFixed(2).replace('.',',');}
+    else rle.style.display='none';
+  }
+  // Valor por membro
+  const rlpm=document.getElementById('rl-por-membro');
+  const rlpmTxt=document.getElementById('rl-por-membro-txt');
+  if(rlpm&&rlpmTxt&&estado.membros.length>0){
+    const vpm=total/estado.membros.length;
+    rlpmTxt.textContent=`✦ R$ ${vpm.toFixed(2).replace('.',',')} por membro · ${estado.membros.length} ${estado.membros.length>1?'pessoas':'pessoa'}`;
+    rlpm.style.display='flex';
+  }
+  const elFrete=document.getElementById('rl-frete-val');
+  if(elFrete)elFrete.textContent=frete===0?'Grátis':'R$ '+frete.toFixed(2).replace('.',',');
   const rld=document.getElementById('rl-desconto');
-  if(desconto>0){rld.style.display='flex';document.getElementById('rl-desconto-val').textContent='- R$ '+desconto.toFixed(2).replace('.',',');}
-  else rld.style.display='none';
-  document.getElementById('rl-total').textContent='R$ '+total.toFixed(2).replace('.',',');
+  if(rld){
+    if(desconto>0){rld.style.display='flex';const elDesc=document.getElementById('rl-desconto-val');if(elDesc)elDesc.textContent='- R$ '+desconto.toFixed(2).replace('.',',');}
+    else rld.style.display='none';
+  }
+  const elTotal=document.getElementById('rl-total');
+  if(elTotal)elTotal.textContent='R$ '+total.toFixed(2).replace('.',',');
 }
 async function aplicarCupom(){
   const codigo=document.getElementById('cupom-input').value.trim().toUpperCase();
@@ -592,8 +672,11 @@ async function aplicarCupom(){
 }
 async function iniciarMercadoPago(){
   const container=document.getElementById('mp-bricks-container');
+  // Limpa instância anterior para evitar bug ao voltar e retornar
   container.innerHTML='<div style="text-align:center;padding:32px;color:var(--mut);font-size:14px">Carregando pagamento seguro...</div>';
   if(!estado.mpKey){container.innerHTML='<div style="color:#e55;padding:16px">Erro ao carregar pagamento. Recarregue a página.</div>';return;}
+  // Aguarda um tick para garantir que o DOM limpou o brick anterior
+  await new Promise(r=>setTimeout(r,50));
   const{total,extras}=calcularTotal();
   try{
     if(estado.plano==='exp'){
