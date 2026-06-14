@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Faz&Conta — Faça juntos. Conte para sempre.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -30,75 +30,81 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .nav-cta:hover{background:#236060}
 
 /* HERO */
-.hero{background:var(--areia2);overflow:hidden}
-.hero-inner{max-width:1200px;margin:0 auto;padding:0 52px;display:grid;grid-template-columns:55% 45%;min-height:560px;align-items:center;gap:32px}
-.hero-left{padding:64px 0 48px}
+.hero{background:var(--areia2);padding:52px 28px 0;position:relative;overflow:hidden;min-height:520px}
 
-/* Título — angulação leve subindo, linha1 preta, linha2 laranja mais pesada */
-.hero-h1-wrap{margin-bottom:18px;transform:rotate(-2deg);transform-origin:left center;display:inline-block}
-.hero-h1-linha1{font-family:"Inter",sans-serif;font-size:52px;line-height:1.02;font-weight:900;color:#1A1A1A;display:block;letter-spacing:-1.5px;text-transform:uppercase}
-.hero-h1-linha2{font-family:"Inter",sans-serif;font-size:56px;line-height:1.05;font-weight:900;color:var(--laranja);display:block;letter-spacing:-2px;text-transform:uppercase;-webkit-text-stroke:1px var(--laranja)}
+/* Bolinhas de fundo */
+.hb{position:absolute;border-radius:50%;pointer-events:none}
+.hb1{width:300px;height:300px;background:rgba(46,139,139,.1);top:-80px;right:-80px;opacity:.7}
+.hb2{width:160px;height:160px;background:rgba(247,200,66,.15);bottom:60px;left:-50px}
+.hb3{width:80px;height:80px;background:rgba(232,101,154,.12);top:40%;right:6%}
+
+/* Layout */
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px;position:relative;z-index:2}
+.hero-left{padding-bottom:48px}
+
+/* Eyebrow */
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(46,139,139,.1);color:var(--verde);font-size:12px;font-weight:800;padding:6px 16px;border-radius:100px;margin-bottom:20px;border:1.5px solid rgba(46,139,139,.18)}
+
+/* Título */
+.hero-h1{font-family:"Nunito",sans-serif;font-size:clamp(32px,4.5vw,52px);font-weight:900;color:var(--marinho);line-height:1.1;margin-bottom:14px}
+.hero-h1 .hi{color:var(--verde)}
+.hero-h1 .ho{color:var(--laranja)}
 
 /* Subtítulo */
-.hero-sub1{font-size:15px;font-weight:600;color:var(--marinho);line-height:1.5;margin-bottom:20px;max-width:400px}
+.hero-sub1{font-size:16px;color:var(--mut);line-height:1.7;font-weight:600;margin-bottom:24px;max-width:420px}
 
-/* 3 ícones — círculo laranja, layout horizontal solto */
-.hero-icons{display:flex;align-items:flex-start;gap:28px;margin-bottom:32px}
-.hero-icon-item{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-width:72px}
-.hero-icon-circle{width:56px;height:56px;border-radius:50%;background:var(--laranja);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.hero-icon-circle svg{display:block}
-.hero-icon-label{font-size:10px;font-weight:700;color:var(--marinho);text-transform:uppercase;letter-spacing:.4px;line-height:1.35;max-width:80px}
+/* Pills */
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.hero-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--marinho);font-size:13px;font-weight:700;padding:8px 16px;border-radius:100px;border:1.5px solid rgba(0,0,0,.1);box-shadow:0 2px 8px rgba(0,0,0,.04)}
 
-/* Preço + CTA lado a lado */
-.hero-cta-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+/* Prova social */
+.hero-proof{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.hero-avs{display:flex}
+.hero-av{width:30px;height:30px;border-radius:50%;border:2px solid #fff;margin-left:-7px;font-size:11px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hero-av:first-child{margin-left:0}
+.hero-proof-lbl{font-size:13px;color:var(--mut);font-weight:700}
+.hero-proof-lbl strong{color:var(--marinho)}
 
-/* Card de preço */
-.hero-preco-box{background:#fff;border:1.5px solid rgba(0,0,0,.1);border-radius:14px;padding:18px 22px 14px;position:relative;min-width:148px}
-.hero-preco-badge{position:absolute;top:-12px;left:12px;background:var(--laranja);color:#fff;font-size:10px;font-weight:700;padding:4px 12px;border-radius:100px;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
-.hero-preco-desde{font-size:12px;color:#705D50;margin-bottom:2px}
-.hero-preco-valor{display:flex;align-items:baseline;gap:1px;line-height:1}
-.hero-preco-rs{font-family:"Inter",sans-serif;font-size:20px;font-weight:900;color:var(--marinho)}
-.hero-preco-num{font-family:"Inter",sans-serif;font-size:52px;font-weight:900;color:var(--marinho);line-height:1;letter-spacing:-2px}
-.hero-preco-sup{font-family:"Inter",sans-serif;font-size:18px;font-weight:900;color:var(--marinho);align-self:flex-start;padding-top:8px}
-.hero-preco-mes{font-size:12px;color:#705D50;margin-top:4px}
+/* CTA */
+.hero-cta{background:var(--laranja);color:#fff;padding:16px 36px;border-radius:100px;font-size:16px;font-weight:800;text-decoration:none;display:inline-block;box-shadow:0 4px 18px rgba(255,107,53,.3);transition:transform .15s,opacity .15s;font-family:"Inter",sans-serif}
+.hero-cta:hover{transform:translateY(-2px);opacity:.92}
 
-/* Botão QUERO ASSINAR — amarelo, pill largo */
-.hero-btn{background:var(--sol);color:var(--marinho);padding:20px 40px;border-radius:100px;font-size:15px;font-weight:800;border:none;cursor:pointer;display:flex;align-items:center;gap:14px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
-.hero-btn:hover{background:#e5b800}
-.hero-btn-arrow{width:32px;height:32px;border-radius:50%;background:var(--marinho);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* Foto — moldura orgânica */
+.hero-right{display:flex;align-items:flex-end;justify-content:center;position:relative}
+.hpbg{position:absolute;width:92%;height:92%;background:rgba(46,139,139,.1);border-radius:60% 40% 55% 45% / 50% 50% 50% 50%;bottom:0;left:4%;z-index:0;animation:morph 8s ease-in-out infinite}
+@keyframes morph{0%,100%{border-radius:60% 40% 55% 45% / 50% 50% 50% 50%}50%{border-radius:40% 60% 45% 55% / 50% 50% 50% 50%}}
+.hphoto{position:relative;z-index:1;width:90%;border-radius:55% 45% 50% 50% / 50% 50% 46% 54%;overflow:hidden;box-shadow:0 14px 44px rgba(46,139,139,.18);animation:morph2 8s ease-in-out infinite}
+@keyframes morph2{0%,100%{border-radius:55% 45% 50% 50% / 50% 50% 46% 54%}50%{border-radius:45% 55% 50% 50% / 54% 46% 50% 50%}}
+.hphoto img{width:100%;object-fit:cover;object-position:center top;height:480px;display:block}
 
-/* Foto direita */
-.hero-right{display:flex;align-items:center;justify-content:center;padding:32px 0}
-.hero-img{width:100%;max-width:460px;height:520px;object-fit:cover;object-position:center top;border-radius:20px;display:block}
+/* Partículas */
+.hd{position:absolute;border-radius:50%;z-index:3;pointer-events:none;animation:hd-fl 4s ease-in-out infinite}
+@keyframes hd-fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.hs{position:absolute;z-index:3;font-weight:900;pointer-events:none;animation:hs-sf 5s ease-in-out infinite}
+@keyframes hs-sf{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(18deg)}}
 
-/* Garantias — caixinhas verdes */
-.hero-garantias{background:var(--areia2);padding:0 52px 40px}
-.hero-garantias-inner{max-width:1200px;margin:0 auto;display:flex;align-items:stretch;justify-content:center;gap:16px}
+/* Garantias */
+.hero-garantias{background:var(--areia2);padding:0 28px 40px}
+.hero-garantias-inner{max-width:1100px;margin:0 auto;display:flex;align-items:stretch;justify-content:center;gap:16px}
 .hero-garantia{display:flex;align-items:center;gap:12px;background:var(--verde);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:16px 28px;border-radius:12px;flex:1;max-width:340px;justify-content:center}
 .hero-garantia svg{flex-shrink:0;opacity:.9}
-.hero-garantia-sep{display:none}
 
 /* Mobile */
 @media(max-width:768px){
-  .hero-inner{padding:0 20px;grid-template-columns:1fr;min-height:auto;gap:0}
-  .hero-left{padding:36px 0 20px}
-  .hero-h1-linha1{font-size:34px;letter-spacing:-1px}
-  .hero-h1-linha2{font-size:38px;letter-spacing:-1.5px}
-  .hero-icons{gap:20px;flex-wrap:wrap}
-  .hero-icon-item{min-width:60px}
-  .hero-icon-circle{width:48px;height:48px}
-  .hero-cta-row{flex-direction:column;align-items:flex-start;gap:16px}
-  .hero-btn{width:100%;justify-content:center;font-size:14px;padding:16px 28px}
-  .hero-right{padding:0 0 28px}
-  .hero-img{max-width:100%;height:320px}
+  .hero{padding:40px 20px 0}
+  .hero-inner{grid-template-columns:1fr;gap:0}
+  .hero-left{padding-bottom:24px}
+  .hero-h1{font-size:32px}
+  .hero-right{margin-bottom:0}
+  .hpbg{display:none}
+  .hb,.hd,.hs{display:none}
   .hero-garantias{padding:0 20px 32px}
   .hero-garantias-inner{gap:10px;flex-wrap:wrap}
   .hero-garantia{font-size:10px;padding:14px 16px;flex:1 1 100%}
 }
 @media(max-width:480px){
-  .hero-h1-linha1{font-size:26px}
-  .hero-h1-linha2{font-size:30px}
-  .hero-preco-num{font-size:40px}
+  .hero-h1{font-size:26px}
+  .hero-pill{font-size:12px;padding:6px 12px}
 }
 
 /* SEÇÕES */
@@ -106,7 +112,7 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .si{max-width:1080px;margin:0 auto}
 .ey{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--laranja);margin-bottom:12px}
 .eyc{text-align:center}
-.sh2{font-family:"Fraunces",serif;font-size:42px;font-weight:700;line-height:1.12;margin-bottom:16px}
+.sh2{font-family:"Nunito",sans-serif;font-size:42px;font-weight:700;line-height:1.12;margin-bottom:16px}
 .sh2 em{font-style:italic;color:var(--verde)}
 
 /* ESPELHO EMOCIONAL */
@@ -116,32 +122,32 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .espelho-txt p strong{color:var(--esc);font-weight:600}
 .espelho-resolucao{margin-top:32px;background:var(--verde);border-radius:18px;padding:28px 36px;display:flex;align-items:center;gap:24px}
 .er-icon{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.15);flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.er-txt h3{font-family:"Fraunces",serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;line-height:1.3}
+.er-txt h3{font-family:"Nunito",sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;line-height:1.3}
 .er-txt p{font-size:14px;color:rgba(255,255,255,.7);line-height:1.65;margin:0}
 .espelho-cards{display:flex;flex-direction:column;gap:14px}
 .ec{background:#fff;border-radius:16px;padding:22px 24px;border:1px solid rgba(0,0,0,.06);display:flex;gap:16px;align-items:flex-start}
 .ec-icon{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.ec h4{font-family:"Fraunces",serif;font-size:16px;font-weight:700;margin-bottom:5px}
+.ec h4{font-family:"Nunito",sans-serif;font-size:16px;font-weight:700;margin-bottom:5px}
 .ec p{font-size:13px;color:var(--mut);line-height:1.6;margin:0}
 
 /* HISTÓRIA */
 .sec-hist{background:#F5F0E8}
 .hist-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .hist-ey{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--laranja);margin-bottom:14px}
-.hist-h2{font-family:"Fraunces",serif;font-size:40px;font-weight:700;color:#1a3a5c;line-height:1.15;margin-bottom:0}
+.hist-h2{font-family:"Nunito",sans-serif;font-size:40px;font-weight:700;color:#1a3a5c;line-height:1.15;margin-bottom:0}
 .hist-h2 em{font-style:italic;color:var(--sol)}
-.hist-quote{font-family:"Fraunces",serif;font-style:italic;font-size:16px;color:#705D50;line-height:1.72;border-left:3px solid var(--laranja);padding-left:18px;margin:22px 0}
+.hist-quote{font-family:"Nunito",sans-serif;font-style:italic;font-size:16px;color:#705D50;line-height:1.72;border-left:3px solid var(--laranja);padding-left:18px;margin:22px 0}
 .hist-p{font-size:15px;color:#705D50;line-height:1.82;margin-bottom:14px}
 .hist-p strong{color:#1a3a5c;font-weight:600}
 .hist-assin{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(0,0,0,.1)}
-.hist-av{width:46px;height:46px;border-radius:50%;background:#e8521a;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-size:17px;font-weight:700;color:#fff;flex-shrink:0}
+.hist-av{width:46px;height:46px;border-radius:50%;background:#e8521a;display:flex;align-items:center;justify-content:center;font-family:"Nunito",sans-serif;font-size:17px;font-weight:700;color:#fff;flex-shrink:0}
 .hist-nome{font-size:14px;font-weight:600;color:#1a3a5c}
 .hist-cargo{font-size:12px;color:#705D50}
 .hist-vis{display:flex;flex-direction:column;gap:14px}
 .hv{background:rgba(255,255,255,.07);border-radius:16px;padding:24px;border:1px solid rgba(255,255,255,.08)}
-.hv-q{font-family:"Fraunces",serif;font-style:italic;font-size:16px;color:rgba(255,255,255,.8);line-height:1.6;margin:0}
+.hv-q{font-family:"Nunito",sans-serif;font-style:italic;font-size:16px;color:rgba(255,255,255,.8);line-height:1.6;margin:0}
 .hv-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.hv-num{font-family:"Fraunces",serif;font-size:40px;font-weight:700;color:var(--sol);line-height:1;margin-bottom:5px}
+.hv-num{font-family:"Nunito",sans-serif;font-size:40px;font-weight:700;color:var(--sol);line-height:1;margin-bottom:5px}
 .hv-lbl{font-size:13px;color:rgba(255,255,255,.5);line-height:1.5}
 .hv-lbl strong{color:rgba(255,255,255,.82);font-weight:500}
 
@@ -160,7 +166,7 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 
 /* Conteúdo textual */
 .momento-card-body{padding:24px 28px 28px}
-.momento-card-titulo{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:#1a3a5c;line-height:1.2;margin-bottom:10px}
+.momento-card-titulo{font-family:'Nunito',sans-serif;font-size:22px;font-weight:700;color:#1a3a5c;line-height:1.2;margin-bottom:10px}
 .momento-card-desc{font-size:14px;color:var(--mut);line-height:1.72;margin-bottom:18px}
 
 /* Bullets */
@@ -180,15 +186,15 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .fb{border-radius:24px;padding:44px 40px;position:relative;overflow:hidden}
 .fb-faz{background:var(--laranja)}
 .fb-conta{background:var(--verde)}
-.fb-letra{font-family:"Fraunces",serif;font-size:120px;font-weight:700;color:rgba(255,255,255,.08);position:absolute;top:-20px;right:16px;line-height:1;pointer-events:none}
+.fb-letra{font-family:"Nunito",sans-serif;font-size:120px;font-weight:700;color:rgba(255,255,255,.08);position:absolute;top:-20px;right:16px;line-height:1;pointer-events:none}
 .fb-tag{display:inline-block;background:rgba(255,255,255,.2);color:#fff;font-size:11px;font-weight:600;padding:4px 14px;border-radius:100px;margin-bottom:16px;text-transform:uppercase;letter-spacing:.6px}
-.fb h3{font-family:"Fraunces",serif;font-size:32px;font-weight:700;color:#fff;margin-bottom:12px}
+.fb h3{font-family:"Nunito",sans-serif;font-size:32px;font-weight:700;color:#fff;margin-bottom:12px}
 .fb p{font-size:15px;color:rgba(255,255,255,.78);line-height:1.72;max-width:340px}
 .como-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:52px}
 .cs{text-align:center}
-.cs-num{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:"Fraunces",serif;font-size:22px;font-weight:700;color:#fff}
+.cs-num{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:"Nunito",sans-serif;font-size:22px;font-weight:700;color:#fff}
 .sn1{background:var(--laranja)}.sn2{background:var(--verde)}.sn3{background:var(--sol);color:var(--esc)}.sn4{background:var(--rosa)}
-.cs h4{font-family:"Fraunces",serif;font-size:16px;font-weight:700;margin-bottom:6px}
+.cs h4{font-family:"Nunito",sans-serif;font-size:16px;font-weight:700;margin-bottom:6px}
 .cs p{font-size:13px;color:var(--mut);line-height:1.65}
 
 /* PLANOS */
@@ -201,9 +207,9 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .pnome{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--mut);margin-bottom:6px}
 .pdesc{font-size:13px;color:var(--mut);margin-bottom:18px;line-height:1.55}
 .ppreco{display:flex;align-items:baseline;gap:2px;margin-bottom:4px}
-.ppc{font-family:"Fraunces",serif;font-size:18px;font-weight:700;color:var(--esc);margin-top:10px}
-.ppv{font-family:"Fraunces",serif;font-size:54px;font-weight:700;color:var(--esc);line-height:1}
-.ppct{font-family:"Fraunces",serif;font-size:24px;font-weight:700;color:var(--esc)}
+.ppc{font-family:"Nunito",sans-serif;font-size:18px;font-weight:700;color:var(--esc);margin-top:10px}
+.ppv{font-family:"Nunito",sans-serif;font-size:54px;font-weight:700;color:var(--esc);line-height:1}
+.ppct{font-family:"Nunito",sans-serif;font-size:24px;font-weight:700;color:var(--esc)}
 .pfrete{font-size:12px;color:var(--mut);margin-bottom:6px}
 .tag-promo{display:inline-flex;align-items:center;background:var(--laranja);
   color:#fff;border-radius:100px;font-size:10px;font-weight:700;padding:4px 11px;
@@ -261,7 +267,7 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
   position: relative;
 }
 .dep-aspas {
-  font-family: 'Fraunces', serif;
+  font-family: 'Nunito', sans-serif;
   font-size: 48px; line-height: 0.6;
   color: #E8521A; opacity: 0.25;
   position: absolute; top: 12px; right: 14px;
@@ -308,7 +314,7 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 footer{background:var(--laranja);padding:56px 52px 32px}
 .ftin{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.25);margin-bottom:24px}
 .ftlogo img{height:36px;width:auto;margin-bottom:10px;display:block}
-.ftslogan{font-size:12px;font-style:italic;color:rgba(255,255,255,.75);font-family:"Fraunces",serif;margin-bottom:10px}
+.ftslogan{font-size:12px;font-style:italic;color:rgba(255,255,255,.75);font-family:"Nunito",sans-serif;margin-bottom:10px}
 .ftdesc{font-size:13px;color:rgba(255,255,255,.75);line-height:1.65}
 .ftcol h4{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.55);margin-bottom:14px}
 .ftcol a{display:flex;align-items:center;gap:6px;font-size:13px;color:#fff;text-decoration:none;margin-bottom:9px}
@@ -713,92 +719,57 @@ footer{background:var(--laranja);padding:56px 52px 32px}
 
 <!-- HERO -->
 <div class="hero">
+  <div class="hb hb1"></div>
+  <div class="hb hb2"></div>
+  <div class="hb hb3"></div>
+
   <div class="hero-inner">
 
-    <!-- Esquerda -->
     <div class="hero-left">
-
-      <div class="hero-h1-wrap">
-        <span class="hero-h1-linha1">MOMENTOS INCRÍVEIS</span>
-        <span class="hero-h1-linha2">TODOS OS MESES</span>
+      <div class="hero-eyebrow">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Para mães e filhos
       </div>
 
-      <p class="hero-sub1">Para mães e filhos. Todo mês uma nova atividade para fazerem juntos!</p>
+      <h1 class="hero-h1">Momentos <span class="hi">incríveis</span><br>para a sua<br><span class="ho">família.</span></h1>
 
-      <!-- 3 ícones: paleta, livro, caminhão — todos no mesmo estilo -->
-      <div class="hero-icons">
+      <p class="hero-sub1">Todo mês uma caixinha com atividades e memórias para fazer juntos.</p>
 
-        <div class="hero-icon-item">
-          <div class="hero-icon-circle">
-            <!-- Paleta de tinta / atividade surpresa -->
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c.55 0 1-.45 1-1v-1.5c0-.5-.37-.95-.87-1.04C9.3 17.7 7 15.1 7 12c0-3.97 3.58-7 8-7 4.07 0 7 2.56 7 6 0 2.2-1.34 3-2.5 3-1.1 0-2-.9-2-2V9c0-.55-.45-1-1-1s-1 .45-1 1"/>
-              <circle cx="8" cy="12" r="1.2" fill="white" stroke="none"/>
-              <circle cx="10" cy="8.5" r="1.2" fill="white" stroke="none"/>
-              <circle cx="14" cy="8" r="1.2" fill="white" stroke="none"/>
-            </svg>
-          </div>
-          <span class="hero-icon-label">Atividade<br>Surpresa</span>
-        </div>
-
-        <div class="hero-icon-item">
-          <div class="hero-icon-circle">
-            <!-- Livro aberto / personalizar -->
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-            </svg>
-          </div>
-          <span class="hero-icon-label">Personalize</span>
-        </div>
-
-        <div class="hero-icon-item">
-          <div class="hero-icon-circle">
-            <!-- Caminhão frete — mesmo estilo (círculo laranja, ícone branco) -->
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="1" y="3" width="15" height="13" rx="1"/>
-              <path d="M16 8h4l3 4v5h-7V8z"/>
-              <circle cx="5.5" cy="18.5" r="2.5"/>
-              <circle cx="18.5" cy="18.5" r="2.5"/>
-            </svg>
-          </div>
-          <span class="hero-icon-label">Frete Grátis</span>
-        </div>
-
+      <div class="hero-pills">
+        <div class="hero-pill">🎁 Atividade surpresa</div>
+        <div class="hero-pill">🎨 Experiência personalizada</div>
+        <div class="hero-pill">💛 Para toda a família</div>
       </div>
 
-      <!-- Preço + CTA -->
-      <div class="hero-cta-row">
-        <div class="hero-preco-box">
-          <div class="hero-preco-badge">Promoção Especial</div>
-          <div class="hero-preco-desde">a partir de</div>
-          <div class="hero-preco-valor">
-            <span class="hero-preco-rs">R$</span>
-            <span class="hero-preco-num">134</span>
-            <span class="hero-preco-sup">,00</span>
-          </div>
-          <div class="hero-preco-mes">/mês</div>
+      <div class="hero-proof">
+        <div class="hero-avs">
+          <div class="hero-av" style="background:var(--laranja)">M</div>
+          <div class="hero-av" style="background:var(--verde)">A</div>
+          <div class="hero-av" style="background:var(--rosa)">L</div>
+          <div class="hero-av" style="background:var(--sol);color:#111">C</div>
         </div>
-
-        <button class="hero-btn" onclick="to2('planos')">
-          QUERO ASSINAR
-          <span class="hero-btn-arrow">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </button>
+        <div class="hero-proof-lbl"><strong>+150 famílias</strong> já vivem essa experiência</div>
       </div>
 
+      <a href="/carrinho?plano=men" class="hero-cta">Quero minha caixinha →</a>
     </div>
 
-    <!-- Direita — foto -->
     <div class="hero-right">
-      <img class="hero-img" src="/img/foto-hero.webp" alt="Mãe e filhos felizes com a caixa Faz &amp; Conta"/>
+      <div class="hpbg"></div>
+      <div class="hphoto">
+        <img src="/img/foto-hero.webp" alt="Mãe e filhos felizes com a caixa Faz &amp; Conta" loading="eager"/>
+      </div>
+      <!-- Partículas flutuantes -->
+      <div class="hd" style="width:18px;height:18px;background:var(--laranja);top:8%;right:4%;animation-delay:.4s"></div>
+      <div class="hd" style="width:12px;height:12px;background:var(--sol);bottom:20%;left:1%;animation-delay:1s"></div>
+      <div class="hs" style="top:5%;left:7%;font-size:20px;color:var(--sol);animation-delay:.2s">✦</div>
+      <div class="hs" style="bottom:24%;right:2%;font-size:14px;color:var(--verde);animation-delay:1.3s">★</div>
     </div>
 
   </div>
 </div>
 
-<!-- Garantias — 2 caixinhas verdes -->
+<!-- Garantias -->
 <div class="hero-garantias">
   <div class="hero-garantias-inner">
     <div class="hero-garantia">
@@ -836,26 +807,26 @@ footer{background:var(--laranja);padding:56px 52px 32px}
         <div style="width:52px;height:52px;border-radius:50%;background:rgba(255,107,53,.1);display:flex;align-items:center;justify-content:center;margin-bottom:18px">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
-        <div style="font-family:'Fraunces',serif;font-size:17px;font-weight:700;color:#1A1A1A;margin-bottom:8px;line-height:1.3">O tempo passa rápido demais.</div>
+        <div style="font-family:'Nunito',sans-serif;font-size:17px;font-weight:700;color:#1A1A1A;margin-bottom:8px;line-height:1.3">O tempo passa rápido demais.</div>
         <div style="font-size:13px;color:#705D50;line-height:1.65">A infância tem uma velocidade própria. E ela não espera você organizar a agenda.</div>
       </div>
       <div style="background:#fff;border-radius:20px;padding:32px 28px;border:1px solid rgba(0,0,0,.06)">
         <div style="width:52px;height:52px;border-radius:50%;background:rgba(46,139,139,.1);display:flex;align-items:center;justify-content:center;margin-bottom:18px">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E8B8B" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
         </div>
-        <div style="font-family:'Fraunces',serif;font-size:17px;font-weight:700;color:#1A1A1A;margin-bottom:8px;line-height:1.3">A rotina que consome tudo.</div>
+        <div style="font-family:'Nunito',sans-serif;font-size:17px;font-weight:700;color:#1A1A1A;margin-bottom:8px;line-height:1.3">A rotina que consome tudo.</div>
         <div style="font-size:13px;color:#705D50;line-height:1.65">Telas, compromissos e o dia a dia que engole as horas que poderiam ser de vocês dois.</div>
       </div>
       <div style="background:#fff;border-radius:20px;padding:32px 28px;border:1px solid rgba(0,0,0,.06)">
         <div style="width:52px;height:52px;border-radius:50%;background:rgba(247,200,66,.15);display:flex;align-items:center;justify-content:center;margin-bottom:18px">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F7C842" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         </div>
-        <div style="font-family:'Fraunces',serif;font-size:17px;font-weight:700;color:#1A1A1A;margin-bottom:8px;line-height:1.3">A boa intenção que fica só na intenção.</div>
+        <div style="font-family:'Nunito',sans-serif;font-size:17px;font-weight:700;color:#1A1A1A;margin-bottom:8px;line-height:1.3">A boa intenção que fica só na intenção.</div>
         <div style="font-size:13px;color:#705D50;line-height:1.65">Você quer criar momentos diferentes, mas na hora falta ideia, energia ou simplesmente não sabe por onde começar.</div>
       </div>
     </div>
     <div style="background:#1E3A5F;border-radius:20px;padding:32px 44px">
-      <div style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:10px;line-height:1.35">A Faz&Conta resolve isso com uma única caixinha.</div>
+      <div style="font-family:'Nunito',sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:10px;line-height:1.35">A Faz&Conta resolve isso com uma única caixinha.</div>
       <div style="font-size:15px;color:rgba(255,255,255,.7);line-height:1.72">Todo mês chega um momento pronto: sem planejar, sem improvisar. Só abrir, fazer e contar. Uma tradição construída aos poucos, com intenção.</div>
     </div>
   </div>
@@ -896,11 +867,11 @@ footer{background:var(--laranja);padding:56px 52px 32px}
       <div class="hist-vis">
         <div style="background:#FF6B35;border-radius:16px;padding:24px 26px">
           <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(26,26,26,.45);margin-bottom:10px">Propósito</div>
-          <p style="font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:#fff;line-height:1.55;margin:0">Ajudar famílias a continuar brincando e registrando suas histórias.</p>
+          <p style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;color:#fff;line-height:1.55;margin:0">Ajudar famílias a continuar brincando e registrando suas histórias.</p>
         </div>
         <div style="background:#F7C842;border-radius:16px;padding:24px 26px">
           <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(26,26,26,.45);margin-bottom:10px">O movimento</div>
-          <p style="font-family:'Fraunces',serif;font-size:15px;color:#1A1A1A;line-height:1.6;margin:0">Cada família que escolhe a Faz&Conta continua a história que o livrinho da mãe de Daiany não pôde terminar.</p>
+          <p style="font-family:'Nunito',sans-serif;font-size:15px;color:#1A1A1A;line-height:1.6;margin:0">Cada família que escolhe a Faz&Conta continua a história que o livrinho da mãe de Daiany não pôde terminar.</p>
         </div>
       </div>
     </div>
