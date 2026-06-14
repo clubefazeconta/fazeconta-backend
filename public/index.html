@@ -194,7 +194,7 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 /* PLANOS */
 .sec-planos{background:#F5F0E8}
 .planos-nota{text-align:center;font-size:13px;color:var(--mut);margin-top:8px;margin-bottom:48px}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:680px;margin-left:auto;margin-right:auto}
 .pcard{background:#fff;border-radius:22px;padding:36px 28px;border:2px solid transparent;position:relative}
 .pcard.dest{border-color:var(--laranja)}
 .pbadge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--laranja);color:#fff;font-size:11px;font-weight:600;padding:4px 16px;border-radius:100px;white-space:nowrap;text-transform:uppercase;letter-spacing:.5px}
@@ -1016,21 +1016,6 @@ footer{background:var(--laranja);padding:56px 52px 32px}
         <p class="pwapp">Mais pessoas? Adicione no carrinho.</p>
       </div>
 
-      <div class="pcard">
-        <div class="pnome">Box Anual</div>
-        <div class="pdesc">Para criar uma tradição de verdade. O melhor custo com frete grátis e brindes.</div>
-        <div class="pcard-tags">
-          <span id="tag-promo-anu" class="tag-promo" style="display:none">Promoção limitada</span>
-          <span id="tag-frete-anu" class="tag-frete" style="display:none">Frete grátis</span>
-        </div>
-        <div id="preco-de-anu" class="ppreco-orig" style="display:none;margin-top:12px"></div>
-        <div id="preco-anu" class="ppreco"><span class="ppc">R$</span><span class="ppv">149</span><span class="ppct">,00</span></div>
-        <div id="frete-anu" class="pfrete"><strong>Frete grátis</strong> · Renovação automática</div>
-        
-        <a href="/carrinho?plano=anu" class="pbtn pbtn-o">Assinar anual</a>
-        <p class="pwapp">Mais pessoas? Adicione no carrinho.</p>
-      </div>
-
     </div>
 
     <!-- AVISO FAIXA ETÁRIA -->
@@ -1161,13 +1146,13 @@ footer{background:var(--laranja);padding:56px 52px 32px}
           </div>
           <div class="faq-bloco faq-bloco-ass">
             <div class="faq-bloco-title">Assinatura</div>
-            <div class="faq-row"><span class="faq-dot" style="background:var(--verde)"></span><span>Mensal ou Anual</span></div>
+            <div class="faq-row"><span class="faq-dot" style="background:var(--verde)"></span><span>Mensal</span></div>
             <div class="faq-row"><span class="faq-dot" style="background:var(--verde)"></span><span>Nova atividade surpresa todo mês</span></div>
             <div class="faq-row"><span class="faq-dot" style="background:var(--verde)"></span><span>Um novo capítulo do Diário da Família por mês</span></div>
           </div>
         </div></div>
         <div class="fi"><div class="fq" onclick="toggleF(this)">Qual a faixa etária?<div class="farr">↓</div></div><div class="fa">As atividades são indicadas para crianças a partir de 3 anos. A caixinha funciona também para pré-adolescentes e adolescentes.<br><br><strong>Crianças menores de 3 anos podem participar junto com o adulto</strong> — nesse caso, não é necessário adicionar como participante extra. Adicione um participante extra apenas se quiser que ela receba um kit da atividade surpresa e folhas do Diário próprias.</div></div>
-        <div class="fi"><div class="fq" onclick="toggleF(this)">Posso cancelar quando quiser?<div class="farr">↓</div></div><div class="fa">Na Box Mensal, sim, a qualquer momento sem multa. Na Box Anual, é necessário aviso prévio conforme os termos do plano.</div></div>
+        <div class="fi"><div class="fq" onclick="toggleF(this)">Posso cancelar quando quiser?<div class="farr">↓</div></div><div class="fa">Na Box Mensal, sim, a qualquer momento sem multa e sem burocracia.</div></div>
         <div class="fi"><div class="fq" onclick="toggleF(this)">Posso incluir mais pessoas na caixinha?<div class="farr">↓</div></div><div class="fa">Sim! No carrinho você pode adicionar participantes extras por R$30,00 por pessoa. Cada participante extra recebe atividade do mês e folhas do Diário da Família.</div></div>
         <div class="fi"><div class="fq" onclick="toggleF(this)">Posso personalizar meu Diário da Família?<div class="farr">↓</div></div><div class="fa">Sim. Após a assinatura você escolhe a cor dos discos e do elástico do seu Diário.</div></div>
       </div>
