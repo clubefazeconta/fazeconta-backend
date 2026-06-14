@@ -602,13 +602,6 @@ src="https://www.facebook.com/tr?id=1005166815187531&ev=PageView&noscript=1"
             <div class="plano-tipo">Assinatura mensal</div>
             <div class="plano-sel-dot"></div>
           </div>
-          <div class="plano-card" id="card-anu" onclick="selecionarPlano('anu')">
-            <div class="plano-nome">Box Anual</div>
-            <div id="preco-de-anu" style="display:none;font-size:11px;color:#aaa;text-decoration:line-through;margin-bottom:2px"></div>
-            <div class="plano-preco" id="preco-anu"><span class="ppc">R$</span><span class="ppv">149</span><span class="ppct">,00</span></div>
-            <div class="plano-tipo">Assinatura anual</div>
-            <div class="plano-sel-dot"></div>
-          </div>
         </div>
 
         <!-- MEMBROS -->
@@ -1088,7 +1081,7 @@ src="https://www.facebook.com/tr?id=1005166815187531&ev=PageView&noscript=1"
       </div>
     </div>
 
-    <!-- ── MODAL CHECKOUT BRICKS (men / anu) ── -->
+    <!-- ── MODAL CHECKOUT BRICKS (men) ── -->
     <div id="bricks-overlay">
       <div id="bricks-modal">
         <button id="bricks-fechar" onclick="fecharBricks()">×</button>
@@ -1121,12 +1114,12 @@ src="https://www.facebook.com/tr?id=1005166815187531&ev=PageView&noscript=1"
         }
       })();
 
-      let PRECOS = { exp: 199.8, men: 169.0, anu: 149.0 };
-      let FRETE = { exp: 8.0, men: 8.0, anu: 0 };
-      let PRECOS_PROMO = { exp: null, men: null, anu: null };
-      let PRECOS_ORIG = { exp: 199.8, men: 169.0, anu: 149.0 };
-      let FRETE_GRATIS = { exp: false, men: false, anu: false };
-      const NOMES = { exp: 'Box Experiência', men: 'Box Mensal', anu: 'Box Anual' };
+      let PRECOS = { exp: 199.8, men: 169.0 };
+      let FRETE = { exp: 8.0, men: 8.0 };
+      let PRECOS_PROMO = { exp: null, men: null };
+      let PRECOS_ORIG = { exp: 199.8, men: 169.0 };
+      let FRETE_GRATIS = { exp: false, men: false };
+      const NOMES = { exp: 'Box Experiência', men: 'Box Mensal' };
 
       // Carrega preços da API ao iniciar
       (async () => {
@@ -1557,7 +1550,7 @@ src="https://www.facebook.com/tr?id=1005166815187531&ev=PageView&noscript=1"
           return;
         }
 
-        // ── Mensal / Anual: abre Checkout Bricks para coletar cartão ────────────
+        // ── Mensal: abre Checkout Bricks para coletar cartão ────────────
         btn.disabled = false;
         btn.textContent = 'Continuar para pagamento →';
         abrirBricks({
