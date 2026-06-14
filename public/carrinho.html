@@ -295,7 +295,7 @@ input:focus,select:focus{border-color:var(--laranja)}
         <div class="val" id="resumo-val-por-membro">—</div>
         <div class="lbl">por membro · cada um recebe um kit completo de atividade</div>
       </div>
-      <p class="resumo-kit-aviso">Cada membro recebe um kit de atividade para participar da experiência do mês.</p>
+      <p class="resumo-kit-aviso">Cada membro recebe um kit de atividade completo 🎨</p>
     </div>
     <div class="card">
       <div class="card-titulo">Resumo financeiro</div>
@@ -314,6 +314,29 @@ input:focus,select:focus{border-color:var(--laranja)}
         </div>
         <div class="cupom-ok" id="cupom-ok" style="display:none"></div>
         <div class="cupom-err" id="cupom-err" style="display:none"></div>
+      </div>
+    </div>
+    <div style="margin-bottom:16px">
+      <div style="text-align:center;font-size:12px;color:var(--mut);margin-bottom:12px">Pagamento processado com segurança via</div>
+      <div style="display:flex;align-items:center;justify-content:center;margin-bottom:16px">
+        <svg width="120" height="24" viewBox="0 0 120 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="18" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#009EE3">Mercado</text>
+          <text x="68" y="18" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#009EE3">Pago</text>
+        </svg>
+      </div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+        <span style="display:inline-flex;align-items:center;gap:5px;background:#f0faf0;border:1px solid #c3e6cb;border-radius:100px;padding:5px 12px;font-size:11px;font-weight:600;color:#1a5c2a">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
+          Compra segura
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:5px;background:#f0f4ff;border:1px solid #c3cff5;border-radius:100px;padding:5px 12px;font-size:11px;font-weight:600;color:#1a2e7a">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Dados protegidos
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:5px;background:#fff8f0;border:1px solid #f5d9b8;border-radius:100px;padding:5px 12px;font-size:11px;font-weight:600;color:#7a3a00">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          7 dias de garantia
+        </span>
       </div>
     </div>
     <div id="mp-bricks-container"></div>
@@ -521,8 +544,10 @@ function renderizarPlanos(){
       <div class="plano-nome">${p.nome}</div>
       <div class="plano-tipo">${p.codigo==='exp'?'Compra única':'Assinatura mensal'}</div>
       ${temPromo?`<div class="plano-preco-de">R$ ${p.preco.toFixed(2).replace('.',',')}</div>`:''}
+      <div style="font-size:10px;color:var(--mut);margin-bottom:2px;text-transform:uppercase;letter-spacing:.4px;font-weight:600">A partir de</div>
       <div class="plano-preco"><span class="plano-rs">R$</span><span class="plano-val">${reais}</span><span class="plano-ct">,${cents}</span></div>
-      <div class="plano-frete">${p.frete_gratis?'✓ Frete grátis':'Frete: R$ '+p.frete.toFixed(2).replace('.',',')}</div>
+      <div class="plano-frete">${p.frete_gratis?'✓ Frete grátis':'Frete: R$ '+p.frete.toFixed(2).replace('.',',')}
+      <div style="font-size:10px;color:var(--mut);margin-top:4px">A partir de · membros extras aumentam o valor</div></div>
       <div class="plano-dot"></div>`;
     grid.appendChild(card);
   });
@@ -587,9 +612,10 @@ function renderizarResumo(){
   const lista=document.getElementById('resumo-membros-lista');lista.innerHTML='';
   estado.membros.forEach(m=>{
     const idade=calcularIdade(m.data_nascimento);
-    const emoji=m.tipo==='adulto'?'🧑':m.tipo==='crianca'?'🧒':'👤';
+    const emoji='👤';
+    const avatarBg='#523d6d';
     const li=document.createElement('li');li.className='resumo-membro';
-    li.innerHTML=`<div class="resumo-membro-avatar">${emoji}</div><div><div class="resumo-membro-nome">${m.nome}</div><div class="resumo-membro-detalhe">${idade!==null?idade+' anos':''} ${m.genero?'· '+m.genero:''}</div></div>`;
+    li.innerHTML=`<div class="resumo-membro-avatar" style="background:${avatarBg};border-color:${avatarBg}">${emoji}</div><div><div class="resumo-membro-nome">${m.nome}</div><div class="resumo-membro-detalhe">${idade!==null?idade+' anos':''} ${m.genero?'· '+m.genero:''}</div></div>`;
     lista.appendChild(li);
   });
   const vpm=estado.membros.length>0?total/estado.membros.length:0;
@@ -612,8 +638,8 @@ async function aplicarCupom(){
   try{
     const r=await fetch('/api/cupons/validar',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({codigo,plano:estado.plano})});
     const d=await r.json();
-    if(r.ok&&d.valido){estado.cupomAtivo={codigo,desconto_pct:d.desconto_pct};ok.textContent='✓ Cupom aplicado — '+d.desconto_pct+'% de desconto';ok.style.display='block';renderizarResumo();}
-    else{err.textContent=d.mensagem||'Cupom inválido ou expirado';err.style.display='block';estado.cupomAtivo=null;}
+    if(r.ok&&d.desconto_pct){estado.cupomAtivo={codigo,desconto_pct:d.desconto_pct};ok.textContent='✓ Cupom aplicado — '+d.desconto_pct+'% de desconto';ok.style.display='block';renderizarResumo();}
+    else{err.textContent=d.error||d.mensagem||'Cupom inválido ou expirado';err.style.display='block';estado.cupomAtivo=null;}
   }catch(e){err.textContent='Erro ao validar cupom';err.style.display='block';}
 }
 async function iniciarMercadoPago(){
