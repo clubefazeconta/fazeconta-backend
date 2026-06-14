@@ -195,29 +195,14 @@ input:focus,select:focus{border-color:var(--laranja)}
     </div>
   </div>
 
-  <!-- ETAPA 3 — DADOS + PLANO -->
+  <!-- ETAPA 3 — PLANOS -->
   <div class="etapa" id="etapa3">
-    <h1 class="etapa-titulo">Dados e plano 📋</h1>
-    <p class="etapa-sub">Escolha seu plano e preencha os dados para entrega.</p>
+    <h1 class="etapa-titulo">Planos 📦</h1>
+    <p class="etapa-sub">Escolha seu plano e informe o endereço de entrega.</p>
     <div class="card">
       <div class="card-titulo">Escolha seu plano</div>
       <div class="planos-grid" id="planos-grid">
         <div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--mut);font-size:13px">Carregando planos...</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-titulo">Seus dados</div>
-      <div class="dados-grid">
-        <div class="form-group">
-          <label for="dados-whats">WhatsApp *</label>
-          <input type="tel" id="dados-whats" placeholder="(11) 99999-9999">
-          <div class="erro-msg" id="erro-whats"></div>
-        </div>
-        <div class="form-group">
-          <label for="dados-cpf">CPF *</label>
-          <input type="text" id="dados-cpf" placeholder="000.000.000-00" oninput="mascaraCPF(this)" maxlength="14">
-          <div class="erro-msg" id="erro-cpf"></div>
-        </div>
       </div>
     </div>
     <div class="card">
@@ -504,15 +489,18 @@ function renderizarPlanos(){
     const card=document.createElement('div');
     card.className='plano-card'+(p.codigo===estado.plano?' sel':'');
     card.onclick=()=>selecionarPlano(p.codigo);
+    const subTipo=p.codigo==='men'
+      ? '<div style="font-size:11px;color:var(--mut);margin-top:2px">Cancele quando quiser.</div>'
+      : '';
     card.innerHTML=`
       ${p.codigo==='men'?'<div class="plano-dest">Mais popular</div>':''}
       <div class="plano-nome">${p.nome}</div>
-      <div class="plano-tipo">${p.codigo==='exp'?'Compra única':'Assinatura mensal'}</div>
+      <div class="plano-tipo">${p.codigo==='exp'?'Compra única':'Assinatura recorrente.'}</div>
+      ${subTipo}
       ${temPromo?`<div class="plano-preco-de">R$ ${p.preco.toFixed(2).replace('.',',')}</div>`:''}
-      <div style="font-size:10px;color:var(--mut);margin-bottom:2px;text-transform:uppercase;letter-spacing:.4px;font-weight:600">A partir de</div>
+      <div style="font-size:10px;color:var(--mut);margin-bottom:2px;text-transform:uppercase;letter-spacing:.4px;font-weight:600;margin-top:8px">A partir de</div>
       <div class="plano-preco"><span class="plano-rs">R$</span><span class="plano-val">${reais}</span><span class="plano-ct">,${cents}</span></div>
-      <div class="plano-frete">${p.frete_gratis?'✓ Frete grátis':'Frete: R$ '+p.frete.toFixed(2).replace('.',',')}
-      <div style="font-size:10px;color:var(--mut);margin-top:4px">A partir de · membros extras aumentam o valor</div></div>
+      <div class="plano-frete" style="margin-top:4px">${p.frete_gratis?'✓ Frete grátis':'Frete: R$ '+p.frete.toFixed(2).replace('.',',')}${p.codigo==='men'?' · por mês':''}</div>
       <div class="plano-dot"></div>`;
     grid.appendChild(card);
   });
@@ -525,25 +513,20 @@ function selecionarPlano(codigo){
 }
 async function irEtapa4(){
   let ok=true;
-  const whats=document.getElementById('dados-whats').value.trim();
-  const cpf=document.getElementById('dados-cpf').value.trim();
   const rua=document.getElementById('dados-rua').value.trim();
   const numero=document.getElementById('dados-numero').value.trim();
   const cidade=document.getElementById('dados-cidade').value.trim();
   const uf=document.getElementById('dados-uf').value.trim().toUpperCase();
   const cep=document.getElementById('dados-cep').value.replace(/\D/g,'');
-  if(!whats||whats.replace(/\D/g,'').length<10){document.getElementById('erro-whats').textContent='WhatsApp inválido';ok=false;}else document.getElementById('erro-whats').textContent='';
-  if(cpf.replace(/\D/g,'').length!==11){document.getElementById('erro-cpf').textContent='CPF inválido';ok=false;}else document.getElementById('erro-cpf').textContent='';
   if(!rua){document.getElementById('erro-rua').textContent='Obrigatório';ok=false;}else document.getElementById('erro-rua').textContent='';
   if(!numero){document.getElementById('erro-numero').textContent='Obrigatório';ok=false;}else document.getElementById('erro-numero').textContent='';
   if(!cidade){document.getElementById('erro-cidade').textContent='Obrigatório';ok=false;}else document.getElementById('erro-cidade').textContent='';
   if(!uf||uf.length!==2){document.getElementById('erro-uf').textContent='Ex: SP';ok=false;}else document.getElementById('erro-uf').textContent='';
   if(!ok){mostrarToast('Preencha todos os campos obrigatórios');return;}
-  estado.whats=whats;estado.cpf=cpf;
   estado.endereco={rua,numero,comp:document.getElementById('dados-comp').value.trim(),cidade,uf,cep};
   try{
     await fetch('/api/assinantes',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
-      body:JSON.stringify({email:estado.email,plano:estado.plano,whats,cpf,status:'lead',
+      body:JSON.stringify({email:estado.email,plano:estado.plano,status:'lead',
         endereco_rua:rua,endereco_numero:numero,endereco_complemento:estado.endereco.comp,
         endereco_cep:cep?cep.replace(/(\d{5})(\d{3})/,'$1-$2'):'',endereco_cidade:cidade,endereco_estado:uf})});
   }catch(e){console.warn(e);}
