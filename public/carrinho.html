@@ -764,9 +764,25 @@ async function iniciarMercadoPago(){
               try{
                 const r2=await fetch('/api/mp/checkout/exp',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'exp',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:estado.cpf,formData,selectedPaymentMethod,cupom:estado.cupomAtivo?.codigo||null,extras})});
                 const d2=await r2.json();
-                if(d2.aprovado){resolve();window.location.href='/obrigado?status=aprovado&plano=exp';return;}
                 resolve();
-                return{paymentId:d2.paymentId||d2.id};
+                if(d2.aprovado){
+                  window.location.href='/obrigado?status=aprovado&plano=exp';
+                  return;
+                }
+                // Pix/boleto — mostrar Status Screen Brick com QR code
+                const pid=d2.paymentId||d2.id;
+                if(pid){
+                  container.innerHTML='<div id="mp-status-screen"></div>';
+                  const mp2=new MercadoPago(estado.mpKey,{locale:'pt-BR'});
+                  await mp2.bricks().create('statusScreen','mp-status-screen',{
+                    initialization:{paymentId:pid},
+                    callbacks:{
+                      onReady:()=>{},
+                      onError:(e)=>console.error('[STATUS SCREEN ERROR]',e),
+                    },
+                  });
+                  container.scrollIntoView({behavior:'smooth',block:'start'});
+                }
               }catch(e){console.error('[MP SUBMIT ERROR]',e);reject();}
             });
           },
