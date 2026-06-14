@@ -147,60 +147,35 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 
 /* COMO FUNCIONA */
 .sec-como{background:#FAF7F0}
-.momento-wrap {
-  display: grid;
-  grid-template-columns: 0.8fr 1fr;
-  gap: 40px;
-  align-items: center;
-  margin-bottom: 56px;
+
+/* Grid de 2 cards lado a lado */
+.momentos-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:56px}
+.momento-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,.06)}
+
+/* Foto com tag sobreposta */
+.momento-card-foto{position:relative;aspect-ratio:4/3;overflow:hidden}
+.momento-card-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.momento-card-tag{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:11px;font-weight:700;padding:5px 13px;border-radius:100px;letter-spacing:.05em;text-transform:uppercase}
+.momento-card-tag::before{content:'★';font-size:11px;font-weight:900}
+
+/* Conteúdo textual */
+.momento-card-body{padding:24px 28px 28px}
+.momento-card-titulo{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:#1a3a5c;line-height:1.2;margin-bottom:10px}
+.momento-card-desc{font-size:14px;color:var(--mut);line-height:1.72;margin-bottom:18px}
+
+/* Bullets */
+.momento-card-lista{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.momento-card-lista li{display:flex;align-items:center;gap:9px;font-size:13px;color:#1a3a5c;font-weight:500;line-height:1.4}
+.momento-card-lista li::before{content:'';width:18px;height:18px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background-size:10px;background-repeat:no-repeat;background-position:center}
+.momento-bullet-faz li::before{background-color:var(--laranja);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='5' x2='12' y2='19'/%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E")}
+.momento-bullet-conta li::before{background-color:var(--verde);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='5' x2='12' y2='19'/%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E")}
+
+@media(max-width:768px){
+  .momentos-grid{grid-template-columns:1fr;gap:20px}
+  .momento-card-titulo{font-size:20px}
 }
-.momento-wrap-inv {
-  grid-template-columns: 1fr 0.8fr;
-}
-.momento-wrap-inv .momento-foto { order: 2; }
-.momento-wrap-inv .momento-texto { order: 1; }
-.momento-foto {
-  border-radius: 20px;
-  overflow: hidden;
-  aspect-ratio: 1/1;
-  width: 100%;
-}
-.momento-foto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.momento-tag {
-  display: inline-block;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 14px;
-  border-radius: 100px;
-  margin-bottom: 16px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-.momento-titulo {
-  font-family: 'Fraunces', serif;
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--azul-esc, #1a3a5c);
-  line-height: 1.2;
-  margin-bottom: 14px;
-}
-.momento-desc {
-  font-size: 15px;
-  color: var(--mut);
-  line-height: 1.75;
-}
-@media(max-width:768px) {
-  .momento-wrap { grid-template-columns: 1fr; gap: 20px; }
-  .momento-wrap-inv .momento-foto { order: -1; }
-  .momento-wrap-inv .momento-texto { order: 0; }
-  .momento-titulo { font-size: 22px; }
-}
+
+/* legados — mantidos para não quebrar nada */
 .fazeconta-blocos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px}
 .fb{border-radius:24px;padding:44px 40px;position:relative;overflow:hidden}
 .fb-faz{background:var(--laranja)}
@@ -937,31 +912,45 @@ footer{background:var(--laranja);padding:56px 52px 32px}
 <section class="sec sec-como" id="como">
   <div class="si">
     <div class="eyc ey">Conheça o clube</div>
-    <h2 class="sh2" style="text-align:center;margin:0 auto 8px">O que vem na sua caixinha</h2>
-    <p style="text-align:center;font-size:16px;color:var(--mut);max-width:520px;margin:0 auto 56px">Tudo pensado para criar conexão e registrar memórias.</p>
+    <h2 class="sh2" style="text-align:center;margin:0 auto 4px">Dois momentos.<br><em>Uma tradição.</em></h2>
+    <p style="text-align:center;font-size:15px;color:var(--mut);max-width:480px;margin:0 auto 48px">Todo mês, uma caixinha com dois momentos pensados para vocês.</p>
 
-    <!-- MOMENTO FAZ -->
-    <div class="momento-wrap">
-      <div class="momento-foto">
-        <img src="/img/foto-faz.webp" alt="Momento FAZ — família fazendo atividade juntos" loading="lazy">
-      </div>
-      <div class="momento-texto">
-        <span class="momento-tag" style="background:#E8521A">Momento FAZ</span>
-        <h3 class="momento-titulo">Criar e descobrir novas experiências.</h3>
-        <p class="momento-desc">Todo mês uma atividade surpresa chega pronta pra família toda — um kit por pessoa, sem planejar nada. Só abrir, sentar junto e fazer. Criativa, sensorial, lúdica. Do jeito que momento em família tem que ser.</p>
-      </div>
-    </div>
+    <div class="momentos-grid">
 
-    <!-- MOMENTO CONTA -->
-    <div class="momento-wrap momento-wrap-inv">
-      <div class="momento-texto">
-        <span class="momento-tag" style="background:#f7c842;color:#1a3a5c">Momento CONTA</span>
-        <h3 class="momento-titulo">Compartilhar histórias e guardar para sempre.</h3>
-        <p class="momento-desc">Nada é mais lindo do que um dia abrir um diário e encontrar a história da sua família contada por quem mais ama você. Perguntas que abrem conversas, atividades que guardam respostas — para que vocês nunca esqueçam quem foram.</p>
+      <!-- CARD FAZ -->
+      <div class="momento-card">
+        <div class="momento-card-foto">
+          <img src="/img/foto-faz.webp" alt="Momento FAZ — família fazendo atividade juntos" loading="lazy">
+          <span class="momento-card-tag" style="background:var(--laranja)">FAZ</span>
+        </div>
+        <div class="momento-card-body">
+          <h3 class="momento-card-titulo">Fazer juntos.</h3>
+          <p class="momento-card-desc">Uma atividade surpresa diferente todo mês, guiada e pronta. Só abrir e criar juntos.</p>
+          <ul class="momento-card-lista momento-bullet-faz">
+            <li>Atividade surpresa mensal</li>
+            <li>Atividades criativas, lúdicas e de desenvolvimento.</li>
+            <li>Do tamanho da sua família, um kit por pessoa.</li>
+          </ul>
+        </div>
       </div>
-      <div class="momento-foto">
-        <img src="/img/foto-conta.webp" alt="Momento CONTA — família preenchendo o diário" loading="lazy">
+
+      <!-- CARD CONTA -->
+      <div class="momento-card">
+        <div class="momento-card-foto">
+          <img src="/img/foto-conta.webp" alt="Momento CONTA — família preenchendo o diário" loading="lazy">
+          <span class="momento-card-tag" style="background:var(--verde)">CONTA</span>
+        </div>
+        <div class="momento-card-body">
+          <h3 class="momento-card-titulo">Contar suas histórias.</h3>
+          <p class="momento-card-desc">O Diário da Família: o lugar onde vocês registram memórias para não esquecer quem foram.</p>
+          <ul class="momento-card-lista momento-bullet-conta">
+            <li>Diário personalizado</li>
+            <li>Perguntas que guiam a conversa</li>
+            <li>Registros para a vida toda</li>
+          </ul>
+        </div>
       </div>
+
     </div>
 
     <!-- PASSO A PASSO -->
