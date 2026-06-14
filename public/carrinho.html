@@ -399,14 +399,16 @@ const estado = {
 })();
 
 (async()=>{
-  try{const r=await fetch('/api/cores');if(r.ok)estado.cores=await r.json();}
-  catch(e){estado.cores=[
-    {nome:'Azul',hex:'#41a8b7',tipo:'Ambos'},{nome:'Laranja',hex:'#ff6b35',tipo:'Ambos'},
-    {nome:'Branco',hex:'#fafafa',tipo:'Ambos'},{nome:'Rosa',hex:'#f6d7ef',tipo:'Ambos'},
-    {nome:'Vermelho',hex:'#ff5757',tipo:'Ambos'},{nome:'Roxo',hex:'#523d6d',tipo:'Ambos'},
-    {nome:'Amarelo',hex:'#ffbd59',tipo:'Elástico'},{nome:'Sortido',hex:null,tipo:'Disco'},
-  ];}
-  renderizarCores();
+  try{
+    const r=await fetch('/api/cores');
+    if(r.ok){const data=await r.json();estado.cores=Array.isArray(data)?data:[];}
+  }catch(e){console.warn('Erro ao carregar cores:',e);}
+  if(estado.cores.length===0){
+    document.getElementById('cores-disco').innerHTML='<p style="font-size:13px;color:#e55">Não foi possível carregar as cores. Recarregue a página.</p>';
+    document.getElementById('cores-elastico').innerHTML='';
+  } else {
+    renderizarCores();
+  }
 })();
 
 const urlP=new URLSearchParams(location.search).get('plano');
