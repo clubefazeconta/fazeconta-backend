@@ -141,8 +141,9 @@
 
     <script>
       const params = new URLSearchParams(location.search);
-      const status = params.get('status') || 'aprovado';
-      const plano  = params.get('plano')  || '';
+      const status    = params.get('status') || 'aprovado';
+      const plano     = params.get('plano')  || '';
+      const ticketUrl = params.get('ticket') ? decodeURIComponent(params.get('ticket')) : null;
 
       const NOMES = { exp: 'Box Experiência', men: 'Box Mensal' };
       const nomePlano = NOMES[plano] || 'sua box';
@@ -158,7 +159,17 @@
           btnWhats: { texto: 'Suporte via WhatsApp', href: 'https://wa.me/5511947239640' },
           detalhe: 'Dúvidas? Entre em contato pelo WhatsApp.',
         },
-        pendente: {
+        pendente: ticketUrl ? {
+          icon: '🔑',
+          badge: 'Pix gerado',
+          badgeClass: 'badge-pendente',
+          titulo: 'Finalize seu pagamento!',
+          subtitulo: `Seu pedido da <strong>${nomePlano}</strong> está reservado. Clique no botão abaixo para abrir o Pix e finalizar o pagamento. Após a confirmação, você receberá um e-mail.`,
+          btnPix: { texto: 'Abrir Pix para pagar', href: ticketUrl },
+          btnPrimario: { texto: 'Voltar ao início', href: '/' },
+          btnWhats: { texto: 'Suporte via WhatsApp', href: 'https://wa.me/5511947239640' },
+          detalhe: 'O Pix expira em 30 minutos. Dúvidas? Fale pelo WhatsApp.',
+        } : {
           icon: '⏳',
           badge: 'Pagamento em análise',
           badgeClass: 'badge-pendente',
@@ -202,6 +213,17 @@
 
       const btnsEl = document.createElement('div');
       btnsEl.className = 'btns';
+
+      if (cfg.btnPix) {
+        const btnPix = document.createElement('a');
+        btnPix.className = 'btn btn-primary';
+        btnPix.href = cfg.btnPix.href;
+        btnPix.target = '_blank';
+        btnPix.rel = 'noopener';
+        btnPix.textContent = cfg.btnPix.texto;
+        btnPix.style.cssText = 'background:#00b140;border-color:#00b140';
+        btnsEl.appendChild(btnPix);
+      }
 
       const btnP = document.createElement('a');
       btnP.className = 'btn btn-primary';
