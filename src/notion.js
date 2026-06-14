@@ -10,6 +10,8 @@ const DB = {
   pagamentos: process.env.NOTION_DB_PAGAMENTOS,
   cupons: process.env.NOTION_DB_CUPONS,
   planos: process.env.NOTION_DB_PLANOS,
+  membros: process.env.NOTION_DB_MEMBROS,
+  cores: process.env.NOTION_DB_CORES,
 };
 
 // A2/A3: Mutex simples por chave para evitar race conditions
@@ -17,9 +19,7 @@ const _locks = new Map();
 async function withLock(key, fn) {
   while (_locks.has(key)) await _locks.get(key);
   let resolve;
-  const p = new Promise((r) => {
-    resolve = r;
-  });
+  const p = new Promise((r) => { resolve = r; });
   _locks.set(key, p);
   try {
     return await fn();
@@ -57,6 +57,9 @@ function check(v) {
 function date(v) {
   return { date: { start: v || new Date().toISOString() } };
 }
+function relation(ids) {
+  return { relation: ids.map((id) => ({ id })) };
+}
 
 // ── Assinantes ─────────────────────────────────────────────────────────────
 
@@ -82,6 +85,8 @@ async function _upsertAssinanteImpl(dados) {
     cpf,
     plano,
     status,
+    cor_disco,
+    cor_elastico,
     endereco_rua,
     endereco_numero,
     endereco_complemento,
@@ -102,6 +107,8 @@ async function _upsertAssinanteImpl(dados) {
   if (cpf) props['CPF'] = txt(cpf);
   if (plano) props['Plano'] = sel(planoLabel(plano));
   if (status) props['Status'] = nstatus(statusLabel(status));
+  if (cor_disco) props['Cor Disco'] = txt(cor_disco);
+  if (cor_elastico) props['Cor Elástico'] = txt(cor_elastico);
   if (endereco_rua) props['Endereço'] = txt(endereco_rua);
   if (endereco_numero) props['Numero'] = txt(endereco_numero);
   if (endereco_complemento) props['Complemento'] = txt(endereco_complemento);
@@ -136,10 +143,68 @@ async function _upsertAssinanteImpl(dados) {
   return { id: page.id, criado: true };
 }
 
+// ── Membros da Família ──────────────────────────────────────────────────────
+
+async function criarMembro({ assinanteId, nome, data_nascimento, genero }) {
+  if (!DB.membros) throw new Error('NOTION_DB_MEMBROS não configurado');
+
+  const props = {};
+  props['Nome'] = titulo(nome);
+  if (data_nascimento) props['Data de Nascimento'] = date(data_nascimento);
+  if (genero) props['Gênero'] = sel(genero);
+  if (assinanteId) props['Assinante'] = relation([assinanteId]);
+
+  const page = await notion.pages.create({
+    parent: { database_id: DB.membros },
+    properties: props,
+  });
+  return { id: page.id };
+}
+
+// ── Cores do Diário ─────────────────────────────────────────────────────────
+
+async function listarCores() {
+  if (!DB.cores) {
+    console.warn('NOTION_DB_CORES não configurado, retornando cores padrão');
+    return getCoresPadrao();
+  }
+
+  try {
+    const res = await notion.databases.query({
+      database_id: DB.cores,
+      filter: { property: 'Ativo', checkbox: { equals: true } },
+    });
+
+    return res.results.map((page) => {
+      const props = page.properties;
+      return {
+        nome: props.Nome?.title?.[0]?.plain_text || '',
+        hex: props.Hex?.rich_text?.[0]?.plain_text || null,
+        tipo: props.Tipo?.select?.name || 'Ambos', // 'Disco', 'Elástico', 'Ambos'
+      };
+    });
+  } catch (e) {
+    console.error('Erro ao buscar cores:', e.message);
+    return getCoresPadrao();
+  }
+}
+
+function getCoresPadrao() {
+  return [
+    { nome: 'Azul', hex: '#41a8b7', tipo: 'Ambos' },
+    { nome: 'Laranja', hex: '#ff6b35', tipo: 'Ambos' },
+    { nome: 'Branco', hex: '#fafafa', tipo: 'Ambos' },
+    { nome: 'Rosa', hex: '#f6d7ef', tipo: 'Ambos' },
+    { nome: 'Vermelho', hex: '#ff5757', tipo: 'Ambos' },
+    { nome: 'Roxo', hex: '#523d6d', tipo: 'Ambos' },
+    { nome: 'Amarelo', hex: '#ffbd59', tipo: 'Elástico' },
+    { nome: 'Sortido', hex: null, tipo: 'Disco' },
+  ];
+}
+
 // ── Pagamentos ─────────────────────────────────────────────────────────────
 
 async function criarPagamento({ idMP, emailCliente, valor, status, plano, cupom, external_reference }) {
-  // Tenta vincular ao assinante via relation — falha silenciosa se não encontrar
   let assinanteId = null;
   try {
     const assinante = await buscarAssinantePorEmail(emailCliente);
@@ -249,22 +314,8 @@ async function listarPlanos() {
 
 function getPlanosPadrao() {
   return [
-    {
-      codigo: 'exp',
-      nome: 'Box Experiência',
-      preco: 199.8,
-      preco_promo: null,
-      frete: 8,
-      frete_gratis: false,
-    },
-    {
-      codigo: 'men',
-      nome: 'Box Mensal',
-      preco: 169,
-      preco_promo: null,
-      frete: 8,
-      frete_gratis: false,
-    },
+    { codigo: 'exp', nome: 'Box Experiência', preco: 199.8, preco_promo: null, frete: 8, frete_gratis: false },
+    { codigo: 'men', nome: 'Box Mensal', preco: 169, preco_promo: null, frete: 8, frete_gratis: false },
   ];
 }
 
@@ -308,7 +359,6 @@ function podeAtualizarStatus(paginaExistente, novoStatus) {
   const iAtual = HIERARQUIA.indexOf(atual);
   const iNovo = HIERARQUIA.indexOf(novo);
   if (iAtual === -1 || iNovo === -1) return true;
-  // Permite qualquer mudança de status exceto para o mesmo status
   return iNovo !== iAtual;
 }
 
@@ -331,6 +381,8 @@ module.exports = {
   buscarAssinantePorIdAssinatura,
   planoFromLabel,
   upsertAssinante,
+  criarMembro,
+  listarCores,
   criarPagamento,
   buscarPagamentoPorIdMP,
   atualizarStatusPagamento,
