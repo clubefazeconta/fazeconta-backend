@@ -714,7 +714,8 @@ async function confirmarDadosEPagar(){
       body:JSON.stringify({
         nome:estado.membros[0]?.nome||'',email,plano:estado.plano,whats,cpf,
         status:'lead',checar_duplicado:true,
-        cor_disco:estado.cor_disco?.nome||'',cor_elastico:estado.cor_elastico?.nome||'',
+        cor_disco:estado.cor_disco||'',cor_elastico:estado.cor_elastico||'',
+        cupom:estado.cupomAtivo?.codigo||null,
         endereco_rua:e.rua,endereco_numero:e.numero,endereco_complemento:e.comp,
         endereco_cep:e.cep?e.cep.replace(/(\d{5})(\d{3})/,'$1-$2'):'',
         endereco_cidade:e.cidade,endereco_estado:e.uf,
@@ -757,9 +758,9 @@ async function iniciarMercadoPago(){
           onSubmit:async({selectedPaymentMethod,formData})=>{
             const r2=await fetch('/api/mp/checkout/exp',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'exp',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:estado.cpf,formData,selectedPaymentMethod,cupom:estado.cupomAtivo?.codigo||null,extras})});
             const d2=await r2.json();
-            if(d2.aprovado)window.location.href='/obrigado?status=aprovado&plano=exp';
-            else if(d2.ticketUrl)window.location.href='/obrigado?status=pendente&plano=exp&ticket='+encodeURIComponent(d2.ticketUrl);
-            else window.location.href='/obrigado?status=pendente&plano=exp';
+            if(d2.aprovado){window.location.href='/obrigado?status=aprovado&plano=exp';return;}
+            // Retorna paymentId para o Bricks exibir QR/boleto nativamente
+            return{paymentId:d2.paymentId||d2.id};
           },
           onError:(e)=>console.error(e),
         },
