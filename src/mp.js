@@ -64,9 +64,9 @@ async function criarPreferencia({
 // ── Tokenizar cartão (Checkout Bricks faz isso no frontend) ───────────────
 // O frontend envia o cardToken já pronto. Esta função é só referência.
 
-// ── Criar assinatura automática (men / anu) ────────────────────────────────
+// ── Criar assinatura automática (men) ────────────────────────────────
 async function criarAssinatura({ plano, total, payerEmail, cardToken, base, cupom, desconto }) {
-  const nomePlano = plano === 'men' ? 'Box Mensal' : 'Box Anual';
+  const nomePlano = 'Box Mensal';
 
   // Cria a assinatura diretamente com o valor final já calculado pelo backend
   // (sem vincular a um PreapprovalPlan, para garantir que cupons e extras
