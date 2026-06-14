@@ -330,6 +330,28 @@ input:focus,select:focus{border-color:var(--laranja)}
       </div>
     </div>
     <div id="mp-bricks-container"></div>
+    <div id="card-dados-pessoais" class="card">
+      <div class="card-titulo">Seus dados</div>
+      <p style="font-size:13px;color:var(--mut);margin-bottom:16px;line-height:1.5">Precisamos dessas informações para finalizar seu pedido.</p>
+      <div class="dados-grid">
+        <div class="form-group">
+          <label for="pag-email">E-mail *</label>
+          <input type="email" id="pag-email" placeholder="seu@email.com">
+          <div class="erro-msg" id="erro-pag-email"></div>
+        </div>
+        <div class="form-group">
+          <label for="pag-whats">WhatsApp *</label>
+          <input type="tel" id="pag-whats" placeholder="(11) 99999-9999" oninput="mascaraWhats(this)">
+          <div class="erro-msg" id="erro-pag-whats"></div>
+        </div>
+        <div class="form-group">
+          <label for="pag-cpf">CPF *</label>
+          <input type="text" id="pag-cpf" placeholder="000.000.000-00" oninput="mascaraCPF(this)" maxlength="14">
+          <div class="erro-msg" id="erro-pag-cpf"></div>
+        </div>
+      </div>
+      <button class="btn-prox" style="width:100%;margin-top:8px" onclick="confirmarDadosEPagar()">Continuar para pagamento →</button>
+    </div>
     <div style="margin-top:16px;text-align:center">
       <div style="font-size:12px;color:var(--mut);margin-bottom:10px">Pagamento processado com segurança via Mercado Pago.</div>
       <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
@@ -564,13 +586,12 @@ async function irEtapa4(){
   if(!uf||uf.length!==2){document.getElementById('erro-uf').textContent='Ex: SP';ok=false;}else document.getElementById('erro-uf').textContent='';
   if(!ok){mostrarToast('Preencha todos os campos obrigatórios');return;}
   estado.endereco={rua,numero,comp:document.getElementById('dados-comp').value.trim(),cidade,uf,cep};
-  try{
-    await fetch('/api/assinantes',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
-      body:JSON.stringify({email:estado.email,plano:estado.plano,status:'lead',
-        endereco_rua:rua,endereco_numero:numero,endereco_complemento:estado.endereco.comp,
-        endereco_cep:cep?cep.replace(/(\d{5})(\d{3})/,'$1-$2'):'',endereco_cidade:cidade,endereco_estado:uf})});
-  }catch(e){console.warn(e);}
-  renderizarResumo();irEtapa(4);iniciarMercadoPago();
+  renderizarResumo();irEtapa(4);
+  // Mostra card de dados, esconde MP Bricks até confirmação
+  const cardDados=document.getElementById('card-dados-pessoais');
+  const mpContainer=document.getElementById('mp-bricks-container');
+  if(cardDados)cardDados.style.display='block';
+  if(mpContainer)mpContainer.innerHTML='';
 }
 
 // ── ETAPA 4: RESUMO + PAGAMENTO ───────────────────────────────────
@@ -606,8 +627,12 @@ function renderizarResumo(){
   const discoNome=document.getElementById('resumo-disco-nome');
   const elasticoCor=document.getElementById('resumo-elastico-cor');
   const elasticoNome=document.getElementById('resumo-elastico-nome');
-  if(discoCor&&estado.cor_disco){discoCor.style.background=estado.cor_disco.hex||'#ccc';discoNome.textContent='Disco '+estado.cor_disco.nome;}
-  if(elasticoCor&&estado.cor_elastico){elasticoCor.style.background=estado.cor_elastico.hex||'#ccc';elasticoNome.textContent='Elástico '+estado.cor_elastico.nome;}
+  const corDiscoObj=estado.cores.find(c=>c.nome===estado.cor_disco)||null;
+  const corElasticoObj=estado.cores.find(c=>c.nome===estado.cor_elastico)||null;
+  if(discoCor&&corDiscoObj){discoCor.style.background=corDiscoObj.hex||'#ccc';discoNome.textContent='Disco '+corDiscoObj.nome;}
+  else if(discoCor&&estado.cor_disco){discoNome.textContent='Disco '+estado.cor_disco;}
+  if(elasticoCor&&corElasticoObj){elasticoCor.style.background=corElasticoObj.hex||'#ccc';elasticoNome.textContent='Elástico '+corElasticoObj.nome;}
+  else if(elasticoCor&&estado.cor_elastico){elasticoNome.textContent='Elástico '+estado.cor_elastico;}
 
   // Membros
   const lista=document.getElementById('resumo-membros-lista');lista.innerHTML='';
@@ -670,7 +695,44 @@ async function aplicarCupom(){
     else{err.textContent=d.error||d.mensagem||'Cupom inválido ou expirado';err.style.display='block';estado.cupomAtivo=null;}
   }catch(e){err.textContent='Erro ao validar cupom';err.style.display='block';}
 }
-async function iniciarMercadoPago(){
+async function confirmarDadosEPagar(){
+  const email=document.getElementById('pag-email').value.trim();
+  const whats=document.getElementById('pag-whats').value.trim();
+  const cpf=document.getElementById('pag-cpf').value.trim();
+  let ok=true;
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('erro-pag-email').textContent='E-mail inválido';ok=false;}else document.getElementById('erro-pag-email').textContent='';
+  if(!whats||whats.replace(/\D/g,'').length<10){document.getElementById('erro-pag-whats').textContent='WhatsApp inválido';ok=false;}else document.getElementById('erro-pag-whats').textContent='';
+  if(cpf.replace(/\D/g,'').length!==11){document.getElementById('erro-pag-cpf').textContent='CPF inválido';ok=false;}else document.getElementById('erro-pag-cpf').textContent='';
+  if(!ok){mostrarToast('Preencha todos os campos');return;}
+  estado.email=email;estado.whats=whats;estado.cpf=cpf;
+  // Salva lead no Notion com todos os dados
+  try{
+    const e=estado.endereco||{};
+    const r=await fetch('/api/assinantes',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+      body:JSON.stringify({
+        nome:estado.membros[0]?.nome||'',email,plano:estado.plano,whats,cpf,
+        status:'lead',checar_duplicado:true,
+        cor_disco:estado.cor_disco?.nome||'',cor_elastico:estado.cor_elastico?.nome||'',
+        endereco_rua:e.rua,endereco_numero:e.numero,endereco_complemento:e.comp,
+        endereco_cep:e.cep?e.cep.replace(/(\d{5})(\d{3})/,'$1-$2'):'',
+        endereco_cidade:e.cidade,endereco_estado:e.uf,
+        ref_afiliado:new URLSearchParams(location.search).get('ref')||null,
+      })});
+    const d=await r.json();
+    if(r.status===409){document.getElementById('erro-pag-email').textContent='E-mail já cadastrado. Entre em contato via WhatsApp.';return;}
+    if(r.ok)estado.assinanteId=d.id;
+    // Salva membros
+    if(estado.assinanteId){
+      try{await Promise.all(estado.membros.map(m=>fetch('/api/membros',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({assinanteId:estado.assinanteId,nome:m.nome,data_nascimento:m.data_nascimento,genero:m.genero})})));}
+      catch(e){console.warn('Membros:',e.message);}
+    }
+  }catch(e){console.warn('Lead:',e.message);}
+  // Esconde card de dados e inicia pagamento
+  const cardDados=document.getElementById('card-dados-pessoais');
+  if(cardDados)cardDados.style.display='none';
+  iniciarMercadoPago();
+}
+function mascaraWhats(el){let v=el.value.replace(/\D/g,'').substring(0,11);if(v.length>6)v=v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');else if(v.length>2)v=v.replace(/(\d{2})(\d{0,5})/,'($1) $2');else if(v.length)v=v.replace(/(\d{0,2})/,'($1');el.value=v;}
   const container=document.getElementById('mp-bricks-container');
   // Limpa instância anterior para evitar bug ao voltar e retornar
   container.innerHTML='<div style="text-align:center;padding:32px;color:var(--mut);font-size:14px">Carregando pagamento seguro...</div>';
