@@ -707,13 +707,15 @@ async function confirmarDadosEPagar(){
   if(cpf.replace(/\D/g,'').length!==11){document.getElementById('erro-pag-cpf').textContent='CPF inválido';ok=false;}else document.getElementById('erro-pag-cpf').textContent='';
   if(!ok){mostrarToast('Preencha todos os campos');return;}
   estado.email=email;estado.whats=whats;estado.cpf=cpf;
-  // Salva lead no Notion com todos os dados
+  const btnContinuar=document.querySelector('#card-dados-pessoais .btn-prox');
+  if(btnContinuar){btnContinuar.disabled=true;btnContinuar.textContent='Salvando...';}
+  // Salva/atualiza no Notion — sem checar duplicado (upsert por e-mail)
   try{
     const e=estado.endereco||{};
     const r=await fetch('/api/assinantes',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
       body:JSON.stringify({
         nome:estado.membros[0]?.nome||'',email,plano:estado.plano,whats,cpf,
-        status:'lead',checar_duplicado:true,
+        status:'lead',
         cor_disco:estado.cor_disco||'',cor_elastico:estado.cor_elastico||'',
         cupom:estado.cupomAtivo?.codigo||null,
         endereco_rua:e.rua,endereco_numero:e.numero,endereco_complemento:e.comp,
@@ -722,23 +724,20 @@ async function confirmarDadosEPagar(){
         ref_afiliado:new URLSearchParams(location.search).get('ref')||null,
       })});
     const d=await r.json();
-    if(r.status===409){document.getElementById('erro-pag-email').textContent='E-mail já cadastrado. Entre em contato via WhatsApp.';return;}
     if(r.ok)estado.assinanteId=d.id;
-    // Salva membros
     if(estado.assinanteId){
       try{await Promise.all(estado.membros.map(m=>fetch('/api/membros',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({assinanteId:estado.assinanteId,nome:m.nome,data_nascimento:m.data_nascimento,genero:m.genero})})));}
-      catch(e){console.warn('Membros:',e.message);}
+      catch(err){console.warn('Membros:',err.message);}
     }
-  }catch(e){console.warn('Lead:',e.message);}
-  // Esconde card de dados e inicia pagamento
+  }catch(err){console.warn('Lead:',err.message);}
+  // Independente do resultado do Notion, prossegue para pagamento
   const cardDados=document.getElementById('card-dados-pessoais');
   if(cardDados)cardDados.style.display='none';
   iniciarMercadoPago();
-  // Scroll para o brick de pagamento
   setTimeout(()=>{
     const c=document.getElementById('mp-bricks-container');
     if(c)c.scrollIntoView({behavior:'smooth',block:'start'});
-  },200);
+  },300);
 }
 function mascaraWhats(el){let v=el.value.replace(/\D/g,'').substring(0,11);if(v.length>6)v=v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');else if(v.length>2)v=v.replace(/(\d{2})(\d{0,5})/,'($1) $2');else if(v.length)v=v.replace(/(\d{0,2})/,'($1');el.value=v;}
 async function iniciarMercadoPago(){
@@ -773,13 +772,15 @@ async function iniciarMercadoPago(){
     } else {
       const mp=new MercadoPago(estado.mpKey,{locale:'pt-BR'});
       container.innerHTML='<div id="mp-card-brick"></div>';
-      await mp.bricks().create('cardToken','mp-card-brick',{
-        initialization:{amount:total,payer:{email:estado.email}},
+      await mp.bricks().create('cardPayment','mp-card-brick',{
+        initialization:{amount:total,payer:{email:estado.email,identification:{type:'CPF',number:(estado.cpf||'').replace(/\D/g,'')}}},
+        customization:{paymentMethods:{minInstallments:1,maxInstallments:1}},
         callbacks:{
           onReady:()=>{},
-          onSubmit:async({cardToken,payer})=>{
-            if(!cardToken)throw new Error('Token do cartão não gerado');
-            const cpf=estado.cpf||payer?.identification?.number||'';
+          onSubmit:async({formData})=>{
+            const cardToken=formData.token;
+            if(!cardToken)throw new Error('Token não gerado');
+            const cpf=estado.cpf||(formData.payer?.identification?.number||'');
             const r=await fetch('/api/mp/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'men',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:cpf,cardToken,extras,cupom:estado.cupomAtivo?.codigo||null,total})});
             const d=await r.json();
             if(d.aprovado||d.status==='authorized')window.location.href='/obrigado?status=aprovado&plano=men';
