@@ -265,21 +265,13 @@ function getPlanosPadrao() {
       frete: 8,
       frete_gratis: false,
     },
-    {
-      codigo: 'anu',
-      nome: 'Box Anual',
-      preco: 149,
-      preco_promo: null,
-      frete: 0,
-      frete_gratis: true,
-    },
   ];
 }
 
 // ── Labels ─────────────────────────────────────────────────────────────────
 
 function planoLabel(codigo) {
-  const map = { exp: 'Experiência', men: 'Mensal', anu: 'Anual' };
+  const map = { exp: 'Experiência', men: 'Mensal' };
   return map[codigo] || codigo;
 }
 
@@ -330,7 +322,7 @@ async function buscarAssinantePorIdAssinatura(idAssinaturaMP) {
 }
 
 function planoFromLabel(label) {
-  const map = { 'Experiência': 'exp', 'Mensal': 'men', 'Anual': 'anu' };
+  const map = { 'Experiência': 'exp', 'Mensal': 'men' };
   return map[label] || null;
 }
 
