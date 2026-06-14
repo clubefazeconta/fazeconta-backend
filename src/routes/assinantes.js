@@ -13,7 +13,7 @@ const validarAssinante = [
     .isLength({ min: 10, max: 20 })
     .withMessage('WhatsApp inválido'),
   body('cpf').optional().isString().isLength({ min: 11, max: 14 }).withMessage('CPF inválido'),
-  body('plano').optional().isIn(['exp', 'men', 'anu']).withMessage('Plano inválido'),
+  body('plano').optional().isIn(['exp', 'men']).withMessage('Plano inválido'),
 ];
 
 router.post('/api/assinantes', validarAssinante, handleValidationErrors, async (req, res) => {
