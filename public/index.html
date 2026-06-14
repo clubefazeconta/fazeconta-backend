@@ -54,8 +54,11 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .hero-sub1{font-size:16px;color:var(--mut);line-height:1.7;font-weight:600;margin-bottom:24px;max-width:420px}
 
 /* Pills */
-.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.hero-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--marinho);font-size:13px;font-weight:700;padding:8px 16px;border-radius:100px;border:1.5px solid rgba(0,0,0,.1);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.hero-pills{display:flex;flex-direction:column;gap:10px;margin-bottom:26px}
+.hero-pill{display:flex;align-items:center;gap:14px;background:#fff;color:var(--marinho);font-size:13px;font-weight:700;padding:14px 18px;border-radius:14px;border:1.5px solid rgba(0,0,0,.08);box-shadow:0 2px 8px rgba(0,0,0,.04);text-align:left}
+.hero-pill-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+.hero-pill-txt strong{display:block;font-size:13px;font-weight:800;color:var(--marinho);margin-bottom:2px}
+.hero-pill-txt span{font-size:12px;font-weight:500;color:var(--mut)}
 
 /* Prova social */
 .hero-proof{display:flex;align-items:center;gap:10px;margin-bottom:28px}
@@ -104,7 +107,6 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 }
 @media(max-width:480px){
   .hero-h1{font-size:26px}
-  .hero-pill{font-size:12px;padding:6px 12px}
 }
 
 /* SEÇÕES */
@@ -728,17 +730,28 @@ footer{background:var(--laranja);padding:56px 52px 32px}
     <div class="hero-left">
       <div class="hero-eyebrow">
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-        Para mães e filhos
+        Clube de assinatura para mães e filhos
       </div>
 
-      <h1 class="hero-h1">Momentos <span class="hi">incríveis</span><br>para a sua<br><span class="ho">família.</span></h1>
+      <h1 class="hero-h1">A caixinha que<br><span class="hi">cria momentos</span><br>em família.</h1>
 
-      <p class="hero-sub1">Todo mês uma caixinha com atividades e memórias para fazer juntos.</p>
+      <p class="hero-sub1">Seu filho nunca vai esquecer.</p>
 
       <div class="hero-pills">
-        <div class="hero-pill">🎁 Atividade surpresa</div>
-        <div class="hero-pill">🎨 Experiência personalizada</div>
-        <div class="hero-pill">💛 Para toda a família</div>
+        <div class="hero-pill">
+          <div class="hero-pill-icon" style="background:rgba(255,107,53,.1)">🎨</div>
+          <div class="hero-pill-txt">
+            <strong>FAZ — Atividades surpresa</strong>
+            <span>Criativas e divertidas para fazerem juntos</span>
+          </div>
+        </div>
+        <div class="hero-pill">
+          <div class="hero-pill-icon" style="background:rgba(46,139,139,.1)">📖</div>
+          <div class="hero-pill-txt">
+            <strong>CONTA — Registro de histórias</strong>
+            <span>Perguntas que abrem conversas e guardam memórias</span>
+          </div>
+        </div>
       </div>
 
       <div class="hero-proof">
@@ -748,7 +761,7 @@ footer{background:var(--laranja);padding:56px 52px 32px}
           <div class="hero-av" style="background:var(--rosa)">L</div>
           <div class="hero-av" style="background:var(--sol);color:#111">C</div>
         </div>
-        <div class="hero-proof-lbl"><strong>+150 famílias</strong> já vivem essa experiência</div>
+        <div class="hero-proof-lbl"><strong>+100 famílias</strong> já vivem essa experiência</div>
       </div>
 
       <a href="/carrinho?plano=men" class="hero-cta">Quero minha caixinha →</a>
