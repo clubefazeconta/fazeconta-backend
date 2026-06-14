@@ -1,1902 +1,677 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-<!-- Meta Pixel Code -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assinar — Faz&Conta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#FAF7F0;color:#1A1A1A;min-height:100vh}
+:root{
+  --laranja:#FF6B35;--verde:#2E8B8B;--sol:#F7C842;--rosa:#E8659A;
+  --marinho:#1E3A5F;--areia:#FAF7F0;--areia2:#F5F0E8;--mut:#705D50;
+  --borda:rgba(0,0,0,.1);--P:#FF6B35;--bg-card:#fff;
+}
+.nav{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 32px;height:60px;border-bottom:1px solid var(--borda);position:sticky;top:0;z-index:300}
+.nav-logo{height:32px;width:auto}
+.nav-voltar{font-size:13px;color:var(--mut);text-decoration:none;display:flex;align-items:center;gap:6px}
+.nav-voltar:hover{color:var(--marinho)}
+.progress-wrap{background:#fff;border-bottom:1px solid var(--borda);padding:16px 32px}
+.progress-steps{display:flex;align-items:center;max-width:600px;margin:0 auto}
+.ps{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;position:relative}
+.ps-circle{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#e8e4de;color:#999;transition:.2s;z-index:1}
+.ps.active .ps-circle{background:var(--laranja);color:#fff}
+.ps.done .ps-circle{background:var(--verde);color:#fff}
+.ps-label{font-size:10px;font-weight:600;color:#aaa;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+.ps.active .ps-label,.ps.done .ps-label{color:var(--marinho)}
+.ps-line{flex:1;height:2px;background:#e8e4de;position:relative;top:-12px;z-index:0}
+.ps-line.done{background:var(--verde)}
+.container{max-width:680px;margin:0 auto;padding:32px 20px 80px}
+.etapa{display:none}
+.etapa.ativa{display:block}
+.etapa-titulo{font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:var(--marinho);margin-bottom:6px}
+.etapa-sub{font-size:14px;color:var(--mut);margin-bottom:32px;line-height:1.6}
+.card{background:#fff;border-radius:16px;padding:24px;border:1px solid var(--borda);margin-bottom:20px}
+.card-titulo{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-bottom:16px}
+.cores-grid{display:flex;gap:10px;flex-wrap:wrap}
+.cor-btn{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:.15s;position:relative;outline:none}
+.cor-btn:hover{transform:scale(1.1)}
+.cor-btn.sel{border-color:var(--marinho);transform:scale(1.12)}
+.cor-btn.sel::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.cor-sortido{background:conic-gradient(#41a8b7,#ff6b35,#f6d7ef,#ffbd59,#523d6d,#ff5757,#41a8b7)}
+.cor-nome{font-size:11px;color:var(--mut);text-align:center;margin-top:4px;font-weight:500}
+.cor-item{display:flex;flex-direction:column;align-items:center;gap:2px}
+.cor-sel-display{font-size:13px;color:var(--marinho);font-weight:600;margin-top:8px;min-height:20px}
+.diario-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.diario-foto{border-radius:14px;overflow:hidden;background:var(--areia2);aspect-ratio:3/4}
+.diario-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.diario-opcoes{display:flex;flex-direction:column;gap:20px}
+.campo-label{font-size:12px;font-weight:700;color:var(--marinho);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.membro-card{background:var(--areia2);border-radius:14px;padding:20px;margin-bottom:14px;position:relative;border:1px solid var(--borda)}
+.membro-card.fixo{background:#fff;border:1.5px solid var(--verde)}
+.membro-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.membro-badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:3px 10px;border-radius:100px}
+.badge-adulto{background:rgba(46,139,139,.12);color:var(--verde)}
+.badge-crianca{background:rgba(255,107,53,.12);color:var(--laranja)}
+.badge-extra{background:rgba(30,58,95,.1);color:var(--marinho)}
+.membro-titulo{font-size:14px;font-weight:600;color:var(--marinho)}
+.membro-remover{position:absolute;top:16px;right:16px;background:none;border:none;color:#ccc;font-size:18px;cursor:pointer;line-height:1;padding:2px 6px;border-radius:6px}
+.membro-remover:hover{background:#fee;color:#e55}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.full{grid-column:1/-1}
+label{font-size:12px;font-weight:600;color:var(--mut)}
+input,select{width:100%;padding:10px 13px;border:1.5px solid #ddd;border-radius:9px;font-size:14px;font-family:'Inter',sans-serif;color:var(--marinho);background:#fff;outline:none;transition:.15s}
+input:focus,select:focus{border-color:var(--laranja)}
+.erro-msg{font-size:11px;color:#e55;margin-top:3px}
+.aviso-kit{background:rgba(255,107,53,.07);border:1px solid rgba(255,107,53,.2);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--laranja);font-weight:500;margin-bottom:20px;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.btn-add-membro{width:100%;padding:13px;border:2px dashed rgba(30,58,95,.2);background:transparent;border-radius:12px;font-size:14px;font-weight:600;color:var(--marinho);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s;margin-bottom:20px}
+.btn-add-membro:hover{border-color:var(--laranja);color:var(--laranja);background:rgba(255,107,53,.04)}
+.aviso-extra{background:rgba(30,58,95,.06);border-radius:10px;padding:12px 16px;font-size:12px;color:var(--mut);text-align:center;margin-bottom:20px}
+.aviso-extra strong{color:var(--marinho)}
+.email-bloco p{font-size:13px;color:var(--mut);margin-bottom:12px;line-height:1.5}
+.planos-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:0}
+.plano-card{background:#fff;border:2px solid var(--borda);border-radius:14px;padding:20px;cursor:pointer;transition:.15s;position:relative}
+.plano-card:hover{border-color:rgba(255,107,53,.3)}
+.plano-card.sel{border-color:var(--laranja);background:rgba(255,107,53,.03)}
+.plano-dest{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--laranja);color:#fff;font-size:10px;font-weight:700;padding:3px 12px;border-radius:100px;white-space:nowrap;text-transform:uppercase;letter-spacing:.4px}
+.plano-nome{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin-bottom:4px}
+.plano-tipo{font-size:11px;color:var(--mut);margin-bottom:10px}
+.plano-preco{display:flex;align-items:baseline;gap:2px;line-height:1}
+.plano-rs{font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:var(--marinho)}
+.plano-val{font-family:'Fraunces',serif;font-size:36px;font-weight:700;color:var(--marinho);line-height:1;letter-spacing:-1px}
+.plano-ct{font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--marinho)}
+.plano-preco-de{font-size:12px;color:#aaa;text-decoration:line-through;margin-bottom:4px}
+.plano-frete{font-size:11px;color:var(--mut);margin-top:6px}
+.plano-dot{width:18px;height:18px;border-radius:50%;border:2px solid #ccc;position:absolute;top:16px;right:16px;display:flex;align-items:center;justify-content:center;transition:.15s}
+.plano-card.sel .plano-dot{border-color:var(--laranja);background:var(--laranja)}
+.plano-card.sel .plano-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff}
+.dados-grid{display:flex;flex-direction:column;gap:14px}
+.cupom-row{display:flex;gap:10px;margin-bottom:4px}
+.cupom-row input{flex:1}
+.btn-cupom{background:var(--marinho);color:#fff;border:none;padding:10px 18px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif}
+.btn-cupom:hover{background:#1a3254}
+.cupom-ok{font-size:12px;color:var(--verde);font-weight:600;margin-top:4px}
+.cupom-err{font-size:12px;color:#e55;margin-top:4px}
+.resumo-header{text-align:center;margin-bottom:24px}
+.resumo-titulo{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--marinho);margin-bottom:4px}
+.resumo-sub{font-size:13px;color:var(--mut)}
+.resumo-membros-lista{list-style:none;padding:0;margin:12px 0 16px;display:flex;flex-direction:column;gap:10px}
+.resumo-membro{display:flex;align-items:center;gap:10px}
+.resumo-membro-avatar{width:34px;height:34px;border-radius:50%;background:var(--areia2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;border:1.5px solid var(--borda)}
+.resumo-membro-nome{font-weight:600;font-size:14px;color:var(--marinho)}
+.resumo-membro-detalhe{font-size:11px;color:var(--mut)}
+.resumo-kit-aviso{font-size:12px;color:var(--mut);font-style:italic;padding-top:12px;border-top:1px solid var(--borda)}
+.resumo-valor-por-membro{text-align:center;padding:14px;background:var(--areia2);border-radius:10px;margin-bottom:16px}
+.resumo-valor-por-membro .val{font-family:'Fraunces',serif;font-size:30px;font-weight:700;color:var(--laranja)}
+.resumo-valor-por-membro .lbl{font-size:11px;color:var(--mut);margin-top:2px}
+.resumo-financeiro{background:var(--areia2);border-radius:14px;padding:20px}
+.resumo-linha{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:8px}
+.resumo-linha.total{font-size:16px;font-weight:700;color:var(--marinho);border-top:1px solid rgba(0,0,0,.1);padding-top:12px;margin-top:4px;margin-bottom:0}
+.resumo-linha.desconto{color:var(--verde);font-weight:600}
+.nav-btns{display:flex;gap:12px;margin-top:28px}
+.btn-prox{flex:1;background:var(--laranja);color:#fff;border:none;padding:16px;border-radius:100px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:.15s}
+.btn-prox:hover{background:#d4521e}
+.btn-prox:disabled{background:#ccc;cursor:not-allowed}
+.btn-voltar-etapa{background:transparent;color:var(--mut);border:1.5px solid #ddd;padding:16px 24px;border-radius:100px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
+.btn-voltar-etapa:hover{border-color:var(--mut);color:var(--marinho)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--marinho);color:#fff;padding:12px 24px;border-radius:100px;font-size:13px;font-weight:600;z-index:9999;transition:transform .3s;pointer-events:none;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:600px){
+  .diario-wrap{grid-template-columns:1fr}
+  .diario-foto{display:none}
+  .planos-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .nav-btns{flex-direction:column}
+  .btn-voltar-etapa{order:2}
+  .container{padding:20px 16px 80px}
+  .nav{padding:0 16px}
+  .progress-wrap{padding:12px 16px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="nav-voltar">← Voltar ao site</a>
+  <img src="/img/foto-1.webp" class="nav-logo" alt="Faz&Conta">
+  <div style="width:100px"></div>
+</nav>
+
+<div class="progress-wrap">
+  <div class="progress-steps">
+    <div class="ps active" id="ps1"><div class="ps-circle">1</div><div class="ps-label">Diário</div></div>
+    <div class="ps-line" id="pl1"></div>
+    <div class="ps" id="ps2"><div class="ps-circle">2</div><div class="ps-label">Família</div></div>
+    <div class="ps-line" id="pl2"></div>
+    <div class="ps" id="ps3"><div class="ps-circle">3</div><div class="ps-label">Dados</div></div>
+    <div class="ps-line" id="pl3"></div>
+    <div class="ps" id="ps4"><div class="ps-circle">4</div><div class="ps-label">Pagamento</div></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ETAPA 1 — DIÁRIO -->
+  <div class="etapa ativa" id="etapa1">
+    <h1 class="etapa-titulo">Personalize seu Diário ✨</h1>
+    <p class="etapa-sub">O Diário da Família é personalizado com as cores que você escolher. Escolha uma cor para o disco e uma para o elástico.</p>
+    <div class="card">
+      <div class="diario-wrap">
+        <div class="diario-foto"><img src="/img/diario-carrinho.webp" alt="Diário da Família" loading="lazy"></div>
+        <div class="diario-opcoes">
+          <div>
+            <div class="campo-label">🔵 Cor do Disco</div>
+            <div class="cores-grid" id="cores-disco"></div>
+            <div class="cor-sel-display" id="sel-disco">Nenhuma cor selecionada</div>
+          </div>
+          <div>
+            <div class="campo-label">🟡 Cor do Elástico</div>
+            <div class="cores-grid" id="cores-elastico"></div>
+            <div class="cor-sel-display" id="sel-elastico">Nenhuma cor selecionada</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-prox" onclick="irEtapa2()">Próximo: Família →</button>
+    </div>
+  </div>
+
+  <!-- ETAPA 2 — FAMÍLIA + EMAIL -->
+  <div class="etapa" id="etapa2">
+    <h1 class="etapa-titulo">Quem vai participar? 👨‍👩‍👧‍👦</h1>
+    <p class="etapa-sub">Cada membro recebe um kit de atividade completo. Preencha os dados de todos que vão participar.</p>
+    <div class="aviso-kit">
+      <span>🎁</span>
+      <span>O plano já inclui <strong>1 adulto + 1 criança</strong>. Membros adicionais custam <strong>R$ 25,00 cada</strong> — você vê o total antes de pagar.</span>
+    </div>
+    <div id="membros-lista"></div>
+    <button class="btn-add-membro" onclick="adicionarMembro()">+ Adicionar mais um membro</button>
+    <div class="aviso-extra" id="aviso-extras" style="display:none"><strong id="txt-extras"></strong></div>
+    <div class="card email-bloco">
+      <div class="card-titulo">Seu e-mail</div>
+      <p>Usaremos para enviar confirmação e acompanhamento do pedido.</p>
+      <div class="form-group" style="margin-top:12px">
+        <label for="email-input">E-mail *</label>
+        <input type="email" id="email-input" placeholder="seu@email.com">
+        <div class="erro-msg" id="erro-email"></div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-voltar-etapa" onclick="irEtapa(1)">← Voltar</button>
+      <button class="btn-prox" id="btn-e2" onclick="irEtapa3()">Próximo: Dados →</button>
+    </div>
+  </div>
+
+  <!-- ETAPA 3 — DADOS + PLANO -->
+  <div class="etapa" id="etapa3">
+    <h1 class="etapa-titulo">Dados e plano 📋</h1>
+    <p class="etapa-sub">Escolha seu plano e preencha os dados para entrega.</p>
+    <div class="card">
+      <div class="card-titulo">Escolha seu plano</div>
+      <div class="planos-grid" id="planos-grid">
+        <div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--mut);font-size:13px">Carregando planos...</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-titulo">Seus dados</div>
+      <div class="dados-grid">
+        <div class="form-group">
+          <label for="dados-whats">WhatsApp *</label>
+          <input type="tel" id="dados-whats" placeholder="(11) 99999-9999">
+          <div class="erro-msg" id="erro-whats"></div>
+        </div>
+        <div class="form-group">
+          <label for="dados-cpf">CPF *</label>
+          <input type="text" id="dados-cpf" placeholder="000.000.000-00" oninput="mascaraCPF(this)" maxlength="14">
+          <div class="erro-msg" id="erro-cpf"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-titulo">Endereço de entrega</div>
+      <div class="dados-grid">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dados-cep">CEP *</label>
+            <input type="text" id="dados-cep" placeholder="00000-000" oninput="mascaraCEP(this)" onblur="buscarCEP()">
+            <div class="erro-msg" id="erro-cep"></div>
+          </div>
+          <div class="form-group" style="align-self:flex-end">
+            <button onclick="buscarCEP()" style="padding:10px 14px;background:var(--areia2);border:1.5px solid var(--borda);border-radius:9px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--marinho);font-weight:600">Buscar CEP</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="dados-rua">Rua / Avenida *</label>
+          <input type="text" id="dados-rua" placeholder="Rua das Flores">
+          <div class="erro-msg" id="erro-rua"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dados-numero">Número *</label>
+            <input type="text" id="dados-numero" placeholder="123">
+            <div class="erro-msg" id="erro-numero"></div>
+          </div>
+          <div class="form-group">
+            <label for="dados-comp">Complemento</label>
+            <input type="text" id="dados-comp" placeholder="Apto 42">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dados-cidade">Cidade *</label>
+            <input type="text" id="dados-cidade" placeholder="São Paulo">
+            <div class="erro-msg" id="erro-cidade"></div>
+          </div>
+          <div class="form-group">
+            <label for="dados-uf">Estado *</label>
+            <input type="text" id="dados-uf" placeholder="SP" maxlength="2" style="text-transform:uppercase">
+            <div class="erro-msg" id="erro-uf"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-voltar-etapa" onclick="irEtapa(2)">← Voltar</button>
+      <button class="btn-prox" onclick="irEtapa4()">Ver resumo →</button>
+    </div>
+  </div>
+
+  <!-- ETAPA 4 — RESUMO + PAGAMENTO -->
+  <div class="etapa" id="etapa4">
+    <h1 class="etapa-titulo">Quase lá! 🎉</h1>
+    <p class="etapa-sub">Confira o resumo antes de pagar.</p>
+    <div class="card">
+      <div class="resumo-header">
+        <div class="resumo-titulo" id="resumo-titulo-plano"></div>
+        <div class="resumo-sub">Membros da experiência:</div>
+      </div>
+      <ul class="resumo-membros-lista" id="resumo-membros-lista"></ul>
+      <div class="resumo-valor-por-membro">
+        <div class="val" id="resumo-val-por-membro">—</div>
+        <div class="lbl">por membro · cada um recebe um kit completo de atividade</div>
+      </div>
+      <p class="resumo-kit-aviso">Cada membro recebe um kit de atividade para participar da experiência do mês.</p>
+    </div>
+    <div class="card">
+      <div class="card-titulo">Resumo financeiro</div>
+      <div class="resumo-financeiro">
+        <div class="resumo-linha" id="rl-plano"><span></span><span></span></div>
+        <div class="resumo-linha" id="rl-extras" style="display:none"><span></span><span></span></div>
+        <div class="resumo-linha"><span>Frete</span><span id="rl-frete-val"></span></div>
+        <div class="resumo-linha desconto" id="rl-desconto" style="display:none"><span>Desconto</span><span id="rl-desconto-val"></span></div>
+        <div class="resumo-linha total"><span>Total</span><span id="rl-total"></span></div>
+      </div>
+      <div style="margin-top:20px">
+        <div class="campo-label">Cupom de desconto</div>
+        <div class="cupom-row">
+          <input type="text" id="cupom-input" placeholder="SEUCUPOM" style="text-transform:uppercase">
+          <button class="btn-cupom" onclick="aplicarCupom()">Aplicar</button>
+        </div>
+        <div class="cupom-ok" id="cupom-ok" style="display:none"></div>
+        <div class="cupom-err" id="cupom-err" style="display:none"></div>
+      </div>
+    </div>
+    <div id="mp-bricks-container"></div>
+    <div class="nav-btns" style="margin-top:16px">
+      <button class="btn-voltar-etapa" onclick="irEtapa(3)">← Voltar e editar</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="https://sdk.mercadopago.com/js/v2"></script>
 <script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1005166815187531');
-fbq('track', 'PageView');
+// ── ESTADO ────────────────────────────────────────────────────────
+const estado = {
+  etapa:1, cor_disco:null, cor_elastico:null,
+  membros:[
+    {tipo:'adulto',nome:'',data_nascimento:'',genero:'',fixo:true},
+    {tipo:'crianca',nome:'',data_nascimento:'',genero:'',fixo:true},
+  ],
+  email:null, plano:'men', whats:null, cpf:null, endereco:{},
+  planos:[], cores:[], cupomAtivo:null, assinanteId:null, mpKey:null,
+};
+
+// ── INIT ──────────────────────────────────────────────────────────
+(async()=>{try{const r=await fetch('/api/config');if(r.ok){const d=await r.json();estado.mpKey=d.mp_public_key;}}catch(e){}})();
+
+(async()=>{
+  try{const r=await fetch('/api/planos');if(r.ok)estado.planos=await r.json();}catch(e){}
+  renderizarPlanos();
+})();
+
+(async()=>{
+  try{const r=await fetch('/api/cores');if(r.ok)estado.cores=await r.json();}
+  catch(e){estado.cores=[
+    {nome:'Azul',hex:'#41a8b7',tipo:'Ambos'},{nome:'Laranja',hex:'#ff6b35',tipo:'Ambos'},
+    {nome:'Branco',hex:'#fafafa',tipo:'Ambos'},{nome:'Rosa',hex:'#f6d7ef',tipo:'Ambos'},
+    {nome:'Vermelho',hex:'#ff5757',tipo:'Ambos'},{nome:'Roxo',hex:'#523d6d',tipo:'Ambos'},
+    {nome:'Amarelo',hex:'#ffbd59',tipo:'Elástico'},{nome:'Sortido',hex:null,tipo:'Disco'},
+  ];}
+  renderizarCores();
+})();
+
+const urlP=new URLSearchParams(location.search).get('plano');
+if(urlP&&['exp','men'].includes(urlP))estado.plano=urlP;
+
+// ── PROGRESS ──────────────────────────────────────────────────────
+function atualizarProgress(e){
+  for(let i=1;i<=4;i++){
+    const ps=document.getElementById('ps'+i);const pl=document.getElementById('pl'+(i-1));
+    ps.classList.remove('active','done');
+    if(i<e)ps.classList.add('done');else if(i===e)ps.classList.add('active');
+    if(pl)pl.classList.toggle('done',i<=e);
+  }
+}
+function irEtapa(n){
+  document.getElementById('etapa'+estado.etapa).classList.remove('ativa');
+  estado.etapa=n;
+  document.getElementById('etapa'+n).classList.add('ativa');
+  atualizarProgress(n);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── ETAPA 1: CORES ────────────────────────────────────────────────
+function renderizarCores(){
+  const dc=document.getElementById('cores-disco');const el=document.getElementById('cores-elastico');
+  dc.innerHTML='';el.innerHTML='';
+  estado.cores.forEach(cor=>{
+    if(cor.tipo==='Ambos'||cor.tipo==='Disco')dc.appendChild(criarBotaoCor(cor,'disco'));
+    if(cor.tipo==='Ambos'||cor.tipo==='Elástico')el.appendChild(criarBotaoCor(cor,'elastico'));
+  });
+}
+function criarBotaoCor(cor,campo){
+  const wrap=document.createElement('div');wrap.className='cor-item';
+  const btn=document.createElement('button');btn.className='cor-btn';btn.title=cor.nome;
+  btn.setAttribute('data-nome',cor.nome);btn.setAttribute('data-campo',campo);
+  if(cor.hex){
+    btn.style.background=cor.hex;
+    if(['#fafafa','#f6d7ef','#ffbd59'].includes(cor.hex.toLowerCase()))
+      btn.style.boxShadow='inset 0 0 0 1px rgba(0,0,0,.15)';
+  } else btn.classList.add('cor-sortido');
+  btn.onclick=()=>selecionarCor(cor,campo);
+  const nome=document.createElement('div');nome.className='cor-nome';nome.textContent=cor.nome;
+  wrap.appendChild(btn);wrap.appendChild(nome);return wrap;
+}
+function selecionarCor(cor,campo){
+  estado['cor_'+campo]=cor.nome;
+  const container=document.getElementById('cores-'+campo);
+  container.querySelectorAll('.cor-btn').forEach(b=>b.classList.remove('sel'));
+  container.querySelectorAll('[data-nome="'+cor.nome+'"]').forEach(b=>b.classList.add('sel'));
+  document.getElementById('sel-'+campo).textContent='✓ '+cor.nome+' selecionado';
+}
+function irEtapa2(){
+  if(!estado.cor_disco){mostrarToast('Escolha uma cor para o disco');return;}
+  if(!estado.cor_elastico){mostrarToast('Escolha uma cor para o elástico');return;}
+  renderizarMembros();irEtapa(2);
+}
+
+// ── ETAPA 2: MEMBROS ──────────────────────────────────────────────
+function renderizarMembros(){
+  const lista=document.getElementById('membros-lista');lista.innerHTML='';
+  estado.membros.forEach((m,idx)=>lista.appendChild(criarCardMembro(m,idx)));
+  atualizarAvisoExtras();
+}
+function criarCardMembro(m,idx){
+  const card=document.createElement('div');
+  card.className='membro-card'+(m.fixo?' fixo':'');card.id='membro-card-'+idx;
+  const tipoBadge=m.tipo==='adulto'?'badge-adulto':m.tipo==='crianca'?'badge-crianca':'badge-extra';
+  const tipoLabel=m.tipo==='adulto'?'👤 Adulto':m.tipo==='crianca'?'🧒 Criança':'➕ Extra';
+  const tituloCard=m.fixo?(m.tipo==='adulto'?'Adulto principal (incluso)':'Criança principal (inclusa)'):'Membro extra';
+  card.innerHTML=`
+    <div class="membro-header">
+      <span class="membro-badge ${tipoBadge}">${tipoLabel}</span>
+      <span class="membro-titulo">${tituloCard}</span>
+    </div>
+    ${!m.fixo?`<button class="membro-remover" onclick="removerMembro(${idx})" title="Remover">✕</button>`:''}
+    <div class="form-row">
+      <div class="form-group full">
+        <label>Nome completo *</label>
+        <input type="text" id="m-nome-${idx}" value="${m.nome||''}" placeholder="${m.tipo==='adulto'?'Seu nome':'Nome da criança'}" oninput="atualizarMembro(${idx},'nome',this.value)">
+        <div class="erro-msg" id="m-err-nome-${idx}"></div>
+      </div>
+      <div class="form-group">
+        <label>Data de nascimento *</label>
+        <input type="date" id="m-nasc-${idx}" value="${m.data_nascimento||''}" max="${new Date().toISOString().split('T')[0]}" oninput="atualizarMembro(${idx},'data_nascimento',this.value)">
+        <div class="erro-msg" id="m-err-nasc-${idx}"></div>
+      </div>
+      <div class="form-group">
+        <label>Gênero *</label>
+        <select id="m-gen-${idx}" onchange="atualizarMembro(${idx},'genero',this.value)">
+          <option value="">Selecionar</option>
+          <option value="Feminino" ${m.genero==='Feminino'?'selected':''}>Feminino</option>
+          <option value="Masculino" ${m.genero==='Masculino'?'selected':''}>Masculino</option>
+          <option value="Prefiro não dizer" ${m.genero==='Prefiro não dizer'?'selected':''}>Prefiro não dizer</option>
+        </select>
+        <div class="erro-msg" id="m-err-gen-${idx}"></div>
+      </div>
+    </div>`;
+  return card;
+}
+function atualizarMembro(idx,campo,valor){estado.membros[idx][campo]=valor;}
+function adicionarMembro(){
+  estado.membros.push({tipo:'extra',nome:'',data_nascimento:'',genero:'',fixo:false});
+  renderizarMembros();
+  setTimeout(()=>{const n=document.getElementById('membro-card-'+(estado.membros.length-1));if(n)n.scrollIntoView({behavior:'smooth',block:'center'});},100);
+}
+function removerMembro(idx){estado.membros.splice(idx,1);renderizarMembros();}
+function atualizarAvisoExtras(){
+  const extras=estado.membros.filter(m=>!m.fixo).length;
+  const aviso=document.getElementById('aviso-extras');
+  if(extras>0){
+    aviso.style.display='block';
+    document.getElementById('txt-extras').textContent=`${extras} membro${extras>1?'s':''} extra${extras>1?'s':''} adicionado${extras>1?'s':''} · + R$ ${(extras*25).toFixed(2).replace('.',',')} no total`;
+  } else aviso.style.display='none';
+}
+async function irEtapa3(){
+  let ok=true;
+  estado.membros.forEach((m,idx)=>{
+    if(!m.nome||!m.nome.trim()){document.getElementById('m-err-nome-'+idx).textContent='Nome obrigatório';ok=false;}
+    else document.getElementById('m-err-nome-'+idx).textContent='';
+    if(!m.data_nascimento){document.getElementById('m-err-nasc-'+idx).textContent='Data obrigatória';ok=false;}
+    else document.getElementById('m-err-nasc-'+idx).textContent='';
+    if(!m.genero){document.getElementById('m-err-gen-'+idx).textContent='Selecione o gênero';ok=false;}
+    else document.getElementById('m-err-gen-'+idx).textContent='';
+  });
+  const email=document.getElementById('email-input').value.trim();
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('erro-email').textContent='E-mail inválido';ok=false;}
+  else document.getElementById('erro-email').textContent='';
+  if(!ok){mostrarToast('Preencha todos os campos');return;}
+
+  const btn=document.getElementById('btn-e2');btn.disabled=true;btn.textContent='Verificando...';
+  try{
+    const r=await fetch('/api/assinantes',{
+      method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+      body:JSON.stringify({nome:estado.membros[0].nome,email,cor_disco:estado.cor_disco,cor_elastico:estado.cor_elastico,status:'lead',ref_afiliado:new URLSearchParams(location.search).get('ref')||null,checar_duplicado:true}),
+    });
+    const d=await r.json();
+    if(r.status===409){document.getElementById('erro-email').textContent='E-mail já cadastrado. Entre em contato via WhatsApp.';return;}
+    if(!r.ok)throw new Error(d.error||'Erro');
+    estado.email=email;estado.assinanteId=d.id;
+    if(estado.assinanteId){
+      try{await Promise.all(estado.membros.map(m=>fetch('/api/membros',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({assinanteId:estado.assinanteId,nome:m.nome,data_nascimento:m.data_nascimento,genero:m.genero})})));}
+      catch(e){console.warn('Membros:',e.message);}
+    }
+    irEtapa(3);
+  }catch(e){mostrarToast('Erro ao salvar. Tente novamente.');console.error(e);}
+  finally{btn.disabled=false;btn.textContent='Próximo: Dados →';}
+}
+
+// ── ETAPA 3: DADOS + PLANO ────────────────────────────────────────
+function renderizarPlanos(){
+  const grid=document.getElementById('planos-grid');
+  if(!estado.planos.length)return;
+  grid.innerHTML='';
+  estado.planos.forEach(p=>{
+    const temPromo=p.oferta_ativa&&p.preco_promo;
+    const preco=temPromo?p.preco_promo:p.preco;
+    const reais=Math.floor(preco);
+    const cents=Math.round((preco-reais)*100).toString().padStart(2,'0');
+    const card=document.createElement('div');
+    card.className='plano-card'+(p.codigo===estado.plano?' sel':'');
+    card.onclick=()=>selecionarPlano(p.codigo);
+    card.innerHTML=`
+      ${p.codigo==='men'?'<div class="plano-dest">Mais popular</div>':''}
+      <div class="plano-nome">${p.nome}</div>
+      <div class="plano-tipo">${p.codigo==='exp'?'Compra única':'Assinatura mensal'}</div>
+      ${temPromo?`<div class="plano-preco-de">R$ ${p.preco.toFixed(2).replace('.',',')}</div>`:''}
+      <div class="plano-preco"><span class="plano-rs">R$</span><span class="plano-val">${reais}</span><span class="plano-ct">,${cents}</span></div>
+      <div class="plano-frete">${p.frete_gratis?'✓ Frete grátis':'Frete: R$ '+p.frete.toFixed(2).replace('.',',')}</div>
+      <div class="plano-dot"></div>`;
+    grid.appendChild(card);
+  });
+}
+function selecionarPlano(codigo){
+  estado.plano=codigo;
+  document.querySelectorAll('#planos-grid .plano-card').forEach((c,i)=>{
+    c.classList.toggle('sel',estado.planos[i]&&estado.planos[i].codigo===codigo);
+  });
+}
+async function irEtapa4(){
+  let ok=true;
+  const whats=document.getElementById('dados-whats').value.trim();
+  const cpf=document.getElementById('dados-cpf').value.trim();
+  const rua=document.getElementById('dados-rua').value.trim();
+  const numero=document.getElementById('dados-numero').value.trim();
+  const cidade=document.getElementById('dados-cidade').value.trim();
+  const uf=document.getElementById('dados-uf').value.trim().toUpperCase();
+  const cep=document.getElementById('dados-cep').value.replace(/\D/g,'');
+  if(!whats||whats.replace(/\D/g,'').length<10){document.getElementById('erro-whats').textContent='WhatsApp inválido';ok=false;}else document.getElementById('erro-whats').textContent='';
+  if(cpf.replace(/\D/g,'').length!==11){document.getElementById('erro-cpf').textContent='CPF inválido';ok=false;}else document.getElementById('erro-cpf').textContent='';
+  if(!rua){document.getElementById('erro-rua').textContent='Obrigatório';ok=false;}else document.getElementById('erro-rua').textContent='';
+  if(!numero){document.getElementById('erro-numero').textContent='Obrigatório';ok=false;}else document.getElementById('erro-numero').textContent='';
+  if(!cidade){document.getElementById('erro-cidade').textContent='Obrigatório';ok=false;}else document.getElementById('erro-cidade').textContent='';
+  if(!uf||uf.length!==2){document.getElementById('erro-uf').textContent='Ex: SP';ok=false;}else document.getElementById('erro-uf').textContent='';
+  if(!ok){mostrarToast('Preencha todos os campos obrigatórios');return;}
+  estado.whats=whats;estado.cpf=cpf;
+  estado.endereco={rua,numero,comp:document.getElementById('dados-comp').value.trim(),cidade,uf,cep};
+  try{
+    await fetch('/api/assinantes',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+      body:JSON.stringify({email:estado.email,plano:estado.plano,whats,cpf,status:'lead',
+        endereco_rua:rua,endereco_numero:numero,endereco_complemento:estado.endereco.comp,
+        endereco_cep:cep?cep.replace(/(\d{5})(\d{3})/,'$1-$2'):'',endereco_cidade:cidade,endereco_estado:uf})});
+  }catch(e){console.warn(e);}
+  renderizarResumo();irEtapa(4);iniciarMercadoPago();
+}
+
+// ── ETAPA 4: RESUMO + PAGAMENTO ───────────────────────────────────
+function calcularTotal(){
+  const p=estado.planos.find(x=>x.codigo===estado.plano)||{};
+  const precoBase=parseFloat(p.preco_promo||p.preco||0);
+  const extras=estado.membros.filter(m=>!m.fixo).length;
+  const valorExtras=extras*25;
+  const frete=p.frete_gratis?0:parseFloat(p.frete||0);
+  const subtotal=precoBase+valorExtras;
+  const desconto=estado.cupomAtivo?Math.round(subtotal*estado.cupomAtivo.desconto_pct)/100:0;
+  const total=Math.max(0,subtotal-desconto)+frete;
+  return{precoBase,valorExtras,frete,subtotal,desconto,total,extras};
+}
+function calcularIdade(dn){
+  if(!dn)return null;
+  const hoje=new Date();const nasc=new Date(dn);
+  let idade=hoje.getFullYear()-nasc.getFullYear();
+  const m=hoje.getMonth()-nasc.getMonth();
+  if(m<0||(m===0&&hoje.getDate()<nasc.getDate()))idade--;
+  return idade;
+}
+function renderizarResumo(){
+  const p=estado.planos.find(x=>x.codigo===estado.plano)||{};
+  const{precoBase,valorExtras,frete,desconto,total,extras}=calcularTotal();
+  document.getElementById('resumo-titulo-plano').textContent=p.nome||'';
+  const lista=document.getElementById('resumo-membros-lista');lista.innerHTML='';
+  estado.membros.forEach(m=>{
+    const idade=calcularIdade(m.data_nascimento);
+    const emoji=m.tipo==='adulto'?'🧑':m.tipo==='crianca'?'🧒':'👤';
+    const li=document.createElement('li');li.className='resumo-membro';
+    li.innerHTML=`<div class="resumo-membro-avatar">${emoji}</div><div><div class="resumo-membro-nome">${m.nome}</div><div class="resumo-membro-detalhe">${idade!==null?idade+' anos':''} ${m.genero?'· '+m.genero:''}</div></div>`;
+    lista.appendChild(li);
+  });
+  const vpm=estado.membros.length>0?total/estado.membros.length:0;
+  document.getElementById('resumo-val-por-membro').textContent='R$ '+vpm.toFixed(2).replace('.',',');
+  const rlp=document.getElementById('rl-plano');rlp.children[0].textContent=p.nome;rlp.children[1].textContent='R$ '+precoBase.toFixed(2).replace('.',',');
+  const rle=document.getElementById('rl-extras');
+  if(extras>0){rle.style.display='flex';rle.children[0].textContent=extras+' membro'+(extras>1?'s':'')+' extra'+(extras>1?'s':'');rle.children[1].textContent='R$ '+valorExtras.toFixed(2).replace('.',',');}
+  else rle.style.display='none';
+  document.getElementById('rl-frete-val').textContent=frete===0?'Grátis':'R$ '+frete.toFixed(2).replace('.',',');
+  const rld=document.getElementById('rl-desconto');
+  if(desconto>0){rld.style.display='flex';document.getElementById('rl-desconto-val').textContent='- R$ '+desconto.toFixed(2).replace('.',',');}
+  else rld.style.display='none';
+  document.getElementById('rl-total').textContent='R$ '+total.toFixed(2).replace('.',',');
+}
+async function aplicarCupom(){
+  const codigo=document.getElementById('cupom-input').value.trim().toUpperCase();
+  if(!codigo)return;
+  const ok=document.getElementById('cupom-ok');const err=document.getElementById('cupom-err');
+  ok.style.display='none';err.style.display='none';
+  try{
+    const r=await fetch('/api/cupons/validar',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({codigo,plano:estado.plano})});
+    const d=await r.json();
+    if(r.ok&&d.valido){estado.cupomAtivo={codigo,desconto_pct:d.desconto_pct};ok.textContent='✓ Cupom aplicado — '+d.desconto_pct+'% de desconto';ok.style.display='block';renderizarResumo();}
+    else{err.textContent=d.mensagem||'Cupom inválido ou expirado';err.style.display='block';estado.cupomAtivo=null;}
+  }catch(e){err.textContent='Erro ao validar cupom';err.style.display='block';}
+}
+async function iniciarMercadoPago(){
+  const container=document.getElementById('mp-bricks-container');
+  container.innerHTML='<div style="text-align:center;padding:32px;color:var(--mut);font-size:14px">Carregando pagamento seguro...</div>';
+  if(!estado.mpKey){container.innerHTML='<div style="color:#e55;padding:16px">Erro ao carregar pagamento. Recarregue a página.</div>';return;}
+  const{total,extras}=calcularTotal();
+  try{
+    if(estado.plano==='exp'){
+      const r=await fetch('/api/mp/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'exp',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',extras,cupom:estado.cupomAtivo?.codigo||null,total})});
+      const d=await r.json();if(!r.ok)throw new Error(d.error||'Erro');
+      const mp=new MercadoPago(estado.mpKey,{locale:'pt-BR'});
+      container.innerHTML='<div id="mp-payment-brick"></div>';
+      await mp.bricks().create('payment','mp-payment-brick',{
+        initialization:{amount:total,preferenceId:d.preferenceId,payer:{email:estado.email}},
+        customization:{paymentMethods:{creditCard:'all',debitCard:'all',ticket:'all',bankTransfer:'all',mercadoPago:'all'}},
+        callbacks:{
+          onReady:()=>{},
+          onSubmit:async({selectedPaymentMethod,formData})=>{
+            const r2=await fetch('/api/mp/checkout/exp',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'exp',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:estado.cpf,formData,selectedPaymentMethod,cupom:estado.cupomAtivo?.codigo||null,extras})});
+            const d2=await r2.json();
+            if(d2.aprovado)window.location.href='/obrigado?status=aprovado&plano=exp';
+            else if(d2.ticketUrl)window.location.href='/obrigado?status=pendente&plano=exp&ticket='+encodeURIComponent(d2.ticketUrl);
+            else window.location.href='/obrigado?status=pendente&plano=exp';
+          },
+          onError:(e)=>console.error(e),
+        },
+      });
+    } else {
+      const mp=new MercadoPago(estado.mpKey,{locale:'pt-BR'});
+      container.innerHTML='<div id="mp-card-brick"></div>';
+      await mp.bricks().create('cardPayment','mp-card-brick',{
+        initialization:{amount:total,payer:{email:estado.email}},
+        callbacks:{
+          onReady:()=>{},
+          onSubmit:async({formData})=>{
+            const r=await fetch('/api/mp/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'men',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:estado.cpf,cardToken:formData.token,extras,cupom:estado.cupomAtivo?.codigo||null,total})});
+            const d=await r.json();
+            if(d.aprovado)window.location.href='/obrigado?status=aprovado&plano=men';
+            else window.location.href='/obrigado?status=pendente&plano=men';
+          },
+          onError:(e)=>console.error(e),
+        },
+      });
+    }
+  }catch(e){container.innerHTML=`<div style="color:#e55;font-size:13px;padding:16px;background:#fee;border-radius:10px">Erro ao iniciar pagamento: ${e.message}. Tente recarregar.</div>`;console.error(e);}
+}
+// ── UTILS ─────────────────────────────────────────────────────────
+function mascaraCPF(el){let v=el.value.replace(/\D/g,'').substring(0,11);v=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');el.value=v;}
+function mascaraCEP(el){let v=el.value.replace(/\D/g,'').substring(0,8);v=v.replace(/(\d{5})(\d)/,'$1-$2');el.value=v;}
+async function buscarCEP(){
+  const cep=document.getElementById('dados-cep').value.replace(/\D/g,'');
+  if(cep.length!==8)return;
+  try{const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),5000);const r=await fetch(`https://viacep.com.br/ws/${cep}/json/`,{signal:ctrl.signal});clearTimeout(t);const d=await r.json();
+    if(!d.erro){document.getElementById('dados-rua').value=d.logradouro||'';document.getElementById('dados-cidade').value=d.localidade||'';document.getElementById('dados-uf').value=d.uf||'';}
+  }catch(e){}
+}
+function mostrarToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1005166815187531&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1005166815187531');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1005166815187531&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Faz&Conta — Carrinho</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      :root {
-        --T: #c85a2a;
-        --P: #2b6666;
-        --M: #e8a020;
-        --areia: #faf7f0;
-        --areia2: #f0ebe0;
-        --esc: #1a1a1a;
-        --mut: #705d50;
-        --borda: #e0d8ce;
-      }
-      body {
-        font-family: 'DM Sans', sans-serif;
-        background: var(--areia);
-        color: var(--esc);
-        min-height: 100vh;
-      }
-
-      /* NAV */
-      .nav {
-        background: #fff;
-        border-bottom: 1px solid var(--borda);
-        padding: 0 24px;
-        height: 60px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .nav-logo {
-        height: 28px;
-        display: block;
-      }
-      .nav-back {
-        font-size: 13px;
-        color: var(--mut);
-        text-decoration: none;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-      .nav-back:hover {
-        color: var(--P);
-      }
-
-      /* STEPS */
-      .steps {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0;
-        padding: 24px 0 0;
-        max-width: 400px;
-        margin: 0 auto;
-      }
-      .step-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        flex: 1;
-      }
-      .step-circle {
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 13px;
-        font-weight: 600;
-        border: 2px solid var(--borda);
-        color: var(--mut);
-        background: #fff;
-        transition: all 0.2s;
-      }
-      .step-circle.active {
-        background: var(--P);
-        border-color: var(--P);
-        color: #fff;
-      }
-      .step-circle.done {
-        background: var(--P);
-        border-color: var(--P);
-        color: #fff;
-      }
-      .step-label {
-        font-size: 10px;
-        color: var(--mut);
-        margin-top: 4px;
-        font-weight: 500;
-        white-space: nowrap;
-      }
-      .step-line {
-        flex: 1;
-        height: 2px;
-        background: var(--borda);
-        margin: 0 -1px;
-        margin-bottom: 18px;
-      }
-      .step-line.done {
-        background: var(--P);
-      }
-
-      /* MAIN */
-      .main {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 28px 20px 60px;
-        display: grid;
-        grid-template-columns: 1fr 360px;
-        gap: 24px;
-        align-items: start;
-      }
-
-      /* PLANO SELECTOR */
-      .section-title {
-        font-size: 11px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--mut);
-        margin-bottom: 12px;
-      }
-      .planos-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-bottom: 28px;
-      }
-      .plano-card {
-        border: 2px solid var(--borda);
-        border-radius: 14px;
-        padding: 16px 14px;
-        cursor: pointer;
-        transition: all 0.2s;
-        background: #fff;
-        position: relative;
-      }
-      .plano-card:hover {
-        border-color: var(--P);
-      }
-      .plano-card.sel {
-        border-color: var(--T);
-        background: #fff8f5;
-      }
-      .plano-card .dest-badge {
-        position: absolute;
-        top: -10px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: var(--T);
-        color: #fff;
-        font-size: 9px;
-        font-weight: 700;
-        padding: 3px 10px;
-        border-radius: 100px;
-        white-space: nowrap;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-      }
-      .plano-nome {
-        font-size: 10px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--mut);
-        margin-bottom: 4px;
-      }
-      .plano-preco {
-        font-family: 'Fraunces', serif;
-        font-size: 28px;
-        font-weight: 700;
-        color: var(--esc);
-        line-height: 1;
-      }
-      .plano-preco .ppc,
-      .plano-preco .ppct {
-        font-size: 14px;
-      }
-      .plano-preco .ppv {
-        font-size: 28px;
-      }
-      .plano-tipo {
-        font-size: 11px;
-        color: var(--mut);
-        margin-top: 3px;
-      }
-      .plano-sel-dot {
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        border: 2px solid var(--borda);
-        margin-top: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: all 0.2s;
-      }
-      .plano-card.sel .plano-sel-dot {
-        background: var(--T);
-        border-color: var(--T);
-      }
-      .plano-card.sel .plano-sel-dot::after {
-        content: '✓';
-        font-size: 10px;
-        color: #fff;
-        font-weight: 700;
-      }
-
-      /* MEMBROS */
-      .membros-box {
-        background: #fff;
-        border: 1px solid var(--borda);
-        border-radius: 16px;
-        padding: 20px;
-        margin-bottom: 20px;
-      }
-      .membro-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 12px 0;
-        border-bottom: 1px solid var(--borda);
-      }
-      .membro-row:last-child {
-        border-bottom: none;
-      }
-      .membro-info {
-        flex: 1;
-      }
-      .membro-nome {
-        font-size: 14px;
-        font-weight: 500;
-        color: var(--esc);
-      }
-      .membro-desc {
-        font-size: 12px;
-        color: var(--mut);
-        margin-top: 2px;
-      }
-      .membro-ctrl {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .ctrl-btn {
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        border: 1.5px solid var(--borda);
-        background: #fff;
-        font-size: 18px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--mut);
-        transition: all 0.15s;
-        line-height: 1;
-        padding-bottom: 1px;
-      }
-      .ctrl-btn:hover:not(:disabled) {
-        border-color: var(--P);
-        color: var(--P);
-      }
-      .ctrl-btn:disabled {
-        opacity: 0.3;
-        cursor: not-allowed;
-      }
-      .ctrl-num {
-        font-size: 16px;
-        font-weight: 600;
-        color: var(--esc);
-        min-width: 20px;
-        text-align: center;
-      }
-      .cortesia-tag {
-        font-size: 11px;
-        background: rgba(43, 102, 102, 0.1);
-        color: var(--P);
-        padding: 2px 10px;
-        border-radius: 100px;
-        font-weight: 600;
-      }
-
-      /* RESUMO SIDEBAR */
-      .resumo {
-        background: #fff;
-        border: 1px solid var(--borda);
-        border-radius: 16px;
-        padding: 22px;
-        position: sticky;
-        top: 84px;
-      }
-      .resumo-title {
-        font-family: 'Fraunces', serif;
-        font-size: 18px;
-        font-weight: 700;
-        color: var(--esc);
-        margin-bottom: 18px;
-      }
-      .resumo-linha {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 10px 0;
-        border-bottom: 1px solid var(--borda);
-        font-size: 13px;
-      }
-      .resumo-linha:last-of-type {
-        border-bottom: none;
-      }
-      .resumo-item {
-        color: var(--mut);
-      }
-      .resumo-val {
-        font-weight: 600;
-        color: var(--esc);
-      }
-      .resumo-val.cortesia {
-        color: var(--P);
-        font-size: 12px;
-      }
-      .resumo-total {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-top: 16px;
-        padding-top: 16px;
-        border-top: 2px solid var(--esc);
-      }
-      .resumo-total-label {
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--esc);
-      }
-      .resumo-total-val {
-        font-family: 'Fraunces', serif;
-        font-size: 28px;
-        font-weight: 700;
-        color: var(--esc);
-      }
-      .resumo-frete {
-        font-size: 11px;
-        color: var(--mut);
-        margin-top: 4px;
-        text-align: right;
-      }
-      .frete-gratis-tag {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        background: #edf7f0;
-        color: #2a7a4a;
-        border: 1.5px solid #7bc99a;
-        border-radius: 100px;
-        padding: 3px 10px;
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 0.01em;
-      }
-      .btn-checkout {
-        width: 100%;
-        margin-top: 18px;
-        background: var(--T);
-        color: #fff;
-        border: none;
-        border-radius: 100px;
-        padding: 16px;
-        font-size: 15px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: background 0.15s;
-        font-family: 'DM Sans', sans-serif;
-      }
-      .btn-checkout:hover {
-        background: #b04d22;
-      }
-      .btn-checkout:disabled {
-        background: #ccc;
-        cursor: not-allowed;
-      }
-      .seguro-note {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        font-size: 11px;
-        color: var(--mut);
-        margin-top: 10px;
-      }
-      .aviso-min {
-        font-size: 11.5px;
-        color: var(--mut);
-        background: rgba(232, 160, 32, 0.1);
-        border: 1px solid rgba(232, 160, 32, 0.3);
-        border-radius: 8px;
-        padding: 10px 12px;
-        margin-top: 14px;
-        line-height: 1.5;
-      }
-
-      @media (max-width: 768px) {
-        .main {
-          grid-template-columns: 1fr;
-          padding: 20px 16px 40px;
-        }
-        .planos-grid {
-          grid-template-columns: 1fr;
-        }
-        .resumo {
-          position: static;
-        }
-      }
-    </style>
-
-    <script type="text/javascript">
-      (function (c, l, a, r, i, t, y) {
-        c[a] =
-          c[a] ||
-          function () {
-            (c[a].q = c[a].q || []).push(arguments);
-          };
-        t = l.createElement(r);
-        t.async = 1;
-        t.src = 'https://www.clarity.ms/tag/' + i;
-        y = l.getElementsByTagName(r)[0];
-        y.parentNode.insertBefore(t, y);
-      })(window, document, 'clarity', 'script', 'wyn81w6rig');
-    </script>
-    <script src="https://sdk.mercadopago.com/js/v2"></script>
-    <style>
-      /* Modal Checkout Bricks */
-      #bricks-overlay {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.55);
-        z-index: 1000;
-        align-items: center;
-        justify-content: center;
-        padding: 16px;
-      }
-      #bricks-overlay.aberto {
-        display: flex;
-      }
-      #bricks-modal {
-        background: #fff;
-        border-radius: 20px;
-        padding: 28px 24px 24px;
-        width: 100%;
-        max-width: 480px;
-        max-height: 90vh;
-        overflow-y: auto;
-        position: relative;
-      }
-      #bricks-modal-titulo {
-        font-family: 'Fraunces', serif;
-        font-size: 20px;
-        font-weight: 700;
-        color: #1a1a1a;
-        margin-bottom: 4px;
-      }
-      #bricks-modal-sub {
-        font-size: 13px;
-        color: #705d50;
-        margin-bottom: 20px;
-      }
-      #bricks-fechar {
-        position: absolute;
-        top: 16px;
-        right: 16px;
-        background: none;
-        border: none;
-        font-size: 22px;
-        cursor: pointer;
-        color: #705d50;
-        line-height: 1;
-      }
-      #cardPaymentBrick_container {
-        min-height: 200px;
-      }
-      #bricks-loading {
-        text-align: center;
-        padding: 40px 0;
-        color: #705d50;
-        font-size: 14px;
-      }
-      #bricks-erro {
-        display: none;
-        background: #fff3f3;
-        border: 1px solid #ffcdd2;
-        border-radius: 10px;
-        padding: 12px;
-        font-size: 13px;
-        color: #c62828;
-        margin-top: 12px;
-      }
-    </style>
-  </head>
-  <body>
-    <nav class="nav">
-      <a href="javascript:history.back()" class="nav-back">← Voltar</a>
-      <span
-        style="
-          font-family: Fraunces, serif;
-          font-size: 22px;
-          font-weight: 700;
-          color: #1a1a1a;
-          letter-spacing: -0.02em;
-        "
-        >Faz<span style="color: #c85a2a">&</span>Conta</span
-      >
-      <div style="width: 60px"></div>
-    </nav>
-
-    <!-- STEPS -->
-    <div style="padding: 20px 20px 0">
-      <div class="steps" style="max-width: 360px; margin: 0 auto">
-        <div class="step-item">
-          <div class="step-circle active">1</div>
-          <div class="step-label">Carrinho</div>
-        </div>
-        <div class="step-line"></div>
-        <div class="step-item">
-          <div class="step-circle">2</div>
-          <div class="step-label">Pagamento</div>
-        </div>
-        <div class="step-line"></div>
-        <div class="step-item">
-          <div class="step-circle">3</div>
-          <div class="step-label">Seus dados</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="main">
-      <div>
-        <!-- PLANOS -->
-        <div class="section-title">Escolha seu plano</div>
-        <div class="planos-grid">
-          <div class="plano-card" id="card-exp" onclick="selecionarPlano('exp')">
-            <div class="plano-nome">Box Experiência</div>
-            <div id="preco-de-exp" style="display:none;font-size:11px;color:#aaa;text-decoration:line-through;margin-bottom:2px"></div>
-            <div class="plano-preco" id="preco-exp"><span class="ppc">R$</span><span class="ppv">199</span><span class="ppct">,80</span></div>
-            <div class="plano-tipo">Compra única</div>
-            <div class="plano-sel-dot"></div>
-          </div>
-          <div class="plano-card sel" id="card-men" onclick="selecionarPlano('men')">
-            <div class="dest-badge">Mais popular</div>
-            <div class="plano-nome">Box Mensal</div>
-            <div id="preco-de-men" style="display:none;font-size:11px;color:#aaa;text-decoration:line-through;margin-bottom:2px"></div>
-            <div class="plano-preco" id="preco-men"><span class="ppc">R$</span><span class="ppv">169</span><span class="ppct">,00</span></div>
-            <div class="plano-tipo">Assinatura mensal</div>
-            <div class="plano-sel-dot"></div>
-          </div>
-        </div>
-
-        <!-- MEMBROS -->
-        <div class="section-title">Quem vai participar?</div>
-        <div class="membros-box">
-          <div class="membro-row" style="background:var(--bg-card);border-radius:10px;padding:12px 16px;margin-bottom:4px;">
-            <div class="membro-info">
-              <div class="membro-nome">🎉 1 Adulto + 1 Criança</div>
-              <div class="membro-desc">Incluso na box</div>
-            </div>
-            <div class="membro-ctrl">
-              <span class="cortesia-tag">Incluso</span>
-            </div>
-          </div>
-          <div class="membro-row">
-            <div class="membro-info">
-              <div class="membro-nome">👥 Participantes extras</div>
-              <div class="membro-desc">Kit de atividades + folhas do diário · R$ 30,00 por pessoa</div>
-            </div>
-            <div class="membro-ctrl">
-              <button class="ctrl-btn" id="btn-extra-menos" onclick="ajustarExtras(-1)">−</button>
-              <span class="ctrl-num" id="num-extras">0</span>
-              <button class="ctrl-btn" id="btn-extra-mais" onclick="ajustarExtras(1)">+</button>
-            </div>
-          </div>
-        </div>
-
-        <div style="margin-top:10px;padding:13px 15px;background:#fffbf0;border-radius:10px;border:1.5px solid var(--M);font-size:13px;color:#5a4a2a;line-height:1.5;font-weight:500">
-          💡 Atividades indicadas para crianças a partir de 3 anos.
-        </div>
-        <div style="margin-top:7px;padding:13px 15px;background:#fff7f3;border-radius:10px;border:1.5px solid var(--T);font-size:13px;color:#6b3520;line-height:1.5">
-          🧡 Crianças menores podem participar junto com o adulto — adicione como participante extra apenas se quiser que recebam atividades próprias.
-        </div>
-
-        <div id="avisos-membros"></div>
-      </div>
-
-      <!-- RESUMO -->
-      <div>
-        <div class="resumo">
-          <div class="resumo-title">Resumo</div>
-          <div id="resumo-linhas"></div>
-          <div class="resumo-total">
-            <div class="resumo-total-label">Total</div>
-            <div class="resumo-total-val" id="resumo-total">R$0,00</div>
-          </div>
-          <div class="resumo-frete" id="resumo-frete"></div>
-          <!-- ETAPA 1: DADOS PESSOAIS -->
-          <div
-            style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--borda)"
-            id="etapa-dados"
-          >
-            <div
-              style="
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                margin-bottom: 10px;
-              "
-            >
-              <div style="display: flex; align-items: center; gap: 7px">
-                <div
-                  id="etapa1-badge"
-                  style="
-                    width: 20px;
-                    height: 20px;
-                    border-radius: 50%;
-                    background: var(--P);
-                    color: #fff;
-                    font-size: 11px;
-                    font-weight: 700;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                  "
-                >
-                  1
-                </div>
-                <div
-                  style="
-                    font-size: 11px;
-                    font-weight: 600;
-                    color: var(--mut);
-                    text-transform: uppercase;
-                    letter-spacing: 0.04em;
-                  "
-                >
-                  Seus dados
-                </div>
-              </div>
-              <button
-                id="btn-editar-dados"
-                onclick="editarDados()"
-                style="
-                  display: none;
-                  background: none;
-                  border: none;
-                  font-size: 12px;
-                  color: var(--P);
-                  cursor: pointer;
-                  font-family:
-                    DM Sans,
-                    sans-serif;
-                  text-decoration: underline;
-                "
-              >
-                Editar
-              </button>
-            </div>
-
-            <!-- Resumo (aparece após confirmar) -->
-            <div
-              id="dados-resumo"
-              style="
-                display: none;
-                background: var(--areia2);
-                border-radius: 10px;
-                padding: 10px 13px;
-                font-size: 13px;
-                color: var(--esc);
-                line-height: 1.7;
-              "
-            ></div>
-
-            <!-- Formulário -->
-            <div id="dados-form">
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
-                <div style="grid-column: 1/-1">
-                  <div style="font-size: 11px; color: var(--mut); margin-bottom: 3px">
-                    Nome completo *
-                  </div>
-                  <input
-                    id="dados-nome"
-                    type="text"
-                    placeholder="Seu nome"
-                    style="
-                      width: 100%;
-                      padding: 9px 11px;
-                      border: 1.5px solid var(--borda);
-                      border-radius: 9px;
-                      font-size: 13px;
-                      font-family:
-                        DM Sans,
-                        sans-serif;
-                      outline: none;
-                      background: #fff;
-                    "
-                  />
-                </div>
-                <div style="grid-column: 1/-1">
-                  <div style="font-size: 11px; color: var(--mut); margin-bottom: 3px">E-mail *</div>
-                  <input
-                    id="email-input"
-                    type="email"
-                    placeholder="seu@email.com"
-                    style="
-                      width: 100%;
-                      padding: 9px 11px;
-                      border: 1.5px solid var(--borda);
-                      border-radius: 9px;
-                      font-size: 13px;
-                      font-family:
-                        DM Sans,
-                        sans-serif;
-                      outline: none;
-                      background: #fff;
-                    "
-                  />
-                </div>
-                <div>
-                  <div style="font-size: 11px; color: var(--mut); margin-bottom: 3px">
-                    WhatsApp *
-                  </div>
-                  <input
-                    id="dados-whats"
-                    type="tel"
-                    placeholder="(19) 99999-9999"
-                    style="
-                      width: 100%;
-                      padding: 9px 11px;
-                      border: 1.5px solid var(--borda);
-                      border-radius: 9px;
-                      font-size: 13px;
-                      font-family:
-                        DM Sans,
-                        sans-serif;
-                      outline: none;
-                      background: #fff;
-                    "
-                  />
-                </div>
-                <div>
-                  <div style="font-size: 11px; color: var(--mut); margin-bottom: 3px">CPF *</div>
-                  <input
-                    id="dados-cpf"
-                    type="text"
-                    placeholder="000.000.000-00"
-                    maxlength="14"
-                    oninput="mascaraCPF(this)"
-                    style="
-                      width: 100%;
-                      padding: 9px 11px;
-                      border: 1.5px solid var(--borda);
-                      border-radius: 9px;
-                      font-size: 13px;
-                      font-family:
-                        DM Sans,
-                        sans-serif;
-                      outline: none;
-                      background: #fff;
-                    "
-                  />
-                </div>
-              </div>
-              <button
-                onclick="confirmarDados()"
-                style="
-                  width: 100%;
-                  margin-top: 12px;
-                  background: var(--P);
-                  color: #fff;
-                  border: none;
-                  border-radius: 100px;
-                  padding: 12px;
-                  font-size: 14px;
-                  font-weight: 600;
-                  cursor: pointer;
-                  font-family:
-                    DM Sans,
-                    sans-serif;
-                "
-              >
-                Confirmar dados →
-              </button>
-            </div>
-          </div>
-
-          <!-- ETAPA 2: ENDEREÇO -->
-          <div
-            id="etapa-endereco"
-            style="
-              margin-top: 16px;
-              padding-top: 16px;
-              border-top: 1px solid var(--borda);
-              display: none;
-            "
-          >
-            <div style="display: flex; align-items: center; gap: 7px; margin-bottom: 10px">
-              <div
-                style="
-                  width: 20px;
-                  height: 20px;
-                  border-radius: 50%;
-                  background: var(--borda);
-                  color: var(--mut);
-                  font-size: 11px;
-                  font-weight: 700;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                "
-                id="etapa2-badge"
-              >
-                2
-              </div>
-              <div
-                style="
-                  font-size: 11px;
-                  font-weight: 600;
-                  color: var(--mut);
-                  text-transform: uppercase;
-                  letter-spacing: 0.04em;
-                "
-              >
-                Endereço de entrega
-              </div>
-            </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
-              <div>
-                <div style="font-size: 11px; color: var(--mut); margin-bottom: 3px">CEP *</div>
-                <input
-                  id="dados-cep"
-                  type="text"
-                  placeholder="00000-000"
-                  maxlength="9"
-                  oninput="mascaraCEP(this)"
-                  onblur="buscarCEP()"
-                  style="
-                    width: 100%;
-                    padding: 9px 11px;
-                    border: 1.5px solid var(--borda);
-                    border-radius: 9px;
-                    font-size: 13px;
-                    font-family:
-                      DM Sans,
-                      sans-serif;
-                    outline: none;
-                    background: #fff;
-                  "
-                />
-              </div>
-              <div>
-                <div style="font-size: 11px; color: var(--mut); margin-bottom: 3px">UF</div>
-                <input
-                  id="dados-uf"
-                  type="text"
-                  placeholder="SP"
-                  maxlength="2"
-                  style="
-                    width: 100%;
-                    padding: 9px 11px;
-                    border: 1.5px solid var(--borda);
-                    border-radius: 9px;
-                    font-size: 13px;
-                    font-family:
-                      DM Sans,
-                      sans-serif;
-                    outline: none;
-                    background: #fff;
-                    text-transform: uppercase;
-                  "
-                />
-              </div>
-              <div style="grid-column: 1/-1">
-                <div style="font-size: 11px; color: var(--mut); margin-bottom: 3px">
-                  Rua / Avenida *
-                </div>
-                <input
-                  id="dados-rua"
-                  type="text"
-                  placeholder="Rua, Avenida..."
-                  style="
-                    width: 100%;
-                    padding: 9px 11px;
-                    border: 1.5px solid var(--borda);
-                    border-radius: 9px;
-                    font-size: 13px;
-                    font-family:
-                      DM Sans,
-                      sans-serif;
-                    outline: none;
-                    background: #fff;
-                  "
-                />
-              </div>
-              <div>
-                <div style="font-size: 11px; color: var(--mut); margin-bottom: 3px">Número *</div>
-                <input
-                  id="dados-numero"
-                  type="text"
-                  placeholder="123"
-                  style="
-                    width: 100%;
-                    padding: 9px 11px;
-                    border: 1.5px solid var(--borda);
-                    border-radius: 9px;
-                    font-size: 13px;
-                    font-family:
-                      DM Sans,
-                      sans-serif;
-                    outline: none;
-                    background: #fff;
-                  "
-                />
-              </div>
-              <div>
-                <div style="font-size: 11px; color: var(--mut); margin-bottom: 3px">
-                  Complemento
-                </div>
-                <input
-                  id="dados-comp"
-                  type="text"
-                  placeholder="Apto, bloco..."
-                  style="
-                    width: 100%;
-                    padding: 9px 11px;
-                    border: 1.5px solid var(--borda);
-                    border-radius: 9px;
-                    font-size: 13px;
-                    font-family:
-                      DM Sans,
-                      sans-serif;
-                    outline: none;
-                    background: #fff;
-                  "
-                />
-              </div>
-              <div>
-                <div style="font-size: 11px; color: var(--mut); margin-bottom: 3px">Bairro</div>
-                <input
-                  id="dados-bairro"
-                  type="text"
-                  placeholder="Bairro"
-                  style="
-                    width: 100%;
-                    padding: 9px 11px;
-                    border: 1.5px solid var(--borda);
-                    border-radius: 9px;
-                    font-size: 13px;
-                    font-family:
-                      DM Sans,
-                      sans-serif;
-                    outline: none;
-                    background: #fff;
-                  "
-                />
-              </div>
-              <div>
-                <div style="font-size: 11px; color: var(--mut); margin-bottom: 3px">Cidade</div>
-                <input
-                  id="dados-cidade"
-                  type="text"
-                  placeholder="Cidade"
-                  style="
-                    width: 100%;
-                    padding: 9px 11px;
-                    border: 1.5px solid var(--borda);
-                    border-radius: 9px;
-                    font-size: 13px;
-                    font-family:
-                      DM Sans,
-                      sans-serif;
-                    outline: none;
-                    background: #fff;
-                  "
-                />
-              </div>
-            </div>
-          </div>
-
-          <!-- CUPOM -->
-          <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--borda)">
-            <div
-              style="
-                font-size: 11px;
-                font-weight: 600;
-                color: var(--mut);
-                text-transform: uppercase;
-                letter-spacing: 0.04em;
-                margin-bottom: 8px;
-              "
-            >
-              Cupom de desconto
-            </div>
-            <div style="display: flex; gap: 8px">
-              <input
-                id="cupom-input"
-                class="form-input"
-                placeholder="Código do cupom"
-                style="flex: 1; text-transform: uppercase; font-family: monospace"
-                oninput="this.value = this.value.toUpperCase()"
-              />
-              <button
-                onclick="aplicarCupom()"
-                style="
-                  background: var(--P);
-                  color: #fff;
-                  border: none;
-                  border-radius: 10px;
-                  padding: 0 14px;
-                  font-size: 13px;
-                  font-weight: 600;
-                  cursor: pointer;
-                  white-space: nowrap;
-                "
-              >
-                Aplicar
-              </button>
-            </div>
-            <div id="cupom-msg" style="font-size: 12px; margin-top: 6px; min-height: 16px"></div>
-          </div>
-          <button class="btn-checkout" onclick="irParaPagamento()">
-            Continuar para pagamento →
-          </button>
-          <div class="seguro-note">🔒 Pagamento 100% seguro via Mercado Pago</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── MODAL CHECKOUT BRICKS (men) ── -->
-    <div id="bricks-overlay">
-      <div id="bricks-modal">
-        <button id="bricks-fechar" onclick="fecharBricks()">×</button>
-        <div id="bricks-modal-titulo">Dados do cartão</div>
-        <div id="bricks-modal-sub">Assinatura segura via Mercado Pago</div>
-        <div id="bricks-loading">Carregando formulário seguro…</div>
-        <div id="cardPaymentBrick_container"></div>
-        <div id="bricks-erro"></div>
-      </div>
-    </div>
-
-    <script>
-      // ─── Estado global ────────────────────────────────
-      let plano = 'men';
-      let extrasCount = 0;
-      let cupomAtivo = null; // { codigo, desconto_pct }
-      const EXTRAS_MAX = 8;
-
-      // ── Carrega configurações do backend ──
-      window.MP_PUBLIC_KEY = null;
-      window.CUPOM_TOKEN = null;
-      (async () => {
-        try {
-          const res = await fetch('/api/config');
-          const d = await res.json();
-          window.MP_PUBLIC_KEY = d.mp_public_key;
-          window.CUPOM_TOKEN = d.cupom_token;
-        } catch (e) {
-          console.error('Erro ao carregar config:', e);
-        }
-      })();
-
-      let PRECOS = { exp: 199.8, men: 169.0 };
-      let FRETE = { exp: 8.0, men: 8.0 };
-      let PRECOS_PROMO = { exp: null, men: null };
-      let PRECOS_ORIG = { exp: 199.8, men: 169.0 };
-      let FRETE_GRATIS = { exp: false, men: false };
-      const NOMES = { exp: 'Box Experiência', men: 'Box Mensal' };
-
-      // Carrega preços da API ao iniciar
-      (async () => {
-        try {
-          const res = await fetch('/api/planos');
-          const planos = await res.json();
-          planos.forEach((p) => {
-            PRECOS[p.codigo] = parseFloat(p.preco_promo || p.preco);
-            PRECOS_ORIG[p.codigo] = parseFloat(p.preco);
-            FRETE[p.codigo] = p.frete_gratis ? 0 : parseFloat(p.frete);
-            PRECOS_PROMO[p.codigo] = p.preco_promo ? parseFloat(p.preco_promo) : null;
-            FRETE_GRATIS[p.codigo] = p.frete_gratis || false;
-            NOMES[p.codigo] = p.nome;
-            // Atualiza preço exibido no card
-            const el = document.getElementById('preco-' + p.codigo);
-            if (el) {
-              const precoExibir = p.preco_promo || p.preco;
-              const partes = Number(precoExibir).toFixed(2).split('.');
-              const ppc = el.querySelector('.ppc');
-              const ppv = el.querySelector('.ppv');
-              const ppct = el.querySelector('.ppct');
-              if (ppv) ppv.textContent = partes[0];
-              if (ppct) ppct.textContent = ',' + partes[1];
-              // Mostra preço original riscado se tiver promoção
-              if (p.preco_promo) {
-                const deEl = document.getElementById('preco-de-' + p.codigo);
-                if (deEl) {
-                  deEl.textContent = 'De R$ ' + Number(p.preco).toFixed(2).replace('.', ',');
-                  deEl.style.display = 'block';
-                }
-              }
-              // Frete grátis
-              const freteEl = document.getElementById('frete-' + p.codigo);
-              if (freteEl && p.frete_gratis) freteEl.textContent = 'Frete grátis';
-            }
-          });
-          atualizar();
-        } catch (e) {
-          console.warn('Não foi possível carregar preços da API, usando valores padrão.', e);
-        }
-      })();
-
-      // ─── Plano ───────────────────────────────────────
-      function selecionarPlano(p) {
-        plano = p;
-        document.querySelectorAll('.plano-card').forEach((c) => c.classList.remove('sel'));
-        document.getElementById('card-' + p).classList.add('sel');
-        atualizar();
-      }
-
-      // ─── Membros ─────────────────────────────────────
-      function ajustarExtras(delta) {
-        const novo = extrasCount + delta;
-        if (novo < 0 || novo > EXTRAS_MAX) return;
-        extrasCount = novo;
-        document.getElementById('btn-extra-menos').disabled = extrasCount <= 0;
-        document.getElementById('btn-extra-mais').disabled = extrasCount >= EXTRAS_MAX;
-        document.getElementById('num-extras').textContent = extrasCount;
-        atualizar();
-      }
-
-      // ─── Atualizar tela ──────────────────────────────
-      function atualizar() {
-        // Números
-        // num-extras já é atualizado em ajustarExtras()
-
-        // Botões desabilitados (extras gerenciados por ajustarExtras)
-        // Cálculo
-        const precoBase = PRECOS[plano];
-        const extras = extrasCount;
-        const valorExtras = extras * 30;
-        const frete = FRETE[plano];
-        const subtotal = precoBase + valorExtras;
-        const desconto = cupomAtivo ? Math.round(subtotal * cupomAtivo.desconto_pct) / 100 : 0;
-        const total = subtotal - desconto + frete;
-
-        // ── Avisos dinâmicos ──
-        document.getElementById('avisos-membros').innerHTML = '';
-
-        // Resumo
-        const linhas = [];
-        const temPromo = PRECOS_PROMO[plano] !== null && PRECOS_PROMO[plano] !== undefined;
-        const precoSemPromo = temPromo ? PRECOS_ORIG[plano] : precoBase;
-
-        if (temPromo) {
-          linhas.push(`<div class="resumo-linha" style="flex-direction:column;align-items:flex-start;gap:3px">
-      <div style="display:flex;align-items:center;justify-content:space-between;width:100%">
-        <span class="resumo-item">${NOMES[plano]} <span style="background:#C85A2A;color:#fff;font-size:10px;font-weight:700;padding:1px 7px;border-radius:100px">PROMO</span></span>
-        <span class="resumo-val" style="color:#C85A2A">R$ ${precoBase.toFixed(2).replace('.', ',')}</span>
-      </div>
-      <div style="font-size:11px;color:#bbb;text-decoration:line-through;text-align:right;width:100%">
-        de R$ ${precoSemPromo.toFixed(2).replace('.', ',')}
-      </div>
-    </div>`);
-        } else {
-          linhas.push(`<div class="resumo-linha">
-      <span class="resumo-item">${NOMES[plano]}</span>
-      <span class="resumo-val">R$ ${precoBase.toFixed(2).replace('.', ',')}</span>
-    </div>`);
-        }
-
-        linhas.push(`<div class="resumo-linha">
-    <span class="resumo-item">1 Adulto + 1 Criança</span>
-    <span class="resumo-val" style="font-size:12px;color:var(--mut)">incluído</span>
-  </div>`);
-
-        if (extrasCount > 0) {
-          linhas.push(`<div class="resumo-linha">
-      <span class="resumo-item">${extrasCount} participante${extrasCount > 1 ? 's' : ''} extra${extrasCount > 1 ? 's' : ''}</span>
-      <span class="resumo-val">R$ ${(extrasCount * 30).toFixed(2).replace('.', ',')}</span>
-    </div>`);
-        }
-
-        if (cupomAtivo && desconto > 0) {
-          linhas.push(`<div class="resumo-linha">
-      <span class="resumo-item" style="color:var(--P)">🏷 Cupom ${cupomAtivo.codigo} (${cupomAtivo.desconto_pct}%)</span>
-      <span class="resumo-val" style="color:var(--P)">− R$ ${desconto.toFixed(2).replace('.', ',')}</span>
-    </div>`);
-        }
-        document.getElementById('resumo-linhas').innerHTML = linhas.join('');
-        document.getElementById('resumo-total').textContent =
-          'R$ ' + total.toFixed(2).replace('.', ',');
-        document.getElementById('resumo-frete').innerHTML =
-          frete > 0
-            ? '+ Frete fixo: R$ ' + frete.toFixed(2).replace('.', ',')
-            : '<span class="frete-gratis-tag">🚚 Frete grátis</span>';
-      }
-
-      // ─── Cupom ───────────────────────────────────────
-      async function aplicarCupom() {
-        const codigo = document.getElementById('cupom-input').value.trim();
-        const msg = document.getElementById('cupom-msg');
-        if (!codigo) {
-          msg.textContent = '';
-          cupomAtivo = null;
-          atualizar();
-          return;
-        }
-        msg.style.color = 'var(--mut)';
-        msg.textContent = 'Verificando...';
-        try {
-          const res = await fetch('/api/cupons/validar', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-            body: JSON.stringify({ codigo }),
-          });
-          const data = await res.json();
-          if (!res.ok) {
-            msg.style.color = '#e53935';
-            msg.textContent = '✕ ' + (data.error || 'Cupom inválido');
-            cupomAtivo = null;
-          } else {
-            msg.style.color = '#2B6666';
-            msg.textContent =
-              '✓ Cupom aplicado! ' +
-              data.desconto_pct +
-              '% de desconto' +
-              (data.descricao ? ' — ' + data.descricao : '');
-            cupomAtivo = { codigo, desconto_pct: data.desconto_pct };
-          }
-        } catch (e) {
-          msg.style.color = '#e53935';
-          msg.textContent = 'Erro ao verificar cupom. Tente novamente.';
-          cupomAtivo = null;
-        }
-        atualizar();
-      }
-
-      // ─── Etapas do formulário ─────────────────────────
-      // ID do lead criado na etapa 1
-      let leadId = null;
-
-      async function confirmarDados() {
-        const nome = document.getElementById('dados-nome').value.trim();
-        const email = document.getElementById('email-input').value.trim();
-        const whats = document.getElementById('dados-whats').value.trim();
-        const cpf = document.getElementById('dados-cpf').value.trim();
-
-        if (!nome) {
-          mostrarErroCampo('dados-nome', 'Preencha seu nome.');
-          return;
-        }
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          mostrarErroCampo('email-input', 'E-mail inválido.');
-          return;
-        }
-        if (!whats) {
-          mostrarErroCampo('dados-whats', 'Preencha seu WhatsApp.');
-          return;
-        }
-        if (cpf.replace(/\D/g, '').length !== 11) {
-          mostrarErroCampo('dados-cpf', 'CPF inválido.');
-          return;
-        }
-
-        // Salva/atualiza lead no banco
-        try {
-          const r = await fetch('/api/assinantes', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-            body: JSON.stringify({
-              nome,
-              email,
-              whats,
-              cpf,
-              plano,
-              status: 'lead',
-              ref_afiliado: new URLSearchParams(location.search).get('ref') || null,
-              cupom: cupomAtivo ? cupomAtivo.codigo : null,
-            }),
-          });
-          if (r.ok) {
-            const d = await r.json();
-            leadId = d.id || null;
-          }
-        } catch (e) {
-          console.log('Lead:', e.message);
-        }
-
-        // Atualiza UI
-        document.getElementById('dados-form').style.display = 'none';
-        document.getElementById('dados-resumo').style.display = 'block';
-        const _dr = document.getElementById('dados-resumo');
-        _dr.textContent = '';
-        const _drNome = document.createElement('div');
-        const _drStrong = document.createElement('strong');
-        _drStrong.textContent = nome;
-        _drNome.appendChild(_drStrong);
-        _dr.appendChild(_drNome);
-        const _drInfo = document.createElement('div');
-        _drInfo.style.cssText = 'color:var(--mut);font-size:12px';
-        _drInfo.textContent =
-          email +
-          ' · ' +
-          whats +
-          ' · ' +
-          cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.***.***-$4');
-        _dr.appendChild(_drInfo);
-        const b1 = document.getElementById('etapa1-badge');
-        b1.textContent = '✓';
-        b1.style.background = '#4CAF50';
-        document.getElementById('btn-editar-dados').style.display = 'block';
-
-        const etapaEnd = document.getElementById('etapa-endereco');
-        etapaEnd.style.display = 'block';
-        const b2 = document.getElementById('etapa2-badge');
-        b2.style.background = 'var(--P)';
-        b2.style.color = '#fff';
-        setTimeout(() => etapaEnd.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
-      }
-
-      function editarDados() {
-        document.getElementById('dados-form').style.display = 'block';
-        document.getElementById('dados-resumo').style.display = 'none';
-        const b1 = document.getElementById('etapa1-badge');
-        b1.textContent = '1';
-        b1.style.background = 'var(--P)';
-        document.getElementById('btn-editar-dados').style.display = 'none';
-        const etapaEnd = document.getElementById('etapa-endereco');
-        etapaEnd.style.display = 'none';
-        const b2 = document.getElementById('etapa2-badge');
-        b2.style.background = 'var(--borda)';
-        b2.style.color = 'var(--mut)';
-      }
-
-      // ─── Máscaras ─────────────────────────────────────
-      function mascaraCPF(el) {
-        let v = el.value.replace(/\D/g, '').substring(0, 11);
-        v = v
-          .replace(/(\d{3})(\d)/, '$1.$2')
-          .replace(/(\d{3})(\d)/, '$1.$2')
-          .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
-        el.value = v;
-      }
-      function mascaraCEP(el) {
-        let v = el.value.replace(/\D/g, '').substring(0, 8);
-        v = v.replace(/(\d{5})(\d)/, '$1-$2');
-        el.value = v;
-      }
-      async function buscarCEP() {
-        const cep = document.getElementById('dados-cep').value.replace(/\D/g, '');
-        if (cep.length !== 8) return;
-        try {
-          const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 5000);
-          const r = await fetch(`https://viacep.com.br/ws/${cep}/json/`, { signal: ctrl.signal });
-          clearTimeout(timer);
-          const d = await r.json();
-          if (!d.erro) {
-            document.getElementById('dados-rua').value = d.logradouro || '';
-            document.getElementById('dados-bairro').value = d.bairro || '';
-            document.getElementById('dados-cidade').value = d.localidade || '';
-            document.getElementById('dados-uf').value = d.uf || '';
-          }
-        } catch (e) {
-          console.warn('ViaCEP indisponível, preencha manualmente.');
-        }
-      }
-
-      // ─── Ir para pagamento ───────────────────────────
-      async function irParaPagamento() {
-        const nome = document.getElementById('dados-nome')?.value.trim() || '';
-        const emailCliente = document.getElementById('email-input')?.value.trim() || '';
-        const whats = document.getElementById('dados-whats')?.value.trim() || '';
-        const cpf = document.getElementById('dados-cpf')?.value.trim() || '';
-        const cep = (document.getElementById('dados-cep')?.value || '').replace(/\D/g, '');
-        const rua = document.getElementById('dados-rua')?.value.trim() || '';
-        const numero = document.getElementById('dados-numero')?.value.trim() || '';
-        const comp = document.getElementById('dados-comp')?.value.trim() || '';
-        const bairro = document.getElementById('dados-bairro')?.value.trim() || '';
-        const cidade = document.getElementById('dados-cidade')?.value.trim() || '';
-        const uf = (document.getElementById('dados-uf')?.value.trim() || '').toUpperCase();
-
-        if (!nome) {
-          mostrarErroCampo('dados-nome', 'Preencha seu nome.');
-          return;
-        }
-        if (!emailCliente) {
-          mostrarErroCampo('email-input', 'Preencha seu e-mail.');
-          return;
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailCliente)) {
-          mostrarErroCampo('email-input', 'E-mail inválido.');
-          return;
-        }
-        if (!whats) {
-          mostrarErroCampo('dados-whats', 'Preencha seu telefone.');
-          return;
-        }
-        if (cpf.replace(/\D/g, '').length !== 11) {
-          mostrarErroCampo('dados-cpf', 'CPF inválido (11 dígitos).');
-          return;
-        }
-        if (!rua) {
-          mostrarErroCampo('dados-rua', 'Preencha a rua.');
-          return;
-        }
-        if (!numero) {
-          mostrarErroCampo('dados-numero', 'Preencha o número.');
-          return;
-        }
-
-        const extras = extrasCount;
-        const subtotal = PRECOS[plano] + extras * 30;
-        const desconto = cupomAtivo ? Math.round(subtotal * cupomAtivo.desconto_pct) / 100 : 0;
-        const total = subtotal - desconto + FRETE[plano];
-        const enderecoCompleto = [
-          rua,
-          numero,
-          comp,
-          bairro,
-          cidade,
-          uf,
-          cep ? cep.replace(/(\d{5})(\d{3})/, '$1-$2') : '',
-        ]
-          .filter(Boolean)
-          .join(', ');
-
-        const btn = document.querySelector('.btn-checkout');
-        btn.disabled = true;
-        btn.textContent = 'Aguarde...';
-
-        // ── Salva lead + endereço no Notion antes de qualquer pagamento ──────────
-        try {
-          await fetch('/api/assinantes', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-            body: JSON.stringify({
-              nome,
-              whats,
-              email: emailCliente,
-              cpf,
-              plano,
-              status: 'lead',
-              ref_afiliado: new URLSearchParams(location.search).get('ref') || null,
-              cupom: cupomAtivo?.codigo || null,
-              endereco_rua: rua,
-              endereco_numero: numero,
-              endereco_complemento: comp,
-              endereco_cep: cep ? cep.replace(/(\d{5})(\d{3})/, '$1-$2') : '',
-              endereco_cidade: cidade,
-              endereco_estado: uf,
-            }),
-          });
-        } catch (e) {
-          console.warn('Lead:', e.message);
-        }
-
-        // ── Cupom 100% de desconto ───────────────────────────────────────────────
-        if (total <= 0) {
-          try {
-            await fetch('/api/cupons/usar', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'X-Internal-Token': window.CUPOM_TOKEN || '',
-                'X-Requested-With': 'XMLHttpRequest',
-              },
-              body: JSON.stringify({ codigo: cupomAtivo.codigo }),
-            });
-            window.location.href = '/obrigado?status=aprovado&plano=' + plano;
-          } catch (e) {
-            btn.disabled = false;
-            btn.textContent = 'Continuar para pagamento →';
-            alert('Erro: ' + e.message);
-          }
-          return;
-        }
-
-        // ── Box Experiência: Bricks com todos os métodos de pagamento ─────────
-        if (plano === 'exp') {
-          btn.disabled = false;
-          btn.textContent = 'Continuar para pagamento →';
-          abrirBricksExp({
-            emailCliente,
-            nome,
-            cpf,
-            total,
-            extras,
-            enderecoCompleto,
-            rua,
-            numero,
-            comp,
-            cep,
-            cidade,
-            uf,
-          });
-          return;
-        }
-
-        // ── Mensal: abre Checkout Bricks para coletar cartão ────────────
-        btn.disabled = false;
-        btn.textContent = 'Continuar para pagamento →';
-        abrirBricks({
-          emailCliente,
-          nome,
-          cpf,
-          total,
-          extras,
-          enderecoCompleto,
-          rua,
-          numero,
-          comp,
-          cep,
-          cidade,
-          uf,
-        });
-      }
-
-      // ─── Checkout Bricks Experiência (pagamento único — todos os métodos) ──────
-      async function abrirBricksExp(dados) {
-        _dadosPagamento = dados;
-        document.getElementById('bricks-overlay').classList.add('aberto');
-        document.getElementById('bricks-loading').style.display = 'block';
-        document.getElementById('cardPaymentBrick_container').innerHTML = '';
-        document.getElementById('bricks-erro').style.display = 'none';
-
-        document.getElementById('bricks-modal-sub').textContent =
-          'Box Experiência · R$ ' +
-          dados.total.toFixed(2).replace('.', ',') +
-          ' · Mercado Pago';
-
-        // 1. Busca preferenceId do backend (necessário para o Bricks payment)
-        let preferenceId;
-        try {
-          const res = await fetch('/api/mp/checkout', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-            body: JSON.stringify({
-              plano: 'exp',
-              payerEmail: dados.emailCliente,
-              extras: extrasCount,
-              cupom: cupomAtivo?.codigo || null,
-              total: parseFloat(dados.total.toFixed(2)),
-            }),
-          });
-          const data = await res.json();
-          if (!res.ok || !data.preferenceId) throw new Error(data.error || 'Erro ao criar preferência');
-          preferenceId = data.preferenceId;
-        } catch (err) {
-          document.getElementById('bricks-overlay').classList.remove('aberto');
-          alert('Erro ao iniciar pagamento: ' + err.message);
-          return;
-        }
-
-        // 2. Inicializa o Bricks com o preferenceId
-        const mp = new MercadoPago(window.MP_PUBLIC_KEY, { locale: 'pt-BR' });
-        const bricksBuilder = mp.bricks();
-
-        const settings = {
-          initialization: {
-            amount: parseFloat(dados.total.toFixed(2)),
-            preferenceId,
-            payer: { email: dados.emailCliente },
-          },
-          customization: {
-            visual: { style: { theme: 'default' } },
-            paymentMethods: {
-              creditCard: 'all',
-              debitCard: 'all',
-              ticket: 'all',
-              bankTransfer: 'all',
-              mercadoPago: 'all',
-            },
-          },
-          callbacks: {
-            onReady: () => {
-              document.getElementById('bricks-loading').style.display = 'none';
-            },
-            onSubmit: async ({ selectedPaymentMethod, formData }) => {
-              return new Promise(async (resolve, reject) => {
-                try {
-                  document.getElementById('bricks-erro').style.display = 'none';
-                  const extras2 = extrasCount;
-                  const subtotal2 = PRECOS['exp'] + extras2 * 30;
-                  const desconto2 = cupomAtivo
-                    ? Math.round(subtotal2 * cupomAtivo.desconto_pct) / 100
-                    : 0;
-                  const total2 = subtotal2 - desconto2 + FRETE['exp'];
-
-                  const res = await fetch('/api/mp/checkout/exp', {
-                    method: 'POST',
-                    headers: {
-                      'Content-Type': 'application/json',
-                      'X-Requested-With': 'XMLHttpRequest',
-                    },
-                    body: JSON.stringify({
-                      plano: 'exp',
-                      total: parseFloat(total2.toFixed(2)),
-                      payerEmail: _dadosPagamento.emailCliente,
-                      payerNome: _dadosPagamento.nome,
-                      payerCPF: _dadosPagamento.cpf,
-                      formData,
-                      selectedPaymentMethod,
-                      cupom: cupomAtivo?.codigo || null,
-                      extras: extrasCount,
-                    }),
-                  });
-                  const data = await res.json();
-                  if (!res.ok) throw new Error(data.error || 'Erro ao processar pagamento');
-
-                  resolve();
-                  fecharBricks();
-
-                  if (data.aprovado) {
-                    window.location.href = '/obrigado?status=aprovado&plano=exp';
-                  } else if (data.ticketUrl) {
-                    // Pix/boleto: abre a página do MP em nova aba e faz polling do status
-                    window.open(data.ticketUrl, '_blank');
-                    iniciarPollingPagamento(data.paymentId);
-                  } else {
-                    window.location.href = '/obrigado?status=pendente&plano=exp';
-                  }
-                } catch (err) {
-                  reject(err);
-                  const erroEl = document.getElementById('bricks-erro');
-                  erroEl.style.display = 'block';
-                  erroEl.textContent = '✕ ' + (err.message || 'Erro ao processar. Tente novamente.');
-                }
-              });
-            },
-            onError: (error) => {
-              console.error('Bricks exp error:', error);
-              const erroEl = document.getElementById('bricks-erro');
-              erroEl.style.display = 'block';
-              const msg = error?.message || error?.cause || (typeof error === 'string' ? error : 'tente novamente');
-              erroEl.textContent = '✕ Erro no formulário: ' + msg;
-            },
-          },
-        };
-
-        bricksBuilder
-          .create('payment', 'cardPaymentBrick_container', settings)
-          .then((c) => { _bricksController = c; })
-          .catch((e) => {
-            document.getElementById('bricks-loading').textContent =
-              'Erro ao carregar formulário. Recarregue a página.';
-            console.error('Bricks exp create error:', e);
-          });
-      }
-
-            // ─── Checkout Bricks (assinatura automática) ──────────────────────────────
-      let _bricksController = null;
-      let _dadosPagamento = null;
-
-      function abrirBricks(dados) {
-        _dadosPagamento = dados;
-        document.getElementById('bricks-overlay').classList.add('aberto');
-        document.getElementById('bricks-loading').style.display = 'block';
-        document.getElementById('cardPaymentBrick_container').innerHTML = '';
-        document.getElementById('bricks-erro').style.display = 'none';
-
-        // Atualiza subtítulo com plano e valor
-        document.getElementById('bricks-modal-sub').textContent =
-          NOMES[plano] +
-          ' · R$ ' +
-          dados.total.toFixed(2).replace('.', ',') +
-          '/mês · Mercado Pago';
-
-        // Inicializa o SDK MP Bricks
-        const mp = new MercadoPago(window.MP_PUBLIC_KEY, { locale: 'pt-BR' });
-        const bricksBuilder = mp.bricks();
-
-        const settings = {
-          initialization: {
-            amount: parseFloat(dados.total.toFixed(2)),
-            payer: { email: dados.emailCliente },
-          },
-          customization: {
-            visual: { style: { theme: 'default' } },
-            paymentMethods: { types: { included: ['credit_card'] } },
-          },
-          callbacks: {
-            onReady: () => {
-              document.getElementById('bricks-loading').style.display = 'none';
-            },
-            onSubmit: async (cardFormData) => {
-              return new Promise(async (resolve, reject) => {
-                try {
-                  document.getElementById('bricks-erro').style.display = 'none';
-                  const extras2 = extrasCount;
-                  const subtotal2 = PRECOS[plano] + extras2 * 30;
-                  const desconto2 = cupomAtivo
-                    ? Math.round(subtotal2 * cupomAtivo.desconto_pct) / 100
-                    : 0;
-                  const total2 = subtotal2 - desconto2 + FRETE[plano];
-
-                  const res = await fetch('/api/mp/checkout', {
-                    method: 'POST',
-                    headers: {
-                      'Content-Type': 'application/json',
-                      'X-Requested-With': 'XMLHttpRequest',
-                    },
-                    body: JSON.stringify({
-                      plano,
-                      total: parseFloat(total2.toFixed(2)),
-                      payerEmail: dados.emailCliente,
-                      payerNome: dados.nome,
-                      payerCPF: dados.cpf,
-                      cardToken: cardFormData.token,
-                      cupom: cupomAtivo?.codigo || null,
-                      desconto_pct: cupomAtivo?.desconto_pct || 0,
-                      extras: extrasCount,
-                      urlRetorno: window.location.origin,
-                    }),
-                  });
-                  const data = await res.json();
-                  if (!res.ok) throw new Error(data.error || 'Erro ao processar assinatura');
-
-                  resolve();
-                  fecharBricks();
-
-                  if (data.aprovado) {
-                    window.location.href = '/obrigado?status=aprovado&plano=' + plano;
-                  } else {
-                    window.location.href = '/obrigado?status=pendente&plano=' + plano;
-                  }
-                } catch (err) {
-                  reject(err);
-                  const erroEl = document.getElementById('bricks-erro');
-                  erroEl.style.display = 'block';
-                  erroEl.textContent =
-                    '✕ ' + (err.message || 'Erro ao processar. Verifique os dados do cartão.');
-                }
-              });
-            },
-            onError: (error) => {
-              console.error('Bricks error:', error);
-              const erroEl = document.getElementById('bricks-erro');
-              erroEl.style.display = 'block';
-              const msg = error?.message || error?.cause || (typeof error === 'string' ? error : 'tente novamente');
-              erroEl.textContent = '✕ Erro no formulário: ' + msg;
-            },
-          },
-        };
-
-        bricksBuilder
-          .create('cardPayment', 'cardPaymentBrick_container', settings)
-          .then((c) => {
-            _bricksController = c;
-          })
-          .catch((e) => {
-            document.getElementById('bricks-loading').textContent =
-              'Erro ao carregar formulário. Recarregue a página.';
-            console.error('Bricks create error:', e);
-          });
-      }
-
-      // ─── Polling de status do pagamento Pix/boleto ───────────────────────────
-      function iniciarPollingPagamento(paymentId) {
-        // Mostra banner informativo
-        const banner = document.createElement('div');
-        banner.id = 'pix-banner';
-        banner.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a1a2e;color:#fff;padding:16px 24px;border-radius:12px;font-size:14px;z-index:9999;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.3);max-width:360px;width:90%';
-        banner.innerHTML = '⏳ Aguardando confirmação do pagamento Pix...<br><small style="opacity:0.7">Esta página atualizará automaticamente</small>';
-        document.body.appendChild(banner);
-
-        let tentativas = 0;
-        const maxTentativas = 36; // 3 minutos (36 × 5s)
-        const intervalo = setInterval(async () => {
-          tentativas++;
-          try {
-            const res = await fetch(`/api/mp/pagamento/${paymentId}/status`);
-            const data = await res.json();
-            if (data.aprovado) {
-              clearInterval(intervalo);
-              window.location.href = '/obrigado?status=aprovado&plano=exp';
-            } else if (tentativas >= maxTentativas) {
-              clearInterval(intervalo);
-              banner.innerHTML = '⏱ Tempo expirado. <a href="/obrigado?status=pendente&plano=exp" style="color:#7eb3ff">Clique aqui</a> para continuar.';
-            }
-          } catch (e) {
-            console.warn('Polling erro:', e);
-          }
-        }, 5000);
-      }
-
-      function fecharBricks() {
-        document.getElementById('bricks-overlay').classList.remove('aberto');
-        if (_bricksController) {
-          _bricksController.unmount();
-          _bricksController = null;
-        }
-      }
-
-      // ─── Validação visual ─────────────────────────────
-      function mostrarErroCampo(id, msg) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.style.borderColor = '#e53935';
-        let err = document.getElementById(id + '-err');
-        if (!err) {
-          err = document.createElement('div');
-          err.id = id + '-err';
-          err.style.cssText = 'font-size:12px;color:#e53935;margin-top:4px';
-          el.parentNode.appendChild(err);
-        }
-        err.textContent = msg;
-        el.addEventListener(
-          'input',
-          function () {
-            el.style.borderColor = '';
-            if (err) err.textContent = '';
-          },
-          { once: true },
-        );
-      }
-
-      // Init
-      const urlP = new URLSearchParams(window.location.search).get('plano');
-      const urlM = parseInt(new URLSearchParams(window.location.search).get('membros') || '0');
-      const urlRef = new URLSearchParams(window.location.search).get('ref');
-
-      if (urlP && PRECOS[urlP]) selecionarPlano(urlP);
-      else atualizar();
-
-      // Se veio com membros definidos via URL (?membros=3 = 1 participante extra)
-      if (urlM >= 2 && urlM <= 9) {
-        const extrasViaUrl = urlM - 2;
-        for (let i = 0; i < extrasViaUrl; i++) {
-          ajustarExtras(1);
-        }
-      }
-
-      // Se veio com código de afiliado (?ref=CODIGO), aplica o cupom automaticamente
-      if (urlRef) {
-        const cupomInput = document.getElementById('cupom-input');
-        if (cupomInput) {
-          cupomInput.value = urlRef.toUpperCase();
-          // Aguarda um tick para garantir que o DOM está pronto
-          setTimeout(() => {
-            aplicarCupom();
-          }, 300);
-        }
-        // Salva o ref para enviar junto com o lead
-        window._refAfiliado = urlRef.toUpperCase();
-      }
-    </script>
-  </body>
-</html>v
+</body>
+</html>
