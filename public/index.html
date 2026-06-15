@@ -1098,7 +1098,43 @@ footer{background:var(--laranja);padding:56px 52px 32px}
   </div>
 </section>
 
-<script async src="//www.instagram.com/embed.js"></script>
+<script>
+(function(){
+  var loaded = false;
+  var section = document.getElementById('depoimentos');
+  if (!section) return;
+
+  function loadEmbed() {
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.src = '//www.instagram.com/embed.js';
+    s.async = true;
+    document.body.appendChild(s);
+  }
+
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          loadEmbed();
+          obs.disconnect();
+        }
+      });
+    }, { rootMargin: '200px' });
+    obs.observe(section);
+  } else {
+    // Fallback para browsers antigos
+    window.addEventListener('scroll', function onScroll() {
+      var rect = section.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 200) {
+        loadEmbed();
+        window.removeEventListener('scroll', onScroll);
+      }
+    }, { passive: true });
+  }
+})();
+</script>
 <script>
 (function(){
   const carousel = document.getElementById('depCarousel');
