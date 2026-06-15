@@ -350,6 +350,13 @@ input:focus,select:focus{border-color:var(--laranja)}
           <div class="erro-msg" id="erro-pag-cpf"></div>
         </div>
       </div>
+      <div id="politica-wrap" style="margin-top:16px;padding:14px;background:var(--areia2);border-radius:10px;border:1px solid var(--borda)">
+        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;color:var(--marinho);line-height:1.5">
+          <input type="checkbox" id="aceite-politica" style="margin-top:2px;width:16px;height:16px;accent-color:var(--laranja);flex-shrink:0">
+          <span>Li e concordo com a <a href="/politica-de-privacidade.html" target="_blank" style="color:var(--laranja);font-weight:600;text-decoration:underline">Política de Privacidade</a> da Faz &amp; Conta.</span>
+        </label>
+        <div class="erro-msg" id="erro-politica" style="margin-top:6px;padding-left:26px"></div>
+      </div>
       <button class="btn-prox" style="width:100%;margin-top:8px" onclick="confirmarDadosEPagar()">Continuar para pagamento →</button>
     </div>
     <div id="mp-bricks-container"></div>
@@ -503,8 +510,11 @@ function criarCardMembro(m,idx){
       </div>
       <div class="form-group">
         <label>Data de nascimento *</label>
-        <input type="date" id="m-nasc-${idx}" value="${m.data_nascimento||''}" max="${new Date().toISOString().split('T')[0]}" oninput="atualizarMembro(${idx},'data_nascimento',this.value)">
+        <input type="date" id="m-nasc-${idx}" value="${m.data_nascimento||''}" max="${new Date().toISOString().split('T')[0]}" oninput="atualizarMembro(${idx},'data_nascimento',this.value);verificarIdadeMinima(${idx},this.value)">
         <div class="erro-msg" id="m-err-nasc-${idx}"></div>
+        <div id="m-aviso-idade-${idx}" style="display:none;margin-top:8px;padding:10px 12px;background:#FFF3E0;border:1px solid #FFB74D;border-radius:8px;font-size:12px;color:#E65100;line-height:1.5">
+          ⚠️ Nossa caixinha é indicada para crianças acima de um ano.
+        </div>
       </div>
       <div class="form-group">
         <label>Gênero *</label>
@@ -520,6 +530,14 @@ function criarCardMembro(m,idx){
   return card;
 }
 function atualizarMembro(idx,campo,valor){estado.membros[idx][campo]=valor;}
+function verificarIdadeMinima(idx,dataNasc){
+  const aviso=document.getElementById('m-aviso-idade-'+idx);
+  if(!aviso||!dataNasc)return;
+  const nasc=new Date(dataNasc);
+  const hoje=new Date();
+  const mesesVida=(hoje.getFullYear()-nasc.getFullYear())*12+(hoje.getMonth()-nasc.getMonth());
+  aviso.style.display=mesesVida<12?'block':'none';
+}
 function adicionarMembro(){
   estado.membros.push({tipo:'extra',nome:'',data_nascimento:'',genero:'',fixo:false});
   renderizarMembros();
@@ -645,7 +663,11 @@ function renderizarResumo(){
     const avatarColor=m.tipo==='crianca'||m.tipo==='adulto'?'#fff':'#111';
     const inicial=(m.nome||'?')[0].toUpperCase();
     const li=document.createElement('li');li.className='resumo-membro';
-    li.innerHTML=`<div class="resumo-membro-avatar" style="background:${avatarBg};color:${avatarColor};border-color:${avatarBg};font-size:13px;font-weight:700">${inicial}</div><div><div class="resumo-membro-nome">${m.nome}</div><div class="resumo-membro-detalhe">${idade!==null?idade+' anos':''} ${m.genero?'· '+m.genero:''}</div></div>`;
+    const nasc=new Date(m.data_nascimento);
+    const hoje=new Date();
+    const mesesVida=m.data_nascimento?((hoje.getFullYear()-nasc.getFullYear())*12+(hoje.getMonth()-nasc.getMonth())):12;
+    const tagIdade=mesesVida<12?'<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;background:#FFF3E0;color:#E65100;border:1px solid #FFB74D;white-space:nowrap">⚠️ Fora da faixa indicada</span>':'';
+    li.innerHTML=`<div class="resumo-membro-avatar" style="background:${avatarBg};color:${avatarColor};border-color:${avatarBg};font-size:13px;font-weight:700">${inicial}</div><div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><div class="resumo-membro-nome">${m.nome}</div>${tagIdade}</div><div class="resumo-membro-detalhe">${idade!==null?idade+' anos':''} ${m.genero?'· '+m.genero:''}</div></div>`;
     lista.appendChild(li);
   });
 
@@ -702,10 +724,12 @@ async function confirmarDadosEPagar(){
   const email=document.getElementById('pag-email').value.trim();
   const whats=document.getElementById('pag-whats').value.trim();
   const cpf=document.getElementById('pag-cpf').value.trim();
+  const aceite=document.getElementById('aceite-politica')?.checked;
   let ok=true;
   if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('erro-pag-email').textContent='E-mail inválido';ok=false;}else document.getElementById('erro-pag-email').textContent='';
   if(!whats||whats.replace(/\D/g,'').length<10){document.getElementById('erro-pag-whats').textContent='WhatsApp inválido';ok=false;}else document.getElementById('erro-pag-whats').textContent='';
   if(cpf.replace(/\D/g,'').length!==11){document.getElementById('erro-pag-cpf').textContent='CPF inválido';ok=false;}else document.getElementById('erro-pag-cpf').textContent='';
+  if(!aceite){document.getElementById('erro-politica').textContent='Você precisa aceitar a Política de Privacidade para continuar.';ok=false;}else document.getElementById('erro-politica').textContent='';
   if(!ok){mostrarToast('Preencha todos os campos');return;}
   estado.email=email;estado.whats=whats;estado.cpf=cpf;
   const btnContinuar=document.querySelector('#card-dados-pessoais .btn-prox');
