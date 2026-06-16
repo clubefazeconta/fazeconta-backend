@@ -164,7 +164,8 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .momento-card-foto{position:relative;aspect-ratio:1/1;overflow:hidden}
 .momento-card-foto img{width:100%;height:100%;object-fit:cover;display:block}
 .momento-card-tag{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:11px;font-weight:700;padding:5px 13px;border-radius:100px;letter-spacing:.05em;text-transform:uppercase}
-.momento-card-tag::before{content:'★';font-size:11px;font-weight:900}
+.momento-card-tag::before{content:'';display:inline-block;width:10px;height:10px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M12 2C12 2 13 8 16 11C19 14 22 12 22 12C22 12 19 13 16 16C13 19 12 22 12 22C12 22 11 19 8 16C5 13 2 12 2 12C2 12 5 11 8 11C11 8 12 2 12 2Z'/%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat;background-position:center;flex-shrink:0}
+.momento-card-tag[style*="--sol"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23333' d='M12 2C12 2 13 8 16 11C19 14 22 12 22 12C22 12 19 13 16 16C13 19 12 22 12 22C12 22 11 19 8 16C5 13 2 12 2 12C2 12 5 11 8 11C11 8 12 2 12 2Z'/%3E%3C/svg%3E")}
 
 /* Conteúdo textual */
 .momento-card-body{padding:24px 28px 28px}
@@ -176,7 +177,7 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .momento-card-lista li{display:flex;align-items:center;gap:9px;font-size:13px;color:#1a3a5c;font-weight:500;line-height:1.4}
 .momento-card-lista li::before{content:'';width:18px;height:18px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background-size:10px;background-repeat:no-repeat;background-position:center}
 .momento-bullet-faz li::before{background-color:var(--laranja);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='5' x2='12' y2='19'/%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E")}
-.momento-bullet-conta li::before{background-color:var(--verde);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='5' x2='12' y2='19'/%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E")}
+.momento-bullet-conta li::before{background-color:var(--sol);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='5' x2='12' y2='19'/%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E")}
 
 @media(max-width:768px){
   .momentos-grid{grid-template-columns:1fr;gap:20px}
@@ -952,7 +953,7 @@ footer{background:var(--laranja);padding:56px 52px 32px}
       <div class="momento-card">
         <div class="momento-card-foto">
           <img src="/img/foto-conta.webp" alt="Momento CONTA — família preenchendo o diário" loading="lazy">
-          <span class="momento-card-tag" style="background:var(--verde)">CONTA</span>
+          <span class="momento-card-tag" style="background:var(--sol);color:var(--esc)">CONTA</span>
         </div>
         <div class="momento-card-body">
           <h3 class="momento-card-titulo">Contar suas histórias.</h3>
