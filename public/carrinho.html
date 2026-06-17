@@ -574,6 +574,7 @@ function renderizarPlanos(){
   if(!estado.planos.length)return;
   grid.innerHTML='';
   estado.planos.forEach(p=>{
+    if(p.codigo==='exp')return; // temporariamente oculta
     const temPromo=p.oferta_ativa&&p.preco_promo;
     const preco=temPromo?p.preco_promo:p.preco;
     const reais=Math.floor(preco);
