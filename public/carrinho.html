@@ -315,11 +315,11 @@ input:focus,select:focus{border-color:var(--laranja)}
       <div class="resumo-financeiro">
         <div class="resumo-linha" id="rl-plano"><span></span><span></span></div>
         <div class="resumo-linha" id="rl-extras" style="display:none"><span></span><span></span></div>
-        <div class="resumo-linha" id="rl-por-membro" style="display:none;font-size:11px;color:var(--mut);padding:2px 0 8px"><span id="rl-por-membro-txt"></span><span></span></div>
-        <div class="resumo-linha"><span>Frete</span><span id="rl-frete-val"></span></div>
         <div class="resumo-linha desconto" id="rl-promo" style="display:none"><span id="rl-promo-label"></span><span id="rl-promo-val"></span></div>
         <div class="resumo-linha desconto" id="rl-cupom" style="display:none"><span id="rl-cupom-label"></span><span id="rl-cupom-val"></span></div>
+        <div class="resumo-linha"><span>Frete</span><span id="rl-frete-val"></span></div>
         <div class="resumo-linha total"><span>Total</span><span id="rl-total"></span></div>
+        <div id="rl-por-membro" style="display:none;text-align:center;font-size:12px;color:var(--mut);margin-top:6px"><span id="rl-por-membro-txt"></span></div>
       </div>
       <div style="margin-top:20px">
         <div class="campo-label">Cupom de desconto</div>
@@ -719,8 +719,8 @@ function renderizarResumo(){
   const rlpmTxt=document.getElementById('rl-por-membro-txt');
   if(rlpm&&rlpmTxt&&estado.membros.length>0){
     const vpm=total/estado.membros.length;
-    rlpmTxt.textContent=`✦ R$ ${vpm.toFixed(2).replace('.',',')} por membro · ${estado.membros.length} ${estado.membros.length>1?'pessoas':'pessoa'}`;
-    rlpm.style.display='flex';
+    rlpmTxt.textContent=`R$ ${vpm.toFixed(2).replace('.',',')} por membro  ✦  ${estado.membros.length} ${estado.membros.length>1?'pessoas':'pessoa'}`;
+    rlpm.style.display='block';
   }
   const elFrete=document.getElementById('rl-frete-val');
   if(elFrete)elFrete.textContent=frete===0?'Grátis':'R$ '+frete.toFixed(2).replace('.',',');
