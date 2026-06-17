@@ -12,6 +12,7 @@ const planosRouter = require('./routes/planos');
 const assinantesRouter = require('./routes/assinantes');
 const checkoutRouter = require('./routes/checkout');
 const webhookRouter = require('./routes/webhook');
+const enviosRouter = require("./routes/envios");
 const cuponsRouter = require('./routes/cupons');
 
 // ── Validação de variáveis obrigatórias ────────────────────────────────────
@@ -121,6 +122,7 @@ app.use(assinantesRouter);
 app.use(checkoutRouter);
 app.use(webhookRouter);
 app.use(cuponsRouter);
+app.use("/api", enviosRouter);
 
 // ── Arquivos estáticos (DEPOIS das rotas /api) ─────────────────────────────
 app.use(express.static(path.join(__dirname, '../public'), {
@@ -156,6 +158,9 @@ app.get('/trocas-e-cancelamento', (_req, res) => {
 });
 app.get('/blog', (_req, res) => {
   res.sendFile(path.join(__dirname, '../public/blog.html'));
+});
+app.get('/envio', (_req, res) => {
+  res.sendFile(path.join(__dirname, '../public/envio.html'));
 });
 app.get('/blog/:slug', (req, res) => {
   const file = path.join(__dirname, '../public/blog-' + req.params.slug + '.html');
