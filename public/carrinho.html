@@ -427,7 +427,9 @@ const estado = {
 })();
 
 const urlP=new URLSearchParams(location.search).get('plano');
-if(urlP&&['exp','men'].includes(urlP))estado.plano=urlP;
+if(urlP&&['men'].includes(urlP))estado.plano=urlP;
+// Box Experiência temporariamente indisponível — redireciona para mensal
+if(urlP==='exp')estado.plano='men';
 
 // ── PROGRESS ──────────────────────────────────────────────────────
 function atualizarProgress(e){
