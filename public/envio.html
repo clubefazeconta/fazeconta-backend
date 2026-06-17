@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cotação de envio — Faz&Conta</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; color: #1a1a1a; min-height: 100vh; padding: 2rem 1rem; }
+  .container { max-width: 540px; margin: 0 auto; }
+  .logo { font-size: 13px; color: #888; margin-bottom: 1.5rem; }
+  .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+  .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: #e8f0fe; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #3b5bdb; flex-shrink: 0; }
+  .nome { font-size: 15px; font-weight: 600; }
+  .endereco { font-size: 13px; color: #666; margin-top: 2px; }
+  .divider { border: none; border-top: 1px solid #f0f0f0; margin: 12px 0; }
+  .info-row { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; }
+  .info-label { color: #888; }
+  .info-val { font-weight: 500; }
+  .section-label { font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+  .opcoes { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1rem; }
+  .opcao { background: #fff; border: 1.5px solid #e5e5e5; border-radius: 10px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: border-color 0.15s; }
+  .opcao:hover { border-color: #aaa; }
+  .opcao.selected { border-color: #3b5bdb; border-width: 2px; }
+  .radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #ddd; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: border-color 0.15s; }
+  .opcao.selected .radio { border-color: #3b5bdb; background: #3b5bdb; }
+  .radio-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; display: none; }
+  .opcao.selected .radio-dot { display: block; }
+  .opcao-info { flex: 1; }
+  .opcao-nome { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .opcao-empresa { font-size: 12px; color: #888; margin-top: 2px; }
+  .badge { background: #e8f5e9; color: #2e7d32; font-size: 11px; padding: 2px 7px; border-radius: 20px; font-weight: 500; }
+  .opcao-preco { text-align: right; }
+  .preco-val { font-size: 15px; font-weight: 600; }
+  .preco-prazo { font-size: 12px; color: #888; margin-top: 2px; }
+  .btn { width: 100%; padding: 13px; background: #3b5bdb; color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 0.15s; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn:not(:disabled):hover { opacity: 0.9; }
+  .status { font-size: 13px; color: #888; text-align: center; margin-top: 10px; min-height: 20px; }
+  .success { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 1.25rem; display: none; }
+  .success-title { font-size: 14px; font-weight: 600; color: #166534; margin-bottom: 10px; }
+  .rastreio-box { background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 10px 14px; font-family: monospace; font-size: 14px; margin: 8px 0; }
+  .notion-note { font-size: 12px; color: #888; margin-top: 6px; }
+  .btn-imprimir { width: 100%; margin-top: 10px; padding: 11px; background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; font-size: 13px; cursor: pointer; color: #333; font-weight: 500; }
+  .btn-imprimir:hover { background: #f9f9f9; }
+  .loading { text-align: center; padding: 2rem; color: #888; font-size: 14px; }
+  .error-box { background: #fff5f5; border: 1px solid #fecaca; border-radius: 12px; padding: 1.25rem; color: #991b1b; font-size: 14px; }
+  .peso-info { font-size: 12px; color: #888; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">Clube Faz&amp;Conta — Painel de envio</div>
+  <div id="app"><div class="loading">Carregando dados do envio...</div></div>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const pagamentoId = params.get('id');
+
+let dadosEnvio = null;
+let selecionado = null;
+
+async function init() {
+  if (!pagamentoId) {
+    render('<div class="error-box">ID do pagamento não informado na URL.</div>');
+    return;
+  }
+
+  try {
+    const res = await fetch(`/api/envio?id=${pagamentoId}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Erro ao carregar dados.');
+    dadosEnvio = data;
+    renderCotacoes();
+  } catch (e) {
+    render(`<div class="error-box">Erro: ${e.message}</div>`);
+  }
+}
+
+function render(html) {
+  document.getElementById('app').innerHTML = html;
+}
+
+function iniciais(nome) {
+  return (nome || '').split(' ').slice(0, 2).map(p => p[0]).join('').toUpperCase();
+}
+
+function renderCotacoes() {
+  const d = dadosEnvio;
+  const a = d.assinante;
+
+  let opcoesHtml = '';
+  if (!d.cotacoes || !d.cotacoes.length) {
+    opcoesHtml = '<div class="error-box">Nenhuma opção de frete disponível para este CEP.</div>';
+  } else {
+    selecionado = d.cotacoes[0];
+    opcoesHtml = d.cotacoes.map((c, i) => `
+      <div class="opcao${i === 0 ? ' selected' : ''}" onclick="selecionar(${i})" data-index="${i}">
+        <div class="radio"><div class="radio-dot"></div></div>
+        <div class="opcao-info">
+          <div class="opcao-nome">${c.nome}${i === 0 ? ' <span class="badge">mais barato</span>' : ''}</div>
+          <div class="opcao-empresa">${c.empresa}</div>
+        </div>
+        <div class="opcao-preco">
+          <div class="preco-val">R$ ${c.preco.toFixed(2).replace('.', ',')}</div>
+          <div class="preco-prazo">até ${c.prazo} dia${c.prazo !== 1 ? 's' : ''} útil${c.prazo !== 1 ? 'eis' : ''}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  render(`
+    <div class="card">
+      <div class="card-header">
+        <div class="avatar">${iniciais(a.nome)}</div>
+        <div>
+          <div class="nome">${a.nome}</div>
+          <div class="endereco">${a.endereco_rua || ''}, ${a.endereco_numero || ''} ${a.endereco_complemento ? '— ' + a.endereco_complemento : ''}</div>
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="info-row"><span class="info-label">CEP</span><span class="info-val">${a.cepDestino}</span></div>
+      <div class="info-row"><span class="info-label">Cidade</span><span class="info-val">${a.endereco_cidade || ''}, ${a.endereco_estado || ''}</span></div>
+      <div class="info-row"><span class="info-label">Mês da jornada</span><span class="info-val">${d.mes}º mês</span></div>
+      <div class="info-row"><span class="info-label">Membros</span><span class="info-val">${d.membros}</span></div>
+      <div class="info-row"><span class="info-label">Peso calculado</span><span class="info-val">${d.peso.toFixed(2).replace('.', ',')} kg</span></div>
+      <div class="info-row"><span class="info-label">Dimensões</span><span class="info-val">${d.dimensoes.comprimento}×${d.dimensoes.largura}×${d.dimensoes.altura} cm</span></div>
+    </div>
+
+    <div class="section-label">Opções de envio</div>
+    <div class="opcoes" id="opcoes">${opcoesHtml}</div>
+
+    <button class="btn" id="btn-confirmar" onclick="confirmar()" ${!d.cotacoes?.length ? 'disabled' : ''}>
+      Gerar etiqueta ${selecionado ? '— R$ ' + selecionado.preco.toFixed(2).replace('.', ',') : ''}
+    </button>
+    <div class="status" id="status"></div>
+
+    <div class="success" id="success">
+      <div class="success-title">✓ Etiqueta gerada com sucesso</div>
+      <div style="font-size:13px;color:#888;">Código de rastreio</div>
+      <div class="rastreio-box" id="rastreio-code"></div>
+      <div class="notion-note">Rastreio salvo automaticamente no Notion</div>
+      <button class="btn-imprimir" id="btn-imprimir" onclick="imprimirEtiqueta()">Imprimir etiqueta</button>
+    </div>
+  `);
+}
+
+function selecionar(index) {
+  const d = dadosEnvio;
+  selecionado = d.cotacoes[index];
+  document.querySelectorAll('.opcao').forEach((el, i) => {
+    el.classList.toggle('selected', i === index);
+  });
+  const btn = document.getElementById('btn-confirmar');
+  if (btn) btn.textContent = `Gerar etiqueta — R$ ${selecionado.preco.toFixed(2).replace('.', ',')}`;
+  document.getElementById('success').style.display = 'none';
+  document.getElementById('status').textContent = '';
+}
+
+async function confirmar() {
+  if (!selecionado) return;
+  const d = dadosEnvio;
+  const btn = document.getElementById('btn-confirmar');
+  const status = document.getElementById('status');
+
+  btn.disabled = true;
+  status.textContent = 'Gerando etiqueta no Melhor Envio...';
+
+  try {
+    const res = await fetch('/api/envio/confirmar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        pagamentoId: d.pagamentoId,
+        servicoId: selecionado.id,
+        servicoNome: `${selecionado.nome} — ${selecionado.empresa}`,
+        peso: d.peso,
+        altura: d.dimensoes.altura,
+        largura: d.dimensoes.largura,
+        comprimento: d.dimensoes.comprimento,
+        assinante: d.assinante,
+      }),
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Erro ao gerar etiqueta.');
+
+    status.textContent = '';
+    btn.disabled = false;
+    document.getElementById('rastreio-code').textContent = data.rastreio;
+    document.getElementById('success').style.display = 'block';
+
+    if (data.etiquetaUrl) {
+      document.getElementById('btn-imprimir')._url = data.etiquetaUrl;
+    }
+  } catch (e) {
+    status.textContent = `Erro: ${e.message}`;
+    btn.disabled = false;
+  }
+}
+
+function imprimirEtiqueta() {
+  const url = document.getElementById('btn-imprimir')._url;
+  if (url) window.open(url, '_blank');
+  else alert('URL da etiqueta não disponível. Acesse o painel do Melhor Envio para imprimir.');
+}
+
+init();
+</script>
+</body>
+</html>
