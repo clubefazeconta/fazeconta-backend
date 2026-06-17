@@ -59,7 +59,7 @@ async function atualizarEnvio(pageId, { rastreio, transportadora, etiquetaUrl })
   if (rastreio) props['Rastreio'] = txt(rastreio);
   if (transportadora) props['Transportadora'] = txt(transportadora);
   if (etiquetaUrl) props['Link etiqueta'] = { url: etiquetaUrl };
-  props['Status envio'] = nstatus('Enviada');
+  props['Status envio'] = nstatus('Em produção');
 
   await notion.pages.update({ page_id: pageId, properties: props });
 }
@@ -96,6 +96,7 @@ router.get('/envio', async (req, res) => {
 
     const mesDaJornada = getProp(pagamento, 'Mês da jornada');
     const qntMembros = getProp(pagamento, 'Qnt membros');
+    const statusPagamento = getProp(pagamento, 'Status');
 
     const assinanteIds = getProp(pagamento, 'Assinante') || [];
     if (!assinanteIds.length) {
@@ -151,6 +152,7 @@ router.get('/envio', async (req, res) => {
         largura: dimensoes.largura,
         comprimento: dimensoes.comprimento,
       },
+      statusPagamento,
       cotacoes,
     });
   } catch (err) {
