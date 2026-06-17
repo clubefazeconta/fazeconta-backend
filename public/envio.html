@@ -30,6 +30,7 @@
   .opcao-info { flex: 1; }
   .opcao-nome { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
   .opcao-empresa { font-size: 12px; color: #888; margin-top: 2px; }
+  .status-badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 500; }
   .badge { background: #e8f5e9; color: #2e7d32; font-size: 11px; padding: 2px 7px; border-radius: 20px; font-weight: 500; }
   .opcao-preco { text-align: right; }
   .preco-val { font-size: 15px; font-weight: 600; }
@@ -74,6 +75,7 @@ async function init() {
     if (!res.ok) throw new Error(data.error || 'Erro ao carregar dados.');
     dadosEnvio = data;
     renderCotacoes();
+    preencherStatusPagamento(data.statusPagamento);
   } catch (e) {
     render(`<div class="error-box">Erro: ${e.message}</div>`);
   }
@@ -85,6 +87,25 @@ function render(html) {
 
 function iniciais(nome) {
   return (nome || '').split(' ').slice(0, 2).map(p => p[0]).join('').toUpperCase();
+}
+
+function preencherStatusPagamento(status) {
+  const el = document.getElementById('status-pagamento');
+  if (!el || !status) return;
+  const cores = {
+    'Aprovado':           { bg: '#e8f5e9', color: '#2e7d32' },
+    'Em producao':        { bg: '#e3f2fd', color: '#1565c0' },
+    'Em produção':        { bg: '#e3f2fd', color: '#1565c0' },
+    'Enviada':            { bg: '#ede7f6', color: '#4527a0' },
+    'Entregue':           { bg: '#e8f5e9', color: '#1b5e20' },
+    'Pendente':           { bg: '#fff8e1', color: '#e65100' },
+    'Pagamento pendente': { bg: '#fff8e1', color: '#e65100' },
+    'Na fila':            { bg: '#fce4ec', color: '#880e4f' },
+    'Recusado':           { bg: '#ffebee', color: '#b71c1c' },
+    'Ocorrência':         { bg: '#ffebee', color: '#b71c1c' },
+  };
+  const c = cores[status] || { bg: '#f5f5f5', color: '#555' };
+  el.innerHTML = '<span class="status-badge" style="background:' + c.bg + ';color:' + c.color + '">' + status + '</span>';
 }
 
 function renderCotacoes() {
@@ -121,6 +142,7 @@ function renderCotacoes() {
         </div>
       </div>
       <hr class="divider">
+      <div class="info-row"><span class="info-label">Status pagamento</span><span class="info-val" id="status-pagamento"></span></div>
       <div class="info-row"><span class="info-label">CEP</span><span class="info-val">${a.cepDestino}</span></div>
       <div class="info-row"><span class="info-label">Cidade</span><span class="info-val">${a.endereco_cidade || ''}, ${a.endereco_estado || ''}</span></div>
       <div class="info-row"><span class="info-label">Mês da jornada</span><span class="info-val">${d.mes}º mês</span></div>
