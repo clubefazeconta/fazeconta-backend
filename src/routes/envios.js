@@ -22,7 +22,7 @@ async function buscarDimensoes(mesDaJornada) {
   const res = await notion.databases.query({
     database_id: DB.dimensoes,
     filter: {
-      property: 'Mes da jornada',
+      property: 'Nº do mês',
       number: { equals: Number(mesDaJornada) },
     },
     page_size: 1,
