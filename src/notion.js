@@ -12,6 +12,7 @@ const DB = {
   planos: process.env.NOTION_DB_PLANOS,
   membros: process.env.NOTION_DB_MEMBROS,
   cores: process.env.NOTION_DB_CORES,
+  dimensoes: process.env.NOTION_DB_DIMENSOES,
 };
 
 // A2/A3: Mutex simples por chave para evitar race conditions
