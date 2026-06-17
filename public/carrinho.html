@@ -317,7 +317,8 @@ input:focus,select:focus{border-color:var(--laranja)}
         <div class="resumo-linha" id="rl-extras" style="display:none"><span></span><span></span></div>
         <div class="resumo-linha" id="rl-por-membro" style="display:none;font-size:11px;color:var(--mut);padding:2px 0 8px"><span id="rl-por-membro-txt"></span><span></span></div>
         <div class="resumo-linha"><span>Frete</span><span id="rl-frete-val"></span></div>
-        <div class="resumo-linha desconto" id="rl-desconto" style="display:none"><span>Desconto</span><span id="rl-desconto-val"></span></div>
+        <div class="resumo-linha desconto" id="rl-promo" style="display:none"><span id="rl-promo-label"></span><span id="rl-promo-val"></span></div>
+        <div class="resumo-linha desconto" id="rl-cupom" style="display:none"><span id="rl-cupom-label"></span><span id="rl-cupom-val"></span></div>
         <div class="resumo-linha total"><span>Total</span><span id="rl-total"></span></div>
       </div>
       <div style="margin-top:20px">
@@ -628,14 +629,17 @@ async function irEtapa4(){
 // ── ETAPA 4: RESUMO + PAGAMENTO ───────────────────────────────────
 function calcularTotal(){
   const p=estado.planos.find(x=>x.codigo===estado.plano)||{};
-  const precoBase=parseFloat(p.preco_promo||p.preco||0);
+  const precoBase=parseFloat(p.preco||0);
+  const temPromo=p.oferta_ativa&&p.preco_promo;
+  const precoComPromo=temPromo?parseFloat(p.preco_promo):precoBase;
+  const descontoPromo=temPromo?precoBase-precoComPromo:0;
   const extras=estado.membros.filter(m=>!m.fixo).length;
   const valorExtras=extras*25;
   const frete=p.frete_gratis?0:parseFloat(p.frete||0);
-  const subtotal=precoBase+valorExtras;
-  const desconto=estado.cupomAtivo?Math.round(subtotal*estado.cupomAtivo.desconto_pct)/100:0;
-  const total=Math.max(0,subtotal-desconto)+frete;
-  return{precoBase,valorExtras,frete,subtotal,desconto,total,extras};
+  const subtotal=precoComPromo+valorExtras;
+  const descontoCupom=estado.cupomAtivo?Math.round(subtotal*estado.cupomAtivo.desconto_pct)/100:0;
+  const total=Math.max(0,subtotal-descontoCupom)+frete;
+  return{precoBase,precoComPromo,descontoPromo,temPromo,valorExtras,frete,subtotal,descontoCupom,total,extras};
 }
 function calcularIdade(dn){
   if(!dn)return null;
@@ -647,7 +651,6 @@ function calcularIdade(dn){
 }
 function renderizarResumo(){
   const p=estado.planos.find(x=>x.codigo===estado.plano)||{};
-  const{precoBase,valorExtras,frete,desconto,total,extras}=calcularTotal();
 
   // Plano
   const elPlano=document.getElementById('resumo-titulo-plano');
@@ -703,6 +706,7 @@ function renderizarResumo(){
   }
 
   // Financeiro
+  const{precoBase,descontoPromo,temPromo,valorExtras,frete,descontoCupom,total,extras}=calcularTotal();
   const rlp=document.getElementById('rl-plano');
   if(rlp){rlp.children[0].textContent=p.nome;rlp.children[1].textContent='R$ '+precoBase.toFixed(2).replace('.',',');}
   const rle=document.getElementById('rl-extras');
@@ -720,10 +724,23 @@ function renderizarResumo(){
   }
   const elFrete=document.getElementById('rl-frete-val');
   if(elFrete)elFrete.textContent=frete===0?'Grátis':'R$ '+frete.toFixed(2).replace('.',',');
-  const rld=document.getElementById('rl-desconto');
-  if(rld){
-    if(desconto>0){rld.style.display='flex';const elDesc=document.getElementById('rl-desconto-val');if(elDesc)elDesc.textContent='- R$ '+desconto.toFixed(2).replace('.',',');}
-    else rld.style.display='none';
+  // Desconto promoção
+  const rlPromo=document.getElementById('rl-promo');
+  if(rlPromo){
+    if(temPromo&&descontoPromo>0){
+      rlPromo.style.display='flex';
+      document.getElementById('rl-promo-label').textContent='Promoção por tempo limitado';
+      document.getElementById('rl-promo-val').textContent='- R$ '+descontoPromo.toFixed(2).replace('.',',');
+    } else rlPromo.style.display='none';
+  }
+  // Desconto cupom
+  const rlCupom=document.getElementById('rl-cupom');
+  if(rlCupom){
+    if(descontoCupom>0){
+      rlCupom.style.display='flex';
+      document.getElementById('rl-cupom-label').textContent='Cupom '+(estado.cupomAtivo?.codigo||'');
+      document.getElementById('rl-cupom-val').textContent='- R$ '+descontoCupom.toFixed(2).replace('.',',');
+    } else rlCupom.style.display='none';
   }
   const elTotal=document.getElementById('rl-total');
   if(elTotal)elTotal.textContent='R$ '+total.toFixed(2).replace('.',',');
