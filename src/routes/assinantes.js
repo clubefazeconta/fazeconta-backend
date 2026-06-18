@@ -17,12 +17,16 @@ router.post('/api/assinantes/lead', async (req, res) => {
       email: email.toLowerCase().trim(),
       plano: plano || 'men',
       status: 'lead',
-      endereco: endereco || {},
-      membros: membros || [],
+      endereco_rua: endereco?.rua || '',
+      endereco_numero: endereco?.numero || '',
+      endereco_complemento: endereco?.comp || '',
+      endereco_cep: endereco?.cep || '',
+      endereco_cidade: endereco?.cidade || '',
+      endereco_estado: endereco?.uf || '',
     };
 
     const resultado = await notion.upsertAssinante(dados);
-    res.status(resultado.criado ? 201 : 200).json({ id: resultado.id });
+    res.status(resultado?.criado ? 201 : 200).json({ ok: true });
   } catch (err) {
     console.error('POST /api/assinantes/lead:', err.message);
     res.status(500).json({ error: 'Erro ao registrar lead.' });
