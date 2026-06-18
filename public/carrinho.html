@@ -806,7 +806,7 @@ async function confirmarDadosEPagar(){
     const e=estado.endereco||{};
     const r=await fetch('/api/assinantes',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
       body:JSON.stringify({
-        nome:estado.membros[0]?.nome||'',email,plano:estado.plano,whats,cpf,
+        nome:estado.membros[0]?.nome||'',email:estado.email,plano:estado.plano,whats,cpf,
         status:'lead',
         cor_disco:estado.cor_disco||'',cor_elastico:estado.cor_elastico||'',
         cupom:estado.cupomAtivo?.codigo||null,
