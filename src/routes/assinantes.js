@@ -9,7 +9,7 @@ const { handleValidationErrors } = require('../utils/validate');
 // Registra o lead quando o usuário avança da etapa 3 para a 4
 router.post('/api/assinantes/lead', async (req, res) => {
   try {
-    const { email, plano, membros, endereco } = req.body;
+    const { email, plano, cor_disco, cor_elastico, membros, endereco } = req.body;
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       return res.status(400).json({ error: 'E-mail inválido.' });
 
@@ -17,6 +17,8 @@ router.post('/api/assinantes/lead', async (req, res) => {
       email: email.toLowerCase().trim(),
       plano: plano || 'men',
       status: 'lead',
+      cor_disco: cor_disco || '',
+      cor_elastico: cor_elastico || '',
       endereco_rua: endereco?.rua || '',
       endereco_numero: endereco?.numero || '',
       endereco_complemento: endereco?.comp || '',
@@ -26,7 +28,26 @@ router.post('/api/assinantes/lead', async (req, res) => {
     };
 
     const resultado = await notion.upsertAssinante(dados);
-    res.status(resultado?.criado ? 201 : 200).json({ ok: true });
+    const assinanteId = resultado?.id;
+
+    // Criar membros vinculados ao assinante
+    if (assinanteId && Array.isArray(membros) && membros.length) {
+      for (const m of membros) {
+        if (!m.nome) continue;
+        try {
+          await notion.criarMembro({
+            assinanteId,
+            nome: m.nome,
+            data_nascimento: m.data_nascimento || null,
+            genero: m.genero || null,
+          });
+        } catch (e) {
+          console.warn('Erro ao criar membro:', e.message);
+        }
+      }
+    }
+
+    res.status(201).json({ ok: true, id: assinanteId });
   } catch (err) {
     console.error('POST /api/assinantes/lead:', err.message);
     res.status(500).json({ error: 'Erro ao registrar lead.' });
