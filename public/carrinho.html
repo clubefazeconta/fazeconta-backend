@@ -202,8 +202,10 @@ input:focus,select:focus{border-color:var(--laranja)}
     <p class="etapa-sub">Escolha seu plano e informe o endereço de entrega.</p>
     <div class="card">
       <div class="card-titulo">Escolha seu plano</div>
-      <div class="planos-grid" id="planos-grid">
-        <div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--mut);font-size:13px">Carregando planos...</div>
+      <div class="form-group" style="margin-top:8px">
+        <select id="plano-select" style="width:100%;padding:12px 14px;border:1.5px solid var(--borda);border-radius:10px;font-size:14px;font-weight:600;color:var(--marinho);background:var(--areia2);font-family:inherit;cursor:pointer" onchange="estado.plano=this.value;renderizarResumo()">
+          <option value="men">Box Mensal</option>
+        </select>
       </div>
     </div>
     <div class="card">
@@ -246,6 +248,29 @@ input:focus,select:focus{border-color:var(--laranja)}
             <input type="text" id="dados-uf" placeholder="SP" maxlength="2" style="text-transform:uppercase">
             <div class="erro-msg" id="erro-uf"></div>
           </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-titulo">Seus dados</div>
+      <p style="font-size:13px;color:var(--mut);margin-bottom:16px;line-height:1.5">Para continuar, informe seu e-mail.</p>
+      <div class="form-group">
+        <label for="lead-email">E-mail *</label>
+        <input type="email" id="lead-email" placeholder="seu@email.com">
+        <div class="erro-msg" id="erro-lead-email"></div>
+      </div>
+      <div id="politica-wrap" style="margin-top:16px;padding:14px;background:var(--areia2);border-radius:10px;border:1px solid var(--borda)">
+        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;color:var(--marinho);line-height:1.5">
+          <input type="checkbox" id="aceite-politica" style="margin-top:2px;width:16px;height:16px;accent-color:var(--laranja);flex-shrink:0">
+          <span>Li e concordo com a <a href="/politica-de-privacidade.html" target="_blank" style="color:var(--laranja);font-weight:600;text-decoration:underline">Política de Privacidade</a> da Faz &amp; Conta.</span>
+        </label>
+        <div class="erro-msg" id="erro-politica" style="margin-top:6px;padding-left:26px"></div>
+        <div id="aceite-idade-wrap" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--borda)">
+          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;color:var(--marinho);line-height:1.5">
+            <input type="checkbox" id="aceite-idade" style="margin-top:2px;width:16px;height:16px;accent-color:var(--laranja);flex-shrink:0">
+            <span>Eu entendo que a box é indicada para crianças acima de 1 ano e desejo prosseguir mesmo assim.</span>
+          </label>
+          <div class="erro-msg" id="erro-idade" style="margin-top:6px;padding-left:26px"></div>
         </div>
       </div>
     </div>
@@ -336,11 +361,6 @@ input:focus,select:focus{border-color:var(--laranja)}
       <p style="font-size:13px;color:var(--mut);margin-bottom:16px;line-height:1.5">Precisamos dessas informações para finalizar seu pedido.</p>
       <div class="dados-grid">
         <div class="form-group">
-          <label for="pag-email">E-mail *</label>
-          <input type="email" id="pag-email" placeholder="seu@email.com">
-          <div class="erro-msg" id="erro-pag-email"></div>
-        </div>
-        <div class="form-group">
           <label for="pag-whats">WhatsApp *</label>
           <input type="tel" id="pag-whats" placeholder="(11) 99999-9999" oninput="mascaraWhats(this)">
           <div class="erro-msg" id="erro-pag-whats"></div>
@@ -349,20 +369,6 @@ input:focus,select:focus{border-color:var(--laranja)}
           <label for="pag-cpf">CPF *</label>
           <input type="text" id="pag-cpf" placeholder="000.000.000-00" oninput="mascaraCPF(this)" maxlength="14">
           <div class="erro-msg" id="erro-pag-cpf"></div>
-        </div>
-      </div>
-      <div id="politica-wrap" style="margin-top:16px;padding:14px;background:var(--areia2);border-radius:10px;border:1px solid var(--borda)">
-        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;color:var(--marinho);line-height:1.5">
-          <input type="checkbox" id="aceite-politica" style="margin-top:2px;width:16px;height:16px;accent-color:var(--laranja);flex-shrink:0">
-          <span>Li e concordo com a <a href="/politica-de-privacidade.html" target="_blank" style="color:var(--laranja);font-weight:600;text-decoration:underline">Política de Privacidade</a> da Faz &amp; Conta.</span>
-        </label>
-        <div class="erro-msg" id="erro-politica" style="margin-top:6px;padding-left:26px"></div>
-        <div id="aceite-idade-wrap" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--borda)">
-          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;color:var(--marinho);line-height:1.5">
-            <input type="checkbox" id="aceite-idade" style="margin-top:2px;width:16px;height:16px;accent-color:var(--laranja);flex-shrink:0">
-            <span>Eu entendo que a box é indicada para crianças acima de 1 ano e desejo prosseguir mesmo assim.</span>
-          </label>
-          <div class="erro-msg" id="erro-idade" style="margin-top:6px;padding-left:26px"></div>
         </div>
       </div>
       <button class="btn-prox" style="width:100%;margin-top:8px" onclick="confirmarDadosEPagar()">Continuar para pagamento →</button>
@@ -612,14 +618,31 @@ async function irEtapa4(){
   const cidade=document.getElementById('dados-cidade').value.trim();
   const uf=document.getElementById('dados-uf').value.trim().toUpperCase();
   const cep=document.getElementById('dados-cep').value.replace(/\D/g,'');
+  const email=document.getElementById('lead-email').value.trim();
+  const aceite=document.getElementById('aceite-politica')?.checked;
   if(!rua){document.getElementById('erro-rua').textContent='Obrigatório';ok=false;}else document.getElementById('erro-rua').textContent='';
   if(!numero){document.getElementById('erro-numero').textContent='Obrigatório';ok=false;}else document.getElementById('erro-numero').textContent='';
   if(!cidade){document.getElementById('erro-cidade').textContent='Obrigatório';ok=false;}else document.getElementById('erro-cidade').textContent='';
   if(!uf||uf.length!==2){document.getElementById('erro-uf').textContent='Ex: SP';ok=false;}else document.getElementById('erro-uf').textContent='';
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('erro-lead-email').textContent='E-mail inválido';ok=false;}else document.getElementById('erro-lead-email').textContent='';
+  if(!aceite){document.getElementById('erro-politica').textContent='Você precisa aceitar a Política de Privacidade para continuar.';ok=false;}else document.getElementById('erro-politica').textContent='';
+  const aceiteIdadeWrap=document.getElementById('aceite-idade-wrap');
+  if(aceiteIdadeWrap&&aceiteIdadeWrap.style.display!=='none'){
+    const aceiteIdade=document.getElementById('aceite-idade')?.checked;
+    if(!aceiteIdade){document.getElementById('erro-idade').textContent='Confirme que entende a indicação de faixa etária para continuar.';ok=false;}else document.getElementById('erro-idade').textContent='';
+  }
   if(!ok){mostrarToast('Preencha todos os campos obrigatórios');return;}
   estado.endereco={rua,numero,comp:document.getElementById('dados-comp').value.trim(),cidade,uf,cep};
+  estado.email=email;
+  // Criar lead no Notion
+  try{
+    await fetch('/api/assinantes/lead',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email,plano:estado.plano,membros:estado.membros,endereco:estado.endereco})
+    });
+  }catch(e){console.warn('Lead não registrado:',e);}
   renderizarResumo();irEtapa(4);
-  // Mostra card de dados, esconde MP Bricks até confirmação
   const cardDados=document.getElementById('card-dados-pessoais');
   const mpContainer=document.getElementById('mp-bricks-container');
   if(cardDados)cardDados.style.display='block';
@@ -758,22 +781,13 @@ async function aplicarCupom(){
   }catch(e){err.textContent='Erro ao validar cupom';err.style.display='block';}
 }
 async function confirmarDadosEPagar(){
-  const email=document.getElementById('pag-email').value.trim();
   const whats=document.getElementById('pag-whats').value.trim();
   const cpf=document.getElementById('pag-cpf').value.trim();
-  const aceite=document.getElementById('aceite-politica')?.checked;
   let ok=true;
-  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('erro-pag-email').textContent='E-mail inválido';ok=false;}else document.getElementById('erro-pag-email').textContent='';
   if(!whats||whats.replace(/\D/g,'').length<10){document.getElementById('erro-pag-whats').textContent='WhatsApp inválido';ok=false;}else document.getElementById('erro-pag-whats').textContent='';
   if(cpf.replace(/\D/g,'').length!==11){document.getElementById('erro-pag-cpf').textContent='CPF inválido';ok=false;}else document.getElementById('erro-pag-cpf').textContent='';
-  if(!aceite){document.getElementById('erro-politica').textContent='Você precisa aceitar a Política de Privacidade para continuar.';ok=false;}else document.getElementById('erro-politica').textContent='';
-  const aceiteIdadeWrap=document.getElementById('aceite-idade-wrap');
-  if(aceiteIdadeWrap&&aceiteIdadeWrap.style.display!=='none'){
-    const aceiteIdade=document.getElementById('aceite-idade')?.checked;
-    if(!aceiteIdade){document.getElementById('erro-idade').textContent='Confirme que entende a indicação de faixa etária para continuar.';ok=false;}else document.getElementById('erro-idade').textContent='';
-  }
   if(!ok){mostrarToast('Preencha todos os campos');return;}
-  estado.email=email;estado.whats=whats;estado.cpf=cpf;
+  estado.whats=whats;estado.cpf=cpf;
   const btnContinuar=document.querySelector('#card-dados-pessoais .btn-prox');
   if(btnContinuar){btnContinuar.disabled=true;btnContinuar.textContent='Salvando...';}
   // Salva/atualiza no Notion — sem checar duplicado (upsert por e-mail)
