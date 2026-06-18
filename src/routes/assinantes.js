@@ -5,6 +5,30 @@ const notion = require('../notion');
 const { sanitizarAssinante, sanitizarMembro } = require('../utils/sanitize');
 const { handleValidationErrors } = require('../utils/validate');
 
+// ── POST /api/assinantes/lead ──────────────────────────────────────────────
+// Registra o lead quando o usuário avança da etapa 3 para a 4
+router.post('/api/assinantes/lead', async (req, res) => {
+  try {
+    const { email, plano, membros, endereco } = req.body;
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      return res.status(400).json({ error: 'E-mail inválido.' });
+
+    const dados = {
+      email: email.toLowerCase().trim(),
+      plano: plano || 'men',
+      status: 'lead',
+      endereco: endereco || {},
+      membros: membros || [],
+    };
+
+    const resultado = await notion.upsertAssinante(dados);
+    res.status(resultado.criado ? 201 : 200).json({ id: resultado.id });
+  } catch (err) {
+    console.error('POST /api/assinantes/lead:', err.message);
+    res.status(500).json({ error: 'Erro ao registrar lead.' });
+  }
+});
+
 // ── POST /api/assinantes ───────────────────────────────────────────────────
 const validarAssinante = [
   body('email').optional().isEmail().withMessage('E-mail inválido'),
