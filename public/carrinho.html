@@ -582,7 +582,7 @@ async function irEtapa3(){
 // ── ETAPA 3: DADOS + PLANO ────────────────────────────────────────
 function renderizarPlanos(){
   const grid=document.getElementById('planos-grid');
-  if(!estado.planos.length)return;
+  if(!estado.planos.length||!grid)return;
   grid.innerHTML='';
   estado.planos.forEach(p=>{
     if(p.codigo==='exp')return; // temporariamente oculta
@@ -642,7 +642,7 @@ async function irEtapa4(){
   try{
     await fetch('/api/assinantes/lead',{
       method:'POST',
-      headers:{'Content-Type':'application/json'},
+      headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
       body:JSON.stringify({email,plano:estado.plano,membros:estado.membros,endereco:estado.endereco})
     });
   }catch(e){console.warn('Lead não registrado:',e);}
