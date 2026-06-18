@@ -202,10 +202,14 @@ input:focus,select:focus{border-color:var(--laranja)}
     <p class="etapa-sub">Escolha seu plano e informe o endereço de entrega.</p>
     <div class="card">
       <div class="card-titulo">Escolha seu plano</div>
-      <div class="form-group" style="margin-top:8px">
-        <select id="plano-select" style="width:100%;padding:12px 14px;border:1.5px solid var(--borda);border-radius:10px;font-size:14px;font-weight:600;color:var(--marinho);background:var(--areia2);font-family:inherit;cursor:pointer" onchange="estado.plano=this.value;renderizarResumo()">
-          <option value="men">Box Mensal</option>
-        </select>
+      <div style="margin-top:8px">
+        <div style="position:relative;border:2px solid var(--laranja);border-radius:12px;padding:16px 18px;background:#fff3ef;display:flex;align-items:center;justify-content:space-between">
+          <span style="position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--laranja);color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;padding:3px 12px;border-radius:100px;white-space:nowrap">MAIS POPULAR</span>
+          <span style="font-size:13px;font-weight:800;color:var(--marinho);text-transform:uppercase;letter-spacing:.04em">Box Mensal</span>
+          <div style="width:18px;height:18px;border-radius:50%;border:2px solid var(--laranja);background:var(--laranja);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <div style="width:8px;height:8px;border-radius:50%;background:#fff"></div>
+          </div>
+        </div>
       </div>
     </div>
     <div class="card">
