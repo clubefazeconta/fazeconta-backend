@@ -643,7 +643,14 @@ async function irEtapa4(){
     await fetch('/api/assinantes/lead',{
       method:'POST',
       headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
-      body:JSON.stringify({email,plano:estado.plano,membros:estado.membros,endereco:estado.endereco})
+      body:JSON.stringify({
+        email,
+        plano:estado.plano,
+        cor_disco:estado.cor_disco,
+        cor_elastico:estado.cor_elastico,
+        membros:estado.membros,
+        endereco:estado.endereco
+      })
     });
   }catch(e){console.warn('Lead não registrado:',e);}
   renderizarResumo();irEtapa(4);
