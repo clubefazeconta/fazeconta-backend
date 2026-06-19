@@ -59,8 +59,12 @@ async function gerarEtiqueta({ assinante, cepDestino, servicoId, peso, altura, l
     service: servicoId,
     agency: null,
     from: {
-      name: 'Clube Faz&Conta',
+      name: process.env.REMETENTE_NOME || 'Clube Faz&Conta',
       postal_code: CEP_ORIGEM,
+      address: process.env.REMETENTE_ENDERECO || '',
+      number: process.env.REMETENTE_NUMERO || 's/n',
+      city: process.env.REMETENTE_CIDADE || '',
+      state_abbr: process.env.REMETENTE_ESTADO || 'SP',
     },
     to: {
       name: assinante.nome,
