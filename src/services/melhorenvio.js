@@ -7,6 +7,7 @@ function getHeaders() {
     Accept: 'application/json',
     Authorization: `Bearer ${process.env.MELHOR_ENVIO_TOKEN}`,
     'User-Agent': 'clubefazeconta/1.0 (contato@clubefazeconta.com.br)',
+    'X-Requested-With': 'XMLHttpRequest',
   };
 }
 
