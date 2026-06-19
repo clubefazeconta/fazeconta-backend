@@ -6,7 +6,7 @@ function getHeaders() {
     'Content-Type': 'application/json',
     Accept: 'application/json',
     Authorization: `Bearer ${process.env.MELHOR_ENVIO_TOKEN}`,
-    'User-Agent': 'clubefazeconta/1.0 (contato@clubefazeconta.com.br)',
+    'User-Agent': 'ClubeFazConta (contato@clubefazeconta.com.br)',
     'X-Requested-With': 'XMLHttpRequest',
   };
 }
@@ -37,7 +37,7 @@ async function cotarFrete({ cepDestino, peso, altura, largura, comprimento }) {
 
   if (!res.ok) {
     const err = await res.text();
-    throw new Error(`Melhor Envio cotação falhou: ${res.status} ${err}`);
+    throw new Error(`Cotação falhou: ${res.status} ${err}`);
   }
 
   const data = await res.json();
@@ -55,99 +55,123 @@ async function cotarFrete({ cepDestino, peso, altura, largura, comprimento }) {
 }
 
 async function gerarEtiqueta({ assinante, cepDestino, servicoId, peso, altura, largura, comprimento }) {
-  const body = {
-    service: servicoId,
-    agency: null,
+  // ── 1. Inserir no carrinho ───────────────────────────────────────────────
+  // A API exige: document OU company_document no from e to
+  // Para pessoa física (CPF) no from, usar document
+  // state_register deve ser "ISENTO" para não comercial
+  const cartBody = {
+    service: parseInt(servicoId, 10),
     from: {
       name: process.env.REMETENTE_NOME || 'Clube Faz&Conta',
-      postal_code: CEP_ORIGEM,
+      phone: process.env.REMETENTE_TELEFONE || '',
+      email: process.env.REMETENTE_EMAIL || 'contato@clubefazeconta.com.br',
+      document: process.env.REMETENTE_CPF || '',          // CPF pessoa física
+      company_document: process.env.REMETENTE_CNPJ || '', // CNPJ se PJ
+      state_register: 'ISENTO',
       address: process.env.REMETENTE_ENDERECO || '',
       number: process.env.REMETENTE_NUMERO || 's/n',
+      complement: '',
+      district: process.env.REMETENTE_BAIRRO || '',
       city: process.env.REMETENTE_CIDADE || '',
       state_abbr: process.env.REMETENTE_ESTADO || 'SP',
+      country_id: 'BR',
+      postal_code: CEP_ORIGEM,
     },
     to: {
       name: assinante.nome,
-      postal_code: cepDestino,
-      address: assinante.endereco_rua,
-      number: assinante.endereco_numero,
+      phone: assinante.telefone || '',
+      email: assinante.email || '',
+      document: assinante.documento || '',
+      state_register: 'ISENTO',
+      address: assinante.endereco_rua || '',
+      number: String(assinante.endereco_numero || 's/n'),
       complement: assinante.endereco_complemento || '',
-      city: assinante.endereco_cidade,
-      state_abbr: assinante.endereco_estado,
+      district: assinante.endereco_bairro || '',
+      city: assinante.endereco_cidade || '',
+      state_abbr: assinante.endereco_estado || '',
+      country_id: 'BR',
+      postal_code: cepDestino,
     },
     products: [
       {
         name: 'Box Clube Faz&Conta',
-        quantity: 1,
-        unitary_value: 50,
+        quantity: '1',
+        unitary_value: '50',
       },
     ],
     volumes: [
       {
-        height: altura,
-        width: largura,
-        length: comprimento,
-        weight: peso,
+        height: parseInt(altura, 10),
+        width: parseInt(largura, 10),
+        length: parseInt(comprimento, 10),
+        weight: parseFloat(peso),
       },
     ],
     options: {
       insurance_value: 0,
       receipt: false,
       own_hand: false,
+      reverse: false,
       non_commercial: true,
     },
   };
 
-  const res = await fetch(`${BASE_URL}/me/cart`, {
+  const resCart = await fetch(`${BASE_URL}/me/cart`, {
     method: 'POST',
     headers: getHeaders(),
-    body: JSON.stringify(body),
+    body: JSON.stringify(cartBody),
   });
 
-  if (!res.ok) {
-    const err = await res.text();
-    throw new Error(`Melhor Envio carrinho falhou: ${res.status} ${err}`);
+  const cartText = await resCart.text();
+  if (!resCart.ok) {
+    throw new Error(`Carrinho falhou (${resCart.status}): ${cartText}`);
   }
 
-  const carrinho = await res.json();
+  const carrinho = JSON.parse(cartText);
   const ordemId = carrinho.id;
 
+  if (!ordemId) {
+    throw new Error(`Carrinho não retornou ID: ${cartText}`);
+  }
+
+  // ── 2. Checkout (debita saldo) ────────────────────────────────────────────
   const resCheckout = await fetch(`${BASE_URL}/me/shipment/checkout`, {
     method: 'POST',
     headers: getHeaders(),
     body: JSON.stringify({ orders: [ordemId] }),
   });
 
+  const checkoutText = await resCheckout.text();
   if (!resCheckout.ok) {
-    const err = await resCheckout.text();
-    throw new Error(`Melhor Envio checkout falhou: ${resCheckout.status} ${err}`);
+    throw new Error(`Checkout falhou (${resCheckout.status}): ${checkoutText}`);
   }
 
+  // ── 3. Gerar etiqueta ────────────────────────────────────────────────────
   const resGerar = await fetch(`${BASE_URL}/me/shipment/generate`, {
     method: 'POST',
     headers: getHeaders(),
     body: JSON.stringify({ orders: [ordemId] }),
   });
 
+  const gerarText = await resGerar.text();
   if (!resGerar.ok) {
-    const err = await resGerar.text();
-    throw new Error(`Melhor Envio gerar falhou: ${resGerar.status} ${err}`);
+    throw new Error(`Geração falhou (${resGerar.status}): ${gerarText}`);
   }
 
+  // ── 4. Imprimir etiqueta (link público) ───────────────────────────────────
   const resImprimir = await fetch(`${BASE_URL}/me/shipment/print`, {
     method: 'POST',
     headers: getHeaders(),
     body: JSON.stringify({ mode: 'public', orders: [ordemId] }),
   });
 
+  const imprimirText = await resImprimir.text();
   if (!resImprimir.ok) {
-    const err = await resImprimir.text();
-    throw new Error(`Melhor Envio imprimir falhou: ${resImprimir.status} ${err}`);
+    throw new Error(`Impressão falhou (${resImprimir.status}): ${imprimirText}`);
   }
 
-  const print = await resImprimir.json();
-
-  const rastreio = carrinho.tracking || carrinho.protocol || ordemId;
+  const print = JSON.parse(imprimirText);
+  const rastreio = carrinho.tracking || carrinho.self_tracking || carrinho.protocol || ordemId;
   const etiquetaUrl = print.url || null;
 
   return { rastreio, etiquetaUrl, ordemId };
