@@ -193,7 +193,7 @@ async function confirmar() {
   try {
     const res = await fetch('/api/envio/confirmar', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
       body: JSON.stringify({
         pagamentoId: d.pagamentoId,
         servicoId: selecionado.id,
