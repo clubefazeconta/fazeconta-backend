@@ -174,7 +174,7 @@ router.post('/envio/confirmar', express.json(), async (req, res) => {
     const { rastreio, etiquetaUrl } = await gerarEtiqueta({
       assinante,
       cepDestino: assinante.cepDestino,
-      servicoId,
+      servicoId: parseInt(servicoId, 10),
       peso,
       altura,
       largura,
