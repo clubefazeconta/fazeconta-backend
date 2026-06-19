@@ -111,6 +111,14 @@ router.get('/envio', async (req, res) => {
     const endereco_complemento = getProp(assinante, 'Complemento');
     const endereco_cidade = getProp(assinante, 'Cidade');
     const endereco_estado = getProp(assinante, 'Estado');
+    const telefone_raw = getProp(assinante, 'WhatsApp');
+    const documento_raw = getProp(assinante, 'CPF');
+    const email = getProp(assinante, 'Email');
+    const endereco_bairro = getProp(assinante, 'Bairro') || '';
+
+    // Formatar: remover tudo que não é número
+    const telefone = telefone_raw ? telefone_raw.replace(/\D/g, '') : '';
+    const documento = documento_raw ? documento_raw.replace(/\D/g, '') : '';
 
     if (!cepDestino) {
       return res.status(400).json({ error: 'CEP do assinante não encontrado.' });
@@ -141,8 +149,12 @@ router.get('/envio', async (req, res) => {
         endereco_rua,
         endereco_numero,
         endereco_complemento,
+        endereco_bairro,
         endereco_cidade,
         endereco_estado,
+        telefone,
+        documento,
+        email,
       },
       mes: mesDaJornada,
       membros,
@@ -174,7 +186,7 @@ router.post('/envio/confirmar', express.json(), async (req, res) => {
     const { rastreio, etiquetaUrl } = await gerarEtiqueta({
       assinante,
       cepDestino: assinante.cepDestino,
-      servicoId: parseInt(servicoId, 10),
+      servicoId,
       peso,
       altura,
       largura,
