@@ -108,7 +108,7 @@ async function gerarEtiqueta({ assinante, cepDestino, servicoId, peso, altura, l
       },
     ],
     options: {
-      insurance_value: 0,
+      insurance_value: 50,
       receipt: false,
       own_hand: false,
       reverse: false,
