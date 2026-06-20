@@ -12,6 +12,7 @@ function getHeaders() {
 }
 
 async function cotarFrete({ cepDestino, peso, altura, largura, comprimento }) {
+  // Sem filtro de services = retorna TODAS as transportadoras disponíveis
   const body = {
     from: { postal_code: CEP_ORIGEM },
     to: { postal_code: cepDestino },
@@ -22,11 +23,10 @@ async function cotarFrete({ cepDestino, peso, altura, largura, comprimento }) {
       weight: peso,
     },
     options: {
-      insurance_value: 0,
+      insurance_value: 50,
       receipt: false,
       own_hand: false,
     },
-    services: '1,2,3,4,7,8',
   };
 
   const res = await fetch(`${BASE_URL}/me/shipment/calculate`, {
@@ -55,42 +55,40 @@ async function cotarFrete({ cepDestino, peso, altura, largura, comprimento }) {
 }
 
 async function gerarEtiqueta({ assinante, cepDestino, servicoId, peso, altura, largura, comprimento }) {
-  // ── 1. Inserir no carrinho ───────────────────────────────────────────────
-  // A API exige: document OU company_document no from e to
-  // Para pessoa física (CPF) no from, usar document
-  // state_register deve ser "ISENTO" para não comercial
+  // Apenas CPF no document — sem company_document para pessoa física
   const cartBody = {
     service: parseInt(servicoId, 10),
     from: {
       name: process.env.REMETENTE_NOME || 'Clube Faz&Conta',
       phone: process.env.REMETENTE_TELEFONE || '',
       email: process.env.REMETENTE_EMAIL || 'contato@clubefazeconta.com.br',
-      document: process.env.REMETENTE_CPF || '',          // CPF pessoa física
-      company_document: process.env.REMETENTE_CNPJ || '', // CNPJ se PJ
+      document: process.env.REMETENTE_CPF || '',
+      company_document: '',
       state_register: 'ISENTO',
       address: process.env.REMETENTE_ENDERECO || '',
-      number: process.env.REMETENTE_NUMERO || 's/n',
       complement: '',
+      number: process.env.REMETENTE_NUMERO || 's/n',
       district: process.env.REMETENTE_BAIRRO || '',
       city: process.env.REMETENTE_CIDADE || '',
-      state_abbr: process.env.REMETENTE_ESTADO || 'SP',
       country_id: 'BR',
       postal_code: CEP_ORIGEM,
+      state_abbr: process.env.REMETENTE_ESTADO || 'SP',
     },
     to: {
       name: assinante.nome,
       phone: assinante.telefone || '',
       email: assinante.email || '',
       document: assinante.documento || '',
+      company_document: '',
       state_register: 'ISENTO',
       address: assinante.endereco_rua || '',
-      number: String(assinante.endereco_numero || 's/n'),
       complement: assinante.endereco_complemento || '',
+      number: String(assinante.endereco_numero || 's/n'),
       district: assinante.endereco_bairro || '',
       city: assinante.endereco_cidade || '',
-      state_abbr: assinante.endereco_estado || '',
       country_id: 'BR',
       postal_code: cepDestino,
+      state_abbr: assinante.endereco_estado || '',
     },
     products: [
       {
@@ -116,6 +114,7 @@ async function gerarEtiqueta({ assinante, cepDestino, servicoId, peso, altura, l
     },
   };
 
+  // ── 1. Inserir no carrinho ───────────────────────────────────────────────
   const resCart = await fetch(`${BASE_URL}/me/cart`, {
     method: 'POST',
     headers: getHeaders(),
@@ -158,7 +157,7 @@ async function gerarEtiqueta({ assinante, cepDestino, servicoId, peso, altura, l
     throw new Error(`Geração falhou (${resGerar.status}): ${gerarText}`);
   }
 
-  // ── 4. Imprimir etiqueta (link público) ───────────────────────────────────
+  // ── 4. Imprimir etiqueta (link público) ──────────────────────────────────
   const resImprimir = await fetch(`${BASE_URL}/me/shipment/print`, {
     method: 'POST',
     headers: getHeaders(),
