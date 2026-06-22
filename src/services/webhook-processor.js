@@ -3,7 +3,14 @@ const notion = require('../notion');
 
 async function processarPagamentoUnico(paymentId) {
   console.log(`[WEBHOOK-PROC] Iniciando processamento pagamento único - id=${paymentId}`);
-  const dados = await mp.buscarPagamento(paymentId);
+  let dados;
+  try {
+    dados = await mp.buscarPagamento(paymentId);
+  } catch (e) {
+    console.error(`[WEBHOOK-PROC] Erro ao buscar pagamento MP - id=${paymentId} erro=${e.message}`);
+    return;
+  }
+  
   const { status, payer, transaction_amount, metadata, external_reference } = dados;
 
   // Prioriza email do metadata (mais confiável que payer.email em Pix)
@@ -41,40 +48,50 @@ async function processarPagamentoUnico(paymentId) {
     return;
   }
 
-  const pagExistente = await notion.buscarPagamentoPorIdMP(paymentId);
-  if (pagExistente) {
-    console.log(`[WEBHOOK-PROC] Atualizando pagamento existente - id=${paymentId} status=${status}`);
-    await notion.atualizarStatusPagamento(pagExistente.id, status);
-  } else {
-    console.log(`[WEBHOOK-PROC] Criando novo pagamento - id=${paymentId} email=${emailMascarado} valor=R$${valor}`);
-    await notion.criarPagamento({
-      idMP: paymentId,
-      emailCliente,
-      valor,
-      status,
-      plano,
-      cupom: cupomUsado,
-      external_reference: dados?.external_reference || undefined,
-    });
-  }
-
-  if (status === 'approved') {
-    console.log(`[WEBHOOK-PROC] Pagamento aprovado - atualizando assinante para ativo - email=${emailMascarado}`);
-    await notion.upsertAssinante({ email: emailCliente, plano, status: 'ativo' });
-    if (cupomUsado) {
-      console.log(`[WEBHOOK-PROC] Usando cupom - email=${emailMascarado} cupom=${cupomUsado}`);
-      await notion.usarCupom(cupomUsado);
+  try {
+    const pagExistente = await notion.buscarPagamentoPorIdMP(paymentId);
+    if (pagExistente) {
+      console.log(`[WEBHOOK-PROC] Atualizando pagamento existente - id=${paymentId} status=${status}`);
+      await notion.atualizarStatusPagamento(pagExistente.id, status);
+    } else {
+      console.log(`[WEBHOOK-PROC] Criando novo pagamento - id=${paymentId} email=${emailMascarado} valor=R$${valor}`);
+      await notion.criarPagamento({
+        idMP: paymentId,
+        emailCliente,
+        valor,
+        status,
+        plano,
+        cupom: cupomUsado,
+        external_reference: dados?.external_reference || undefined,
+      });
     }
-  } else if (status === 'pending') {
-    console.log(`[WEBHOOK-PROC] Pagamento pendente - atualizando assinante - email=${emailMascarado}`);
-    await notion.upsertAssinante({ email: emailCliente, plano, status: 'aguardando_pagamento' });
+
+    if (status === 'approved') {
+      console.log(`[WEBHOOK-PROC] Pagamento aprovado - atualizando assinante para ativo - email=${emailMascarado}`);
+      await notion.upsertAssinante({ email: emailCliente, plano, status: 'ativo' });
+      if (cupomUsado) {
+        console.log(`[WEBHOOK-PROC] Usando cupom - email=${emailMascarado} cupom=${cupomUsado}`);
+        await notion.usarCupom(cupomUsado);
+      }
+    } else if (status === 'pending') {
+      console.log(`[WEBHOOK-PROC] Pagamento pendente - atualizando assinante - email=${emailMascarado}`);
+      await notion.upsertAssinante({ email: emailCliente, plano, status: 'aguardando_pagamento' });
+    }
+    console.log(`[WEBHOOK-PROC] Processamento pagamento único finalizado - id=${paymentId} email=${emailMascarado}`);
+  } catch (e) {
+    console.error(`[WEBHOOK-PROC] Erro ao processar pagamento no Notion - id=${paymentId} email=${emailMascarado} erro=${e.message}`);
   }
-  console.log(`[WEBHOOK-PROC] Processamento pagamento único finalizado - id=${paymentId} email=${emailMascarado}`);
 }
 
 async function processarCobrancaRecorrente(invoiceId) {
   console.log(`[WEBHOOK-PROC] Iniciando processamento cobrança recorrente - id=${invoiceId}`);
-  const invoice = await mp.buscarCobrancaRecorrente(invoiceId);
+  let invoice;
+  try {
+    invoice = await mp.buscarCobrancaRecorrente(invoiceId);
+  } catch (e) {
+    console.error(`[WEBHOOK-PROC] Erro ao buscar cobrança MP - id=${invoiceId} erro=${e.message}`);
+    return;
+  }
 
   const status = invoice.status;
   const assinaturaId = invoice.preapproval_id;
@@ -117,50 +134,60 @@ async function processarCobrancaRecorrente(invoiceId) {
   const emailMascarado = emailCliente ? emailCliente.substring(0, 3) + '***@' + emailCliente.split('@')[1] : 'N/A';
   console.log(`[WEBHOOK-PROC] Cobrança recorrente - id=${invoiceId} assinatura=${assinaturaId} status=${status} email=${emailMascarado} valor=R$${valor}`);
 
-  const jaExiste = await notion.buscarPagamentoPorIdMP(invoiceId);
-  if (jaExiste) {
-    console.log(`[WEBHOOK-PROC] Atualizando cobrança existente - id=${invoiceId} status=${status}`);
-    await notion.atualizarStatusPagamento(jaExiste.id, status);
-  } else {
-    console.log(`[WEBHOOK-PROC] Criando nova cobrança - id=${invoiceId} email=${emailMascarado} valor=R$${valor}`);
-    await notion.criarPagamento({
-      idMP: invoiceId,
-      emailCliente,
-      valor,
-      status,
-      plano,
-      cupom: cupomUsado,
-      external_reference: assinatura?.external_reference || undefined,
-    });
-  }
+  try {
+    const jaExiste = await notion.buscarPagamentoPorIdMP(invoiceId);
+    if (jaExiste) {
+      console.log(`[WEBHOOK-PROC] Atualizando cobrança existente - id=${invoiceId} status=${status}`);
+      await notion.atualizarStatusPagamento(jaExiste.id, status);
+    } else {
+      console.log(`[WEBHOOK-PROC] Criando nova cobrança - id=${invoiceId} email=${emailMascarado} valor=R$${valor}`);
+      await notion.criarPagamento({
+        idMP: invoiceId,
+        emailCliente,
+        valor,
+        status,
+        plano,
+        cupom: cupomUsado,
+        external_reference: assinatura?.external_reference || undefined,
+      });
+    }
 
-  if (status === 'authorized') {
-    console.log(`[WEBHOOK-PROC] Cobrança autorizada - incrementando meses pagos - email=${emailMascarado}`);
-    await notion.upsertAssinante({
-      email: emailCliente,
-      status: 'ativo',
-      meses_pagos_delta: 1,
-    });
+    if (status === 'authorized') {
+      console.log(`[WEBHOOK-PROC] Cobrança autorizada - incrementando meses pagos - email=${emailMascarado}`);
+      await notion.upsertAssinante({
+        email: emailCliente,
+        status: 'ativo',
+        meses_pagos_delta: 1,
+      });
 
-    if (cupomUsado) {
-      const assinante = await notion.buscarAssinantePorEmail(emailCliente);
-      const mesesPagos = assinante?.properties?.['Meses pagos']?.number || 0;
-      if (mesesPagos === 1) {
-        console.log(`[WEBHOOK-PROC] Usando cupom na primeira cobrança - email=${emailMascarado} cupom=${cupomUsado}`);
-        await notion.usarCupom(cupomUsado);
+      if (cupomUsado) {
+        const assinante = await notion.buscarAssinantePorEmail(emailCliente);
+        const mesesPagos = assinante?.properties?.['Meses pagos']?.number || 0;
+        if (mesesPagos === 1) {
+          console.log(`[WEBHOOK-PROC] Usando cupom na primeira cobrança - email=${emailMascarado} cupom=${cupomUsado}`);
+          await notion.usarCupom(cupomUsado);
+        }
       }
     }
-  }
 
-  if (status === 'rejected') {
-    console.warn(`[WEBHOOK-PROC] ⚠️ Cobrança recusada - email=${emailMascarado} - verificar manualmente`);
+    if (status === 'rejected') {
+      console.warn(`[WEBHOOK-PROC] ⚠️ Cobrança recusada - email=${emailMascarado} - verificar manualmente`);
+    }
+    console.log(`[WEBHOOK-PROC] Processamento cobrança recorrente finalizado - id=${invoiceId} email=${emailMascarado}`);
+  } catch (e) {
+    console.error(`[WEBHOOK-PROC] Erro ao processar cobrança no Notion - id=${invoiceId} email=${emailMascarado} erro=${e.message}`);
   }
-  console.log(`[WEBHOOK-PROC] Processamento cobrança recorrente finalizado - id=${invoiceId} email=${emailMascarado}`);
 }
 
 async function processarStatusAssinatura(assinaturaId) {
   console.log(`[WEBHOOK-PROC] Iniciando processamento status assinatura - id=${assinaturaId}`);
-  const assinatura = await mp.buscarAssinatura(assinaturaId);
+  let assinatura;
+  try {
+    assinatura = await mp.buscarAssinatura(assinaturaId);
+  } catch (e) {
+    console.error(`[WEBHOOK-PROC] Erro ao buscar assinatura MP - id=${assinaturaId} erro=${e.message}`);
+    return;
+  }
   const status = assinatura.status;
 
   let emailCliente = assinatura.payer_email || '';
@@ -211,34 +238,42 @@ async function processarStatusAssinatura(assinaturaId) {
 
   // Salva o pagamento na primeira vez que a assinatura é autorizada
   if (status === 'authorized' || status === 'pending') {
-    const jaExiste = await notion.buscarPagamentoPorIdMP(assinaturaId);
-    if (!jaExiste) {
-      console.log(`[WEBHOOK-PROC] Criando pagamento da assinatura - id=${assinaturaId} email=${emailMascarado} valor=R$${totalCobrado}`);
-      await notion.criarPagamento({
-        idMP: assinaturaId,
-        emailCliente,
-        valor: totalCobrado,
-        status: status === 'authorized' ? 'approved' : 'pending',
-        plano,
-        cupom,
-      });
+    try {
+      const jaExiste = await notion.buscarPagamentoPorIdMP(assinaturaId);
+      if (!jaExiste) {
+        console.log(`[WEBHOOK-PROC] Criando pagamento da assinatura - id=${assinaturaId} email=${emailMascarado} valor=R$${totalCobrado}`);
+        await notion.criarPagamento({
+          idMP: assinaturaId,
+          emailCliente,
+          valor: totalCobrado,
+          status: status === 'authorized' ? 'approved' : 'pending',
+          plano,
+          cupom,
+        });
+      }
+    } catch (e) {
+      console.error(`[WEBHOOK-PROC] Erro ao criar pagamento da assinatura - id=${assinaturaId} erro=${e.message}`);
     }
   }
 
-  if (status === 'cancelled') {
-    console.log(`[WEBHOOK-PROC] Assinatura cancelada - email=${emailMascarado}`);
-    await notion.upsertAssinante({ email: emailCliente, status: 'cancelado' });
-  } else if (status === 'paused') {
-    console.log(`[WEBHOOK-PROC] Assinatura pausada - email=${emailMascarado}`);
-    await notion.upsertAssinante({ email: emailCliente, status: 'inativo' });
-  } else if (status === 'authorized') {
-    console.log(`[WEBHOOK-PROC] Assinatura autorizada - email=${emailMascarado}`);
-    await notion.upsertAssinante({ email: emailCliente, status: 'ativo' });
-  } else if (status === 'pending') {
-    console.log(`[WEBHOOK-PROC] Assinatura pendente - email=${emailMascarado}`);
-    await notion.upsertAssinante({ email: emailCliente, status: 'aguardando_pagamento' });
-  } else {
-    console.warn(`[WEBHOOK-PROC] Status de assinatura não tratado - status=${status} email=${emailMascarado}`);
+  try {
+    if (status === 'cancelled') {
+      console.log(`[WEBHOOK-PROC] Assinatura cancelada - email=${emailMascarado}`);
+      await notion.upsertAssinante({ email: emailCliente, status: 'cancelado' });
+    } else if (status === 'paused') {
+      console.log(`[WEBHOOK-PROC] Assinatura pausada - email=${emailMascarado}`);
+      await notion.upsertAssinante({ email: emailCliente, status: 'inativo' });
+    } else if (status === 'authorized') {
+      console.log(`[WEBHOOK-PROC] Assinatura autorizada - email=${emailMascarado}`);
+      await notion.upsertAssinante({ email: emailCliente, status: 'ativo' });
+    } else if (status === 'pending') {
+      console.log(`[WEBHOOK-PROC] Assinatura pendente - email=${emailMascarado}`);
+      await notion.upsertAssinante({ email: emailCliente, status: 'aguardando_pagamento' });
+    } else {
+      console.warn(`[WEBHOOK-PROC] Status de assinatura não tratado - status=${status} email=${emailMascarado}`);
+    }
+  } catch (e) {
+    console.error(`[WEBHOOK-PROC] Erro ao atualizar assinante no Notion - id=${assinaturaId} email=${emailMascarado} erro=${e.message}`);
   }
   console.log(`[WEBHOOK-PROC] Processamento status assinatura finalizado - id=${assinaturaId} email=${emailMascarado}`);
 }

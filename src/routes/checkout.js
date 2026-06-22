@@ -19,7 +19,18 @@ const validarCheckout = [
 ];
 
 async function calcularTotalBackend({ plano, extras, cupom }) {
-  const planos = await notion.listarPlanos();
+  let planos;
+  try {
+    planos = await notion.listarPlanos();
+  } catch (e) {
+    console.error('[CALCULAR_TOTAL] Erro ao buscar planos no Notion:', e.message);
+    // Fallback: planos padrão em caso de falha do Notion
+    planos = [
+      { codigo: 'exp', nome: 'Box Experiência', preco: 199.8, preco_promo: null, frete: 8, frete_gratis: false },
+      { codigo: 'men', nome: 'Box Mensal', preco: 169, preco_promo: null, frete: 8, frete_gratis: false },
+    ];
+  }
+  
   const planoInfo = planos.find((p) => p.codigo === plano);
   if (!planoInfo) throw new Error('Plano inválido');
 
@@ -30,22 +41,35 @@ async function calcularTotalBackend({ plano, extras, cupom }) {
 
   let desconto = 0;
   if (cupom) {
-    const cupomData = await notion.buscarCupom(cupom.toUpperCase());
-    if (cupomData && cupomData.properties['Ativo']?.checkbox) {
-      let descontoPct = cupomData.properties['Desconto %']?.number || 0;
-      // Normalizar: se o valor for menor que 1, provavelmente é fração (0.10 para 10%)
-      if (descontoPct > 0 && descontoPct < 1) {
-        descontoPct = descontoPct * 100;
+    try {
+      const cupomData = await notion.buscarCupom(cupom.toUpperCase());
+      if (cupomData && cupomData.properties['Ativo']?.checkbox) {
+        let descontoPct = cupomData.properties['Desconto %']?.number || 0;
+        // Normalizar: se o valor for menor que 1, provavelmente é fração (0.10 para 10%)
+        // Mas também verificar se está em formato correto (ex: 50 para 50%)
+        if (descontoPct > 0 && descontoPct < 1) {
+          descontoPct = descontoPct * 100;
+        }
+        // Limitar desconto a 100% máximo para evitar valores negativos
+        descontoPct = Math.min(descontoPct, 100);
+        
+        const usosDispo = cupomData.properties['Usos disponíveis']?.number;
+        // Só aplicar cupom se houver usos disponíveis (null significa ilimitado)
+        if (usosDispo === null || usosDispo > 0) {
+          desconto = Math.round(subtotal * descontoPct) / 100;
+          // Garantir que desconto não excede o subtotal
+          desconto = Math.min(desconto, subtotal);
+        }
       }
-      const usosDispo = cupomData.properties['Usos disponíveis']?.number;
-      if (usosDispo === null || usosDispo > 0) {
-        desconto = Math.round(subtotal * descontoPct) / 100;
-      }
+    } catch (e) {
+      console.warn('[CALCULAR_TOTAL] Erro ao buscar cupom, ignorando desconto:', e.message);
     }
   }
 
+  const totalComDesconto = Math.max(0, subtotal - desconto) + frete;
+
   return {
-    total: Math.max(0, subtotal - desconto) + frete,
+    total: totalComDesconto,
     _precoBase: precoBase,
     _valorExtras: valorExtras,
     _frete: frete,
