@@ -343,10 +343,9 @@ function statusPagamentoLabel(status) {
   const map = {
     pending: 'Pendente',
     approved: 'Aprovado',
-    authorized: 'Aprovado',
     rejected: 'Recusado',
     refunded: 'Reembolsado',
-    cancelled: 'Recusado',
+    cancelled: 'Cancelado',
     in_process: 'Pendente',
     charged_back: 'Reembolsado',
   };
