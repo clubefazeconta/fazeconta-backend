@@ -6,6 +6,17 @@ const mp = require('../mp');
 const notion = require('../notion');
 const { handleValidationErrors } = require('../utils/validate');
 
+// TEMPORÁRIO: Desabilitar máscara de email para debugging (remover após testes)
+const MASCARAR_EMAIL = false;
+
+function formatarEmail(email) {
+  if (!email) return 'N/A';
+  if (MASCARAR_EMAIL) {
+    return email.substring(0, 3) + '***@' + email.split('@')[1];
+  }
+  return email;
+}
+
 const limiterRestrito = rateLimit({ windowMs: 60_000, max: 20 });
 
 const validarCheckout = [
@@ -84,14 +95,13 @@ router.post(
       if (!plano || !payerEmail)
         return res.status(400).json({ error: 'plano e payerEmail são obrigatórios.' });
 
-      const emailMascarado = payerEmail ? payerEmail.substring(0, 3) + '***@' + payerEmail.split('@')[1] : 'N/A';
-      console.log(`[CHECKOUT] Iniciando checkout - plano=${plano} email=${emailMascarado} cupom=${cupom} extras=${extras}`);
+      console.log(`[CHECKOUT] Iniciando checkout - plano=${plano} email=${formatarEmail(payerEmail)} cupom=${cupom} extras=${extras}`);
       const { total, desconto } = await calcularTotalBackend({
         plano,
         extras,
         cupom,
       });
-      console.log(`[CHECKOUT] Total calculado - R$${total.toFixed(2)} desconto=R$${desconto.toFixed(2)} email=${emailMascarado}`);
+      console.log(`[CHECKOUT] Total calculado - R$${total.toFixed(2)} desconto=R$${desconto.toFixed(2)} email=${formatarEmail(payerEmail)}`);
       if (total < 0.01) return res.status(400).json({ error: 'Valor inválido.' });
 
       // Logar divergência para auditoria
@@ -101,7 +111,7 @@ router.post(
           console.warn(
             `[AUDITORIA] Divergência de total: ` +
               `cliente=${totalCliente} backend=${total} ` +
-              `email=${emailMascarado} plano=${plano}`,
+              `email=${formatarEmail(payerEmail)} plano=${plano}`,
           );
         }
       }
@@ -110,7 +120,7 @@ router.post(
 
       if (plano === 'exp') {
         // Cria preferência e retorna preferenceId para o Bricks payment inicializar
-        console.log(`[CHECKOUT] Criando preferência pagamento único - email=${emailMascarado} valor=R$${total.toFixed(2)}`);
+        console.log(`[CHECKOUT] Criando preferência pagamento único - email=${formatarEmail(payerEmail)} valor=R$${total.toFixed(2)}`);
         const preferencia = await mp.criarPreferencia({
           total,
           payerEmail,
@@ -120,7 +130,7 @@ router.post(
           extras,
           desconto,
         });
-        console.log(`[CHECKOUT] Preferência criada - id=${preferencia.id} email=${emailMascarado}`);
+        console.log(`[CHECKOUT] Preferência criada - id=${preferencia.id} email=${formatarEmail(payerEmail)}`);
         return res.json({
           preferenceId: preferencia.id,
           init_point: preferencia.init_point,
@@ -130,7 +140,7 @@ router.post(
       if (!cardToken)
         return res.status(400).json({ error: 'cardToken obrigatório para planos de assinatura.' });
 
-      console.log(`[CHECKOUT] Salvando assinante no Notion - email=${emailMascarado} plano=${plano}`);
+      console.log(`[CHECKOUT] Salvando assinante no Notion - email=${formatarEmail(payerEmail)} plano=${plano}`);
       await notion.upsertAssinante({
         email: payerEmail,
         nome: payerNome,
@@ -139,7 +149,7 @@ router.post(
         cupom: cupom || undefined,
       });
 
-      console.log(`[CHECKOUT] Criando assinatura MP - email=${emailMascarado} plano=${plano} valor=R$${total.toFixed(2)}`);
+      console.log(`[CHECKOUT] Criando assinatura MP - email=${formatarEmail(payerEmail)} plano=${plano} valor=R$${total.toFixed(2)}`);
       const assinatura = await mp.criarAssinatura({
         plano,
         total,
@@ -151,9 +161,9 @@ router.post(
         cupom,
         desconto,
       });
-      console.log(`[CHECKOUT] Assinatura MP criada - id=${assinatura.id} status=${assinatura.status} email=${emailMascarado}`);
+      console.log(`[CHECKOUT] Assinatura MP criada - id=${assinatura.id} status=${assinatura.status} email=${formatarEmail(payerEmail)}`);
 
-      console.log(`[CHECKOUT] Atualizando assinante no Notion com ID MP - email=${emailMascarado} id_mp=${assinatura.id}`);
+      console.log(`[CHECKOUT] Atualizando assinante no Notion com ID MP - email=${formatarEmail(payerEmail)} id_mp=${assinatura.id}`);
       await notion.upsertAssinante({
         email: payerEmail,
         nome: payerNome,
@@ -166,13 +176,13 @@ router.post(
       // Pagamento será criado pelo webhook subscription_preapproval
       // para evitar duplicatas. O total_cobrado está nos metadados da assinatura.
 
-      console.log(`[CHECKOUT] Checkout finalizado - email=${emailMascarado} assinatura_id=${assinatura.id} status=${assinatura.status}`);
+      console.log(`[CHECKOUT] Checkout finalizado - email=${formatarEmail(payerEmail)} assinatura_id=${assinatura.id} status=${assinatura.status}`);
       return res.json({
         assinatura_id: assinatura.id,
         status: assinatura.status,
       });
     } catch (err) {
-      const emailErro = req.body?.payerEmail ? req.body.payerEmail.substring(0, 3) + '***@' + req.body.payerEmail.split('@')[1] : 'N/A';
+      const emailErro = req.body?.payerEmail ? formatarEmail(req.body.payerEmail) : 'N/A';
       console.error(`[CHECKOUT] Erro no checkout - email=${emailErro} erro=${err.message}`);
       
       // Mensagem específica para erro de usuário de teste vs real
@@ -194,13 +204,12 @@ router.post(
     try {
       const { plano, payerEmail, payerNome, payerCPF, formData, selectedPaymentMethod, cupom, extras } = req.body;
 
-      const emailMascarado = payerEmail ? payerEmail.substring(0, 3) + '***@' + payerEmail.split('@')[1] : 'N/A';
-      console.log(`[CHECKOUT/EXP] Iniciando pagamento único - email=${emailMascarado} method=${selectedPaymentMethod} cupom=${cupom}`);
+      console.log(`[CHECKOUT/EXP] Iniciando pagamento único - email=${formatarEmail(payerEmail)} method=${selectedPaymentMethod} cupom=${cupom}`);
 
       const { total, desconto } = await calcularTotalBackend({ plano: 'exp', extras, cupom });
 
       const base = baseUrl();
-      console.log(`[CHECKOUT/EXP] Criando pagamento único - email=${emailMascarado} valor=R$${total.toFixed(2)} method=${selectedPaymentMethod}`);
+      console.log(`[CHECKOUT/EXP] Criando pagamento único - email=${formatarEmail(payerEmail)} valor=R$${total.toFixed(2)} method=${selectedPaymentMethod}`);
       const pagamento = await mp.criarPagamentoUnico({
         total,
         payerEmail,
@@ -215,10 +224,10 @@ router.post(
         desconto,
       });
 
-      console.log(`[CHECKOUT/EXP] Pagamento criado - id=${pagamento.id} status=${pagamento.status} email=${emailMascarado}`);
+      console.log(`[CHECKOUT/EXP] Pagamento criado - id=${pagamento.id} status=${pagamento.status} email=${formatarEmail(payerEmail)}`);
 
       // Salva no Notion imediatamente
-      console.log(`[CHECKOUT/EXP] Salvando assinante no Notion - email=${emailMascarado} plano=exp status=${pagamento.status === 'approved' ? 'ativo' : 'aguardando_pagamento'}`);
+      console.log(`[CHECKOUT/EXP] Salvando assinante no Notion - email=${formatarEmail(payerEmail)} plano=exp status=${pagamento.status === 'approved' ? 'ativo' : 'aguardando_pagamento'}`);
       await notion.upsertAssinante({
         email: payerEmail,
         nome: payerNome,
@@ -228,7 +237,7 @@ router.post(
       });
 
       if (pagamento.status === 'approved' && cupom) {
-        console.log(`[CHECKOUT/EXP] Usando cupom - email=${emailMascarado} cupom=${cupom}`);
+        console.log(`[CHECKOUT/EXP] Usando cupom - email=${formatarEmail(payerEmail)} cupom=${cupom}`);
         await notion.usarCupom(cupom);
       }
 
@@ -240,7 +249,7 @@ router.post(
       const qrCode = pagamento.point_of_interaction?.transaction_data?.qr_code || null;
       const qrCodeBase64 = pagamento.point_of_interaction?.transaction_data?.qr_code_base64 || null;
 
-      console.log(`[CHECKOUT/EXP] Pagamento único finalizado - email=${emailMascarado} payment_id=${pagamento.id} status=${pagamento.status} aprovado=${pagamento.status === 'approved'}`);
+      console.log(`[CHECKOUT/EXP] Pagamento único finalizado - email=${formatarEmail(payerEmail)} payment_id=${pagamento.id} status=${pagamento.status} aprovado=${pagamento.status === 'approved'}`);
       return res.json({
         id: pagamento.id,
         paymentId: pagamento.id,
@@ -251,7 +260,7 @@ router.post(
         qrCodeBase64,
       });
     } catch (err) {
-      const emailErro = req.body?.payerEmail ? req.body.payerEmail.substring(0, 3) + '***@' + req.body.payerEmail.split('@')[1] : 'N/A';
+      const emailErro = req.body?.payerEmail ? formatarEmail(req.body.payerEmail) : 'N/A';
       console.error(`[CHECKOUT/EXP] Erro no pagamento único - email=${emailErro} erro=${err.message}`);
       
       // Mensagem específica para erro de usuário de teste vs real
