@@ -19,18 +19,7 @@ const validarCheckout = [
 ];
 
 async function calcularTotalBackend({ plano, extras, cupom }) {
-  let planos;
-  try {
-    planos = await notion.listarPlanos();
-  } catch (e) {
-    console.error('[CALCULAR_TOTAL] Erro ao buscar planos no Notion:', e.message);
-    // Fallback: planos padrão em caso de falha do Notion
-    planos = [
-      { codigo: 'exp', nome: 'Box Experiência', preco: 199.8, preco_promo: null, frete: 8, frete_gratis: false },
-      { codigo: 'men', nome: 'Box Mensal', preco: 169, preco_promo: null, frete: 8, frete_gratis: false },
-    ];
-  }
-  
+  const planos = await notion.listarPlanos();
   const planoInfo = planos.find((p) => p.codigo === plano);
   if (!planoInfo) throw new Error('Plano inválido');
 
