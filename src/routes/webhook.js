@@ -48,36 +48,38 @@ router.post('/api/mp/webhook', async (req, res) => {
   }
 
   if (!validarAssinaturaWebhook(req, body)) {
-    console.error('Webhook MP: assinatura inválida');
+    console.error('[WEBHOOK] Assinatura inválida - possível ataque');
     return res.status(401).json({ error: 'Assinatura inválida' });
   }
 
+  console.log(`[WEBHOOK] Webhook recebido - type=${body.type} action=${body.action || 'n/a'} id=${body.data?.id || 'n/a'}`);
   res.sendStatus(200);
 
   try {
-    console.log(`Webhook MP: type=${body.type} id=${body.data?.id}`);
-
     if (body.type === 'payment' && body.data?.id) {
+      console.log(`[WEBHOOK] Processando pagamento único - id=${body.data.id}`);
       await processarPagamentoUnico(body.data.id);
       return;
     }
 
     if (body.type === 'subscription_authorized_payment' && body.data?.id) {
+      console.log(`[WEBHOOK] Processando cobrança recorrente - id=${body.data.id}`);
       await processarCobrancaRecorrente(body.data.id);
       return;
     }
 
     if (body.type === 'subscription_preapproval' && body.data?.id) {
+      console.log(`[WEBHOOK] Processando status assinatura - id=${body.data.id}`);
       await processarStatusAssinatura(body.data.id);
       return;
     }
 
     // M6: Logar tipos de webhook não tratados para auditoria
     console.warn(
-      `Webhook MP: tipo não tratado type=${body.type} action=${body.action || 'n/a'} id=${body.data?.id || 'n/a'}`,
+      `[WEBHOOK] Tipo não tratado - type=${body.type} action=${body.action || 'n/a'} id=${body.data?.id || 'n/a'}`,
     );
   } catch (err) {
-    console.error('Webhook MP erro (já respondeu 200):', err.message);
+    console.error(`[WEBHOOK] Erro no processamento - type=${body.type} erro=${err.message}`);
   }
 });
 
