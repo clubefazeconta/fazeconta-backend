@@ -149,7 +149,7 @@ router.post(
       return res.json({
         assinatura_id: assinatura.id,
         status: assinatura.status,
-        aprovado: assinatura.status === 'authorized',
+        aprovado: assinatura.status === 'authorized' || assinatura.status === 'approved',
       });
     } catch (err) {
       console.error('POST /api/mp/checkout:', err.message);
@@ -230,6 +230,16 @@ router.get('/api/mp/pagamento/:id/status', async (req, res) => {
   try {
     const pagamento = await mp.buscarPagamento(req.params.id);
     res.json({ status: pagamento.status, aprovado: pagamento.status === 'approved' });
+  } catch (err) {
+    res.status(500).json({ error: 'Erro ao verificar status.' });
+  }
+});
+
+// ── Polling de status da assinatura ───────────────────────────────────────
+router.get('/api/mp/assinatura/:id/status', async (req, res) => {
+  try {
+    const assinatura = await mp.buscarAssinatura(req.params.id);
+    res.json({ status: assinatura.status, aprovado: assinatura.status === 'authorized' || assinatura.status === 'approved' });
   } catch (err) {
     res.status(500).json({ error: 'Erro ao verificar status.' });
   }

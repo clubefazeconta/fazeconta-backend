@@ -994,12 +994,42 @@ async function iniciarMercadoPago(){
                   window.location.href='/obrigado?status=aprovado&plano=men';
                   return;
                 }
+                if(d.status==='pending'||d.status==='in_process'){
+                  mostrarToast('Processando pagamento... Aguarde alguns instantes.');
+                  const container=document.getElementById('mp-bricks-container');
+                  container.innerHTML='<div style="text-align:center;padding:40px;color:var(--mut);font-size:14px"><div style="font-size:24px;margin-bottom:12px">⏳</div>Processando seu pagamento...</div>';
+                  const assinaturaId=d.assinatura_id;
+                  let tentativas=0;
+                  const maxTentativas=60;
+                  const poll=setInterval(async()=>{
+                    tentativas++;
+                    if(tentativas>maxTentativas){clearInterval(poll);container.innerHTML='<div style="color:#e55;padding:16px;text-align:center">O pagamento está demorando mais que o esperado. Entre em contato pelo WhatsApp se precisar de ajuda.</div>';if(submitButton)submitButton.disabled=false;return;}
+                    try{
+                      const rs=await fetch(`/api/mp/assinatura/${assinaturaId}/status`,{headers:{'X-Requested-With':'XMLHttpRequest'}});
+                      if(rs.ok){
+                        const ds=await rs.json();
+                        if(ds.status==='authorized'||ds.status==='approved'){
+                          clearInterval(poll);
+                          window.location.href='/obrigado?status=aprovado&plano=men';
+                          return;
+                        }else if(ds.status==='rejected'||ds.status==='cancelled'){
+                          clearInterval(poll);
+                          container.innerHTML='<div style="color:#e55;padding:16px;text-align:center">Pagamento não aprovado. Tente novamente ou use outro cartão.</div>';
+                          if(submitButton)submitButton.disabled=false;
+                          mostrarToast('Pagamento recusado. Tente novamente.');
+                          resolve();
+                          return;
+                        }
+                      }
+                    }catch(e){}
+                  },3000);
+                  resolve();
+                  return;
+                }
                 if(submitButton)submitButton.disabled=false;
                 let msg='Pagamento não aprovado. Tente novamente.';
                 if(d.status==='rejected'){
                   msg='Pagamento recusado. Verifique os dados do cartão ou tente outro cartão.';
-                }else if(d.status==='in_process'){
-                  msg='Pagamento em processamento. Aguarde alguns instantes e tente novamente.';
                 }
                 mostrarToast(msg);
                 resolve();
