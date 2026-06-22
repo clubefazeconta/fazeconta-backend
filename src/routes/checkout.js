@@ -174,6 +174,12 @@ router.post(
     } catch (err) {
       const emailErro = req.body?.payerEmail ? req.body.payerEmail.substring(0, 3) + '***@' + req.body.payerEmail.split('@')[1] : 'N/A';
       console.error(`[CHECKOUT] Erro no checkout - email=${emailErro} erro=${err.message}`);
+      
+      // Mensagem específica para erro de usuário de teste vs real
+      if (err.message && err.message.includes('real or test users')) {
+        return res.status(400).json({ error: 'Email não é um usuário de teste do Mercado Pago. Use um email de teste válido.' });
+      }
+      
       res.status(500).json({ error: 'Erro ao processar pagamento.' });
     }
   },
@@ -247,6 +253,12 @@ router.post(
     } catch (err) {
       const emailErro = req.body?.payerEmail ? req.body.payerEmail.substring(0, 3) + '***@' + req.body.payerEmail.split('@')[1] : 'N/A';
       console.error(`[CHECKOUT/EXP] Erro no pagamento único - email=${emailErro} erro=${err.message}`);
+      
+      // Mensagem específica para erro de usuário de teste vs real
+      if (err.message && err.message.includes('real or test users')) {
+        return res.status(400).json({ error: 'Email não é um usuário de teste do Mercado Pago. Use um email de teste válido.' });
+      }
+      
       res.status(500).json({ error: 'Erro ao processar pagamento.' });
     }
   },

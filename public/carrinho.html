@@ -989,6 +989,15 @@ async function iniciarMercadoPago(){
                 const cpf=estado.cpf||(formData?.payer?.identification?.number||'');
                 const r=await fetch('/api/mp/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'men',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:cpf,cardToken,extras,cupom:estado.cupomAtivo?.codigo||null,total})});
                 const d=await r.json();
+                
+                if(!r.ok||!d.assinatura_id){
+                  if(submitButton)submitButton.disabled=false;
+                  let msg=d.error||'Erro ao processar pagamento. Tente novamente.';
+                  mostrarToast(msg);
+                  resolve();
+                  return;
+                }
+                
                 const assinaturaId=d.assinatura_id;
                 const status=d.status;
                 
