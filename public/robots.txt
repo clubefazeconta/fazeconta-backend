@@ -1,0 +1,15 @@
+# robots.txt para Faz&Conta
+
+User-agent: *
+Allow: /
+
+# Bloquear páginas de checkout/carrinho de indexação
+Disallow: /carrinho.html
+
+# Bloquear arquivos de configuração e scripts
+Disallow: /api/
+Disallow: /src/
+Disallow: /node_modules/
+
+# Sitemap
+Sitemap: https://www.clubefazeconta.com.br/sitemap.xml
