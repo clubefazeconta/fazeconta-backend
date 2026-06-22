@@ -187,9 +187,21 @@ router.post(
       const emailErro = req.body?.payerEmail ? formatarEmail(req.body.payerEmail) : 'N/A';
       console.error(`[CHECKOUT] Erro no checkout - email=${emailErro} erro=${err.message}`);
       
-      // Mensagem específica para erro de usuário de teste vs real
+      // Mensagens específicas para erros conhecidos do Mercado Pago
       if (err.message && err.message.includes('real or test users')) {
         return res.status(400).json({ error: 'Email não é um usuário de teste do Mercado Pago. Use um email de teste válido.' });
+      }
+      
+      if (err.message && err.message.includes('CC_VAL_433')) {
+        return res.status(400).json({ error: 'Cartão inválido ou expirado. Tente outro cartão.' });
+      }
+      
+      if (err.message && err.message.includes('CC_VAL_')) {
+        return res.status(400).json({ error: 'Erro na validação do cartão. Verifique os dados e tente novamente.' });
+      }
+      
+      if (err.message && err.message.includes('E_')) {
+        return res.status(400).json({ error: 'Erro no cartão. Entre em contato com o banco ou tente outro cartão.' });
       }
       
       res.status(500).json({ error: 'Erro ao processar pagamento.' });
@@ -265,9 +277,21 @@ router.post(
       const emailErro = req.body?.payerEmail ? formatarEmail(req.body.payerEmail) : 'N/A';
       console.error(`[CHECKOUT/EXP] Erro no pagamento único - email=${emailErro} erro=${err.message}`);
       
-      // Mensagem específica para erro de usuário de teste vs real
+      // Mensagens específicas para erros conhecidos do Mercado Pago
       if (err.message && err.message.includes('real or test users')) {
         return res.status(400).json({ error: 'Email não é um usuário de teste do Mercado Pago. Use um email de teste válido.' });
+      }
+      
+      if (err.message && err.message.includes('CC_VAL_433')) {
+        return res.status(400).json({ error: 'Cartão inválido ou expirado. Tente outro cartão.' });
+      }
+      
+      if (err.message && err.message.includes('CC_VAL_')) {
+        return res.status(400).json({ error: 'Erro na validação do cartão. Verifique os dados e tente novamente.' });
+      }
+      
+      if (err.message && err.message.includes('E_')) {
+        return res.status(400).json({ error: 'Erro no cartão. Entre em contato com o banco ou tente outro cartão.' });
       }
       
       res.status(500).json({ error: 'Erro ao processar pagamento.' });
