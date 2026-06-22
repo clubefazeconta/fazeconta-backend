@@ -132,7 +132,6 @@ router.post(
         plano,
         status: 'aguardando_pagamento',
         id_assinatura_mp: assinatura.id,
-        data_inicio: new Date().toISOString(),
         cupom: cupom || undefined,
       });
 
