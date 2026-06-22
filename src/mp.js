@@ -87,7 +87,7 @@ async function criarAssinatura({ plano, total, payerEmail, cardToken, base, cupo
       reason: `Faz e Conta — ${nomePlano}`,
       status: 'authorized',
       external_reference: `${plano}-${payerEmail}-${Date.now()}`,
-      metadata: { plano, email_cliente: payerEmail, cupom: cupom || null, desconto },
+      metadata: { plano, email_cliente: payerEmail, cupom: cupom || null, desconto, total_cobrado: total },
     },
   });
 
