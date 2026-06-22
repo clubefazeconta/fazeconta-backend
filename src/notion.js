@@ -224,7 +224,7 @@ async function criarPagamento({ idMP, emailCliente, valor, status, plano, cupom,
       Plano: sel(planoLabel(plano)),
       Cupom: txt(cupom || ''),
       Data: date(new Date().toISOString()),
-      ...(assinanteId ? { Assinante: { relation: [{ id: assinanteId }] } } : {}),
+      ...(assinanteId ? { Assinante: relation([assinanteId]) } : {}),
       ...(external_reference ? { 'Ref Externa MP': txt(external_reference) } : {}),
     },
   });

@@ -153,11 +153,10 @@ router.post(
       // Pagamento será criado pelo webhook subscription_preapproval
       // para evitar duplicatas. O total_cobrado está nos metadados da assinatura.
 
-      console.log(`[CHECKOUT] Checkout finalizado - email=${emailMascarado} assinatura_id=${assinatura.id} status=${assinatura.status} aprovado=${assinatura.status === 'authorized' || assinatura.status === 'approved'}`);
+      console.log(`[CHECKOUT] Checkout finalizado - email=${emailMascarado} assinatura_id=${assinatura.id} status=${assinatura.status}`);
       return res.json({
         assinatura_id: assinatura.id,
         status: assinatura.status,
-        aprovado: assinatura.status === 'authorized' || assinatura.status === 'approved',
       });
     } catch (err) {
       const emailErro = req.body?.payerEmail ? req.body.payerEmail.substring(0, 3) + '***@' + req.body.payerEmail.split('@')[1] : 'N/A';

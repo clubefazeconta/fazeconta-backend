@@ -85,6 +85,7 @@ async function criarAssinatura({ plano, total, payerEmail, cardToken, base, cupo
       },
       back_url: `${base}/obrigado?status=pendente&plano=${plano}`,
       reason: `Faz e Conta — ${nomePlano}`,
+      status: 'authorized',
       external_reference: `${plano}-${payerEmail}-${Date.now()}`,
       metadata: { plano, email_cliente: payerEmail, cupom: cupom || null, desconto },
     },
