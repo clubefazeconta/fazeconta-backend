@@ -168,7 +168,9 @@ router.post(
         email: payerEmail,
         nome: payerNome,
         plano,
-        status: 'aguardando_pagamento',
+        // Se a assinatura já vier autorizada, marca como ativo imediatamente
+        // O webhook continuará sendo necessário para atualizações futuras
+        status: assinatura.status === 'authorized' ? 'ativo' : 'aguardando_pagamento',
         id_assinatura_mp: assinatura.id,
         cupom: cupom || undefined,
       });
