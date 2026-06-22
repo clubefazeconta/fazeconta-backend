@@ -655,6 +655,7 @@ async function irEtapa4(){
   if(!ok){mostrarToast('Preencha todos os campos obrigatórios');return;}
   estado.endereco={rua,numero,comp:document.getElementById('dados-comp').value.trim(),cidade,uf,cep};
   estado.email=email;
+  estado.plano='men';
   // Criar lead no Notion
   try{
     await fetch('/api/assinantes/lead',{
@@ -809,6 +810,7 @@ async function aplicarCupom(){
   }catch(e){err.textContent='Erro ao validar cupom';err.style.display='block';}
 }
 async function confirmarDadosEPagar(){
+  estado.plano='men';
   const whats=document.getElementById('pag-whats').value.trim();
   const cpf=document.getElementById('pag-cpf').value.trim();
   let ok=true;
@@ -850,6 +852,7 @@ async function confirmarDadosEPagar(){
 }
 function mascaraWhats(el){let v=el.value.replace(/\D/g,'').substring(0,11);if(v.length>6)v=v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');else if(v.length>2)v=v.replace(/(\d{2})(\d{0,5})/,'($1) $2');else if(v.length)v=v.replace(/(\d{0,2})/,'($1');el.value=v;}
 async function iniciarMercadoPago(){
+  estado.plano='men';
   const container=document.getElementById('mp-bricks-container');
   // Limpa instância anterior para evitar bug ao voltar e retornar
   container.innerHTML='<div style="text-align:center;padding:32px;color:var(--mut);font-size:14px">Carregando pagamento seguro...</div>';
@@ -870,12 +873,26 @@ async function iniciarMercadoPago(){
           onReady:()=>{},
           onSubmit:({selectedPaymentMethod,formData})=>{
             return new Promise(async(resolve,reject)=>{
+              const submitButton=formData?.formElement?.querySelector('button[type="submit"]');
+              if(submitButton)submitButton.disabled=true;
               try{
                 const r2=await fetch('/api/mp/checkout/exp',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'exp',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:estado.cpf,formData,selectedPaymentMethod,cupom:estado.cupomAtivo?.codigo||null,extras})});
                 const d2=await r2.json();
-                resolve();
                 if(d2.aprovado){
+                  resolve();
                   window.location.href='/obrigado?status=aprovado&plano=exp';
+                  return;
+                }
+                if(d2.error){
+                  if(submitButton)submitButton.disabled=false;
+                  let msg='Erro ao processar pagamento. Tente novamente.';
+                  if(d2.error.includes('CC_VAL')||d2.error.includes('validation')){
+                    msg='Cartão inválido. Verifique os dados do cartão, validade e código de segurança.';
+                  }else if(d2.error.includes('insufficient')){
+                    msg='Saldo insuficiente. Tente outro cartão.';
+                  }
+                  mostrarToast(msg);
+                  resolve();
                   return;
                 }
                 // Pix/boleto — mostrar Status Screen Brick com QR code
@@ -920,10 +937,36 @@ async function iniciarMercadoPago(){
                     }catch(e){}
                   },5000);
                 }
-              }catch(e){console.error('[MP SUBMIT ERROR]',e);reject();}
+              }catch(e){
+                console.error('[MP SUBMIT ERROR]',e);
+                if(submitButton)submitButton.disabled=false;
+                let msg='Erro ao processar pagamento. Tente novamente.';
+                if(e?.message){
+                  if(e.message.includes('CC_VAL')||e.message.includes('validation')){
+                    msg='Cartão inválido. Verifique os dados do cartão, validade e código de segurança.';
+                  }else if(e.message.includes('insufficient')){
+                    msg='Saldo insuficiente. Tente outro cartão.';
+                  }
+                }
+                mostrarToast(msg);
+                reject();
+              }
             });
           },
-          onError:(e)=>console.error(e),
+          onError:(e)=>{
+            console.error('[MP PAYMENT ERROR]',e);
+            const submitButton=container?.querySelector('button[type="submit"]');
+            if(submitButton)submitButton.disabled=false;
+            let msg='Erro no pagamento. Tente novamente.';
+            if(e?.message){
+              if(e.message.includes('validation')||e.message.includes('CC_VAL')){
+                msg='Cartão inválido. Verifique os dados do cartão, validade e código de segurança.';
+              }else if(e.message.includes('insufficient')){
+                msg='Saldo insuficiente. Tente outro cartão.';
+              }
+            }
+            mostrarToast(msg);
+          },
         },
       });
     } else {
@@ -936,23 +979,73 @@ async function iniciarMercadoPago(){
           onReady:()=>{},
           onSubmit:(formData)=>{
             return new Promise(async(resolve,reject)=>{
+              const submitButton=formData?.formElement?.querySelector('button[type="submit"]');
+              if(submitButton)submitButton.disabled=true;
               try{
                 const cardToken=formData?.token||formData?.formData?.token||'';
-                if(!cardToken){console.error('[MP] token não encontrado',formData);reject();return;}
+                if(!cardToken){console.error('[MP] token não encontrado',formData);if(submitButton)submitButton.disabled=false;reject();return;}
                 const cpf=estado.cpf||(formData?.payer?.identification?.number||'');
                 const r=await fetch('/api/mp/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'men',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:cpf,cardToken,extras,cupom:estado.cupomAtivo?.codigo||null,total})});
                 const d=await r.json();
+                if(d.aprovado||d.status==='authorized'){
+                  resolve();
+                  window.location.href='/obrigado?status=aprovado&plano=men';
+                  return;
+                }
+                if(submitButton)submitButton.disabled=false;
+                let msg='Pagamento não aprovado. Tente novamente.';
+                if(d.status==='rejected'){
+                  msg='Pagamento recusado. Verifique os dados do cartão ou tente outro cartão.';
+                }else if(d.status==='in_process'){
+                  msg='Pagamento em processamento. Aguarde alguns instantes e tente novamente.';
+                }
+                mostrarToast(msg);
                 resolve();
-                if(d.aprovado||d.status==='authorized')window.location.href='/obrigado?status=aprovado&plano=men';
-                else window.location.href='/obrigado?status=pendente&plano=men';
-              }catch(e){console.error('[MP SUBMIT ERROR]',e);reject();}
+              }catch(e){
+                console.error('[MP SUBMIT ERROR]',e);
+                if(submitButton)submitButton.disabled=false;
+                let msg='Erro ao processar pagamento. Tente novamente.';
+                if(e?.message){
+                  if(e.message.includes('CC_VAL')||e.message.includes('validation')){
+                    msg='Cartão inválido. Verifique os dados do cartão, validade e código de segurança.';
+                  }else if(e.message.includes('insufficient')){
+                    msg='Saldo insuficiente. Tente outro cartão.';
+                  }
+                }
+                mostrarToast(msg);
+                reject();
+              }
             });
           },
-          onError:(e)=>{console.error('[MP ERROR]',e);mostrarToast('Erro no cartão. Verifique os dados e tente novamente.');},
+          onError:(e)=>{
+            console.error('[MP ERROR]',e);
+            const submitButton=container?.querySelector('button[type="submit"]');
+            if(submitButton)submitButton.disabled=false;
+            let msg='Erro no cartão. Verifique os dados e tente novamente.';
+            if(e?.message?.includes('validation')||e?.message?.includes('CC_VAL')){
+              msg='Cartão inválido. Verifique os dados do cartão, validade e código de segurança.';
+            }else if(e?.message?.includes('insufficient')){
+              msg='Saldo insuficiente. Tente outro cartão.';
+            }else if(e?.message?.includes('card')){
+              msg='Erro no processamento do cartão. Tente novamente ou use outro método de pagamento.';
+            }
+            mostrarToast(msg);
+          },
         },
       });
     }
-  }catch(e){container.innerHTML=`<div style="color:#e55;font-size:13px;padding:16px;background:#fee;border-radius:10px">Erro ao iniciar pagamento: ${e.message}. Tente recarregar.</div>`;console.error(e);}
+  }catch(e){
+    console.error(e);
+    let msg='Erro ao iniciar pagamento. Tente recarregar a página.';
+    if(e?.message){
+      if(e.message.includes('network')||e.message.includes('fetch')){
+        msg='Erro de conexão. Verifique sua internet e tente novamente.';
+      }else if(e.message.includes('timeout')){
+        msg='O servidor demorou a responder. Tente novamente.';
+      }
+    }
+    container.innerHTML=`<div style="color:#e55;font-size:13px;padding:16px;background:#fee;border-radius:10px">${msg}</div>`;
+  }
 }
 // ── UTILS ─────────────────────────────────────────────────────────
 function mascaraCPF(el){let v=el.value.replace(/\D/g,'').substring(0,11);v=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');el.value=v;}

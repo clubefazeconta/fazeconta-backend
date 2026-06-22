@@ -114,6 +114,14 @@ router.post(
       if (!cardToken)
         return res.status(400).json({ error: 'cardToken obrigatório para planos de assinatura.' });
 
+      await notion.upsertAssinante({
+        email: payerEmail,
+        nome: payerNome,
+        plano,
+        status: 'aguardando_pagamento',
+        cupom: cupom || undefined,
+      });
+
       const assinatura = await mp.criarAssinatura({
         plano,
         total,
