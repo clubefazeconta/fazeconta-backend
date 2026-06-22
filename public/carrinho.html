@@ -930,7 +930,7 @@ async function iniciarMercadoPago(){
       const mp=new MercadoPago(estado.mpKey,{locale:'pt-BR'});
       container.innerHTML='<div id="mp-card-brick"></div>';
       await mp.bricks().create('cardPayment','mp-card-brick',{
-        initialization:{amount:total},
+        initialization:{amount:total,payer:{email:estado.email,identification:{type:'CPF',number:(estado.cpf||'').replace(/\D/g,'')}}},
         customization:{paymentMethods:{minInstallments:1,maxInstallments:1}},
         callbacks:{
           onReady:()=>{},
