@@ -3,19 +3,32 @@ const notion = require('../notion');
 
 async function processarPagamentoUnico(paymentId) {
   const dados = await mp.buscarPagamento(paymentId);
-  const { status, payer, transaction_amount, metadata } = dados;
+  const { status, payer, transaction_amount, metadata, external_reference } = dados;
 
   // Prioriza email do metadata (mais confiável que payer.email em Pix)
-  const emailCliente = metadata?.email_cliente || payer?.email || '';
+  let emailCliente = metadata?.email_cliente || payer?.email || '';
   const valor = transaction_amount || metadata?.total_cobrado || 0;
-  const plano = metadata?.plano || null;
+  let plano = metadata?.plano || null;
   const cupomUsado = metadata?.cupom || null;
 
   console.log(`Pagamento único #${paymentId}: ${status} | ${emailCliente} | R$${valor} | plano=${plano}`);
 
-  // Só processa se tiver email e plano válidos nos metadados
+  // Fallback: tentar extrair email e plano do external_reference se não tiver nos metadados
+  if ((!emailCliente || !plano) && external_reference) {
+    const parts = external_reference.split('-');
+    if (parts.length >= 2) {
+      const possibleEmail = parts[1];
+      if (possibleEmail && possibleEmail.includes('@')) {
+        emailCliente = emailCliente || possibleEmail;
+        plano = plano || parts[0] || null;
+        console.log(`Pagamento #${paymentId}: email/plano extraídos do external_reference=${emailCliente} plano=${plano}`);
+      }
+    }
+  }
+
+  // Só processa se tiver email e plano válidos
   if (!emailCliente || !plano) {
-    console.warn(`Pagamento #${paymentId} sem email ou plano nos metadados — ignorado`);
+    console.warn(`Pagamento #${paymentId} sem email ou plano nos metadados/external_reference — ignorado`);
     return;
   }
 
@@ -64,12 +77,28 @@ async function processarCobrancaRecorrente(invoiceId) {
   if (!emailCliente || !plano) {
     const assinanteNotion = await notion.buscarAssinantePorIdAssinatura(assinaturaId);
     if (!assinanteNotion) {
-      console.warn(`Cobrança #${invoiceId}: assinatura ${assinaturaId} não encontrada no Notion — ignorado`);
-      return;
+      // Fallback: tentar extrair email do external_reference se disponível
+      if (assinatura.external_reference) {
+        const parts = assinatura.external_reference.split('-');
+        if (parts.length >= 2) {
+          const possibleEmail = parts[1];
+          if (possibleEmail && possibleEmail.includes('@')) {
+            emailCliente = possibleEmail;
+            plano = plano || parts[0] || 'men';
+            console.log(`Cobrança #${invoiceId}: email extraído do external_reference=${emailCliente} plano=${plano}`);
+          }
+        }
+      }
+      
+      if (!emailCliente) {
+        console.warn(`Cobrança #${invoiceId}: assinatura ${assinaturaId} não encontrada no Notion e sem email no external_reference — ignorado`);
+        return;
+      }
+    } else {
+      emailCliente = emailCliente || assinanteNotion.properties?.Email?.email || '';
+      plano = plano || notion.planoFromLabel(assinanteNotion.properties?.Plano?.select?.name) || 'men';
+      cupomUsado = cupomUsado || assinanteNotion.properties?.Cupom?.rich_text?.[0]?.plain_text || null;
     }
-    emailCliente = emailCliente || assinanteNotion.properties?.Email?.email || '';
-    plano = plano || notion.planoFromLabel(assinanteNotion.properties?.Plano?.select?.name) || 'men';
-    cupomUsado = cupomUsado || assinanteNotion.properties?.Cupom?.rich_text?.[0]?.plain_text || null;
   }
 
   console.log(
@@ -123,15 +152,31 @@ async function processarStatusAssinatura(assinaturaId) {
   if (!emailCliente || !plano) {
     const assinanteNotion = await notion.buscarAssinantePorIdAssinatura(assinaturaId);
     if (!assinanteNotion) {
-      console.warn(`Assinatura ${assinaturaId} não encontrada no Notion — ignorado`);
-      return;
-    }
-    emailCliente = emailCliente || assinanteNotion.properties?.Email?.email || '';
-    plano = plano || notion.planoFromLabel(assinanteNotion.properties?.Plano?.select?.name) || 'men';
-    cupom = cupom || assinanteNotion.properties?.Cupom?.rich_text?.[0]?.plain_text || null;
-    if (!totalCobrado) {
-      const pagExistente = await notion.buscarPagamentoPorIdMP(assinaturaId);
-      totalCobrado = pagExistente?.properties?.Valor?.number || 0;
+      // Fallback: tentar extrair email do external_reference se disponível
+      if (assinatura.external_reference) {
+        const parts = assinatura.external_reference.split('-');
+        if (parts.length >= 2) {
+          const possibleEmail = parts[1];
+          if (possibleEmail && possibleEmail.includes('@')) {
+            emailCliente = possibleEmail;
+            plano = plano || parts[0] || 'men';
+            console.log(`Status assinatura ${assinaturaId}: email extraído do external_reference=${emailCliente} plano=${plano}`);
+          }
+        }
+      }
+      
+      if (!emailCliente) {
+        console.warn(`Assinatura ${assinaturaId} não encontrada no Notion e sem email no external_reference — ignorado`);
+        return;
+      }
+    } else {
+      emailCliente = emailCliente || assinanteNotion.properties?.Email?.email || '';
+      plano = plano || notion.planoFromLabel(assinanteNotion.properties?.Plano?.select?.name) || 'men';
+      cupom = cupom || assinanteNotion.properties?.Cupom?.rich_text?.[0]?.plain_text || null;
+      if (!totalCobrado) {
+        const pagExistente = await notion.buscarPagamentoPorIdMP(assinaturaId);
+        totalCobrado = pagExistente?.properties?.Valor?.number || 0;
+      }
     }
   }
 
