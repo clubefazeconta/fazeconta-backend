@@ -30,22 +30,8 @@ router.post('/api/assinantes/lead', async (req, res) => {
     const resultado = await notion.upsertAssinante(dados);
     const assinanteId = resultado?.id;
 
-    // Criar membros vinculados ao assinante
-    if (assinanteId && Array.isArray(membros) && membros.length) {
-      for (const m of membros) {
-        if (!m.nome) continue;
-        try {
-          await notion.criarMembro({
-            assinanteId,
-            nome: m.nome,
-            data_nascimento: m.data_nascimento || null,
-            genero: m.genero || null,
-          });
-        } catch (e) {
-          console.warn('Erro ao criar membro:', e.message);
-        }
-      }
-    }
+    // Membros NÃO são criados aqui — são criados após o pagamento confirmado
+    // para evitar duplicatas (lead pode ser chamado múltiplas vezes)
 
     res.status(201).json({ ok: true, id: assinanteId });
   } catch (err) {
