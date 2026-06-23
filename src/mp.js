@@ -68,10 +68,23 @@ async function criarPreferencia({
 async function criarAssinatura({ plano, total, payerEmail, cardToken, base, cupom, desconto }) {
   const nomePlano = 'Box Mensal';
 
+  console.log('[MP CRIAR ASSINATURA] Parâmetros recebidos:', {
+    plano,
+    total,
+    totalTipo: typeof total,
+    payerEmail,
+    cardToken: cardToken ? 'presente' : 'ausente',
+    cupom,
+    desconto,
+  });
+
   // Cria a assinatura diretamente com o valor final já calculado pelo backend
   // (sem vincular a um PreapprovalPlan, para garantir que cupons e extras
   //  sejam sempre aplicados corretamente no transaction_amount)
   const preapproval = new PreApproval(client);
+
+  const transactionAmount = parseFloat(total.toFixed(2));
+  console.log('[MP CRIAR ASSINATURA] transaction_amount calculado:', transactionAmount, 'tipo:', typeof transactionAmount);
 
   const response = await preapproval.create({
     body: {
@@ -80,7 +93,7 @@ async function criarAssinatura({ plano, total, payerEmail, cardToken, base, cupo
       auto_recurring: {
         frequency: 1,
         frequency_type: 'months',
-        transaction_amount: parseFloat(total.toFixed(2)),
+        transaction_amount: transactionAmount,
         currency_id: 'BRL',
         start_date: new Date(Date.now() + 5 * 60 * 1000).toISOString(),
       },
@@ -90,6 +103,13 @@ async function criarAssinatura({ plano, total, payerEmail, cardToken, base, cupo
       external_reference: `${plano}-${payerEmail}-${Date.now()}`,
       metadata: { plano, email_cliente: payerEmail, cupom: cupom || null, desconto, total_cobrado: total },
     },
+  });
+
+  console.log('[MP CRIAR ASSINATURA] Resposta MP:', {
+    id: response.id,
+    status: response.status,
+    transaction_amount: response.auto_recurring?.transaction_amount,
+    currency_id: response.auto_recurring?.currency_id,
   });
 
   return response;

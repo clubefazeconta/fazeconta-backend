@@ -845,7 +845,14 @@ async function confirmarDadosEPagar(){
   // Independente do resultado do Notion, prossegue para pagamento
   const cardDados=document.getElementById('card-dados-pessoais');
   if(cardDados)cardDados.style.display='none';
-  iniciarMercadoPago();
+  try{
+    await iniciarMercadoPago();
+  }catch(e){
+    console.error('[ERRO AO INICIAR MP]',e);
+    mostrarToast('Erro ao carregar pagamento. Tente novamente.');
+    if(cardDados)cardDados.style.display='block';
+    if(btnContinuar){btnContinuar.disabled=false;btnContinuar.textContent='Continuar para pagamento →';}
+  }
   setTimeout(()=>{
     const c=document.getElementById('mp-bricks-container');
     if(c)c.scrollIntoView({behavior:'smooth',block:'start'});
@@ -855,12 +862,14 @@ function mascaraWhats(el){let v=el.value.replace(/\D/g,'').substring(0,11);if(v.
 async function iniciarMercadoPago(){
   estado.plano='men';
   const container=document.getElementById('mp-bricks-container');
+  console.log('[MP] Iniciando Mercado Pago...');
   // Limpa instância anterior para evitar bug ao voltar e retornar
   container.innerHTML='<div style="text-align:center;padding:32px;color:var(--mut);font-size:14px">Carregando pagamento seguro...</div>';
-  if(!estado.mpKey){container.innerHTML='<div style="color:#e55;padding:16px">Erro ao carregar pagamento. Recarregue a página.</div>';return;}
+  if(!estado.mpKey){console.error('[MP] mpKey não definido');container.innerHTML='<div style="color:#e55;padding:16px">Erro ao carregar pagamento. Recarregue a página.</div>';return;}
   // Aguarda um tick para garantir que o DOM limpou o brick anterior
   await new Promise(r=>setTimeout(r,50));
   const{total,extras}=calcularTotal();
+  console.log('[MP] Total calculado:',total,'extras:',extras);
   try{
     if(estado.plano==='exp'){
       const r=await fetch('/api/mp/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'exp',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',extras,cupom:estado.cupomAtivo?.codigo||null,total})});
@@ -971,13 +980,28 @@ async function iniciarMercadoPago(){
         },
       });
     } else {
+      console.log('[MP] Criando cardPayment brick...');
+      console.log('[MP] Dados do payer:',{
+        email:estado.email,
+        firstName:estado.membros[0]?.nome?.split(' ')[0]||'',
+        lastName:estado.membros[0]?.nome?.split(' ').slice(1).join(' ')||'',
+        identification:{type:'CPF',number:(estado.cpf||'').replace(/\D/g,'')}
+      });
       const mp=new MercadoPago(estado.mpKey,{locale:'pt-BR'});
       container.innerHTML='<div id="mp-card-brick"></div>';
       await mp.bricks().create('cardPayment','mp-card-brick',{
-        initialization:{amount:total,payer:{email:estado.email}},
+        initialization:{
+          amount:total,
+          payer:{
+            email:estado.email,
+            firstName:estado.membros[0]?.nome?.split(' ')[0]||'',
+            lastName:estado.membros[0]?.nome?.split(' ').slice(1).join(' ')||'',
+            identification:{type:'CPF',number:(estado.cpf||'').replace(/\D/g,'')}
+          }
+        },
         customization:{paymentMethods:{minInstallments:1,maxInstallments:1}},
         callbacks:{
-          onReady:()=>{},
+          onReady:()=>{console.log('[MP] CardPayment brick pronto');},
           onSubmit:(formData)=>{
             return new Promise(async(resolve,reject)=>{
               const submitButton=formData?.formElement?.querySelector('button[type="submit"]');
@@ -1065,7 +1089,7 @@ async function iniciarMercadoPago(){
       });
     }
   }catch(e){
-    console.error(e);
+    console.error('[MP INIT ERROR]',e);
     let msg='Erro ao iniciar pagamento. Tente recarregar a página.';
     if(e?.message){
       if(e.message.includes('network')||e.message.includes('fetch')){
@@ -1075,6 +1099,7 @@ async function iniciarMercadoPago(){
       }
     }
     container.innerHTML=`<div style="color:#e55;font-size:13px;padding:16px;background:#fee;border-radius:10px">${msg}</div>`;
+    throw e;
   }
 }
 // ── UTILS ─────────────────────────────────────────────────────────

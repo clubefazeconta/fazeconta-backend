@@ -7,7 +7,7 @@ const notion = require('../notion');
 const { handleValidationErrors } = require('../utils/validate');
 
 // TEMPORÁRIO: Desabilitar máscara de email para debugging (remover após testes)
-const MASCARAR_EMAIL = false;
+const MASCARAR_EMAIL = true;
 
 function formatarEmail(email) {
   if (!email) return 'N/A';

@@ -2,7 +2,7 @@ const mp = require('../mp');
 const notion = require('../notion');
 
 // TEMPORÁRIO: Desabilitar máscara de email para debugging (remover após testes)
-const MASCARAR_EMAIL = false;
+const MASCARAR_EMAIL = true;
 
 function formatarEmail(email) {
   if (!email) return 'N/A';
@@ -33,14 +33,23 @@ async function processarPagamentoUnico(paymentId) {
   console.log(`[WEBHOOK-PROC] Pagamento único - id=${paymentId} status=${status} email=${formatarEmail(emailCliente)} valor=R$${valor} plano=${plano}`);
 
   // Fallback: tentar extrair email e plano do external_reference se não tiver nos metadados
+  // IMPORTANTE: Só usar external_reference como último recurso para pagamentos exp
+  // Se o plano já for 'exp' nos metadados, não sobrescrever com external_reference
   if ((!emailCliente || !plano) && external_reference) {
     const parts = external_reference.split('-');
     if (parts.length >= 2) {
       const possibleEmail = parts[1];
       if (possibleEmail && possibleEmail.includes('@')) {
         emailCliente = emailCliente || possibleEmail;
-        plano = plano || parts[0] || null;
-        console.log(`[WEBHOOK-PROC] Email/plano extraídos do external_reference - email=${formatarEmail(possibleEmail)} plano=${plano}`);
+        // Só extrair plano do external_reference se ainda não tiver plano
+        // e se for 'exp' (pagamento único). Não extrair 'men'/'anu' de pagamentos únicos.
+        if (!plano) {
+          const possiblePlano = parts[0] || null;
+          if (possiblePlano === 'exp') {
+            plano = possiblePlano;
+            console.log(`[WEBHOOK-PROC] Email/plano extraídos do external_reference - email=${formatarEmail(possibleEmail)} plano=${plano}`);
+          }
+        }
       }
     }
   }
@@ -52,8 +61,11 @@ async function processarPagamentoUnico(paymentId) {
   }
 
   // Só processa pagamentos únicos (exp), não assinaturas
+  // Se o webhook type é 'payment' mas o plano não for 'exp', é inconsistente
+  // Possíveis causas: external_reference confuso, erro de configuração, ou bug no MP
   if (plano !== 'exp') {
-    console.log(`[WEBHOOK-PROC] Pagamento é assinatura - id=${paymentId} plano=${plano} - redirecionando para processador de assinatura`);
+    console.warn(`[WEBHOOK-PROC] Pagamento inconsistente ignorado - id=${paymentId} type=payment plano=${plano} (esperado: exp)`);
+    console.warn(`[WEBHOOK-PROC] Isso pode indicar: external_reference confuso, erro de configuração, ou webhook incorreto do MP`);
     return;
   }
 
