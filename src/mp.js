@@ -82,7 +82,7 @@ async function criarAssinatura({ plano, total, payerEmail, cardToken, base, cupo
         frequency_type: 'months',
         transaction_amount: parseFloat(total.toFixed(2)),
         currency_id: 'BRL',
-        start_date: new Date().toISOString(),
+        start_date: new Date(Date.now() + 5 * 60 * 1000).toISOString(),
       },
       back_url: `${base}/obrigado?status=pendente&plano=${plano}`,
       reason: `Faz e Conta — ${nomePlano}`,
