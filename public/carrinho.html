@@ -457,9 +457,7 @@ const estado = {
 })();
 
 const urlP=new URLSearchParams(location.search).get('plano');
-if(urlP&&['men'].includes(urlP))estado.plano=urlP;
-// Box Experiência temporariamente indisponível — redireciona para mensal
-if(urlP==='exp')estado.plano='men';
+if(urlP&&['exp','men'].includes(urlP))estado.plano=urlP;
 
 // ── PROGRESS ──────────────────────────────────────────────────────
 function atualizarProgress(e){
@@ -604,7 +602,6 @@ function renderizarPlanos(){
   if(!estado.planos.length||!grid)return;
   grid.innerHTML='';
   estado.planos.forEach(p=>{
-    if(p.codigo==='exp')return; // temporariamente oculta
     const temPromo=p.oferta_ativa&&p.preco_promo;
     const preco=temPromo?p.preco_promo:p.preco;
     const reais=Math.floor(preco);
