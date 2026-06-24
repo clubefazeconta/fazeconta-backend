@@ -203,6 +203,7 @@ body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:
 .sec-planos{background:#F5F0E8}
 .planos-nota{text-align:center;font-size:13px;color:var(--mut);margin-top:8px;margin-bottom:48px}
 .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:680px;margin-left:auto;margin-right:auto}
+.pgrid:has(>.pcard:only-child),.pgrid:has(>:not([style*="display:none"]):only-child){grid-template-columns:1fr;max-width:400px}
 .pcard{background:#fff;border-radius:22px;padding:36px 28px;border:2px solid transparent;position:relative}
 .pcard.dest{border-color:var(--laranja)}
 .pbadge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--laranja);color:#fff;font-size:11px;font-weight:600;padding:4px 16px;border-radius:100px;white-space:nowrap;text-transform:uppercase;letter-spacing:.5px}
@@ -997,8 +998,9 @@ footer{background:var(--laranja);padding:56px 52px 32px}
   <div class="si" style="text-align:center">
     <div class="eyc ey">Planos</div>
     <h2 class="sh2" style="text-align:center;margin:0 auto 8px">Escolha o que combina<br>com a sua família</h2>
-    <div class="pgrid" style="margin-top:40px">
+    <div class="pgrid" style="margin-top:40px;grid-template-columns:1fr;max-width:400px">
 
+      <!-- Box Experiência temporariamente oculta
       <div class="pcard">
         <div class="pnome">Box Experiência</div>
         <div class="pdesc">Para quem quer conhecer antes de assinar. Uma compra única, sem compromisso.</div>
@@ -1013,6 +1015,7 @@ footer{background:var(--laranja);padding:56px 52px 32px}
         <a href="/carrinho?plano=exp" class="pbtn pbtn-o">Comprar agora</a>
         <p class="pwapp">Mais pessoas? Adicione no carrinho.</p>
       </div>
+      -->
 
       <div class="pcard dest">
         <div class="pbadge">Mais popular</div>
