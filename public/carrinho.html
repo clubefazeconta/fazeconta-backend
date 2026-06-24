@@ -14,7 +14,7 @@ body{font-family:'Inter',sans-serif;background:#FAF7F0;color:#1A1A1A;min-height:
 :root{
   --laranja:#FF6B35;--verde:#2E8B8B;--sol:#F7C842;--rosa:#E8659A;
   --marinho:#1E3A5F;--areia:#FAF7F0;--areia2:#F5F0E8;--mut:#705D50;
-  --borda:rgba(0,0,0,.1);--P:#FF6B35;--bg-card:#fff;
+  --borda:rgba(0,0,0,.1);--bg-card:#fff;
 }
 .nav{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 32px;height:60px;border-bottom:1px solid var(--borda);position:sticky;top:0;z-index:300}
 .nav-logo{height:32px;width:auto}
@@ -27,7 +27,6 @@ body{font-family:'Inter',sans-serif;background:#FAF7F0;color:#1A1A1A;min-height:
 .ps.active .ps-circle{background:var(--laranja);color:#fff}
 .ps.done .ps-circle{background:var(--verde);color:#fff}
 .ps.done:hover .ps-circle{background:#236b6b;transform:scale(1.08)}
-.ps.done .ps-label{color:var(--marinho)}
 .ps-label{font-size:10px;font-weight:600;color:#aaa;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
 .ps.active .ps-label,.ps.done .ps-label{color:var(--marinho)}
 .ps-line{flex:1;height:2px;background:#e8e4de;position:relative;top:-12px;z-index:0}
@@ -70,51 +69,9 @@ label{font-size:12px;font-weight:600;color:var(--mut)}
 input,select{width:100%;padding:10px 13px;border:1.5px solid #ddd;border-radius:9px;font-size:14px;font-family:'Inter',sans-serif;color:var(--marinho);background:#fff;outline:none;transition:.15s}
 input:focus,select:focus{border-color:var(--laranja)}
 .erro-msg{font-size:11px;color:#e55;margin-top:3px}
-.aviso-kit{background:rgba(255,107,53,.07);border:1px solid rgba(255,107,53,.2);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--laranja);font-weight:500;margin-bottom:20px;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
 .btn-add-membro{width:100%;padding:13px;border:2px dashed rgba(30,58,95,.2);background:transparent;border-radius:12px;font-size:14px;font-weight:600;color:var(--marinho);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s;margin-bottom:20px}
 .btn-add-membro:hover{border-color:var(--laranja);color:var(--laranja);background:rgba(255,107,53,.04)}
-.aviso-extra{background:rgba(30,58,95,.06);border-radius:10px;padding:12px 16px;font-size:12px;color:var(--mut);text-align:center;margin-bottom:20px}
-.aviso-extra strong{color:var(--marinho)}
-.email-bloco p{font-size:13px;color:var(--mut);margin-bottom:12px;line-height:1.5}
-.planos-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:0}
-.plano-card{background:#fff;border:2px solid var(--borda);border-radius:14px;padding:20px;cursor:pointer;transition:.15s;position:relative}
-.plano-card:hover{border-color:rgba(255,107,53,.3)}
-.plano-card.sel{border-color:var(--laranja);background:rgba(255,107,53,.03)}
-.plano-dest{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--laranja);color:#fff;font-size:10px;font-weight:700;padding:3px 12px;border-radius:100px;white-space:nowrap;text-transform:uppercase;letter-spacing:.4px}
-.plano-nome{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin-bottom:4px}
-.plano-tipo{font-size:11px;color:var(--mut);margin-bottom:10px}
-.plano-preco{display:flex;align-items:baseline;gap:2px;line-height:1}
-.plano-rs{font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:var(--marinho)}
-.plano-val{font-family:'Fraunces',serif;font-size:36px;font-weight:700;color:var(--marinho);line-height:1;letter-spacing:-1px}
-.plano-ct{font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--marinho)}
-.plano-preco-de{font-size:12px;color:#aaa;text-decoration:line-through;margin-bottom:4px}
-.plano-frete{font-size:11px;color:var(--mut);margin-top:6px}
-.plano-dot{width:18px;height:18px;border-radius:50%;border:2px solid #ccc;position:absolute;top:16px;right:16px;display:flex;align-items:center;justify-content:center;transition:.15s}
-.plano-card.sel .plano-dot{border-color:var(--laranja);background:var(--laranja)}
-.plano-card.sel .plano-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff}
 .dados-grid{display:flex;flex-direction:column;gap:14px}
-.cupom-row{display:flex;gap:10px;margin-bottom:4px}
-.cupom-row input{flex:1}
-.btn-cupom{background:var(--marinho);color:#fff;border:none;padding:10px 18px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif}
-.btn-cupom:hover{background:#1a3254}
-.cupom-ok{font-size:12px;color:var(--verde);font-weight:600;margin-top:4px}
-.cupom-err{font-size:12px;color:#e55;margin-top:4px}
-.resumo-header{text-align:center;margin-bottom:24px}
-.resumo-titulo{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--marinho);margin-bottom:4px}
-.resumo-sub{font-size:13px;color:var(--mut)}
-.resumo-membros-lista{list-style:none;padding:0;margin:12px 0 16px;display:flex;flex-direction:column;gap:10px}
-.resumo-membro{display:flex;align-items:center;gap:10px}
-.resumo-membro-avatar{width:34px;height:34px;border-radius:50%;background:var(--areia2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;border:1.5px solid var(--borda)}
-.resumo-membro-nome{font-weight:600;font-size:14px;color:var(--marinho)}
-.resumo-membro-detalhe{font-size:11px;color:var(--mut)}
-.resumo-kit-aviso{font-size:12px;color:var(--mut);font-style:italic;padding-top:12px;border-top:1px solid var(--borda)}
-.resumo-valor-por-membro{text-align:center;padding:14px;background:var(--areia2);border-radius:10px;margin-bottom:16px}
-.resumo-valor-por-membro .val{font-family:'Fraunces',serif;font-size:30px;font-weight:700;color:var(--laranja)}
-.resumo-valor-por-membro .lbl{font-size:11px;color:var(--mut);margin-top:2px}
-.resumo-financeiro{background:var(--areia2);border-radius:14px;padding:20px}
-.resumo-linha{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:8px}
-.resumo-linha.total{font-size:16px;font-weight:700;color:var(--marinho);border-top:1px solid rgba(0,0,0,.1);padding-top:12px;margin-top:4px;margin-bottom:0}
-.resumo-linha.desconto{color:var(--verde);font-weight:600}
 .nav-btns{display:flex;gap:12px;margin-top:28px}
 .btn-prox{flex:1;background:var(--laranja);color:#fff;border:none;padding:16px;border-radius:100px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:.15s}
 .btn-prox:hover{background:#d4521e}
@@ -123,10 +80,23 @@ input:focus,select:focus{border-color:var(--laranja)}
 .btn-voltar-etapa:hover{border-color:var(--mut);color:var(--marinho)}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--marinho);color:#fff;padding:12px 24px;border-radius:100px;font-size:13px;font-weight:600;z-index:9999;transition:transform .3s;pointer-events:none;white-space:nowrap}
 .toast.show{transform:translateX(-50%) translateY(0)}
+/* Resumo */
+.resumo-membros-lista{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:10px}
+.resumo-membro{display:flex;align-items:center;gap:10px}
+.resumo-membro-avatar{width:34px;height:34px;border-radius:50%;background:var(--areia2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;border:1.5px solid var(--borda)}
+.resumo-membro-nome{font-weight:600;font-size:14px;color:var(--marinho)}
+.resumo-membro-detalhe{font-size:11px;color:var(--mut)}
+/* Confirmação */
+.confirma-hero{text-align:center;padding:32px 0 24px}
+.confirma-emoji{font-size:56px;margin-bottom:16px;display:block}
+.confirma-titulo{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--marinho);margin-bottom:10px}
+.confirma-sub{font-size:15px;color:var(--mut);line-height:1.65;max-width:440px;margin:0 auto}
+.btn-whats{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;background:#25D366;color:#fff;border:none;border-radius:100px;font-size:16px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:none;margin-top:8px;transition:.15s}
+.btn-whats:hover{background:#1db554}
+.btn-whats svg{flex-shrink:0}
 @media(max-width:600px){
   .diario-wrap{grid-template-columns:1fr}
-  .diario-foto{display:none}
-  .planos-grid{grid-template-columns:1fr}
+  .diario-foto{aspect-ratio:16/9;margin-bottom:16px}
   .form-row{grid-template-columns:1fr}
   .nav-btns{flex-direction:column}
   .btn-voltar-etapa{order:2}
@@ -140,7 +110,7 @@ input:focus,select:focus{border-color:var(--laranja)}
 
 <nav class="nav">
   <a href="/" class="nav-voltar">← Voltar ao site</a>
-  <img src="/img/foto-1.webp" class="nav-logo" alt="Faz&Conta">
+  <a href="/#como" style="line-height:0"><img src="/img/foto-1.webp" class="nav-logo" alt="Faz&Conta"></a>
   <div style="width:100px"></div>
 </nav>
 
@@ -152,7 +122,7 @@ input:focus,select:focus{border-color:var(--laranja)}
     <div class="ps-line" id="pl2"></div>
     <div class="ps" id="ps3"><div class="ps-circle">3</div><div class="ps-label">Dados</div></div>
     <div class="ps-line" id="pl3"></div>
-    <div class="ps" id="ps4"><div class="ps-circle">4</div><div class="ps-label">Pagamento</div></div>
+    <div class="ps" id="ps4"><div class="ps-circle">✓</div><div class="ps-label">Confirmação</div></div>
   </div>
 </div>
 
@@ -184,7 +154,7 @@ input:focus,select:focus{border-color:var(--laranja)}
     </div>
   </div>
 
-  <!-- ETAPA 2 — FAMÍLIA + EMAIL -->
+  <!-- ETAPA 2 — FAMÍLIA -->
   <div class="etapa" id="etapa2">
     <h1 class="etapa-titulo">Quem vai participar? 👨‍👩‍👧‍👦</h1>
     <p class="etapa-sub">Cada membro recebe um kit de atividade completo. Preencha os dados de todos que vão participar.</p>
@@ -192,20 +162,25 @@ input:focus,select:focus{border-color:var(--laranja)}
     <button class="btn-add-membro" onclick="adicionarMembro()">+ Adicionar mais um membro</button>
     <div class="nav-btns">
       <button class="btn-voltar-etapa" onclick="irEtapa(1)">← Voltar</button>
-      <button class="btn-prox" id="btn-e2" onclick="irEtapa3()">Próximo: Dados →</button>
+      <button class="btn-prox" onclick="irEtapa3()">Próximo: Dados →</button>
     </div>
   </div>
 
-  <!-- ETAPA 3 — PLANOS -->
+  <!-- ETAPA 3 — DADOS -->
   <div class="etapa" id="etapa3">
-    <h1 class="etapa-titulo">Planos 📦</h1>
-    <p class="etapa-sub">Escolha seu plano e informe o endereço de entrega.</p>
+    <h1 class="etapa-titulo">Seus dados 📋</h1>
+    <p class="etapa-sub">Informe seus dados para finalizarmos seu cadastro.</p>
+
     <div class="card">
-      <div class="card-titulo">Escolha seu plano</div>
-      <div class="planos-grid" id="planos-grid">
-        <div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--mut);font-size:13px">Carregando planos...</div>
+      <div class="card-titulo">Plano</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--areia2);border-radius:10px;border:2px solid var(--laranja)">
+        <span style="font-size:14px;font-weight:700;color:var(--marinho);text-transform:uppercase;letter-spacing:.04em">Box Mensal</span>
+        <div style="width:18px;height:18px;border-radius:50%;background:var(--laranja);display:flex;align-items:center;justify-content:center">
+          <div style="width:8px;height:8px;border-radius:50%;background:#fff"></div>
+        </div>
       </div>
     </div>
+
     <div class="card">
       <div class="card-titulo">Endereço de entrega</div>
       <div class="dados-grid">
@@ -249,31 +224,51 @@ input:focus,select:focus{border-color:var(--laranja)}
         </div>
       </div>
     </div>
+
+    <div class="card">
+      <div class="card-titulo">Seus dados de contato</div>
+      <div class="dados-grid">
+        <div class="form-group">
+          <label for="dados-nome">Nome completo *</label>
+          <input type="text" id="dados-nome" placeholder="Seu nome">
+          <div class="erro-msg" id="erro-dados-nome"></div>
+        </div>
+        <div class="form-group">
+          <label for="dados-email">E-mail *</label>
+          <input type="email" id="dados-email" placeholder="seu@email.com">
+          <div class="erro-msg" id="erro-dados-email"></div>
+        </div>
+        <div class="form-group">
+          <label for="dados-whats">WhatsApp *</label>
+          <input type="tel" id="dados-whats" placeholder="(11) 99999-9999" oninput="mascaraWhats(this)">
+          <div class="erro-msg" id="erro-dados-whats"></div>
+        </div>
+      </div>
+    </div>
+
     <div class="nav-btns">
       <button class="btn-voltar-etapa" onclick="irEtapa(2)">← Voltar</button>
-      <button class="btn-prox" onclick="irEtapa4()">Ver resumo →</button>
+      <button class="btn-prox" onclick="finalizarCadastro()">Confirmar →</button>
     </div>
   </div>
 
-  <!-- ETAPA 4 — RESUMO + PAGAMENTO -->
+  <!-- ETAPA 4 — CONFIRMAÇÃO -->
   <div class="etapa" id="etapa4">
-    <h1 class="etapa-titulo">Quase lá! 🎉</h1>
-    <p class="etapa-sub">Confira o resumo antes de pagar.</p>
+    <div class="confirma-hero">
+      <span class="confirma-emoji">🎉</span>
+      <div class="confirma-titulo">Que passo incrível!</div>
+      <p class="confirma-sub">Seu cadastro foi recebido com sucesso. Nossa equipe vai entrar em contato pelo WhatsApp em breve para finalizar sua assinatura.</p>
+    </div>
 
-    <!-- Sobre sua box -->
     <div class="card">
       <div class="card-titulo">Sobre sua box</div>
-
-      <!-- Plano -->
       <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--borda)">
         <div style="width:38px;height:38px;border-radius:10px;background:rgba(255,107,53,.1);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📦</div>
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin-bottom:2px">Plano</div>
-          <div style="font-size:14px;font-weight:700;color:var(--marinho)" id="resumo-titulo-plano"></div>
+          <div style="font-size:14px;font-weight:700;color:var(--marinho)">Box Mensal</div>
         </div>
       </div>
-
-      <!-- Diário -->
       <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--borda)">
         <div style="width:38px;height:38px;border-radius:10px;background:rgba(46,139,139,.1);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📒</div>
         <div>
@@ -291,17 +286,13 @@ input:focus,select:focus{border-color:var(--laranja)}
           </div>
         </div>
       </div>
-
-      <!-- Família -->
       <div style="padding:14px 0;border-bottom:1px solid var(--borda)">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
           <div style="width:38px;height:38px;border-radius:10px;background:rgba(247,200,66,.15);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">👨‍👩‍👧</div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)">Família na experiência</div>
         </div>
-        <ul class="resumo-membros-lista" id="resumo-membros-lista" style="margin:0"></ul>
+        <ul class="resumo-membros-lista" id="resumo-membros-lista"></ul>
       </div>
-
-      <!-- Endereço -->
       <div style="display:flex;align-items:flex-start;gap:12px;padding:14px 0 0">
         <div style="width:38px;height:38px;border-radius:10px;background:rgba(30,58,95,.08);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📍</div>
         <div>
@@ -310,75 +301,16 @@ input:focus,select:focus{border-color:var(--laranja)}
         </div>
       </div>
     </div>
-    <div class="card">
-      <div class="card-titulo">Resumo financeiro</div>
-      <div class="resumo-financeiro">
-        <div class="resumo-linha" id="rl-plano"><span></span><span></span></div>
-        <div class="resumo-linha" id="rl-extras" style="display:none"><span></span><span></span></div>
-        <div class="resumo-linha" id="rl-por-membro" style="display:none;font-size:11px;color:var(--mut);padding:2px 0 8px"><span id="rl-por-membro-txt"></span><span></span></div>
-        <div class="resumo-linha"><span>Frete</span><span id="rl-frete-val"></span></div>
-        <div class="resumo-linha desconto" id="rl-desconto" style="display:none"><span>Desconto</span><span id="rl-desconto-val"></span></div>
-        <div class="resumo-linha total"><span>Total</span><span id="rl-total"></span></div>
-      </div>
-      <div style="margin-top:20px">
-        <div class="campo-label">Cupom de desconto</div>
-        <div class="cupom-row">
-          <input type="text" id="cupom-input" placeholder="SEUCUPOM" style="text-transform:uppercase">
-          <button class="btn-cupom" onclick="aplicarCupom()">Aplicar</button>
-        </div>
-        <div class="cupom-ok" id="cupom-ok" style="display:none"></div>
-        <div class="cupom-err" id="cupom-err" style="display:none"></div>
-      </div>
-    </div>
-    <div id="card-dados-pessoais" class="card">
-      <div class="card-titulo">Seus dados</div>
-      <p style="font-size:13px;color:var(--mut);margin-bottom:16px;line-height:1.5">Precisamos dessas informações para finalizar seu pedido.</p>
-      <div class="dados-grid">
-        <div class="form-group">
-          <label for="pag-email">E-mail *</label>
-          <input type="email" id="pag-email" placeholder="seu@email.com">
-          <div class="erro-msg" id="erro-pag-email"></div>
-        </div>
-        <div class="form-group">
-          <label for="pag-whats">WhatsApp *</label>
-          <input type="tel" id="pag-whats" placeholder="(11) 99999-9999" oninput="mascaraWhats(this)">
-          <div class="erro-msg" id="erro-pag-whats"></div>
-        </div>
-        <div class="form-group">
-          <label for="pag-cpf">CPF *</label>
-          <input type="text" id="pag-cpf" placeholder="000.000.000-00" oninput="mascaraCPF(this)" maxlength="14">
-          <div class="erro-msg" id="erro-pag-cpf"></div>
-        </div>
-      </div>
-      <button class="btn-prox" style="width:100%;margin-top:8px" onclick="confirmarDadosEPagar()">Continuar para pagamento →</button>
-    </div>
-    <div id="mp-bricks-container"></div>
-    <div style="margin-top:16px;text-align:center">
-      <div style="font-size:12px;color:var(--mut);margin-bottom:10px">Pagamento processado com segurança via Mercado Pago.</div>
-      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
-        <span style="display:inline-flex;align-items:center;gap:5px;background:#f0faf0;border:1px solid #c3e6cb;border-radius:100px;padding:5px 12px;font-size:11px;font-weight:600;color:#1a5c2a">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
-          Compra segura
-        </span>
-        <span style="display:inline-flex;align-items:center;gap:5px;background:#f0f4ff;border:1px solid #c3cff5;border-radius:100px;padding:5px 12px;font-size:11px;font-weight:600;color:#1a2e7a">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          Dados protegidos
-        </span>
-        <span style="display:inline-flex;align-items:center;gap:5px;background:#fff8f0;border:1px solid #f5d9b8;border-radius:100px;padding:5px 12px;font-size:11px;font-weight:600;color:#7a3a00">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          7 dias de garantia
-        </span>
-      </div>
-    </div>
-    <div class="nav-btns" style="margin-top:16px">
-      <button class="btn-voltar-etapa" onclick="irEtapa(3)">← Voltar e editar</button>
-    </div>
+
+    <a id="btn-whatsapp" href="#" class="btn-whats" target="_blank">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Falar com a equipe no WhatsApp
+    </a>
   </div>
 
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="https://sdk.mercadopago.com/js/v2" data-id="mp-checkout-bricks"></script>
 <script>
 // ── ESTADO ────────────────────────────────────────────────────────
 const estado = {
@@ -387,18 +319,10 @@ const estado = {
     {tipo:'adulto',nome:'',data_nascimento:'',genero:'',fixo:true},
     {tipo:'crianca',nome:'',data_nascimento:'',genero:'',fixo:true},
   ],
-  email:null, plano:'men', whats:null, cpf:null, endereco:{},
-  planos:[], cores:[], cupomAtivo:null, assinanteId:null, mpKey:null,
+  plano:'men', cores:[],
 };
 
 // ── INIT ──────────────────────────────────────────────────────────
-(async()=>{try{const r=await fetch('/api/config');if(r.ok){const d=await r.json();estado.mpKey=d.mp_public_key;}}catch(e){}})();
-
-(async()=>{
-  try{const r=await fetch('/api/planos');if(r.ok)estado.planos=await r.json();}catch(e){}
-  renderizarPlanos();
-})();
-
 (async()=>{
   try{
     const r=await fetch('/api/cores');
@@ -412,9 +336,6 @@ const estado = {
   }
 })();
 
-const urlP=new URLSearchParams(location.search).get('plano');
-if(urlP&&['exp','men'].includes(urlP))estado.plano=urlP;
-
 // ── PROGRESS ──────────────────────────────────────────────────────
 function atualizarProgress(e){
   for(let i=1;i<=4;i++){
@@ -424,11 +345,9 @@ function atualizarProgress(e){
       ps.classList.add('done');
       ps.style.cursor='pointer';
       ps.onclick=((n)=>()=>irEtapa(n))(i);
-      ps.title='Voltar para esta etapa';
     } else {
       ps.style.cursor='default';
       ps.onclick=null;
-      ps.title='';
       if(i===e)ps.classList.add('active');
     }
     if(pl)pl.classList.toggle('done',i<=e);
@@ -481,7 +400,6 @@ function irEtapa2(){
 function renderizarMembros(){
   const lista=document.getElementById('membros-lista');lista.innerHTML='';
   estado.membros.forEach((m,idx)=>lista.appendChild(criarCardMembro(m,idx)));
-  atualizarAvisoExtras();
 }
 function criarCardMembro(m,idx){
   const card=document.createElement('div');
@@ -526,8 +444,7 @@ function adicionarMembro(){
   setTimeout(()=>{const n=document.getElementById('membro-card-'+(estado.membros.length-1));if(n)n.scrollIntoView({behavior:'smooth',block:'center'});},100);
 }
 function removerMembro(idx){estado.membros.splice(idx,1);renderizarMembros();}
-function atualizarAvisoExtras(){}
-async function irEtapa3(){
+function irEtapa3(){
   let ok=true;
   estado.membros.forEach((m,idx)=>{
     if(!m.nome||!m.nome.trim()){document.getElementById('m-err-nome-'+idx).textContent='Nome obrigatório';ok=false;}
@@ -541,90 +458,70 @@ async function irEtapa3(){
   irEtapa(3);
 }
 
-// ── ETAPA 3: DADOS + PLANO ────────────────────────────────────────
-function renderizarPlanos(){
-  const grid=document.getElementById('planos-grid');
-  if(!estado.planos.length)return;
-  grid.innerHTML='';
-  estado.planos.forEach(p=>{
-    const temPromo=p.oferta_ativa&&p.preco_promo;
-    const preco=temPromo?p.preco_promo:p.preco;
-    const reais=Math.floor(preco);
-    const cents=Math.round((preco-reais)*100).toString().padStart(2,'0');
-    const card=document.createElement('div');
-    card.className='plano-card'+(p.codigo===estado.plano?' sel':'');
-    card.onclick=()=>selecionarPlano(p.codigo);
-    const subTipo=p.codigo==='men'
-      ? '<div style="font-size:11px;color:var(--mut);margin-top:2px">Cancele quando quiser.</div>'
-      : '';
-    card.innerHTML=`
-      ${p.codigo==='men'?'<div class="plano-dest">Mais popular</div>':''}
-      <div class="plano-nome">${p.nome}</div>
-      <div class="plano-tipo">${p.codigo==='exp'?'Compra única':'Assinatura recorrente.'}</div>
-      ${subTipo}
-      ${temPromo?`<div class="plano-preco-de">R$ ${p.preco.toFixed(2).replace('.',',')}</div>`:''}
-      <div style="font-size:10px;color:var(--mut);margin-bottom:2px;text-transform:uppercase;letter-spacing:.4px;font-weight:600;margin-top:8px">A partir de</div>
-      <div class="plano-preco"><span class="plano-rs">R$</span><span class="plano-val">${reais}</span><span class="plano-ct">,${cents}</span></div>
-      <div class="plano-frete" style="margin-top:4px">${p.frete_gratis?'✓ Frete grátis':'Frete: R$ '+p.frete.toFixed(2).replace('.',',')}${p.codigo==='men'?' · por mês':''}</div>
-      <div class="plano-dot"></div>`;
-    grid.appendChild(card);
-  });
-}
-function selecionarPlano(codigo){
-  estado.plano=codigo;
-  document.querySelectorAll('#planos-grid .plano-card').forEach((c,i)=>{
-    c.classList.toggle('sel',estado.planos[i]&&estado.planos[i].codigo===codigo);
-  });
-}
-async function irEtapa4(){
-  let ok=true;
+// ── ETAPA 3: DADOS ────────────────────────────────────────────────
+async function finalizarCadastro(){
+  const nome=document.getElementById('dados-nome').value.trim();
+  const email=document.getElementById('dados-email').value.trim();
+  const whats=document.getElementById('dados-whats').value.trim();
   const rua=document.getElementById('dados-rua').value.trim();
   const numero=document.getElementById('dados-numero').value.trim();
   const cidade=document.getElementById('dados-cidade').value.trim();
   const uf=document.getElementById('dados-uf').value.trim().toUpperCase();
   const cep=document.getElementById('dados-cep').value.replace(/\D/g,'');
+  let ok=true;
+  if(!nome){document.getElementById('erro-dados-nome').textContent='Obrigatório';ok=false;}else document.getElementById('erro-dados-nome').textContent='';
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('erro-dados-email').textContent='E-mail inválido';ok=false;}else document.getElementById('erro-dados-email').textContent='';
+  if(!whats||whats.replace(/\D/g,'').length<10){document.getElementById('erro-dados-whats').textContent='WhatsApp inválido';ok=false;}else document.getElementById('erro-dados-whats').textContent='';
   if(!rua){document.getElementById('erro-rua').textContent='Obrigatório';ok=false;}else document.getElementById('erro-rua').textContent='';
   if(!numero){document.getElementById('erro-numero').textContent='Obrigatório';ok=false;}else document.getElementById('erro-numero').textContent='';
   if(!cidade){document.getElementById('erro-cidade').textContent='Obrigatório';ok=false;}else document.getElementById('erro-cidade').textContent='';
   if(!uf||uf.length!==2){document.getElementById('erro-uf').textContent='Ex: SP';ok=false;}else document.getElementById('erro-uf').textContent='';
   if(!ok){mostrarToast('Preencha todos os campos obrigatórios');return;}
-  estado.endereco={rua,numero,comp:document.getElementById('dados-comp').value.trim(),cidade,uf,cep};
-  renderizarResumo();irEtapa(4);
-  // Mostra card de dados, esconde MP Bricks até confirmação
-  const cardDados=document.getElementById('card-dados-pessoais');
-  const mpContainer=document.getElementById('mp-bricks-container');
-  if(cardDados)cardDados.style.display='block';
-  if(mpContainer)mpContainer.innerHTML='';
+
+  const btn=document.querySelector('#etapa3 .btn-prox');
+  if(btn){btn.disabled=true;btn.textContent='Salvando...';}
+
+  const endereco={rua,numero,comp:document.getElementById('dados-comp').value.trim(),cidade,uf,cep};
+
+  // Salvar no Notion
+  try{
+    const r=await fetch('/api/assinantes',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+      body:JSON.stringify({
+        nome,email,plano:'men',whats,
+        status:'lead',
+        cor_disco:estado.cor_disco||'',cor_elastico:estado.cor_elastico||'',
+        endereco_rua:endereco.rua,endereco_numero:endereco.numero,
+        endereco_complemento:endereco.comp,
+        endereco_cep:cep?cep.replace(/(\d{5})(\d{3})/,'$1-$2'):'',
+        endereco_cidade:endereco.cidade,endereco_estado:endereco.uf,
+        ref_afiliado:new URLSearchParams(location.search).get('ref')||null,
+      })});
+    const d=await r.json();
+    if(r.ok&&d.id){
+      const assinanteId=d.id;
+      // Criar membros
+      try{
+        await Promise.all(estado.membros.map(m=>fetch('/api/membros',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+          body:JSON.stringify({assinanteId,nome:m.nome,data_nascimento:m.data_nascimento,genero:m.genero})
+        })));
+      }catch(e){console.warn('Membros:',e.message);}
+    }
+  }catch(e){console.warn('Erro ao salvar:',e.message);}
+
+  // Montar resumo e link WhatsApp
+  renderizarConfirmacao(nome,email,whats,endereco);
+
+  // Link do WhatsApp com mensagem pré-preenchida
+  const numWhats='5511999999999'; // número da Faz&Conta — SUBSTITUA pelo número real
+  const msg=encodeURIComponent('Olá! Acabei de preencher meu carrinho na Faz & Conta 🎉');
+  document.getElementById('btn-whatsapp').href=`https://wa.me/${numWhats}?text=${msg}`;
+
+  irEtapa(4);
 }
 
-// ── ETAPA 4: RESUMO + PAGAMENTO ───────────────────────────────────
-function calcularTotal(){
-  const p=estado.planos.find(x=>x.codigo===estado.plano)||{};
-  const precoBase=parseFloat(p.preco_promo||p.preco||0);
-  const extras=estado.membros.filter(m=>!m.fixo).length;
-  const valorExtras=extras*25;
-  const frete=p.frete_gratis?0:parseFloat(p.frete||0);
-  const subtotal=precoBase+valorExtras;
-  const desconto=estado.cupomAtivo?Math.round(subtotal*estado.cupomAtivo.desconto_pct)/100:0;
-  const total=Math.max(0,subtotal-desconto)+frete;
-  return{precoBase,valorExtras,frete,subtotal,desconto,total,extras};
-}
-function calcularIdade(dn){
-  if(!dn)return null;
-  const hoje=new Date();const nasc=new Date(dn);
-  let idade=hoje.getFullYear()-nasc.getFullYear();
-  const m=hoje.getMonth()-nasc.getMonth();
-  if(m<0||(m===0&&hoje.getDate()<nasc.getDate()))idade--;
-  return idade;
-}
-function renderizarResumo(){
-  const p=estado.planos.find(x=>x.codigo===estado.plano)||{};
-  const{precoBase,valorExtras,frete,desconto,total,extras}=calcularTotal();
-
-  // Plano
-  const elPlano=document.getElementById('resumo-titulo-plano');
-  if(elPlano)elPlano.textContent=p.nome||'';
-
+function renderizarConfirmacao(nome,email,whats,endereco){
   // Cores do diário
   const discoCor=document.getElementById('resumo-disco-cor');
   const discoNome=document.getElementById('resumo-disco-nome');
@@ -640,214 +537,31 @@ function renderizarResumo(){
   // Membros
   const lista=document.getElementById('resumo-membros-lista');lista.innerHTML='';
   estado.membros.forEach(m=>{
-    const idade=calcularIdade(m.data_nascimento);
     const avatarBg=m.tipo==='adulto'?'var(--verde)':m.tipo==='crianca'?'var(--laranja)':'var(--sol)';
     const avatarColor=m.tipo==='crianca'||m.tipo==='adulto'?'#fff':'#111';
     const inicial=(m.nome||'?')[0].toUpperCase();
+    const nasc=new Date(m.data_nascimento);const hoje=new Date();
+    let idade=hoje.getFullYear()-nasc.getFullYear();
+    const mm=hoje.getMonth()-nasc.getMonth();
+    if(mm<0||(mm===0&&hoje.getDate()<nasc.getDate()))idade--;
     const li=document.createElement('li');li.className='resumo-membro';
-    li.innerHTML=`<div class="resumo-membro-avatar" style="background:${avatarBg};color:${avatarColor};border-color:${avatarBg};font-size:13px;font-weight:700">${inicial}</div><div><div class="resumo-membro-nome">${m.nome}</div><div class="resumo-membro-detalhe">${idade!==null?idade+' anos':''} ${m.genero?'· '+m.genero:''}</div></div>`;
+    li.innerHTML=`<div class="resumo-membro-avatar" style="background:${avatarBg};color:${avatarColor};border-color:${avatarBg};font-size:13px;font-weight:700">${inicial}</div><div><div class="resumo-membro-nome">${m.nome}</div><div class="resumo-membro-detalhe">${m.data_nascimento?idade+' anos':''} ${m.genero?'· '+m.genero:''}</div></div>`;
     lista.appendChild(li);
   });
 
   // Endereço
   const elEnd=document.getElementById('resumo-endereco');
-  if(elEnd&&estado.endereco){
-    const e=estado.endereco;
+  if(elEnd){
     const linhas=[
-      e.rua&&e.numero?e.rua+', '+e.numero+(e.comp?' — '+e.comp:''):'',
-      e.cidade&&e.uf?e.cidade+' — '+e.uf+(e.cep?' · CEP '+e.cep.replace(/(\d{5})(\d{3})/,'$1-$2'):''):'',
+      endereco.rua&&endereco.numero?endereco.rua+', '+endereco.numero+(endereco.comp?' — '+endereco.comp:''):'',
+      endereco.cidade&&endereco.uf?endereco.cidade+' — '+endereco.uf+(endereco.cep?' · CEP '+endereco.cep.replace(/(\d{5})(\d{3})/,'$1-$2'):''):'',
     ].filter(Boolean);
     elEnd.innerHTML=linhas.join('<br>')||'—';
   }
+}
 
-  // Financeiro
-  const rlp=document.getElementById('rl-plano');
-  if(rlp){rlp.children[0].textContent=p.nome;rlp.children[1].textContent='R$ '+precoBase.toFixed(2).replace('.',',');}
-  const rle=document.getElementById('rl-extras');
-  if(rle){
-    if(extras>0){rle.style.display='flex';rle.children[0].textContent=extras+' membro'+(extras>1?'s':'')+' extra'+(extras>1?'s':'');rle.children[1].textContent='R$ '+valorExtras.toFixed(2).replace('.',',');}
-    else rle.style.display='none';
-  }
-  // Valor por membro
-  const rlpm=document.getElementById('rl-por-membro');
-  const rlpmTxt=document.getElementById('rl-por-membro-txt');
-  if(rlpm&&rlpmTxt&&estado.membros.length>0){
-    const vpm=total/estado.membros.length;
-    rlpmTxt.textContent=`✦ R$ ${vpm.toFixed(2).replace('.',',')} por membro · ${estado.membros.length} ${estado.membros.length>1?'pessoas':'pessoa'}`;
-    rlpm.style.display='flex';
-  }
-  const elFrete=document.getElementById('rl-frete-val');
-  if(elFrete)elFrete.textContent=frete===0?'Grátis':'R$ '+frete.toFixed(2).replace('.',',');
-  const rld=document.getElementById('rl-desconto');
-  if(rld){
-    if(desconto>0){rld.style.display='flex';const elDesc=document.getElementById('rl-desconto-val');if(elDesc)elDesc.textContent='- R$ '+desconto.toFixed(2).replace('.',',');}
-    else rld.style.display='none';
-  }
-  const elTotal=document.getElementById('rl-total');
-  if(elTotal)elTotal.textContent='R$ '+total.toFixed(2).replace('.',',');
-}
-async function aplicarCupom(){
-  const codigo=document.getElementById('cupom-input').value.trim().toUpperCase();
-  if(!codigo)return;
-  const ok=document.getElementById('cupom-ok');const err=document.getElementById('cupom-err');
-  ok.style.display='none';err.style.display='none';
-  try{
-    const r=await fetch('/api/cupons/validar',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({codigo,plano:estado.plano})});
-    const d=await r.json();
-    if(r.ok&&d.desconto_pct){estado.cupomAtivo={codigo,desconto_pct:d.desconto_pct};ok.textContent='✓ Cupom aplicado — '+d.desconto_pct+'% de desconto';ok.style.display='block';renderizarResumo();}
-    else{err.textContent=d.error||d.mensagem||'Cupom inválido ou expirado';err.style.display='block';estado.cupomAtivo=null;}
-  }catch(e){err.textContent='Erro ao validar cupom';err.style.display='block';}
-}
-async function confirmarDadosEPagar(){
-  const email=document.getElementById('pag-email').value.trim();
-  const whats=document.getElementById('pag-whats').value.trim();
-  const cpf=document.getElementById('pag-cpf').value.trim();
-  let ok=true;
-  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('erro-pag-email').textContent='E-mail inválido';ok=false;}else document.getElementById('erro-pag-email').textContent='';
-  if(!whats||whats.replace(/\D/g,'').length<10){document.getElementById('erro-pag-whats').textContent='WhatsApp inválido';ok=false;}else document.getElementById('erro-pag-whats').textContent='';
-  if(cpf.replace(/\D/g,'').length!==11){document.getElementById('erro-pag-cpf').textContent='CPF inválido';ok=false;}else document.getElementById('erro-pag-cpf').textContent='';
-  if(!ok){mostrarToast('Preencha todos os campos');return;}
-  estado.email=email;estado.whats=whats;estado.cpf=cpf;
-  const btnContinuar=document.querySelector('#card-dados-pessoais .btn-prox');
-  if(btnContinuar){btnContinuar.disabled=true;btnContinuar.textContent='Salvando...';}
-  // Salva/atualiza no Notion — sem checar duplicado (upsert por e-mail)
-  try{
-    const e=estado.endereco||{};
-    const r=await fetch('/api/assinantes',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
-      body:JSON.stringify({
-        nome:estado.membros[0]?.nome||'',email,plano:estado.plano,whats,cpf,
-        status:'lead',
-        cor_disco:estado.cor_disco||'',cor_elastico:estado.cor_elastico||'',
-        cupom:estado.cupomAtivo?.codigo||null,
-        endereco_rua:e.rua,endereco_numero:e.numero,endereco_complemento:e.comp,
-        endereco_cep:e.cep?e.cep.replace(/(\d{5})(\d{3})/,'$1-$2'):'',
-        endereco_cidade:e.cidade,endereco_estado:e.uf,
-        ref_afiliado:new URLSearchParams(location.search).get('ref')||null,
-      })});
-    const d=await r.json();
-    if(r.ok)estado.assinanteId=d.id;
-    if(estado.assinanteId){
-      try{await Promise.all(estado.membros.map(m=>fetch('/api/membros',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({assinanteId:estado.assinanteId,nome:m.nome,data_nascimento:m.data_nascimento,genero:m.genero})})));}
-      catch(err){console.warn('Membros:',err.message);}
-    }
-  }catch(err){console.warn('Lead:',err.message);}
-  // Independente do resultado do Notion, prossegue para pagamento
-  const cardDados=document.getElementById('card-dados-pessoais');
-  if(cardDados)cardDados.style.display='none';
-  iniciarMercadoPago();
-  setTimeout(()=>{
-    const c=document.getElementById('mp-bricks-container');
-    if(c)c.scrollIntoView({behavior:'smooth',block:'start'});
-  },300);
-}
-function mascaraWhats(el){let v=el.value.replace(/\D/g,'').substring(0,11);if(v.length>6)v=v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');else if(v.length>2)v=v.replace(/(\d{2})(\d{0,5})/,'($1) $2');else if(v.length)v=v.replace(/(\d{0,2})/,'($1');el.value=v;}
-async function iniciarMercadoPago(){
-  const container=document.getElementById('mp-bricks-container');
-  // Limpa instância anterior para evitar bug ao voltar e retornar
-  container.innerHTML='<div style="text-align:center;padding:32px;color:var(--mut);font-size:14px">Carregando pagamento seguro...</div>';
-  if(!estado.mpKey){container.innerHTML='<div style="color:#e55;padding:16px">Erro ao carregar pagamento. Recarregue a página.</div>';return;}
-  // Aguarda um tick para garantir que o DOM limpou o brick anterior
-  await new Promise(r=>setTimeout(r,50));
-  const{total,extras}=calcularTotal();
-  try{
-    if(estado.plano==='exp'){
-      const r=await fetch('/api/mp/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'exp',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',extras,cupom:estado.cupomAtivo?.codigo||null,total})});
-      const d=await r.json();if(!r.ok)throw new Error(d.error||'Erro');
-      const mp=new MercadoPago(estado.mpKey,{locale:'pt-BR'});
-      container.innerHTML='<div id="mp-payment-brick"></div>';
-      await mp.bricks().create('payment','mp-payment-brick',{
-        initialization:{amount:total,preferenceId:d.preferenceId,payer:{email:estado.email,entityType:'individual'}},
-        customization:{paymentMethods:{creditCard:'all',debitCard:'all',ticket:'all',bankTransfer:'all',mercadoPago:'all'}},
-        callbacks:{
-          onReady:()=>{},
-          onSubmit:({selectedPaymentMethod,formData})=>{
-            return new Promise(async(resolve,reject)=>{
-              try{
-                const r2=await fetch('/api/mp/checkout/exp',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'exp',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:estado.cpf,formData,selectedPaymentMethod,cupom:estado.cupomAtivo?.codigo||null,extras})});
-                const d2=await r2.json();
-                resolve();
-                if(d2.aprovado){
-                  window.location.href='/obrigado?status=aprovado&plano=exp';
-                  return;
-                }
-                // Pix/boleto — mostrar Status Screen Brick com QR code
-                const pid=d2.paymentId||d2.id;
-                if(pid){
-                  container.innerHTML='<div id="mp-status-screen"></div>';
-                  const mp2=new MercadoPago(estado.mpKey,{locale:'pt-BR'});
-                  await mp2.bricks().create('statusScreen','mp-status-screen',{
-                    initialization:{paymentId:pid},
-                    callbacks:{
-                      onReady:()=>{},
-                      onError:(e)=>console.error('[STATUS SCREEN ERROR]',e),
-                      onPaymentSubmit:(data)=>{
-                        if(data?.status==='approved'){
-                          window.location.href='/obrigado?status=aprovado&plano=exp';
-                        }
-                      },
-                    },
-                    customization:{
-                      backUrls:{
-                        error:'/carrinho?plano=exp',
-                        return:'/',
-                      },
-                    },
-                  });
-                  container.scrollIntoView({behavior:'smooth',block:'start'});
-                  // Polling: verifica status a cada 5s por até 10 minutos
-                  let tentativas=0;
-                  const maxTentativas=120;
-                  const poll=setInterval(async()=>{
-                    tentativas++;
-                    if(tentativas>maxTentativas){clearInterval(poll);return;}
-                    try{
-                      const rs=await fetch(`/api/mp/pagamento/${pid}/status`,{headers:{'X-Requested-With':'XMLHttpRequest'}});
-                      if(rs.ok){
-                        const ds=await rs.json();
-                        if(ds.status==='approved'){
-                          clearInterval(poll);
-                          window.location.href='/obrigado?status=aprovado&plano=exp';
-                        }
-                      }
-                    }catch(e){}
-                  },5000);
-                }
-              }catch(e){console.error('[MP SUBMIT ERROR]',e);reject();}
-            });
-          },
-          onError:(e)=>console.error(e),
-        },
-      });
-    } else {
-      const mp=new MercadoPago(estado.mpKey,{locale:'pt-BR'});
-      container.innerHTML='<div id="mp-card-brick"></div>';
-      await mp.bricks().create('cardPayment','mp-card-brick',{
-        initialization:{amount:total,payer:{email:estado.email,identification:{type:'CPF',number:(estado.cpf||'').replace(/\D/g,'')}}},
-        customization:{paymentMethods:{minInstallments:1,maxInstallments:1}},
-        callbacks:{
-          onReady:()=>{},
-          onSubmit:(formData)=>{
-            return new Promise(async(resolve,reject)=>{
-              try{
-                const cardToken=formData?.token||formData?.formData?.token||'';
-                if(!cardToken){console.error('[MP] token não encontrado',formData);reject();return;}
-                const cpf=estado.cpf||(formData?.payer?.identification?.number||'');
-                const r=await fetch('/api/mp/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({plano:'men',payerEmail:estado.email,payerNome:estado.membros[0]?.nome||'',payerCPF:cpf,cardToken,extras,cupom:estado.cupomAtivo?.codigo||null,total})});
-                const d=await r.json();
-                resolve();
-                if(d.aprovado||d.status==='authorized')window.location.href='/obrigado?status=aprovado&plano=men';
-                else window.location.href='/obrigado?status=pendente&plano=men';
-              }catch(e){console.error('[MP SUBMIT ERROR]',e);reject();}
-            });
-          },
-          onError:(e)=>{console.error('[MP ERROR]',e);mostrarToast('Erro no cartão. Verifique os dados e tente novamente.');},
-        },
-      });
-    }
-  }catch(e){container.innerHTML=`<div style="color:#e55;font-size:13px;padding:16px;background:#fee;border-radius:10px">Erro ao iniciar pagamento: ${e.message}. Tente recarregar.</div>`;console.error(e);}
-}
 // ── UTILS ─────────────────────────────────────────────────────────
-function mascaraCPF(el){let v=el.value.replace(/\D/g,'').substring(0,11);v=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');el.value=v;}
+function mascaraWhats(el){let v=el.value.replace(/\D/g,'').substring(0,11);if(v.length>6)v=v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');else if(v.length>2)v=v.replace(/(\d{2})(\d{0,5})/,'($1) $2');else if(v.length)v=v.replace(/(\d{0,2})/,'($1');el.value=v;}
 function mascaraCEP(el){let v=el.value.replace(/\D/g,'').substring(0,8);v=v.replace(/(\d{5})(\d)/,'$1-$2');el.value=v;}
 async function buscarCEP(){
   const cep=document.getElementById('dados-cep').value.replace(/\D/g,'');
