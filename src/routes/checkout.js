@@ -228,4 +228,60 @@ router.get('/api/mp/pagamento/:id/status', async (req, res) => {
   }
 });
 
+// ── POST /api/carrinho/confirmar ───────────────────────────────────────────
+// Calcula total, salva assinante e cria pagamento pendente no Notion
+router.post('/api/carrinho/confirmar', async (req, res) => {
+  try {
+    const { email, nome, whats, plano, extras, cupom, endereco, cor_disco, cor_elastico } = req.body;
+    if (!email || !nome || !plano) return res.status(400).json({ error: 'Dados obrigatórios ausentes.' });
+
+    const { total, _precoBase, _valorExtras, _frete, desconto } = await calcularTotalBackend({ plano, extras, cupom });
+    const planos = await notion.listarPlanos();
+    const planoInfo = planos.find(p => p.codigo === plano) || {};
+    const descontoPromo = planoInfo.preco - (planoInfo.preco_promo || planoInfo.preco);
+
+    // Salvar/atualizar assinante
+    const resultado = await notion.upsertAssinante({
+      email, nome, plano, status: 'lead',
+      whats: whats || '',
+      cor_disco: cor_disco || '',
+      cor_elastico: cor_elastico || '',
+      endereco_rua: endereco?.rua || '',
+      endereco_numero: endereco?.numero || '',
+      endereco_complemento: endereco?.comp || '',
+      endereco_cep: endereco?.cep || '',
+      endereco_cidade: endereco?.cidade || '',
+      endereco_estado: endereco?.uf || '',
+    });
+
+    // Criar pagamento pendente no Notion
+    await notion.criarPagamento({
+      idMP: '',
+      emailCliente: email,
+      valor: total,
+      status: 'pending',
+      plano,
+      cupom: cupom || '',
+      external_reference: '',
+    });
+
+    return res.json({
+      ok: true,
+      assinanteId: resultado?.id,
+      financeiro: {
+        precoBase: _precoBase,
+        extras: _valorExtras,
+        frete: _frete,
+        descontoPromo: descontoPromo > 0 ? descontoPromo : 0,
+        descontoCupom: desconto,
+        total,
+        cupomAplicado: cupom && desconto > 0 ? cupom.toUpperCase() : null,
+      },
+    });
+  } catch (err) {
+    console.error('POST /api/carrinho/confirmar:', err.message);
+    res.status(500).json({ error: 'Erro ao confirmar carrinho.' });
+  }
+});
+
 module.exports = router;
