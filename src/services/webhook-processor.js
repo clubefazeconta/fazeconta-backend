@@ -21,7 +21,18 @@ async function processarPagamentoUnico(paymentId) {
     console.error(`[WEBHOOK-PROC] Erro ao buscar pagamento MP - id=${paymentId} erro=${e.message}`);
     return;
   }
-  
+
+  // DEBUG: Logar estrutura completa do pagamento para investigação
+  console.log(`[WEBHOOK-PROC] DEBUG - Estrutura do pagamento:`, JSON.stringify({
+    id: dados.id,
+    status: dados.status,
+    transaction_amount: dados.transaction_amount,
+    payer_email: dados.payer?.email,
+    external_reference: dados.external_reference,
+    metadata: dados.metadata,
+    date_created: dados.date_created,
+  }, null, 2));
+
   const { status, payer, transaction_amount, metadata, external_reference } = dados;
 
   // Prioriza email do metadata (mais confiável que payer.email em Pix)
@@ -60,12 +71,10 @@ async function processarPagamentoUnico(paymentId) {
     return;
   }
 
-  // Só processa pagamentos únicos (exp), não assinaturas
-  // Se o webhook type é 'payment' mas o plano não for 'exp', é inconsistente
-  // Possíveis causas: external_reference confuso, erro de configuração, ou bug no MP
-  if (plano !== 'exp') {
-    console.warn(`[WEBHOOK-PROC] Pagamento inconsistente ignorado - id=${paymentId} type=payment plano=${plano} (esperado: exp)`);
-    console.warn(`[WEBHOOK-PROC] Isso pode indicar: external_reference confuso, erro de configuração, ou webhook incorreto do MP`);
+  // Processa pagamentos únicos para exp, men e anu
+  // Para men e anu, criará assinatura automaticamente após aprovação
+  if (!['exp', 'men', 'anu'].includes(plano)) {
+    console.warn(`[WEBHOOK-PROC] Pagamento ignorado - id=${paymentId} plano=${plano} (esperado: exp, men, anu)`);
     return;
   }
 
@@ -93,6 +102,17 @@ async function processarPagamentoUnico(paymentId) {
       if (cupomUsado) {
         console.log(`[WEBHOOK-PROC] Usando cupom - email=${formatarEmail(emailCliente)} cupom=${cupomUsado}`);
         await notion.usarCupom(cupomUsado);
+      }
+
+      // Para planos de assinatura (men, anu), criar assinatura automaticamente
+      if (plano === 'men' || plano === 'anu') {
+        console.log(`[WEBHOOK-PROC] Criando assinatura automaticamente para plano=${plano} email=${formatarEmail(emailCliente)}`);
+        try {
+          await criarAssinaturaAutomaticamente({ email: emailCliente, plano, valor, cupom: cupomUsado });
+        } catch (e) {
+          console.error(`[WEBHOOK-PROC] Erro ao criar assinatura automaticamente - email=${formatarEmail(emailCliente)} erro=${e.message}`);
+          // Não falhar o webhook se a assinatura falhar, apenas logar
+        }
       }
     } else if (status === 'pending') {
       console.log(`[WEBHOOK-PROC] Pagamento pendente - atualizando assinante - email=${formatarEmail(emailCliente)}`);
@@ -293,6 +313,61 @@ async function processarStatusAssinatura(assinaturaId) {
     console.error(`[WEBHOOK-PROC] Erro ao atualizar assinante no Notion - id=${assinaturaId} email=${formatarEmail(emailCliente)} erro=${e.message}`);
   }
   console.log(`[WEBHOOK-PROC] Processamento status assinatura finalizado - id=${assinaturaId} email=${formatarEmail(emailCliente)}`);
+}
+
+// Cria assinatura automaticamente após pagamento inicial aprovado (para planos men/anu)
+async function criarAssinaturaAutomaticamente({ email, plano, valor, cupom }) {
+  console.log(`[WEBHOOK-PROC] Iniciando criação automática de assinatura - email=${formatarEmail(email)} plano=${plano} valor=R$${valor}`);
+
+  // Buscar dados do assinante no Notion
+  const assinante = await notion.buscarAssinantePorEmail(email);
+  if (!assinante) {
+    throw new Error('Assinante não encontrado no Notion');
+  }
+
+  const nome = assinante.properties?.Nome?.title?.[0]?.plain_text || '';
+  const cpf = assinante.properties?.CPF?.rich_text?.[0]?.plain_text || '';
+
+  // Calcular start_date para o próximo mês (dia 1)
+  // Isso garante que o primeiro mês não seja cobrado novamente
+  const hoje = new Date();
+  const proximoMes = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 1);
+  const startDate = proximoMes.toISOString();
+
+  console.log(`[WEBHOOK-PROC] Start date calculado - ${startDate} (próximo mês)`);
+
+  // Criar assinatura no MP
+  // Nota: Não temos cardToken aqui, então criamos com status 'pending'
+  // O usuário precisará definir o método de pagamento depois
+  // Isso é uma limitação do fluxo atual - idealmente precisaríamos do cardToken
+  const response = await mp.criarAssinatura({
+    plano,
+    total: valor,
+    payerEmail: email,
+    cardToken: null, // Não temos cardToken no webhook
+    base: baseUrl(),
+    cupom,
+    desconto: 0,
+  });
+
+  console.log(`[WEBHOOK-PROC] Assinatura criada - id=${response.id} status=${response.status}`);
+
+  // Atualizar assinante no Notion com ID da assinatura
+  await notion.upsertAssinante({
+    email,
+    nome,
+    plano,
+    id_assinatura_mp: response.id,
+    status: response.status === 'authorized' ? 'ativo' : 'aguardando_pagamento',
+    cupom: cupom || undefined,
+  });
+
+  console.log(`[WEBHOOK-PROC] Assinatura criada automaticamente com sucesso - id=${response.id} email=${formatarEmail(email)}`);
+}
+
+function baseUrl() {
+  if (process.env.RAILWAY_PUBLIC_DOMAIN) return `https://${process.env.RAILWAY_PUBLIC_DOMAIN}`;
+  return (process.env.ALLOWED_ORIGINS || '').split(',')[0]?.trim() || '';
 }
 
 module.exports = {
