@@ -22,17 +22,6 @@ async function processarPagamentoUnico(paymentId) {
     return;
   }
 
-  // DEBUG: Logar estrutura completa do pagamento para investigação
-  console.log(`[WEBHOOK-PROC] DEBUG - Estrutura do pagamento:`, JSON.stringify({
-    id: dados.id,
-    status: dados.status,
-    transaction_amount: dados.transaction_amount,
-    payer_email: dados.payer?.email,
-    external_reference: dados.external_reference,
-    metadata: dados.metadata,
-    date_created: dados.date_created,
-  }, null, 2));
-
   const { status, payer, transaction_amount, metadata, external_reference } = dados;
 
   // Prioriza email do metadata (mais confiável que payer.email em Pix)
@@ -44,19 +33,17 @@ async function processarPagamentoUnico(paymentId) {
   console.log(`[WEBHOOK-PROC] Pagamento único - id=${paymentId} status=${status} email=${formatarEmail(emailCliente)} valor=R$${valor} plano=${plano}`);
 
   // Fallback: tentar extrair email e plano do external_reference se não tiver nos metadados
-  // IMPORTANTE: Só usar external_reference como último recurso para pagamentos exp
-  // Se o plano já for 'exp' nos metadados, não sobrescrever com external_reference
   if ((!emailCliente || !plano) && external_reference) {
     const parts = external_reference.split('-');
     if (parts.length >= 2) {
       const possibleEmail = parts[1];
       if (possibleEmail && possibleEmail.includes('@')) {
         emailCliente = emailCliente || possibleEmail;
-        // Só extrair plano do external_reference se ainda não tiver plano
-        // e se for 'exp' (pagamento único). Não extrair 'men'/'anu' de pagamentos únicos.
+        // Extrair plano do external_reference se ainda não tiver plano
+        // Aceita qualquer plano válido (exp, men, anu)
         if (!plano) {
           const possiblePlano = parts[0] || null;
-          if (possiblePlano === 'exp') {
+          if (['exp', 'men', 'anu'].includes(possiblePlano)) {
             plano = possiblePlano;
             console.log(`[WEBHOOK-PROC] Email/plano extraídos do external_reference - email=${formatarEmail(possibleEmail)} plano=${plano}`);
           }
