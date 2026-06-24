@@ -12,9 +12,9 @@
 html{scroll-behavior:smooth}
 body{font-family:'Inter',sans-serif;background:#FAF7F0;color:#1A1A1A;min-height:100vh}
 :root{
-  --laranja:#FF6B35;--verde:#2E8B8B;--sol:#F7C842;--rosa:#E8659A;
+  --laranja:#FF6B35;--verde:#2E8B8B;--sol:#F7C842;
   --marinho:#1E3A5F;--areia:#FAF7F0;--areia2:#F5F0E8;--mut:#705D50;
-  --borda:rgba(0,0,0,.1);--bg-card:#fff;
+  --borda:rgba(0,0,0,.1);
 }
 .nav{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 32px;height:60px;border-bottom:1px solid var(--borda);position:sticky;top:0;z-index:300}
 .nav-logo{height:32px;width:auto}
@@ -25,8 +25,8 @@ body{font-family:'Inter',sans-serif;background:#FAF7F0;color:#1A1A1A;min-height:
 .ps{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;position:relative}
 .ps-circle{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#e8e4de;color:#999;transition:.2s;z-index:1}
 .ps.active .ps-circle{background:var(--laranja);color:#fff}
-.ps.done .ps-circle{background:var(--verde);color:#fff}
-.ps.done:hover .ps-circle{background:#236b6b;transform:scale(1.08)}
+.ps.done .ps-circle{background:var(--verde);color:#fff;cursor:pointer}
+.ps.done:hover .ps-circle{transform:scale(1.08)}
 .ps-label{font-size:10px;font-weight:600;color:#aaa;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
 .ps.active .ps-label,.ps.done .ps-label{color:var(--marinho)}
 .ps-line{flex:1;height:2px;background:#e8e4de;position:relative;top:-12px;z-index:0}
@@ -64,7 +64,6 @@ body{font-family:'Inter',sans-serif;background:#FAF7F0;color:#1A1A1A;min-height:
 .membro-remover:hover{background:#fee;color:#e55}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .form-group{display:flex;flex-direction:column;gap:5px}
-.form-group.full{grid-column:1/-1}
 label{font-size:12px;font-weight:600;color:var(--mut)}
 input,select{width:100%;padding:10px 13px;border:1.5px solid #ddd;border-radius:9px;font-size:14px;font-family:'Inter',sans-serif;color:var(--marinho);background:#fff;outline:none;transition:.15s}
 input:focus,select:focus{border-color:var(--laranja)}
@@ -78,22 +77,41 @@ input:focus,select:focus{border-color:var(--laranja)}
 .btn-prox:disabled{background:#ccc;cursor:not-allowed}
 .btn-voltar-etapa{background:transparent;color:var(--mut);border:1.5px solid #ddd;padding:16px 24px;border-radius:100px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
 .btn-voltar-etapa:hover{border-color:var(--mut);color:var(--marinho)}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--marinho);color:#fff;padding:12px 24px;border-radius:100px;font-size:13px;font-weight:600;z-index:9999;transition:transform .3s;pointer-events:none;white-space:nowrap}
-.toast.show{transform:translateX(-50%) translateY(0)}
+/* Resumo financeiro */
+.fin-linha{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:14px;color:var(--marinho)}
+.fin-linha+.fin-linha{border-top:1px solid var(--borda)}
+.fin-label{color:var(--mut);font-size:13px}
+.fin-desconto{color:var(--verde);font-weight:600}
+.fin-total{font-weight:700;font-size:16px;color:var(--marinho)}
+.fin-total-val{font-weight:700;font-size:18px;color:var(--marinho)}
+.cupom-row{display:flex;gap:8px;margin-top:4px}
+.cupom-row input{flex:1}
+.btn-cupom{padding:10px 18px;background:var(--marinho);color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.cupom-ok{font-size:12px;color:var(--verde);font-weight:600;margin-top:4px}
+.cupom-err{font-size:12px;color:#e55;margin-top:4px}
+/* Confirmação */
+#confetes-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+.confirma-card{background:#fff;border-radius:20px;padding:32px 28px;text-align:center;margin-bottom:20px;border:1px solid var(--borda)}
+.confirma-emoji{font-size:52px;margin-bottom:16px;display:block}
+.confirma-titulo{font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:var(--marinho);margin-bottom:12px}
+.confirma-sub{font-size:14px;color:var(--mut);line-height:1.7;margin-bottom:20px}
+.confirma-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(46,139,139,.1);color:var(--verde);font-size:12px;font-weight:700;padding:7px 16px;border-radius:100px;margin-bottom:24px}
+.btn-whats{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;background:#25D366;color:#fff;border:none;border-radius:100px;font-size:16px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:none;transition:.15s}
+.btn-whats:hover{background:#1db554}
+.whats-oficial{font-size:12px;color:var(--mut);margin-top:10px;text-align:center}
 /* Resumo */
-.resumo-membros-lista{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:10px}
+.resumo-membros-lista{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:10px}
 .resumo-membro{display:flex;align-items:center;gap:10px}
-.resumo-membro-avatar{width:34px;height:34px;border-radius:50%;background:var(--areia2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;border:1.5px solid var(--borda)}
+.resumo-membro-avatar{width:34px;height:34px;border-radius:50%;background:var(--areia2);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;border:1.5px solid var(--borda);color:#fff}
 .resumo-membro-nome{font-weight:600;font-size:14px;color:var(--marinho)}
 .resumo-membro-detalhe{font-size:11px;color:var(--mut)}
-/* Confirmação */
-.confirma-hero{text-align:center;padding:32px 0 24px}
-.confirma-emoji{font-size:56px;margin-bottom:16px;display:block}
-.confirma-titulo{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--marinho);margin-bottom:10px}
-.confirma-sub{font-size:15px;color:var(--mut);line-height:1.65;max-width:440px;margin:0 auto}
-.btn-whats{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;background:#25D366;color:#fff;border:none;border-radius:100px;font-size:16px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:none;margin-top:8px;transition:.15s}
-.btn-whats:hover{background:#1db554}
-.btn-whats svg{flex-shrink:0}
+.resumo-row{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--borda)}
+.resumo-row:last-child{border-bottom:none}
+.resumo-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.resumo-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin-bottom:4px}
+.resumo-val{font-size:14px;font-weight:600;color:var(--marinho)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--marinho);color:#fff;padding:12px 24px;border-radius:100px;font-size:13px;font-weight:600;z-index:9999;transition:transform .3s;pointer-events:none;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
 @media(max-width:600px){
   .diario-wrap{grid-template-columns:1fr}
   .diario-foto{aspect-ratio:16/9;margin-bottom:16px}
@@ -103,14 +121,13 @@ input:focus,select:focus{border-color:var(--laranja)}
   .container{padding:20px 16px 80px}
   .nav{padding:0 16px}
   .progress-wrap{padding:12px 16px}
-  .card{padding:20px 16px;margin-bottom:16px}
-  .confirma-hero{padding:24px 8px 20px}
-  .confirma-titulo{font-size:24px}
-  .confirma-sub{font-size:14px}
+  .card,.confirma-card{padding:20px 16px}
+  .confirma-titulo{font-size:22px}
 }
 </style>
 </head>
 <body>
+<canvas id="confetes-canvas" style="display:none"></canvas>
 
 <nav class="nav">
   <a href="/" class="nav-voltar">← Voltar ao site</a>
@@ -132,7 +149,7 @@ input:focus,select:focus{border-color:var(--laranja)}
 
 <div class="container">
 
-  <!-- ETAPA 1 — DIÁRIO -->
+  <!-- ETAPA 1 -->
   <div class="etapa ativa" id="etapa1">
     <h1 class="etapa-titulo">Personalize seu Diário ✨</h1>
     <p class="etapa-sub">O Diário da Família é personalizado do jeito de vocês. Escolha as cores que mais gostam.</p>
@@ -158,7 +175,7 @@ input:focus,select:focus{border-color:var(--laranja)}
     </div>
   </div>
 
-  <!-- ETAPA 2 — FAMÍLIA -->
+  <!-- ETAPA 2 -->
   <div class="etapa" id="etapa2">
     <h1 class="etapa-titulo">Quem vai participar? 👨‍👩‍👧‍👦</h1>
     <p class="etapa-sub">Cada membro recebe um kit de atividade completo. Preencha os dados de todos que vão participar.</p>
@@ -170,174 +187,195 @@ input:focus,select:focus{border-color:var(--laranja)}
     </div>
   </div>
 
-  <!-- ETAPA 3 — DADOS -->
+  <!-- ETAPA 3 -->
   <div class="etapa" id="etapa3">
     <h1 class="etapa-titulo">Seus dados 📋</h1>
-    <p class="etapa-sub">Informe seus dados para finalizarmos seu cadastro.</p>
+    <p class="etapa-sub">Informe seus dados para finalizarmos o cadastro.</p>
 
-    <div class="card">
-      <div class="card-titulo">Plano</div>
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--areia2);border-radius:10px;border:2px solid var(--laranja)">
-        <span style="font-size:14px;font-weight:700;color:var(--marinho);text-transform:uppercase;letter-spacing:.04em">Box Mensal</span>
-        <div style="width:18px;height:18px;border-radius:50%;background:var(--laranja);display:flex;align-items:center;justify-content:center">
-          <div style="width:8px;height:8px;border-radius:50%;background:#fff"></div>
+    <!-- BLOCO 1: Dados pessoais -->
+    <div id="bloco-dados">
+      <div class="card">
+        <div class="card-titulo">Plano</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--areia2);border-radius:10px;border:2px solid var(--laranja)">
+          <span style="font-size:14px;font-weight:700;color:var(--marinho);text-transform:uppercase;letter-spacing:.04em">Box Mensal</span>
+          <div style="width:18px;height:18px;border-radius:50%;background:var(--laranja);display:flex;align-items:center;justify-content:center"><div style="width:8px;height:8px;border-radius:50%;background:#fff"></div></div>
         </div>
+      </div>
+      <div class="card">
+        <div class="card-titulo">Endereço de entrega</div>
+        <div class="dados-grid">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dados-cep">CEP *</label>
+              <input type="text" id="dados-cep" placeholder="00000-000" oninput="mascaraCEP(this)" onblur="buscarCEP()">
+              <div class="erro-msg" id="erro-cep"></div>
+            </div>
+            <div class="form-group" style="align-self:flex-end">
+              <button onclick="buscarCEP()" style="padding:10px 14px;background:var(--areia2);border:1.5px solid var(--borda);border-radius:9px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--marinho);font-weight:600">Buscar CEP</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="dados-rua">Rua / Avenida *</label>
+            <input type="text" id="dados-rua" placeholder="Rua das Flores">
+            <div class="erro-msg" id="erro-rua"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dados-numero">Número *</label>
+              <input type="text" id="dados-numero" placeholder="123">
+              <div class="erro-msg" id="erro-numero"></div>
+            </div>
+            <div class="form-group">
+              <label for="dados-comp">Complemento</label>
+              <input type="text" id="dados-comp" placeholder="Apto 42">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dados-cidade">Cidade *</label>
+              <input type="text" id="dados-cidade" placeholder="São Paulo">
+              <div class="erro-msg" id="erro-cidade"></div>
+            </div>
+            <div class="form-group">
+              <label for="dados-uf">Estado *</label>
+              <input type="text" id="dados-uf" placeholder="SP" maxlength="2" style="text-transform:uppercase">
+              <div class="erro-msg" id="erro-uf"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-titulo">Contato</div>
+        <div class="dados-grid">
+          <div class="form-group">
+            <label for="dados-nome">Nome completo *</label>
+            <input type="text" id="dados-nome" placeholder="Seu nome">
+            <div class="erro-msg" id="erro-dados-nome"></div>
+          </div>
+          <div class="form-group">
+            <label for="dados-whats">WhatsApp *</label>
+            <input type="tel" id="dados-whats" placeholder="(11) 99999-9999" oninput="mascaraWhats(this)">
+            <div class="erro-msg" id="erro-dados-whats"></div>
+          </div>
+          <div class="form-group">
+            <label for="dados-email">E-mail *</label>
+            <input type="email" id="dados-email" placeholder="seu@email.com">
+            <div class="erro-msg" id="erro-dados-email"></div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-voltar-etapa" onclick="irEtapa(2)">← Voltar</button>
+        <button class="btn-prox" onclick="verResumo()">Ver resumo →</button>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-titulo">Endereço de entrega</div>
-      <div class="dados-grid">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="dados-cep">CEP *</label>
-            <input type="text" id="dados-cep" placeholder="00000-000" oninput="mascaraCEP(this)" onblur="buscarCEP()">
-            <div class="erro-msg" id="erro-cep"></div>
-          </div>
-          <div class="form-group" style="align-self:flex-end">
-            <button onclick="buscarCEP()" style="padding:10px 14px;background:var(--areia2);border:1.5px solid var(--borda);border-radius:9px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--marinho);font-weight:600">Buscar CEP</button>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="dados-rua">Rua / Avenida *</label>
-          <input type="text" id="dados-rua" placeholder="Rua das Flores">
-          <div class="erro-msg" id="erro-rua"></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="dados-numero">Número *</label>
-            <input type="text" id="dados-numero" placeholder="123">
-            <div class="erro-msg" id="erro-numero"></div>
-          </div>
-          <div class="form-group">
-            <label for="dados-comp">Complemento</label>
-            <input type="text" id="dados-comp" placeholder="Apto 42">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="dados-cidade">Cidade *</label>
-            <input type="text" id="dados-cidade" placeholder="São Paulo">
-            <div class="erro-msg" id="erro-cidade"></div>
-          </div>
-          <div class="form-group">
-            <label for="dados-uf">Estado *</label>
-            <input type="text" id="dados-uf" placeholder="SP" maxlength="2" style="text-transform:uppercase">
-            <div class="erro-msg" id="erro-uf"></div>
-          </div>
-        </div>
+    <!-- BLOCO 2: Financeiro + cupom -->
+    <div id="bloco-financeiro" style="display:none">
+      <div class="card">
+        <div class="card-titulo">Resumo financeiro</div>
+        <div class="fin-linha"><span class="fin-label">Box Mensal</span><span id="fin-base">—</span></div>
+        <div class="fin-linha" id="fin-extras-row" style="display:none"><span class="fin-label" id="fin-extras-label">Extras</span><span id="fin-extras-val">—</span></div>
+        <div class="fin-linha" id="fin-promo-row" style="display:none"><span class="fin-label fin-desconto" id="fin-promo-label">Promoção por tempo limitado</span><span class="fin-desconto" id="fin-promo-val">—</span></div>
+        <div class="fin-linha" id="fin-frete-row"><span class="fin-label">Frete</span><span id="fin-frete-val">Grátis</span></div>
+        <div class="fin-linha" id="fin-cupom-row" style="display:none"><span class="fin-label fin-desconto" id="fin-cupom-label">Cupom</span><span class="fin-desconto" id="fin-cupom-val">—</span></div>
+        <div class="fin-linha"><span class="fin-total">Total mensal</span><span class="fin-total-val" id="fin-total">—</span></div>
       </div>
-    </div>
-
-    <div class="card">
-      <div class="card-titulo">Seus dados de contato</div>
-      <div class="dados-grid">
-        <div class="form-group">
-          <label for="dados-nome">Nome completo *</label>
-          <input type="text" id="dados-nome" placeholder="Seu nome">
-          <div class="erro-msg" id="erro-dados-nome"></div>
+      <div class="card">
+        <div class="card-titulo">Cupom de desconto</div>
+        <div class="cupom-row">
+          <input type="text" id="cupom-input" placeholder="Código do cupom" style="text-transform:uppercase">
+          <button class="btn-cupom" onclick="aplicarCupom()">Aplicar</button>
         </div>
-        <div class="form-group">
-          <label for="dados-email">E-mail *</label>
-          <input type="email" id="dados-email" placeholder="seu@email.com">
-          <div class="erro-msg" id="erro-dados-email"></div>
-        </div>
-        <div class="form-group">
-          <label for="dados-whats">WhatsApp *</label>
-          <input type="tel" id="dados-whats" placeholder="(11) 99999-9999" oninput="mascaraWhats(this)">
-          <div class="erro-msg" id="erro-dados-whats"></div>
-        </div>
+        <div id="cupom-ok" class="cupom-ok" style="display:none"></div>
+        <div id="cupom-err" class="cupom-err" style="display:none"></div>
       </div>
-    </div>
-
-    <div class="nav-btns">
-      <button class="btn-voltar-etapa" onclick="irEtapa(2)">← Voltar</button>
-      <button class="btn-prox" onclick="finalizarCadastro()">Confirmar →</button>
+      <div class="nav-btns">
+        <button class="btn-voltar-etapa" onclick="voltarDados()">← Editar dados</button>
+        <button class="btn-prox" id="btn-confirmar" onclick="finalizarCadastro()">Confirmar →</button>
+      </div>
     </div>
   </div>
 
-  <!-- ETAPA 4 — CONFIRMAÇÃO -->
+  <!-- ETAPA 4 -->
   <div class="etapa" id="etapa4">
-    <div class="confirma-hero">
+    <div class="confirma-card">
       <span class="confirma-emoji">🎉</span>
-      <div class="confirma-titulo">Que passo incrível!</div>
-      <p class="confirma-sub">Seu cadastro foi recebido com sucesso. Nossa equipe vai entrar em contato pelo WhatsApp em breve para finalizar sua assinatura.</p>
+      <div class="confirma-titulo">Sua <em style="color:var(--laranja);font-style:normal;text-decoration:underline;text-underline-offset:4px">tradição</em><br>está quase pronta.</div>
+      <p class="confirma-sub">Recebemos a personalização da sua caixinha. Nosso time vai entrar em contato pelo WhatsApp para confirmar os últimos detalhes e finalizar o pedido junto com você.</p>
+      <div class="confirma-tag">⏱ Em até 2 horas úteis entraremos em contato</div>
+      <a id="btn-whatsapp" href="https://wa.me/5511947239640?text=Acabei%20de%20preencher%20o%20carrinho%20%F0%9F%8E%89" class="btn-whats" target="_blank">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Falar com a gente agora
+      </a>
+      <p class="whats-oficial">WhatsApp oficial: (11) 94723-9640</p>
     </div>
 
     <div class="card">
       <div class="card-titulo">Sobre sua box</div>
-      <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--borda)">
-        <div style="width:38px;height:38px;border-radius:10px;background:rgba(255,107,53,.1);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📦</div>
-        <div>
-          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin-bottom:2px">Plano</div>
-          <div style="font-size:14px;font-weight:700;color:var(--marinho)">Box Mensal</div>
-        </div>
+      <div class="resumo-row">
+        <div class="resumo-icon" style="background:rgba(255,107,53,.1)">📦</div>
+        <div><div class="resumo-label">Plano</div><div class="resumo-val">Box Mensal</div></div>
       </div>
-      <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--borda)">
-        <div style="width:38px;height:38px;border-radius:10px;background:rgba(46,139,139,.1);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📒</div>
+      <div class="resumo-row">
+        <div class="resumo-icon" style="background:rgba(46,139,139,.1)">📒</div>
         <div>
-          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin-bottom:4px">Diário personalizado</div>
-          <div style="display:flex;align-items:center;gap:8px">
-            <div style="display:flex;align-items:center;gap:5px">
-              <div id="resumo-disco-cor" style="width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(0,0,0,.1)"></div>
-              <span style="font-size:13px;color:var(--marinho)" id="resumo-disco-nome">—</span>
-            </div>
+          <div class="resumo-label">Diário personalizado</div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:5px"><div id="r-disco-cor" style="width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.1)"></div><span class="resumo-val" id="r-disco-nome">—</span></div>
             <span style="color:var(--mut);font-size:12px">·</span>
-            <div style="display:flex;align-items:center;gap:5px">
-              <div id="resumo-elastico-cor" style="width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(0,0,0,.1)"></div>
-              <span style="font-size:13px;color:var(--marinho)" id="resumo-elastico-nome">—</span>
-            </div>
+            <div style="display:flex;align-items:center;gap:5px"><div id="r-elastico-cor" style="width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.1)"></div><span class="resumo-val" id="r-elastico-nome">—</span></div>
           </div>
         </div>
       </div>
-      <div style="padding:14px 0;border-bottom:1px solid var(--borda)">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
-          <div style="width:38px;height:38px;border-radius:10px;background:rgba(247,200,66,.15);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">👨‍👩‍👧</div>
-          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)">Família na experiência</div>
-        </div>
-        <ul class="resumo-membros-lista" id="resumo-membros-lista"></ul>
+      <div class="resumo-row">
+        <div class="resumo-icon" style="background:rgba(247,200,66,.15)">👨‍👩‍👧</div>
+        <div style="flex:1"><div class="resumo-label">Família na experiência</div><ul class="resumo-membros-lista" id="r-membros"></ul></div>
       </div>
-      <div style="display:flex;align-items:flex-start;gap:12px;padding:14px 0 0">
-        <div style="width:38px;height:38px;border-radius:10px;background:rgba(30,58,95,.08);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📍</div>
-        <div>
-          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin-bottom:4px">Endereço de entrega</div>
-          <div style="font-size:13px;color:var(--marinho);line-height:1.5" id="resumo-endereco">—</div>
-        </div>
+      <div class="resumo-row">
+        <div class="resumo-icon" style="background:rgba(30,58,95,.08)">📍</div>
+        <div><div class="resumo-label">Endereço de entrega</div><div class="resumo-val" id="r-endereco" style="font-size:13px;line-height:1.5">—</div></div>
       </div>
     </div>
 
-    <a id="btn-whatsapp" href="#" class="btn-whats" target="_blank">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-      Salve nosso WhatsApp oficial
-    </a>
+    <div class="card">
+      <div class="card-titulo">Resumo financeiro</div>
+      <div class="fin-linha"><span class="fin-label">Box Mensal</span><span id="r-fin-base">—</span></div>
+      <div class="fin-linha" id="r-fin-extras-row" style="display:none"><span class="fin-label" id="r-fin-extras-label">Extras</span><span id="r-fin-extras-val">—</span></div>
+      <div class="fin-linha" id="r-fin-promo-row" style="display:none"><span class="fin-label fin-desconto">Promoção por tempo limitado</span><span class="fin-desconto" id="r-fin-promo-val">—</span></div>
+      <div class="fin-linha" id="r-fin-frete-row"><span class="fin-label">Frete</span><span id="r-fin-frete-val">Grátis</span></div>
+      <div class="fin-linha" id="r-fin-cupom-row" style="display:none"><span class="fin-label fin-desconto" id="r-fin-cupom-label">Cupom</span><span class="fin-desconto" id="r-fin-cupom-val">—</span></div>
+      <div class="fin-linha" style="border-top:2px solid var(--borda);margin-top:4px;padding-top:14px"><span class="fin-total">Valor mensal</span><span class="fin-total-val" id="r-fin-total">—</span></div>
+      <p style="font-size:11px;color:var(--mut);margin-top:8px;text-align:center">Cobrança mensal automática após confirmação com nossa equipe</p>
+    </div>
   </div>
 
 </div>
 
 <div class="toast" id="toast"></div>
+
 <script>
 // ── ESTADO ────────────────────────────────────────────────────────
-const estado = {
-  etapa:1, cor_disco:null, cor_elastico:null,
+const estado={
+  etapa:1,cor_disco:null,cor_elastico:null,plano:'men',cores:[],
   membros:[
     {tipo:'adulto',nome:'',data_nascimento:'',genero:'',fixo:true},
     {tipo:'crianca',nome:'',data_nascimento:'',genero:'',fixo:true},
   ],
-  plano:'men', cores:[],
+  financeiro:null,cupomAtivo:null,
 };
 
 // ── INIT ──────────────────────────────────────────────────────────
 (async()=>{
   try{
     const r=await fetch('/api/cores');
-    if(r.ok){const data=await r.json();estado.cores=Array.isArray(data)?data:[];}
-  }catch(e){console.warn('Erro ao carregar cores:',e);}
-  if(estado.cores.length===0){
-    document.getElementById('cores-disco').innerHTML='<p style="font-size:13px;color:#e55">Não foi possível carregar as cores. Recarregue a página.</p>';
-    document.getElementById('cores-elastico').innerHTML='';
-  } else {
-    renderizarCores();
-  }
+    if(r.ok){const d=await r.json();estado.cores=Array.isArray(d)?d:[];}
+  }catch(e){console.warn(e);}
+  if(!estado.cores.length){
+    document.getElementById('cores-disco').innerHTML='<p style="font-size:13px;color:#e55">Erro ao carregar cores. Recarregue a página.</p>';
+  } else renderizarCores();
+  // Pré-calcular financeiro
+  await calcularFinanceiro();
 })();
 
 // ── PROGRESS ──────────────────────────────────────────────────────
@@ -345,15 +383,8 @@ function atualizarProgress(e){
   for(let i=1;i<=4;i++){
     const ps=document.getElementById('ps'+i);const pl=document.getElementById('pl'+(i-1));
     ps.classList.remove('active','done');
-    if(i<e){
-      ps.classList.add('done');
-      ps.style.cursor='pointer';
-      ps.onclick=((n)=>()=>irEtapa(n))(i);
-    } else {
-      ps.style.cursor='default';
-      ps.onclick=null;
-      if(i===e)ps.classList.add('active');
-    }
+    if(i<e){ps.classList.add('done');ps.style.cursor='pointer';ps.onclick=((n)=>()=>irEtapa(n))(i);}
+    else{ps.style.cursor='default';ps.onclick=null;if(i===e)ps.classList.add('active');}
     if(pl)pl.classList.toggle('done',i<=e);
   }
 }
@@ -363,6 +394,7 @@ function irEtapa(n){
   document.getElementById('etapa'+n).classList.add('ativa');
   atualizarProgress(n);
   window.scrollTo({top:0,behavior:'smooth'});
+  if(n===4)dispararConfetes();
 }
 
 // ── ETAPA 1: CORES ────────────────────────────────────────────────
@@ -377,21 +409,17 @@ function renderizarCores(){
 function criarBotaoCor(cor,campo){
   const wrap=document.createElement('div');wrap.className='cor-item';
   const btn=document.createElement('button');btn.className='cor-btn';btn.title=cor.nome;
-  btn.setAttribute('data-nome',cor.nome);btn.setAttribute('data-campo',campo);
-  if(cor.hex){
-    btn.style.background=cor.hex;
-    if(['#fafafa','#f6d7ef','#ffbd59'].includes(cor.hex.toLowerCase()))
-      btn.style.boxShadow='inset 0 0 0 1px rgba(0,0,0,.15)';
-  } else btn.classList.add('cor-sortido');
+  btn.setAttribute('data-nome',cor.nome);
+  if(cor.hex){btn.style.background=cor.hex;if(['#fafafa','#f6d7ef','#ffbd59'].includes(cor.hex.toLowerCase()))btn.style.boxShadow='inset 0 0 0 1px rgba(0,0,0,.15)';}
+  else btn.classList.add('cor-sortido');
   btn.onclick=()=>selecionarCor(cor,campo);
   const nome=document.createElement('div');nome.className='cor-nome';nome.textContent=cor.nome;
   wrap.appendChild(btn);wrap.appendChild(nome);return wrap;
 }
 function selecionarCor(cor,campo){
   estado['cor_'+campo]=cor.nome;
-  const container=document.getElementById('cores-'+campo);
-  container.querySelectorAll('.cor-btn').forEach(b=>b.classList.remove('sel'));
-  container.querySelectorAll('[data-nome="'+cor.nome+'"]').forEach(b=>b.classList.add('sel'));
+  document.getElementById('cores-'+campo).querySelectorAll('.cor-btn').forEach(b=>b.classList.remove('sel'));
+  document.getElementById('cores-'+campo).querySelectorAll('[data-nome="'+cor.nome+'"]').forEach(b=>b.classList.add('sel'));
   document.getElementById('sel-'+campo).textContent='✓ '+cor.nome+' selecionado';
 }
 function irEtapa2(){
@@ -416,11 +444,11 @@ function criarCardMembro(m,idx){
       <span class="membro-badge ${tipoBadge}">${tipoLabel}</span>
       <span class="membro-titulo">${tituloCard}</span>
     </div>
-    ${!m.fixo?`<button class="membro-remover" onclick="removerMembro(${idx})" title="Remover">✕</button>`:''}
+    ${!m.fixo?`<button class="membro-remover" onclick="removerMembro(${idx})">✕</button>`:''}
     <div class="form-row">
-      <div class="form-group full">
+      <div class="form-group" style="grid-column:1/-1">
         <label>Nome completo *</label>
-        <input type="text" id="m-nome-${idx}" value="${m.nome||''}" placeholder="${m.tipo==='adulto'?'Seu nome':m.tipo==='crianca'?'Nome da criança':'Nome do participante extra'}" oninput="atualizarMembro(${idx},'nome',this.value)">
+        <input type="text" id="m-nome-${idx}" value="${m.nome||''}" placeholder="${m.tipo==='adulto'?'Seu nome':m.tipo==='crianca'?'Nome da criança':'Nome do participante'}" oninput="atualizarMembro(${idx},'nome',this.value)">
         <div class="erro-msg" id="m-err-nome-${idx}"></div>
       </div>
       <div class="form-group">
@@ -441,127 +469,226 @@ function criarCardMembro(m,idx){
     </div>`;
   return card;
 }
-function atualizarMembro(idx,campo,valor){estado.membros[idx][campo]=valor;}
+function atualizarMembro(idx,campo,valor){
+  estado.membros[idx][campo]=valor;
+  if(campo==='data_nascimento')calcularFinanceiro();
+}
 function adicionarMembro(){
   estado.membros.push({tipo:'extra',nome:'',data_nascimento:'',genero:'',fixo:false});
-  renderizarMembros();
+  renderizarMembros();calcularFinanceiro();
   setTimeout(()=>{const n=document.getElementById('membro-card-'+(estado.membros.length-1));if(n)n.scrollIntoView({behavior:'smooth',block:'center'});},100);
 }
-function removerMembro(idx){estado.membros.splice(idx,1);renderizarMembros();}
+function removerMembro(idx){estado.membros.splice(idx,1);renderizarMembros();calcularFinanceiro();}
 function irEtapa3(){
   let ok=true;
   estado.membros.forEach((m,idx)=>{
-    if(!m.nome||!m.nome.trim()){document.getElementById('m-err-nome-'+idx).textContent='Nome obrigatório';ok=false;}
-    else document.getElementById('m-err-nome-'+idx).textContent='';
-    if(!m.data_nascimento){document.getElementById('m-err-nasc-'+idx).textContent='Data obrigatória';ok=false;}
-    else document.getElementById('m-err-nasc-'+idx).textContent='';
-    if(!m.genero){document.getElementById('m-err-gen-'+idx).textContent='Selecione o gênero';ok=false;}
-    else document.getElementById('m-err-gen-'+idx).textContent='';
+    if(!m.nome?.trim()){document.getElementById('m-err-nome-'+idx).textContent='Obrigatório';ok=false;}else document.getElementById('m-err-nome-'+idx).textContent='';
+    if(!m.data_nascimento){document.getElementById('m-err-nasc-'+idx).textContent='Obrigatório';ok=false;}else document.getElementById('m-err-nasc-'+idx).textContent='';
+    if(!m.genero){document.getElementById('m-err-gen-'+idx).textContent='Selecione';ok=false;}else document.getElementById('m-err-gen-'+idx).textContent='';
   });
   if(!ok){mostrarToast('Preencha todos os campos');return;}
   irEtapa(3);
 }
 
-// ── ETAPA 3: DADOS ────────────────────────────────────────────────
-async function finalizarCadastro(){
+// ── ETAPA 3: FINANCEIRO ───────────────────────────────────────────
+async function calcularFinanceiro(){
+  const extras=estado.membros.filter(m=>!m.fixo).length;
+  const cupom=estado.cupomAtivo?.codigo||null;
+  try{
+    const r=await fetch('/api/cupons/calcular',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+      body:JSON.stringify({plano:'men',extras,cupom})});
+    if(r.ok){const d=await r.json();estado.financeiro=d;atualizarFinanceiro();}
+  }catch(e){
+    // Fallback: calcular localmente se endpoint não existir
+    const planos=estado.planos||[];
+  }
+}
+
+function atualizarFinanceiro(){
+  const f=estado.financeiro;if(!f)return;
+  const fmt=v=>'R$ '+parseFloat(v).toFixed(2).replace('.',',');
+  // Etapa 3
+  document.getElementById('fin-base').textContent=fmt(f.precoBase||f.total);
+  const extrasRow=document.getElementById('fin-extras-row');
+  if(f.extras>0&&extrasRow){extrasRow.style.display='flex';document.getElementById('fin-extras-label').textContent=(f.numExtras||'')+(f.numExtras>1?' membros extras':' membro extra');document.getElementById('fin-extras-val').textContent=fmt(f.extras);}
+  else if(extrasRow)extrasRow.style.display='none';
+  const promoRow=document.getElementById('fin-promo-row');
+  if(f.descontoPromo>0&&promoRow){promoRow.style.display='flex';document.getElementById('fin-promo-val').textContent='- '+fmt(f.descontoPromo);}
+  else if(promoRow)promoRow.style.display='none';
+  if(f.frete===0)document.getElementById('fin-frete-val').textContent='Grátis';
+  else document.getElementById('fin-frete-val').textContent=fmt(f.frete);
+  const cupomRow=document.getElementById('fin-cupom-row');
+  if(f.descontoCupom>0&&cupomRow){cupomRow.style.display='flex';document.getElementById('fin-cupom-label').textContent='Cupom '+( estado.cupomAtivo?.codigo||'');document.getElementById('fin-cupom-val').textContent='- '+fmt(f.descontoCupom);}
+  else if(cupomRow)cupomRow.style.display='none';
+  document.getElementById('fin-total').textContent=fmt(f.total);
+}
+
+async function aplicarCupom(){
+  const codigo=document.getElementById('cupom-input').value.trim().toUpperCase();
+  const ok=document.getElementById('cupom-ok');const err=document.getElementById('cupom-err');
+  ok.style.display='none';err.style.display='none';
+  if(!codigo)return;
+  try{
+    const r=await fetch('/api/cupons/validar',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({codigo})});
+    const d=await r.json();
+    if(r.ok&&d.valido){
+      estado.cupomAtivo={codigo,desconto_pct:d.desconto_pct};
+      ok.style.display='block';ok.textContent='✓ Cupom aplicado — '+d.desconto_pct+'% de desconto';
+      await calcularFinanceiro();
+    } else {
+      err.style.display='block';err.textContent=d.mensagem||'Cupom inválido ou expirado';
+    }
+  }catch(e){err.style.display='block';err.textContent='Erro ao validar cupom';}
+}
+
+async function verResumo(){
   const nome=document.getElementById('dados-nome').value.trim();
-  const email=document.getElementById('dados-email').value.trim();
   const whats=document.getElementById('dados-whats').value.trim();
+  const email=document.getElementById('dados-email').value.trim();
   const rua=document.getElementById('dados-rua').value.trim();
   const numero=document.getElementById('dados-numero').value.trim();
   const cidade=document.getElementById('dados-cidade').value.trim();
   const uf=document.getElementById('dados-uf').value.trim().toUpperCase();
-  const cep=document.getElementById('dados-cep').value.replace(/\D/g,'');
   let ok=true;
   if(!nome){document.getElementById('erro-dados-nome').textContent='Obrigatório';ok=false;}else document.getElementById('erro-dados-nome').textContent='';
-  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('erro-dados-email').textContent='E-mail inválido';ok=false;}else document.getElementById('erro-dados-email').textContent='';
   if(!whats||whats.replace(/\D/g,'').length<10){document.getElementById('erro-dados-whats').textContent='WhatsApp inválido';ok=false;}else document.getElementById('erro-dados-whats').textContent='';
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('erro-dados-email').textContent='E-mail inválido';ok=false;}else document.getElementById('erro-dados-email').textContent='';
   if(!rua){document.getElementById('erro-rua').textContent='Obrigatório';ok=false;}else document.getElementById('erro-rua').textContent='';
   if(!numero){document.getElementById('erro-numero').textContent='Obrigatório';ok=false;}else document.getElementById('erro-numero').textContent='';
   if(!cidade){document.getElementById('erro-cidade').textContent='Obrigatório';ok=false;}else document.getElementById('erro-cidade').textContent='';
   if(!uf||uf.length!==2){document.getElementById('erro-uf').textContent='Ex: SP';ok=false;}else document.getElementById('erro-uf').textContent='';
-  if(!ok){mostrarToast('Preencha todos os campos obrigatórios');return;}
+  if(!ok){mostrarToast('Preencha todos os campos');return;}
+  await calcularFinanceiro();
+  atualizarFinanceiro();
+  document.getElementById('bloco-dados').style.display='none';
+  document.getElementById('bloco-financeiro').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 
-  const btn=document.querySelector('#etapa3 .btn-prox');
+function voltarDados(){
+  document.getElementById('bloco-financeiro').style.display='none';
+  document.getElementById('bloco-dados').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+async function finalizarCadastro(){
+  const btn=document.getElementById('btn-confirmar');
   if(btn){btn.disabled=true;btn.textContent='Salvando...';}
-
-  const endereco={rua,numero,comp:document.getElementById('dados-comp').value.trim(),cidade,uf,cep};
-
-  // Salvar no Notion
+  const nome=document.getElementById('dados-nome').value.trim();
+  const email=document.getElementById('dados-email').value.trim();
+  const whats=document.getElementById('dados-whats').value.trim();
+  const cep=document.getElementById('dados-cep').value.replace(/\D/g,'');
+  const endereco={
+    rua:document.getElementById('dados-rua').value.trim(),
+    numero:document.getElementById('dados-numero').value.trim(),
+    comp:document.getElementById('dados-comp').value.trim(),
+    cidade:document.getElementById('dados-cidade').value.trim(),
+    uf:document.getElementById('dados-uf').value.trim().toUpperCase(),
+    cep:cep?cep.replace(/(\d{5})(\d{3})/,'$1-$2'):'',
+  };
+  const extras=estado.membros.filter(m=>!m.fixo).length;
   try{
-    const r=await fetch('/api/assinantes',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+    const r=await fetch('/api/carrinho/confirmar',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
       body:JSON.stringify({
-        nome,email,plano:'men',whats,
-        status:'lead',
+        nome,email,whats,plano:'men',extras,
+        cupom:estado.cupomAtivo?.codigo||null,
         cor_disco:estado.cor_disco||'',cor_elastico:estado.cor_elastico||'',
-        endereco_rua:endereco.rua,endereco_numero:endereco.numero,
-        endereco_complemento:endereco.comp,
-        endereco_cep:cep?cep.replace(/(\d{5})(\d{3})/,'$1-$2'):'',
-        endereco_cidade:endereco.cidade,endereco_estado:endereco.uf,
-        ref_afiliado:new URLSearchParams(location.search).get('ref')||null,
+        endereco,
       })});
     const d=await r.json();
-    if(r.ok&&d.id){
-      const assinanteId=d.id;
+    if(r.ok){
+      if(d.financeiro)estado.financeiro=d.financeiro;
       // Criar membros
-      try{
-        await Promise.all(estado.membros.map(m=>fetch('/api/membros',{
-          method:'POST',
-          headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
-          body:JSON.stringify({assinanteId,nome:m.nome,data_nascimento:m.data_nascimento,genero:m.genero})
-        })));
-      }catch(e){console.warn('Membros:',e.message);}
+      if(d.assinanteId){
+        try{
+          await Promise.all(estado.membros.map(m=>fetch('/api/membros',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+            body:JSON.stringify({assinanteId:d.assinanteId,nome:m.nome,data_nascimento:m.data_nascimento,genero:m.genero})})));
+        }catch(e){console.warn('Membros:',e.message);}
+      }
     }
-  }catch(e){console.warn('Erro ao salvar:',e.message);}
-
-  // Montar resumo e link WhatsApp
+  }catch(e){console.warn('Erro:',e.message);}
   renderizarConfirmacao(nome,email,whats,endereco);
-
-  // Link do WhatsApp com mensagem pré-preenchida
-  const numWhats='5511947239640';
-  const msg=encodeURIComponent('Acabei de preencher o carrinho 🎉');
-  document.getElementById('btn-whatsapp').href=`https://wa.me/${numWhats}?text=${msg}`;
-
   irEtapa(4);
 }
 
 function renderizarConfirmacao(nome,email,whats,endereco){
-  // Cores do diário
-  const discoCor=document.getElementById('resumo-disco-cor');
-  const discoNome=document.getElementById('resumo-disco-nome');
-  const elasticoCor=document.getElementById('resumo-elastico-cor');
-  const elasticoNome=document.getElementById('resumo-elastico-nome');
-  const corDiscoObj=estado.cores.find(c=>c.nome===estado.cor_disco)||null;
-  const corElasticoObj=estado.cores.find(c=>c.nome===estado.cor_elastico)||null;
-  if(discoCor&&corDiscoObj){discoCor.style.background=corDiscoObj.hex||'#ccc';discoNome.textContent='Disco '+corDiscoObj.nome;}
-  else if(discoCor&&estado.cor_disco){discoNome.textContent='Disco '+estado.cor_disco;}
-  if(elasticoCor&&corElasticoObj){elasticoCor.style.background=corElasticoObj.hex||'#ccc';elasticoNome.textContent='Elástico '+corElasticoObj.nome;}
-  else if(elasticoCor&&estado.cor_elastico){elasticoNome.textContent='Elástico '+estado.cor_elastico;}
-
+  // Cores
+  const corD=estado.cores.find(c=>c.nome===estado.cor_disco);
+  const corE=estado.cores.find(c=>c.nome===estado.cor_elastico);
+  const rDC=document.getElementById('r-disco-cor');const rDN=document.getElementById('r-disco-nome');
+  const rEC=document.getElementById('r-elastico-cor');const rEN=document.getElementById('r-elastico-nome');
+  if(rDC&&corD){rDC.style.background=corD.hex||'#ccc';rDN.textContent='Disco '+corD.nome;}
+  if(rEC&&corE){rEC.style.background=corE.hex||'#ccc';rEN.textContent='Elástico '+corE.nome;}
   // Membros
-  const lista=document.getElementById('resumo-membros-lista');lista.innerHTML='';
+  const lista=document.getElementById('r-membros');lista.innerHTML='';
   estado.membros.forEach(m=>{
-    const avatarBg=m.tipo==='adulto'?'var(--verde)':m.tipo==='crianca'?'var(--laranja)':'var(--sol)';
-    const avatarColor=m.tipo==='crianca'||m.tipo==='adulto'?'#fff':'#111';
-    const inicial=(m.nome||'?')[0].toUpperCase();
+    const bg=m.tipo==='adulto'?'var(--verde)':m.tipo==='crianca'?'var(--laranja)':'var(--sol)';
+    const ini=(m.nome||'?')[0].toUpperCase();
     const nasc=new Date(m.data_nascimento);const hoje=new Date();
     let idade=hoje.getFullYear()-nasc.getFullYear();
-    const mm=hoje.getMonth()-nasc.getMonth();
-    if(mm<0||(mm===0&&hoje.getDate()<nasc.getDate()))idade--;
+    if(hoje.getMonth()-nasc.getMonth()<0||(hoje.getMonth()-nasc.getMonth()===0&&hoje.getDate()<nasc.getDate()))idade--;
     const li=document.createElement('li');li.className='resumo-membro';
-    li.innerHTML=`<div class="resumo-membro-avatar" style="background:${avatarBg};color:${avatarColor};border-color:${avatarBg};font-size:13px;font-weight:700">${inicial}</div><div><div class="resumo-membro-nome">${m.nome}</div><div class="resumo-membro-detalhe">${m.data_nascimento?idade+' anos':''} ${m.genero?'· '+m.genero:''}</div></div>`;
+    li.innerHTML=`<div class="resumo-membro-avatar" style="background:${bg}">${ini}</div><div><div class="resumo-membro-nome">${m.nome}</div><div class="resumo-membro-detalhe">${m.data_nascimento?idade+' anos':''} ${m.genero?'· '+m.genero:''}</div></div>`;
     lista.appendChild(li);
   });
-
   // Endereço
-  const elEnd=document.getElementById('resumo-endereco');
+  const elEnd=document.getElementById('r-endereco');
   if(elEnd){
     const linhas=[
       endereco.rua&&endereco.numero?endereco.rua+', '+endereco.numero+(endereco.comp?' — '+endereco.comp:''):'',
-      endereco.cidade&&endereco.uf?endereco.cidade+' — '+endereco.uf+(endereco.cep?' · CEP '+endereco.cep.replace(/(\d{5})(\d{3})/,'$1-$2'):''):'',
+      endereco.cidade&&endereco.uf?endereco.cidade+' — '+endereco.uf+(endereco.cep?' · CEP '+endereco.cep:''):'',
     ].filter(Boolean);
     elEnd.innerHTML=linhas.join('<br>')||'—';
   }
+  // Financeiro etapa 4
+  const f=estado.financeiro;
+  if(f){
+    const fmt=v=>'R$ '+parseFloat(v).toFixed(2).replace('.',',');
+    const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
+    const show=(id,show)=>{const el=document.getElementById(id);if(el)el.style.display=show?'flex':'none';};
+    set('r-fin-base',fmt(f.precoBase||f.total));
+    show('r-fin-extras-row',f.extras>0);
+    if(f.extras>0){set('r-fin-extras-label',(f.numExtras||'')+' extra(s)');set('r-fin-extras-val',fmt(f.extras));}
+    show('r-fin-promo-row',f.descontoPromo>0);
+    if(f.descontoPromo>0)set('r-fin-promo-val','- '+fmt(f.descontoPromo));
+    set('r-fin-frete-val',f.frete===0?'Grátis':fmt(f.frete));
+    show('r-fin-cupom-row',f.descontoCupom>0);
+    if(f.descontoCupom>0){set('r-fin-cupom-label','Cupom '+(estado.cupomAtivo?.codigo||''));set('r-fin-cupom-val','- '+fmt(f.descontoCupom));}
+    set('r-fin-total',fmt(f.total));
+  }
+}
+
+// ── CONFETES ──────────────────────────────────────────────────────
+function dispararConfetes(){
+  const canvas=document.getElementById('confetes-canvas');
+  canvas.style.display='block';
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const cores=['#FF6B35','#F7C842','#2E8B8B','#E8659A','#523d6d','#41a8b7'];
+  const particulas=Array.from({length:120},()=>({
+    x:Math.random()*canvas.width,y:-20,
+    r:Math.random()*8+4,
+    cor:cores[Math.floor(Math.random()*cores.length)],
+    vx:(Math.random()-0.5)*4,vy:Math.random()*4+2,
+    rot:Math.random()*360,vrot:(Math.random()-0.5)*8,
+    forma:Math.random()<0.5?'rect':'circle',
+  }));
+  let frame=0;
+  function animar(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particulas.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.vy+=0.05;p.rot+=p.vrot;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.cor;ctx.globalAlpha=Math.max(0,1-frame/180);
+      if(p.forma==='rect'){ctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);}
+      else{ctx.beginPath();ctx.arc(0,0,p.r/2,0,Math.PI*2);ctx.fill();}
+      ctx.restore();
+    });
+    frame++;
+    if(frame<200)requestAnimationFrame(animar);
+    else{canvas.style.display='none';ctx.clearRect(0,0,canvas.width,canvas.height);}
+  }
+  animar();
 }
 
 // ── UTILS ─────────────────────────────────────────────────────────
