@@ -2,7 +2,7 @@
 
 > Leia este arquivo **inteiro** antes de modificar qualquer código neste projeto.
 
----
+----
 
 ## 1. Visão Geral do Projeto
 
