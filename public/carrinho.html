@@ -654,7 +654,6 @@ async function irEtapa4(){
   if(!ok){mostrarToast('Preencha todos os campos obrigatórios');return;}
   estado.endereco={rua,numero,comp:document.getElementById('dados-comp').value.trim(),cidade,uf,cep};
   estado.email=email;
-  estado.plano='men';
   // Criar lead no Notion
   try{
     await fetch('/api/assinantes/lead',{
@@ -809,7 +808,6 @@ async function aplicarCupom(){
   }catch(e){err.textContent='Erro ao validar cupom';err.style.display='block';}
 }
 async function confirmarDadosEPagar(){
-  estado.plano='men';
   const whats=document.getElementById('pag-whats').value.trim();
   const cpf=document.getElementById('pag-cpf').value.trim();
   let ok=true;
@@ -860,7 +858,6 @@ async function confirmarDadosEPagar(){
 }
 function mascaraWhats(el){let v=el.value.replace(/\D/g,'').substring(0,11);if(v.length>6)v=v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');else if(v.length>2)v=v.replace(/(\d{2})(\d{0,5})/,'($1) $2');else if(v.length)v=v.replace(/(\d{0,2})/,'($1');el.value=v;}
 async function iniciarMercadoPago(){
-  estado.plano='men';
   const container=document.getElementById('mp-bricks-container');
   console.log('[MP] Iniciando Mercado Pago...');
   // Limpa instância anterior para evitar bug ao voltar e retornar
