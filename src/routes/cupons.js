@@ -73,3 +73,51 @@ router.post('/api/cupons/usar', async (req, res) => {
 });
 
 module.exports = router;
+
+// ── POST /api/cupons/calcular ──────────────────────────────────────────────
+// Calcula o total com plano + extras + cupom (usado pelo frontend)
+router.post('/api/cupons/calcular', async (req, res) => {
+  try {
+    const { plano, extras, cupom } = req.body;
+    if (!plano) return res.status(400).json({ error: 'Plano obrigatório.' });
+
+    const planos = await notion.listarPlanos();
+    const planoInfo = planos.find(p => p.codigo === plano);
+    if (!planoInfo) return res.status(400).json({ error: 'Plano inválido.' });
+
+    const precoOriginal = parseFloat(planoInfo.preco || 0);
+    const precoPromo = parseFloat(planoInfo.preco_promo || 0);
+    const precoBase = precoPromo || precoOriginal;
+    const descontoPromo = precoPromo && precoPromo < precoOriginal ? precoOriginal - precoPromo : 0;
+    const numExtras = parseInt(extras) || 0;
+    const valorExtras = numExtras * 25;
+    const subtotal = precoBase + valorExtras;
+    const frete = planoInfo.frete_gratis ? 0 : parseFloat(planoInfo.frete || 0);
+
+    let descontoCupom = 0;
+    if (cupom) {
+      const cupomData = await notion.buscarCupom(cupom.toUpperCase());
+      if (cupomData && cupomData.properties['Ativo']?.checkbox) {
+        let pct = cupomData.properties['Desconto %']?.number || 0;
+        if (pct > 0 && pct < 1) pct = pct * 100;
+        const usos = cupomData.properties['Usos disponíveis']?.number;
+        if (usos === null || usos > 0) descontoCupom = Math.round(subtotal * pct) / 100;
+      }
+    }
+
+    const total = Math.max(0, subtotal - descontoCupom) + frete;
+
+    return res.json({
+      precoBase,
+      descontoPromo,
+      extras: valorExtras,
+      numExtras,
+      frete,
+      descontoCupom,
+      total,
+    });
+  } catch (err) {
+    console.error('POST /api/cupons/calcular:', err.message);
+    res.status(500).json({ error: 'Erro ao calcular total.' });
+  }
+});
