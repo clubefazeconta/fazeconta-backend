@@ -60,10 +60,12 @@ router.post('/api/asaas/cobrar', async (req, res) => {
     return res.status(500).json({ error: 'ASAAS_API_KEY não configurada no servidor.' });
   }
 
-  const { assinanteId, nome, email, plano, cupom, valor, cartao, titular } = req.body;
+  const { assinanteId, plano, cupom, valor, cartao, titular } = req.body;
+  const nome  = req.body.nome  || cartao?.nome || 'Cliente';
+  const email = req.body.email || `${titular?.cpf?.replace(/\D/g,'')}@checkout.fazeconta.com.br`;
 
   // Validação básica
-  if (!email || !valor || !cartao?.numero || !cartao?.cvv || !titular?.cpf) {
+  if (!valor || !cartao?.numero || !cartao?.cvv || !titular?.cpf) {
     return res.status(400).json({ error: 'Dados incompletos.' });
   }
 
