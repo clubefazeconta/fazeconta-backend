@@ -232,7 +232,7 @@ router.get('/api/mp/pagamento/:id/status', async (req, res) => {
 // Calcula total, salva assinante e cria pagamento pendente no Notion
 router.post('/api/carrinho/confirmar', async (req, res) => {
   try {
-    const { email, nome, whats, plano, extras, cupom, endereco, cor_disco, cor_elastico } = req.body;
+    const { email, nome, whats, plano, extras, cupom, endereco, cor_disco, cor_elastico, detalhes_carrinho } = req.body;
     if (!email || !nome || !plano) return res.status(400).json({ error: 'Dados obrigatórios ausentes.' });
 
     const { total, _precoBase, _valorExtras, _frete, desconto } = await calcularTotalBackend({ plano, extras, cupom });
@@ -252,6 +252,7 @@ router.post('/api/carrinho/confirmar', async (req, res) => {
       endereco_cep: endereco?.cep || '',
       endereco_cidade: endereco?.cidade || '',
       endereco_estado: endereco?.uf || '',
+      detalhes_carrinho: detalhes_carrinho || '',
     });
 
     // Criar pagamento pendente no Notion
