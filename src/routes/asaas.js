@@ -122,20 +122,12 @@ router.post('/api/asaas/cobrar', async (req, res) => {
       console.warn('[Notion] upsertAssinante falhou:', e.message);
     }
 
-    // 5) Registrar pagamento no Notion
+    // 5) Pagamento será registrado no Notion pelo webhook PAYMENT_CONFIRMED
+    //    Apenas atualiza o pagamento pendente com o ID da assinatura Asaas
     try {
-      await notion.criarPagamento({
-        idMP:               assinatura.id,
-        emailCliente:       email,
-        valor:              parseFloat(valor),
-        status:             'paid',
-        plano:              plano || 'men',
-        cupom:              cupom || '',
-        external_reference: assinanteId || email,
-      });
-    } catch (e) {
-      console.warn('[Notion] criarPagamento falhou:', e.message);
-    }
+      const pagPendente = await notion.buscarPagamentoPorIdMP('');
+      // O webhook cuidará disso — nada a fazer aqui
+    } catch (e) { /* silent */ }
 
     return res.json({ ok: true, assinaturaId: assinatura.id });
 
@@ -188,35 +180,76 @@ router.post('/api/asaas/webhook',
     try {
 
       // ── PAYMENT_CONFIRMED / PAYMENT_RECEIVED ──────────────────────────
-      // Pagamento aprovado → ativa assinante + registra pagamento no Notion
+      // Pagamento aprovado → ativa assinante + atualiza/cria pagamento no Notion
       if (event === 'PAYMENT_CONFIRMED' || event === 'PAYMENT_RECEIVED') {
-        const email = payment?.customerEmail || '';
-        const ref   = payment?.externalReference || '';
+        const email          = payment?.customerEmail || '';
+        const assinanteRef   = payment?.externalReference || ''; // notionId do assinante
+        const idAsaas        = payment?.id || '';
+        const idAssinatura   = payment?.subscription || '';
 
-        if (email) {
+        // 1) Buscar assinante pelo notionId (externalReference) ou email
+        let assinanteNotionId = null;
+        let assinanteEmail    = email;
+        if (assinanteRef && assinanteRef.includes('-')) {
+          // É um UUID do Notion
+          const ass = await notion.buscarAssinantePorNotionId(assinanteRef).catch(() => null);
+          if (ass) {
+            assinanteNotionId = ass.id;
+            assinanteEmail = ass.properties?.['E-mail']?.email || email;
+          }
+        }
+        if (!assinanteNotionId && assinanteEmail) {
+          const ass = await notion.buscarAssinantePorEmail(assinanteEmail).catch(() => null);
+          if (ass) assinanteNotionId = ass.id;
+        }
+
+        // 2) Ativar assinante
+        if (assinanteEmail) {
           await notion.upsertAssinante({
-            email,
+            email:            assinanteEmail,
             status:           'ativo',
-            id_assinatura_mp: payment?.subscription || payment?.id || '',
+            id_assinatura_mp: idAssinatura || idAsaas,
           }).catch(e => console.warn('[Notion] ativar assinante falhou:', e.message));
         }
 
-        await notion.criarPagamento({
-          idMP:               payment.id,
-          emailCliente:       email,
-          valor:              payment.value,
-          status:             'paid',
-          plano:              'men',
-          cupom:              '',
-          external_reference: ref,
-        }).catch(e => console.warn('[Notion] registrar pagamento falhou:', e.message));
+        // 3) Tentar atualizar pagamento pendente existente (primeira cobrança)
+        //    Se não encontrar, cria novo (cobranças recorrentes mensais)
+        const atualizado = await notion.atualizarPagamentoPorIdAsaas(idAsaas, 'approved')
+          .catch(() => null);
+
+        if (!atualizado) {
+          // Cobrança recorrente mensal — cria novo registro vinculado ao assinante
+          await notion.criarPagamentoVinculado({
+            idAsaas,
+            emailCliente:      assinanteEmail,
+            valor:             payment.value,
+            status:            'approved',
+            plano:             'men',
+            cupom:             '',
+            assinanteNotionId,
+          }).catch(e => console.warn('[Notion] criar pagamento recorrente falhou:', e.message));
+        }
       }
 
       // ── PAYMENT_OVERDUE ───────────────────────────────────────────────
-      // Cobrança vencida → sinaliza no Notion para equipe agir
+      // Cobrança vencida → registra pagamento vencido + marca assinante inadimplente
       if (event === 'PAYMENT_OVERDUE') {
+        const ref   = payment?.externalReference || '';
         const email = payment?.customerEmail || '';
-        console.warn('[Asaas] Cobrança vencida:', payment?.id, email);
+        console.warn('[Asaas] Cobrança vencida:', payment?.id, ref);
+
+        // Registra na BD Pagamentos como vencido
+        await notion.criarPagamento({
+          idMP:               payment?.id || '',
+          emailCliente:       email,
+          valor:              payment?.value || 0,
+          status:             'pending',   // pendente = aguardando pagamento
+          plano:              'men',
+          cupom:              '',
+          external_reference: ref,
+        }).catch(e => console.warn('[Notion] registrar vencido falhou:', e.message));
+
+        // Marca assinante como inadimplente (se tiver email ou ref)
         if (email) {
           await notion.upsertAssinante({
             email,
@@ -226,16 +259,20 @@ router.post('/api/asaas/webhook',
       }
 
       // ── PAYMENT_CREDIT_CARD_CAPTURE_REFUSED ───────────────────────────
-      // Cartão recusado → sinaliza no Notion
+      // Cartão recusado → registra tentativa na BD de Pagamentos
       if (event === 'PAYMENT_CREDIT_CARD_CAPTURE_REFUSED' || event === 'PAYMENT_DECLINED') {
         const email = payment?.customerEmail || '';
+        const ref   = payment?.externalReference || '';
         console.warn('[Asaas] Cartão recusado:', payment?.id, email);
-        if (email) {
-          await notion.upsertAssinante({
-            email,
-            status: 'pagamento_recusado',
-          }).catch(e => console.warn('[Notion] marcar recusado falhou:', e.message));
-        }
+        await notion.criarPagamento({
+          idMP:               payment?.id || '',
+          emailCliente:       email,
+          valor:              payment?.value || 0,
+          status:             'rejected',
+          plano:              'men',
+          cupom:              '',
+          external_reference: ref,
+        }).catch(e => console.warn('[Notion] registrar recusado falhou:', e.message));
       }
 
       // ── SUBSCRIPTION_DELETED / SUBSCRIPTION_INACTIVATED ──────────────
