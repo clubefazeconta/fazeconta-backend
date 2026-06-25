@@ -64,7 +64,7 @@ router.post('/api/cupons/calcular', async (req, res) => {
 
     const precoOriginal = parseFloat(planoInfo.preco || 0);
     const precoPromo = parseFloat(planoInfo.preco_promo || 0);
-    const precoBase = precoPromo || precoOriginal;
+    const precoBase = precoPromo || precoOriginal;  // usado no cálculo
     const descontoPromo =
       precoPromo && precoPromo < precoOriginal ? precoOriginal - precoPromo : 0;
 
@@ -89,7 +89,7 @@ router.post('/api/cupons/calcular', async (req, res) => {
     const total = Math.max(0, subtotal - descontoCupom) + frete;
 
     return res.json({
-      precoBase,
+      precoBase: precoOriginal,   // preço cheio — para exibir na linha "Box Mensal"
       descontoPromo,
       extras: valorExtras,
       numExtras,
