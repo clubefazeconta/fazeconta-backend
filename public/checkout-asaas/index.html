@@ -335,6 +335,11 @@
       <input type="tel" id="titular-cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric">
       <div class="campo-erro" id="err-titular-cpf"></div>
     </div>
+    <div class="field">
+      <label>Telefone (com DDD) <span>*</span></label>
+      <input type="tel" id="titular-fone" placeholder="(11) 99999-9999" maxlength="15" inputmode="numeric">
+      <div class="campo-erro" id="err-titular-fone"></div>
+    </div>
     <div class="row-2">
       <div class="field">
         <label>CEP <span>*</span></label>
@@ -544,6 +549,13 @@ document.getElementById('titular-cpf').addEventListener('input', function () {
   this.value = v;
 });
 
+document.getElementById('titular-fone').addEventListener('input', function () {
+  let v = this.value.replace(/\D/g, '').substring(0, 11);
+  if (v.length > 6) v = v.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
+  else if (v.length > 2) v = v.replace(/(\d{2})(\d+)/, '($1) $2');
+  this.value = v;
+});
+
 document.getElementById('titular-cep').addEventListener('input', function () {
   let v = this.value.replace(/\D/g, '').substring(0, 8);
   if (v.length > 5) v = v.replace(/(\d{5})(\d{1,3})/, '$1-$2');
@@ -604,6 +616,9 @@ function validarCampos() {
   const cep = document.getElementById('titular-cep').value.replace(/\D/g, '');
   if (cep.length !== 8) { setErro('titular-cep', 'CEP inválido'); ok = false; }
 
+  const fone = document.getElementById('titular-fone').value.replace(/\D/g, '');
+  if (fone.length < 10) { setErro('titular-fone', 'Telefone inválido'); ok = false; }
+
   const numero = document.getElementById('titular-numero').value.trim();
   if (!numero) { setErro('titular-numero', 'Obrigatório'); ok = false; }
 
@@ -652,6 +667,7 @@ async function processarPagamento() {
     // Titular
     titular: {
       cpf:    document.getElementById('titular-cpf').value.replace(/\D/g, ''),
+      fone:   document.getElementById('titular-fone').value.replace(/\D/g, ''),
       cep:    document.getElementById('titular-cep').value.replace(/\D/g, ''),
       numero: document.getElementById('titular-numero').value.trim(),
     },
