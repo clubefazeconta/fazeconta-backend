@@ -641,6 +641,7 @@ async function processarPagamento() {
 
     // Cartão
     cartao: {
+      nome:       document.getElementById('card-name').value.trim(),
       numero:     document.getElementById('card-number').value.replace(/\D/g, ''),
       nome:       document.getElementById('card-name').value.trim(),
       validade:   `${expMes}/20${expAno}`,
