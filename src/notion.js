@@ -98,7 +98,6 @@ async function _upsertAssinanteImpl(dados) {
     id_assinatura_mp,
     meses_pagos_delta,
     data_inicio,
-    detalhes_carrinho,
   } = dados;
 
   const props = {};
@@ -120,7 +119,6 @@ async function _upsertAssinanteImpl(dados) {
   if (ref_afiliado) props['Ref Afiliado'] = txt(ref_afiliado);
   if (id_assinatura_mp) props['ID Assinatura MP'] = txt(id_assinatura_mp);
   if (data_inicio) props['Data de início'] = date(data_inicio);
-  if (detalhes_carrinho) props['Detalhes do carrinho'] = txt(detalhes_carrinho);
 
   const existente = email ? await buscarAssinantePorEmail(email) : null;
 
@@ -330,31 +328,34 @@ function planoLabel(codigo) {
 
 function statusLabel(status) {
   const map = {
-    lead: 'Lead',
+    lead:               'Lead',
     aguardando_pagamento: 'Aguardando pagamento',
-    ativo: 'Ativo',
-    cancelado: 'Cancelado',
-    inativo: 'Inativo',
-    follow_up_exp: 'Follow up Exp',
+    ativo:              'Ativo',
+    cancelado:          'Cancelado',
+    inativo:            'Inativo',
+    follow_up_exp:      'Follow up Exp',
+    inadimplente:       'Inadimplente',
+    pagamento_recusado: 'Pagamento recusado',
   };
   return map[status] || status;
 }
 
 function statusPagamentoLabel(status) {
   const map = {
-    pending: 'Pendente',
-    approved: 'Aprovado',
-    authorized: 'Aprovado',
-    rejected: 'Recusado',
-    refunded: 'Reembolsado',
-    cancelled: 'Recusado',
-    in_process: 'Pendente',
+    pending:      'Pendente',
+    approved:     'Aprovado',
+    authorized:   'Aprovado',
+    paid:         'Aprovado',
+    rejected:     'Recusado',
+    refunded:     'Reembolsado',
+    cancelled:    'Recusado',
+    in_process:   'Pendente',
     charged_back: 'Reembolsado',
   };
   return map[status] || 'Pendente';
 }
 
-const HIERARQUIA = ['Lead', 'Aguardando pagamento', 'Follow up Exp', 'Ativo', 'Inativo', 'Cancelado'];
+const HIERARQUIA = ['Lead', 'Aguardando pagamento', 'Follow up Exp', 'Ativo', 'Inadimplente', 'Pagamento recusado', 'Inativo', 'Cancelado'];
 function podeAtualizarStatus(paginaExistente, novoStatus) {
   const atual = paginaExistente.properties?.Status?.status?.name || '';
   const novo = statusLabel(novoStatus);
