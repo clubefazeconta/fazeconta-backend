@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faz & Conta — Finalizar assinatura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --laranja: #FF6B35;
+      --verde:   #2E8B8B;
+      --sol:     #F7C842;
+      --marinho: #1A3A4A;
+      --fundo:   #FAF7F0;
+      --mut:     #888;
+      --borda:   #E0DDD5;
+      --card:    #FFFFFF;
+      --erro:    #E55;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--fundo);
+      color: var(--marinho);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--marinho);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -.5px;
+    }
+    .logo span { color: var(--sol); }
+
+    /* ── LAYOUT ── */
+    .page {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    .page-title {
+      font-family: 'Fraunces', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--marinho);
+      margin-bottom: 4px;
+    }
+    .page-sub {
+      font-size: 13px;
+      color: var(--mut);
+      margin-bottom: 28px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      border: 1.5px solid var(--borda);
+    }
+    .card-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--mut);
+      margin-bottom: 16px;
+    }
+
+    /* ── RESUMO FINANCEIRO ── */
+    .fin-linha {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: var(--marinho);
+    }
+    .fin-linha.promo { color: var(--verde); font-weight: 600; }
+    .fin-linha.cupom-line { color: var(--verde); font-weight: 600; }
+    .fin-sep { border: none; border-top: 1.5px solid var(--borda); margin: 12px 0; }
+    .fin-total { font-size: 16px; font-weight: 700; }
+
+    /* ── CAMPOS ── */
+    .field { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--marinho);
+      margin-bottom: 6px;
+    }
+    label span { color: var(--erro); }
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--borda);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      color: var(--marinho);
+      background: #fff;
+      outline: none;
+      transition: border-color .15s;
+    }
+    input:focus, select:focus { border-color: var(--laranja); }
+    input.erro-campo { border-color: var(--erro); }
+    .campo-erro { font-size: 11px; color: var(--erro); margin-top: 4px; display: none; }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* cartão número com ícone */
+    .field-card { position: relative; }
+    .field-card input { padding-right: 44px; letter-spacing: .05em; }
+    .card-brand {
+      position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
+      font-size: 18px; pointer-events: none; transition: opacity .2s;
+    }
+
+    /* ── CUPOM ── */
+    .cupom-row { display: flex; gap: 8px; }
+    .cupom-row input { flex: 1; text-transform: uppercase; }
+    .btn-cupom {
+      padding: 11px 18px;
+      background: var(--marinho);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: opacity .15s;
+    }
+    .btn-cupom:hover { opacity: .85; }
+    .cupom-ok { font-size: 12px; color: var(--verde); font-weight: 600; margin-top: 6px; display: none; }
+    .cupom-err { font-size: 12px; color: var(--erro); margin-top: 6px; display: none; }
+
+    /* ── BOTÃO PAGAR ── */
+    .btn-pagar {
+      width: 100%;
+      background: var(--laranja);
+      color: #fff;
+      border: none;
+      padding: 18px;
+      border-radius: 100px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      margin-top: 8px;
+      transition: opacity .15s, transform .1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-pagar:hover { opacity: .92; }
+    .btn-pagar:active { transform: scale(.98); }
+    .btn-pagar:disabled { opacity: .6; cursor: not-allowed; }
+
+    /* spinner */
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255,255,255,.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .seguro {
+      text-align: center;
+      font-size: 11px;
+      color: var(--mut);
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* ── SUCESSO ── */
+    #tela-sucesso {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .sucesso-emoji { font-size: 56px; margin-bottom: 16px; }
+    .sucesso-titulo {
+      font-family: 'Fraunces', serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .sucesso-sub { font-size: 14px; color: var(--mut); line-height: 1.6; max-width: 320px; margin: 0 auto 28px; }
+    .btn-whats {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #25D366;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    /* ── ERRO GERAL ── */
+    .erro-geral {
+      background: #FFF0F0;
+      border: 1.5px solid #FFCDD2;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #C62828;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    /* ── ENV BADGE ── */
+    .env-badge {
+      display: inline-block;
+      background: #FFF3CD;
+      border: 1px solid #FFECB5;
+      color: #856404;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Faz <span>&</span> Conta</div>
+</header>
+
+<!-- ── TELA DE PAGAMENTO ── -->
+<div class="page" id="tela-pagamento">
+
+  <div class="env-badge" id="env-badge">🧪 Ambiente de testes</div>
+
+  <h1 class="page-titulo" style="font-family:'Fraunces',serif;font-size:26px;font-weight:700;margin-bottom:4px;">Finalizar assinatura 💳</h1>
+  <p class="page-sub" style="font-size:13px;color:var(--mut);margin-bottom:28px;">Pagamento seguro processado pelo Asaas</p>
+
+  <!-- Resumo financeiro -->
+  <div class="card">
+    <div class="card-label">Resumo</div>
+    <div class="fin-linha"><span>Box Mensal</span><span id="fin-base">—</span></div>
+    <div class="fin-linha promo" id="fin-promo-row" style="display:none"><span>Promoção por tempo limitado</span><span id="fin-promo">—</span></div>
+    <div class="fin-linha" id="fin-extras-row" style="display:none"><span id="fin-extras-label">Membro extra</span><span id="fin-extras">—</span></div>
+    <div class="fin-linha"><span>Frete</span><span id="fin-frete">Grátis</span></div>
+    <div class="fin-linha cupom-line" id="fin-cupom-row" style="display:none"><span id="fin-cupom-label">Cupom</span><span id="fin-cupom-val">—</span></div>
+    <hr class="fin-sep">
+    <div class="fin-linha fin-total"><span>Total mensal</span><span id="fin-total">—</span></div>
+  </div>
+
+  <!-- Cupom -->
+  <div class="card">
+    <div class="card-label">Cupom de desconto</div>
+    <div class="cupom-row">
+      <input type="text" id="cupom-input" placeholder="Código do cupom" autocomplete="off">
+      <button class="btn-cupom" onclick="aplicarCupom()">Aplicar</button>
+    </div>
+    <div class="cupom-ok" id="cupom-ok"></div>
+    <div class="cupom-err" id="cupom-err"></div>
+  </div>
+
+  <!-- Dados do cartão -->
+  <div class="card">
+    <div class="card-label">Dados do cartão</div>
+
+    <div class="field field-card">
+      <label>Número do cartão <span>*</span></label>
+      <input type="tel" id="card-number" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric" autocomplete="cc-number">
+      <span class="card-brand" id="card-brand"></span>
+      <div class="campo-erro" id="err-card-number"></div>
+    </div>
+
+    <div class="field">
+      <label>Nome no cartão <span>*</span></label>
+      <input type="text" id="card-name" placeholder="Como aparece no cartão" autocomplete="cc-name" style="text-transform:uppercase">
+      <div class="campo-erro" id="err-card-name"></div>
+    </div>
+
+    <div class="row-2">
+      <div class="field">
+        <label>Validade <span>*</span></label>
+        <input type="tel" id="card-exp" placeholder="MM/AA" maxlength="5" inputmode="numeric" autocomplete="cc-exp">
+        <div class="campo-erro" id="err-card-exp"></div>
+      </div>
+      <div class="field">
+        <label>CVV <span>*</span></label>
+        <input type="tel" id="card-cvv" placeholder="123" maxlength="4" inputmode="numeric" autocomplete="cc-csc">
+        <div class="campo-erro" id="err-card-cvv"></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Parcelas</label>
+      <select id="card-parcelas">
+        <option value="1">1× sem juros</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Dados do titular (necessário para Asaas) -->
+  <div class="card">
+    <div class="card-label">Dados do titular</div>
+    <div class="field">
+      <label>CPF <span>*</span></label>
+      <input type="tel" id="titular-cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric">
+      <div class="campo-erro" id="err-titular-cpf"></div>
+    </div>
+    <div class="row-2">
+      <div class="field">
+        <label>CEP <span>*</span></label>
+        <input type="tel" id="titular-cep" placeholder="00000-000" maxlength="9" inputmode="numeric">
+        <div class="campo-erro" id="err-titular-cep"></div>
+      </div>
+      <div class="field">
+        <label>Número <span>*</span></label>
+        <input type="text" id="titular-numero" placeholder="42">
+        <div class="campo-erro" id="err-titular-numero"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Erro geral -->
+  <div class="erro-geral" id="erro-geral"></div>
+
+  <!-- Botão pagar -->
+  <button class="btn-pagar" id="btn-pagar" onclick="processarPagamento()">
+    <span id="btn-texto">Assinar por <span id="btn-valor">R$ —</span>/mês</span>
+    <div class="spinner" id="spinner"></div>
+  </button>
+  <div class="seguro">🔒 Pagamento seguro · Cancele quando quiser</div>
+
+</div>
+
+<!-- ── TELA DE SUCESSO ── -->
+<div id="tela-sucesso" style="display:none;">
+  <div class="page">
+    <div class="sucesso-emoji">🎉</div>
+    <div class="sucesso-titulo">Sua tradição está quase pronta!</div>
+    <div class="sucesso-sub">Pagamento confirmado. Nossa equipe vai entrar em contato em até 2 horas úteis para finalizar o envio da sua box.</div>
+    <a class="btn-whats" id="btn-whats-sucesso" href="#" target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.117 1.534 5.84L.057 23.492a.5.5 0 00.614.614l5.652-1.477A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.373l-.36-.213-3.724.973.992-3.623-.234-.373A9.818 9.818 0 1112 21.818z"/></svg>
+      Falar com a equipe
+    </a>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════
+//  CONFIG — preencher após criar conta no Asaas
+// ════════════════════════════════════════════════════════════
+const CONFIG = {
+  // 'sandbox' para testes, 'production' para produção
+  asaasEnv: 'sandbox',
+
+  // Endpoint do seu backend que vai chamar a API do Asaas
+  // (nunca chame a API do Asaas direto do frontend — a key ficaria exposta)
+  backendUrl: '',   // ex: 'https://fazeconta-backend.railway.app'
+
+  // WhatsApp da equipe para botão pós-pagamento
+  whatsappTel: '5511932532749',
+};
+
+// ════════════════════════════════════════════════════════════
+//  ESTADO
+// ════════════════════════════════════════════════════════════
+const estado = {
+  financeiro: null,
+  cupomAtivo: null,
+  // Dados vindos do carrinho via query string (quando integrado)
+  assinanteId:  new URLSearchParams(location.search).get('aid') || null,
+  nome:         new URLSearchParams(location.search).get('nome') || '',
+  email:        new URLSearchParams(location.search).get('email') || '',
+  whats:        new URLSearchParams(location.search).get('whats') || '',
+  plano:        new URLSearchParams(location.search).get('plano') || 'men',
+  extras:       parseInt(new URLSearchParams(location.search).get('extras') || '0'),
+};
+
+// ════════════════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════════════════
+(async () => {
+  // Badge de ambiente
+  const badge = document.getElementById('env-badge');
+  if (CONFIG.asaasEnv === 'production') badge.style.display = 'none';
+  else badge.textContent = '🧪 Ambiente sandbox — cartões reais não são cobrados';
+
+  await calcularFinanceiro();
+  atualizarFinanceiro();
+})();
+
+// ════════════════════════════════════════════════════════════
+//  FINANCEIRO
+// ════════════════════════════════════════════════════════════
+async function calcularFinanceiro() {
+  try {
+    const r = await fetch(`${CONFIG.backendUrl}/api/cupons/calcular`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+      body: JSON.stringify({
+        plano: estado.plano,
+        extras: estado.extras,
+        cupom: estado.cupomAtivo?.codigo || null,
+      }),
+    });
+    if (r.ok) estado.financeiro = await r.json();
+  } catch (e) {
+    console.warn('calcularFinanceiro:', e.message);
+  }
+}
+
+function fmt(v) {
+  return 'R$ ' + parseFloat(v).toFixed(2).replace('.', ',');
+}
+
+function atualizarFinanceiro() {
+  const f = estado.financeiro;
+  if (!f) return;
+
+  document.getElementById('fin-base').textContent = fmt(f.precoBase);
+
+  const promoRow = document.getElementById('fin-promo-row');
+  if (f.descontoPromo > 0) {
+    promoRow.style.display = 'flex';
+    document.getElementById('fin-promo').textContent = '- ' + fmt(f.descontoPromo);
+  } else promoRow.style.display = 'none';
+
+  const extrasRow = document.getElementById('fin-extras-row');
+  if (f.extras > 0) {
+    extrasRow.style.display = 'flex';
+    document.getElementById('fin-extras-label').textContent =
+      f.numExtras + (f.numExtras > 1 ? ' membros extras' : ' membro extra');
+    document.getElementById('fin-extras').textContent = fmt(f.extras);
+  } else extrasRow.style.display = 'none';
+
+  document.getElementById('fin-frete').textContent = f.frete === 0 ? 'Grátis' : fmt(f.frete);
+
+  const cupomRow = document.getElementById('fin-cupom-row');
+  if (f.descontoCupom > 0) {
+    cupomRow.style.display = 'flex';
+    document.getElementById('fin-cupom-label').textContent =
+      'Cupom ' + (estado.cupomAtivo?.codigo || '');
+    document.getElementById('fin-cupom-val').textContent = '- ' + fmt(f.descontoCupom);
+  } else cupomRow.style.display = 'none';
+
+  document.getElementById('fin-total').textContent = fmt(f.total);
+  document.getElementById('btn-valor').textContent = fmt(f.total);
+
+  // Parcelas (só 1× por enquanto — expandir quando Asaas liberar)
+  const sel = document.getElementById('card-parcelas');
+  sel.innerHTML = `<option value="1">1× sem juros de ${fmt(f.total)}</option>`;
+}
+
+// ════════════════════════════════════════════════════════════
+//  CUPOM
+// ════════════════════════════════════════════════════════════
+async function aplicarCupom() {
+  const codigo = document.getElementById('cupom-input').value.trim().toUpperCase();
+  const okEl = document.getElementById('cupom-ok');
+  const errEl = document.getElementById('cupom-err');
+  okEl.style.display = 'none'; errEl.style.display = 'none';
+  if (!codigo) return;
+
+  try {
+    const r = await fetch(`${CONFIG.backendUrl}/api/cupons/validar`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+      body: JSON.stringify({ codigo }),
+    });
+    const d = await r.json();
+    if (r.ok && d.desconto_pct) {
+      estado.cupomAtivo = { codigo, desconto_pct: d.desconto_pct };
+      okEl.style.display = 'block';
+      okEl.textContent = '✓ Cupom aplicado — ' + d.desconto_pct + '% de desconto';
+      await calcularFinanceiro();
+      atualizarFinanceiro();
+    } else {
+      errEl.style.display = 'block';
+      errEl.textContent = d.error || 'Cupom inválido ou expirado';
+    }
+  } catch (e) {
+    errEl.style.display = 'block';
+    errEl.textContent = 'Erro ao validar cupom';
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+//  MÁSCARAS
+// ════════════════════════════════════════════════════════════
+document.getElementById('card-number').addEventListener('input', function () {
+  let v = this.value.replace(/\D/g, '').substring(0, 16);
+  this.value = v.replace(/(.{4})/g, '$1 ').trim();
+  detectarBandeira(v);
+});
+
+document.getElementById('card-exp').addEventListener('input', function () {
+  let v = this.value.replace(/\D/g, '').substring(0, 4);
+  if (v.length >= 3) v = v.slice(0, 2) + '/' + v.slice(2);
+  this.value = v;
+});
+
+document.getElementById('card-cvv').addEventListener('input', function () {
+  this.value = this.value.replace(/\D/g, '').substring(0, 4);
+});
+
+document.getElementById('card-name').addEventListener('input', function () {
+  this.value = this.value.toUpperCase();
+});
+
+document.getElementById('titular-cpf').addEventListener('input', function () {
+  let v = this.value.replace(/\D/g, '').substring(0, 11);
+  if (v.length > 9) v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, '$1.$2.$3-$4');
+  else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{1,3})/, '$1.$2.$3');
+  else if (v.length > 3) v = v.replace(/(\d{3})(\d{1,3})/, '$1.$2');
+  this.value = v;
+});
+
+document.getElementById('titular-cep').addEventListener('input', function () {
+  let v = this.value.replace(/\D/g, '').substring(0, 8);
+  if (v.length > 5) v = v.replace(/(\d{5})(\d{1,3})/, '$1-$2');
+  this.value = v;
+});
+
+// ════════════════════════════════════════════════════════════
+//  BANDEIRA DO CARTÃO
+// ════════════════════════════════════════════════════════════
+function detectarBandeira(num) {
+  const brandEl = document.getElementById('card-brand');
+  if (/^4/.test(num)) brandEl.textContent = '💳'; // Visa
+  else if (/^5[1-5]|^2[2-7]/.test(num)) brandEl.textContent = '💳'; // Master
+  else if (/^3[47]/.test(num)) brandEl.textContent = '💳'; // Amex
+  else if (/^6(?:011|5)/.test(num)) brandEl.textContent = '💳'; // Elo/Discover
+  else brandEl.textContent = num.length >= 4 ? '💳' : '';
+}
+
+// ════════════════════════════════════════════════════════════
+//  VALIDAÇÃO
+// ════════════════════════════════════════════════════════════
+function setErro(id, msg) {
+  const el = document.getElementById('err-' + id);
+  const input = document.getElementById(id.replace(/-/g, '-'));
+  if (el) { el.textContent = msg; el.style.display = msg ? 'block' : 'none'; }
+}
+
+function limparErros() {
+  document.querySelectorAll('.campo-erro').forEach(e => { e.style.display = 'none'; e.textContent = ''; });
+  document.getElementById('erro-geral').style.display = 'none';
+}
+
+function validarCampos() {
+  limparErros();
+  let ok = true;
+
+  const num = document.getElementById('card-number').value.replace(/\D/g, '');
+  if (num.length < 13) { setErro('card-number', 'Número inválido'); ok = false; }
+
+  const nome = document.getElementById('card-name').value.trim();
+  if (nome.length < 3) { setErro('card-name', 'Nome inválido'); ok = false; }
+
+  const exp = document.getElementById('card-exp').value;
+  if (!/^\d{2}\/\d{2}$/.test(exp)) { setErro('card-exp', 'Ex: 08/28'); ok = false; }
+  else {
+    const [mm, aa] = exp.split('/').map(Number);
+    const now = new Date();
+    const expDate = new Date(2000 + aa, mm - 1);
+    if (mm < 1 || mm > 12 || expDate < now) { setErro('card-exp', 'Cartão vencido'); ok = false; }
+  }
+
+  const cvv = document.getElementById('card-cvv').value;
+  if (cvv.length < 3) { setErro('card-cvv', 'CVV inválido'); ok = false; }
+
+  const cpf = document.getElementById('titular-cpf').value.replace(/\D/g, '');
+  if (cpf.length !== 11) { setErro('titular-cpf', 'CPF inválido'); ok = false; }
+
+  const cep = document.getElementById('titular-cep').value.replace(/\D/g, '');
+  if (cep.length !== 8) { setErro('titular-cep', 'CEP inválido'); ok = false; }
+
+  const numero = document.getElementById('titular-numero').value.trim();
+  if (!numero) { setErro('titular-numero', 'Obrigatório'); ok = false; }
+
+  return ok;
+}
+
+// ════════════════════════════════════════════════════════════
+//  PROCESSAR PAGAMENTO
+// ════════════════════════════════════════════════════════════
+async function processarPagamento() {
+  if (!validarCampos()) return;
+
+  if (!CONFIG.backendUrl) {
+    mostrarErroGeral('Backend não configurado. Defina CONFIG.backendUrl.');
+    return;
+  }
+
+  const btn = document.getElementById('btn-pagar');
+  const spinner = document.getElementById('spinner');
+  const btnTexto = document.getElementById('btn-texto');
+  btn.disabled = true;
+  spinner.style.display = 'block';
+  btnTexto.style.display = 'none';
+
+  const [expMes, expAno] = document.getElementById('card-exp').value.split('/');
+
+  const payload = {
+    // Identificação
+    assinanteId: estado.assinanteId,
+    nome:  estado.nome  || document.getElementById('card-name').value.trim(),
+    email: estado.email || '',
+    plano: estado.plano,
+    cupom: estado.cupomAtivo?.codigo || null,
+    valor: estado.financeiro?.total,
+
+    // Cartão
+    cartao: {
+      numero:     document.getElementById('card-number').value.replace(/\D/g, ''),
+      nome:       document.getElementById('card-name').value.trim(),
+      validade:   `${expMes}/20${expAno}`,
+      cvv:        document.getElementById('card-cvv').value,
+      parcelas:   parseInt(document.getElementById('card-parcelas').value),
+    },
+
+    // Titular
+    titular: {
+      cpf:    document.getElementById('titular-cpf').value.replace(/\D/g, ''),
+      cep:    document.getElementById('titular-cep').value.replace(/\D/g, ''),
+      numero: document.getElementById('titular-numero').value.trim(),
+    },
+  };
+
+  try {
+    const r = await fetch(`${CONFIG.backendUrl}/api/asaas/cobrar`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+      body: JSON.stringify(payload),
+    });
+    const d = await r.json();
+
+    if (r.ok && d.ok) {
+      mostrarSucesso();
+    } else {
+      mostrarErroGeral(d.error || 'Pagamento recusado. Verifique os dados e tente novamente.');
+      btn.disabled = false;
+      spinner.style.display = 'none';
+      btnTexto.style.display = 'inline';
+    }
+  } catch (e) {
+    mostrarErroGeral('Erro de conexão. Tente novamente.');
+    btn.disabled = false;
+    spinner.style.display = 'none';
+    btnTexto.style.display = 'inline';
+  }
+}
+
+function mostrarErroGeral(msg) {
+  const el = document.getElementById('erro-geral');
+  el.textContent = '⚠️ ' + msg;
+  el.style.display = 'block';
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function mostrarSucesso() {
+  document.getElementById('tela-pagamento').style.display = 'none';
+  const sucesso = document.getElementById('tela-sucesso');
+  sucesso.style.display = 'block';
+  // Montar link WhatsApp
+  const msg = encodeURIComponent(
+    `Olá! Acabei de finalizar minha assinatura do Faz & Conta 🎉\nNome: ${estado.nome}\nE-mail: ${estado.email}`
+  );
+  document.getElementById('btn-whats-sucesso').href =
+    `https://wa.me/${CONFIG.whatsappTel}?text=${msg}`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
