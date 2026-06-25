@@ -160,12 +160,21 @@ router.post('/api/asaas/cobrar', async (req, res) => {
 });
 
 // ── POST /api/asaas/webhook ───────────────────────────────────────────────
-// Recebe notificações do Asaas. Configurar no painel:
-//   URL: https://www.clubefazeconta.com.br/api/asaas/webhook
-//   Eventos: todos os de PAYMENT e SUBSCRIPTION
+// Eventos configurados no Asaas:
+//   PAYMENT_CONFIRMED, PAYMENT_RECEIVED, PAYMENT_OVERDUE,
+//   PAYMENT_CREDIT_CARD_CAPTURE_REFUSED, SUBSCRIPTION_DELETED,
+//   SUBSCRIPTION_INACTIVATED
 router.post('/api/asaas/webhook',
   express.raw({ type: '*/*' }),
   async (req, res) => {
+    // ── Validar token do Asaas ──────────────────────────────────────────
+    const tokenRecebido = req.headers['asaas-access-token'] || '';
+    const tokenEsperado = process.env.ASAAS_WEBHOOK_TOKEN || '';
+    if (tokenEsperado && tokenRecebido !== tokenEsperado) {
+      console.warn('[Asaas Webhook] token inválido:', tokenRecebido);
+      return res.status(401).json({ error: 'Token inválido.' });
+    }
+
     let evento;
     try {
       evento = JSON.parse(req.body.toString());
@@ -177,21 +186,21 @@ router.post('/api/asaas/webhook',
     console.log('[Asaas Webhook]', event, payment?.id || subscription?.id || '');
 
     try {
-      // ── Pagamento confirmado ──────────────────────────────────────────
-      if (event === 'PAYMENT_CONFIRMED' || event === 'PAYMENT_RECEIVED') {
-        const ref   = payment?.externalReference || '';
-        const email = payment?.customerEmail || '';
 
-        // Atualiza assinante para ativo
+      // ── PAYMENT_CONFIRMED / PAYMENT_RECEIVED ──────────────────────────
+      // Pagamento aprovado → ativa assinante + registra pagamento no Notion
+      if (event === 'PAYMENT_CONFIRMED' || event === 'PAYMENT_RECEIVED') {
+        const email = payment?.customerEmail || '';
+        const ref   = payment?.externalReference || '';
+
         if (email) {
           await notion.upsertAssinante({
             email,
-            status: 'ativo',
+            status:           'ativo',
             id_assinatura_mp: payment?.subscription || payment?.id || '',
-          }).catch(e => console.warn('[Notion] webhook upsert falhou:', e.message));
+          }).catch(e => console.warn('[Notion] ativar assinante falhou:', e.message));
         }
 
-        // Registra pagamento
         await notion.criarPagamento({
           idMP:               payment.id,
           emailCliente:       email,
@@ -200,19 +209,46 @@ router.post('/api/asaas/webhook',
           plano:              'men',
           cupom:              '',
           external_reference: ref,
-        }).catch(e => console.warn('[Notion] webhook pagamento falhou:', e.message));
+        }).catch(e => console.warn('[Notion] registrar pagamento falhou:', e.message));
       }
 
-      // ── Pagamento vencido / recusado ──────────────────────────────────
-      if (event === 'PAYMENT_OVERDUE' || event === 'PAYMENT_DECLINED') {
-        console.warn('[Asaas] Pagamento vencido/recusado:', payment?.id);
-        // TODO: notificar equipe (email ou WhatsApp)
+      // ── PAYMENT_OVERDUE ───────────────────────────────────────────────
+      // Cobrança vencida → sinaliza no Notion para equipe agir
+      if (event === 'PAYMENT_OVERDUE') {
+        const email = payment?.customerEmail || '';
+        console.warn('[Asaas] Cobrança vencida:', payment?.id, email);
+        if (email) {
+          await notion.upsertAssinante({
+            email,
+            status: 'inadimplente',
+          }).catch(e => console.warn('[Notion] marcar inadimplente falhou:', e.message));
+        }
       }
 
-      // ── Assinatura cancelada ──────────────────────────────────────────
-      if (event === 'SUBSCRIPTION_DELETED') {
-        console.warn('[Asaas] Assinatura cancelada:', subscription?.id);
-        // TODO: atualizar status do assinante para 'cancelado'
+      // ── PAYMENT_CREDIT_CARD_CAPTURE_REFUSED ───────────────────────────
+      // Cartão recusado → sinaliza no Notion
+      if (event === 'PAYMENT_CREDIT_CARD_CAPTURE_REFUSED' || event === 'PAYMENT_DECLINED') {
+        const email = payment?.customerEmail || '';
+        console.warn('[Asaas] Cartão recusado:', payment?.id, email);
+        if (email) {
+          await notion.upsertAssinante({
+            email,
+            status: 'pagamento_recusado',
+          }).catch(e => console.warn('[Notion] marcar recusado falhou:', e.message));
+        }
+      }
+
+      // ── SUBSCRIPTION_DELETED / SUBSCRIPTION_INACTIVATED ──────────────
+      // Assinatura cancelada ou inativada → atualiza Notion
+      if (event === 'SUBSCRIPTION_DELETED' || event === 'SUBSCRIPTION_INACTIVATED') {
+        const email = subscription?.customer?.email || '';
+        console.warn('[Asaas] Assinatura cancelada/inativada:', subscription?.id, email);
+        if (email) {
+          await notion.upsertAssinante({
+            email,
+            status: 'cancelado',
+          }).catch(e => console.warn('[Notion] marcar cancelado falhou:', e.message));
+        }
       }
 
       res.json({ ok: true });
