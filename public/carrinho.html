@@ -544,12 +544,12 @@ async function aplicarCupom(){
   try{
     const r=await fetch('/api/cupons/validar',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({codigo})});
     const d=await r.json();
-    if(r.ok&&d.desconto_pct){
+    if(r.ok&&d.valido){
       estado.cupomAtivo={codigo,desconto_pct:d.desconto_pct};
       ok.style.display='block';ok.textContent='✓ Cupom aplicado — '+d.desconto_pct+'% de desconto';
       await calcularFinanceiro();
     } else {
-      err.style.display='block';err.textContent=d.error||'Cupom inválido ou expirado';
+      err.style.display='block';err.textContent=d.mensagem||'Cupom inválido ou expirado';
     }
   }catch(e){err.style.display='block';err.textContent='Erro ao validar cupom';}
 }
@@ -571,32 +571,55 @@ async function verResumo(){
   if(!cidade){document.getElementById('erro-cidade').textContent='Obrigatório';ok=false;}else document.getElementById('erro-cidade').textContent='';
   if(!uf||uf.length!==2){document.getElementById('erro-uf').textContent='Ex: SP';ok=false;}else document.getElementById('erro-uf').textContent='';
   if(!ok){mostrarToast('Preencha todos os campos');return;}
-  // Criar/atualizar lead no Notion ao avançar para o resumo
-  const cep=document.getElementById('dados-cep').value.replace(/\D/g,'');
-  const enderecoLead={
-    rua:rua,numero:numero,
-    comp:document.getElementById('dados-comp').value.trim(),
-    cidade:cidade,uf:uf,
-    cep:cep?cep.replace(/(\d{5})(\d{3})/,'$1-$2'):'',
-  };
-  // Calcular financeiro antes de montar o resumo
+
+  // ── 1) Calcular financeiro para ter os valores prontos
   await calcularFinanceiro();
+
+  // ── 2) Criar/atualizar assinante como lead
+  const cep=document.getElementById('dados-cep').value.replace(/\D/g,'');
   try{
-    const rLead=await fetch('/api/assinantes',{method:'POST',
+    const rAss=await fetch('/api/assinantes',{
+      method:'POST',
       headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
       body:JSON.stringify({
         nome,email,whats,plano:'men',status:'lead',
-        cor_disco:estado.cor_disco||'',cor_elastico:estado.cor_elastico||'',
-        endereco_rua:enderecoLead.rua,endereco_numero:enderecoLead.numero,
-        endereco_complemento:enderecoLead.comp,endereco_cidade:enderecoLead.cidade,
-        endereco_estado:enderecoLead.uf,endereco_cep:enderecoLead.cep,
+        cor_disco:estado.cor_disco||'',
+        cor_elastico:estado.cor_elastico||'',
+        endereco_rua:rua,
+        endereco_numero:numero,
+        endereco_complemento:document.getElementById('dados-comp').value.trim(),
+        endereco_cidade:cidade,
+        endereco_estado:uf,
+        endereco_cep:cep?cep.replace(/(\d{5})(\d{3})/,'$1-$2'):'',
         cupom:estado.cupomAtivo?.codigo||null,
         detalhes_carrinho:montarDetalhesCarrinho(),
-      })});
-    const dLead=await rLead.json();
-    if(rLead.ok&&dLead.id)estado.assinanteId=dLead.id;
-  }catch(e){console.warn('Lead:',e.message);}
-  await calcularFinanceiro();
+      })
+    });
+    const dAss=await rAss.json();
+    if(rAss.ok&&dAss.id){
+      estado.assinanteId=dAss.id;
+
+      // ── 3) Criar membros vinculados ao assinante
+      for(const m of estado.membros){
+        if(!m.nome)continue;
+        try{
+          await fetch('/api/membros',{
+            method:'POST',
+            headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+            body:JSON.stringify({
+              assinanteId:dAss.id,
+              nome:m.nome,
+              data_nascimento:m.data_nascimento,
+              genero:m.genero,
+            })
+          });
+        }catch(e){console.warn('Membro falhou:',m.nome,e.message);}
+      }
+    }else{
+      console.warn('Assinante não criado:',dAss);
+    }
+  }catch(e){console.warn('Erro ao criar lead:',e.message);}
+
   atualizarFinanceiro();
   document.getElementById('bloco-dados').style.display='none';
   document.getElementById('bloco-financeiro').style.display='block';
@@ -625,29 +648,26 @@ async function finalizarCadastro(){
     cep:cep?cep.replace(/(\d{5})(\d{3})/,'$1-$2'):'',
   };
   const extras=estado.membros.filter(m=>!m.fixo).length;
+
+  // Atualiza assinante com financeiro final + cria pagamento pendente
   try{
-    const r=await fetch('/api/carrinho/confirmar',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+    const r=await fetch('/api/carrinho/confirmar',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
       body:JSON.stringify({
         nome,email,whats,plano:'men',extras,
         cupom:estado.cupomAtivo?.codigo||null,
-        cor_disco:estado.cor_disco||'',cor_elastico:estado.cor_elastico||'',
+        cor_disco:estado.cor_disco||'',
+        cor_elastico:estado.cor_elastico||'',
         endereco,
         assinanteId:estado.assinanteId||null,
         detalhes_carrinho:montarDetalhesCarrinho(),
-      })});
+      })
+    });
     const d=await r.json();
-    if(r.ok){
-      if(d.financeiro)estado.financeiro=d.financeiro;
-      // Usar ID retornado pelo confirmar ou o já salvo no estado (criado no verResumo)
-      const idParaMembros=d.assinanteId||estado.assinanteId;
-      if(idParaMembros){
-        try{
-          await Promise.all(estado.membros.map(m=>fetch('/api/membros',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
-            body:JSON.stringify({assinanteId:idParaMembros,nome:m.nome,data_nascimento:m.data_nascimento,genero:m.genero})})));
-        }catch(e){console.warn('Membros:',e.message);}
-      }
-    }
-  }catch(e){console.warn('Erro:',e.message);}
+    if(r.ok&&d.financeiro)estado.financeiro=d.financeiro;
+  }catch(e){console.warn('Erro no confirmar:',e.message);}
+
   renderizarConfirmacao(nome,email,whats,endereco);
   irEtapa(4);
 }
