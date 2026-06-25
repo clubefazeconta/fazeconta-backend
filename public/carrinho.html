@@ -523,6 +523,19 @@ function atualizarFinanceiro(){
   document.getElementById('fin-total').textContent=fmt(f.total);
 }
 
+function montarDetalhesCarrinho(){
+  const f=estado.financeiro;if(!f)return'';
+  const fmt=v=>'R$ '+parseFloat(v).toFixed(2).replace('.',',');
+  const linhas=[];
+  linhas.push('Box Mensal: '+fmt(f.precoBase));
+  if(f.extras>0)linhas.push((f.numExtras||'')+(f.numExtras>1?' membros extras':' membro extra')+': '+fmt(f.extras));
+  if(f.descontoPromo>0)linhas.push('Promoção por tempo limitado: -'+fmt(f.descontoPromo));
+  linhas.push('Frete: '+(f.frete===0?'Grátis':fmt(f.frete)));
+  if(f.descontoCupom>0)linhas.push('Cupom '+(estado.cupomAtivo?.codigo||'')+': -'+fmt(f.descontoCupom));
+  linhas.push('Valor mensal: '+fmt(f.total));
+  return linhas.join('\n');
+}
+
 async function aplicarCupom(){
   const codigo=document.getElementById('cupom-input').value.trim().toUpperCase();
   const ok=document.getElementById('cupom-ok');const err=document.getElementById('cupom-err');
@@ -566,6 +579,8 @@ async function verResumo(){
     cidade:cidade,uf:uf,
     cep:cep?cep.replace(/(\d{5})(\d{3})/,'$1-$2'):'',
   };
+  // Calcular financeiro antes de montar o resumo
+  await calcularFinanceiro();
   try{
     const rLead=await fetch('/api/assinantes',{method:'POST',
       headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
@@ -576,6 +591,7 @@ async function verResumo(){
         endereco_complemento:enderecoLead.comp,endereco_cidade:enderecoLead.cidade,
         endereco_estado:enderecoLead.uf,endereco_cep:enderecoLead.cep,
         cupom:estado.cupomAtivo?.codigo||null,
+        detalhes_carrinho:montarDetalhesCarrinho(),
       })});
     const dLead=await rLead.json();
     if(rLead.ok&&dLead.id)estado.assinanteId=dLead.id;
@@ -617,6 +633,7 @@ async function finalizarCadastro(){
         cor_disco:estado.cor_disco||'',cor_elastico:estado.cor_elastico||'',
         endereco,
         assinanteId:estado.assinanteId||null,
+        detalhes_carrinho:montarDetalhesCarrinho(),
       })});
     const d=await r.json();
     if(r.ok){
