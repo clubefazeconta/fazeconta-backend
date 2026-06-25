@@ -1,721 +1,932 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Faz & Conta — Finalizar assinatura</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --laranja: #FF6B35;
-      --verde:   #2E8B8B;
-      --sol:     #F7C842;
-      --marinho: #1A3A4A;
-      --fundo:   #FAF7F0;
-      --mut:     #888;
-      --borda:   #E0DDD5;
-      --card:    #FFFFFF;
-      --erro:    #E55;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--fundo);
-      color: var(--marinho);
-      min-height: 100vh;
-    }
-
-    /* ── HEADER ── */
-    header {
-      background: var(--marinho);
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .logo {
-      font-family: 'Fraunces', serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: -.5px;
-    }
-    .logo span { color: var(--sol); }
-
-    /* ── LAYOUT ── */
-    .page {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 32px 20px 60px;
-    }
-
-    .page-title {
-      font-family: 'Fraunces', serif;
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--marinho);
-      margin-bottom: 4px;
-    }
-    .page-sub {
-      font-size: 13px;
-      color: var(--mut);
-      margin-bottom: 28px;
-    }
-
-    /* ── CARD ── */
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 22px 20px;
-      margin-bottom: 16px;
-      border: 1.5px solid var(--borda);
-    }
-    .card-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: var(--mut);
-      margin-bottom: 16px;
-    }
-
-    /* ── RESUMO FINANCEIRO ── */
-    .fin-linha {
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-      margin-bottom: 10px;
-      color: var(--marinho);
-    }
-    .fin-linha.promo { color: var(--verde); font-weight: 600; }
-    .fin-linha.cupom-line { color: var(--verde); font-weight: 600; }
-    .fin-sep { border: none; border-top: 1.5px solid var(--borda); margin: 12px 0; }
-    .fin-total { font-size: 16px; font-weight: 700; }
-
-    /* ── CAMPOS ── */
-    .field { margin-bottom: 16px; }
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--marinho);
-      margin-bottom: 6px;
-    }
-    label span { color: var(--erro); }
-    input, select {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1.5px solid var(--borda);
-      border-radius: 10px;
-      font-size: 14px;
-      font-family: 'Inter', sans-serif;
-      color: var(--marinho);
-      background: #fff;
-      outline: none;
-      transition: border-color .15s;
-    }
-    input:focus, select:focus { border-color: var(--laranja); }
-    input.erro-campo { border-color: var(--erro); }
-    .campo-erro { font-size: 11px; color: var(--erro); margin-top: 4px; display: none; }
-
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
-    /* cartão número com ícone */
-    .field-card { position: relative; }
-    .field-card input { padding-right: 44px; letter-spacing: .05em; }
-    .card-brand {
-      position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
-      font-size: 18px; pointer-events: none; transition: opacity .2s;
-    }
-
-    /* ── CUPOM ── */
-    .cupom-row { display: flex; gap: 8px; }
-    .cupom-row input { flex: 1; text-transform: uppercase; }
-    .btn-cupom {
-      padding: 11px 18px;
-      background: var(--marinho);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      white-space: nowrap;
-      transition: opacity .15s;
-    }
-    .btn-cupom:hover { opacity: .85; }
-    .cupom-ok { font-size: 12px; color: var(--verde); font-weight: 600; margin-top: 6px; display: none; }
-    .cupom-err { font-size: 12px; color: var(--erro); margin-top: 6px; display: none; }
-
-    /* ── BOTÃO PAGAR ── */
-    .btn-pagar {
-      width: 100%;
-      background: var(--laranja);
-      color: #fff;
-      border: none;
-      padding: 18px;
-      border-radius: 100px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      margin-top: 8px;
-      transition: opacity .15s, transform .1s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-    .btn-pagar:hover { opacity: .92; }
-    .btn-pagar:active { transform: scale(.98); }
-    .btn-pagar:disabled { opacity: .6; cursor: not-allowed; }
-
-    /* spinner */
-    .spinner {
-      width: 18px; height: 18px;
-      border: 2.5px solid rgba(255,255,255,.4);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin .7s linear infinite;
-      display: none;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .seguro {
-      text-align: center;
-      font-size: 11px;
-      color: var(--mut);
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-
-    /* ── SUCESSO ── */
-    #tela-sucesso {
-      display: none;
-      text-align: center;
-      padding: 40px 20px;
-    }
-    .sucesso-emoji { font-size: 56px; margin-bottom: 16px; }
-    .sucesso-titulo {
-      font-family: 'Fraunces', serif;
-      font-size: 26px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .sucesso-sub { font-size: 14px; color: var(--mut); line-height: 1.6; max-width: 320px; margin: 0 auto 28px; }
-    .btn-whats {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #25D366;
-      color: #fff;
-      padding: 14px 28px;
-      border-radius: 100px;
-      font-weight: 700;
-      font-size: 15px;
-      text-decoration: none;
-      font-family: inherit;
-    }
-
-    /* ── ERRO GERAL ── */
-    .erro-geral {
-      background: #FFF0F0;
-      border: 1.5px solid #FFCDD2;
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 13px;
-      color: #C62828;
-      margin-bottom: 16px;
-      display: none;
-    }
-
-    /* ── ENV BADGE ── */
-    .env-badge {
-      display: inline-block;
-      background: #FFF3CD;
-      border: 1px solid #FFECB5;
-      color: #856404;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .8px;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 20px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assinar — Faz&Conta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#FAF7F0;color:#1A1A1A;min-height:100vh}
+:root{
+  --laranja:#FF6B35;--verde:#2E8B8B;--sol:#F7C842;
+  --marinho:#1E3A5F;--areia:#FAF7F0;--areia2:#F5F0E8;--mut:#705D50;
+  --borda:rgba(0,0,0,.1);
+}
+.nav{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 32px;height:60px;border-bottom:1px solid var(--borda);position:sticky;top:0;z-index:300}
+.nav-logo{height:32px;width:auto}
+.nav-voltar{font-size:13px;color:var(--mut);text-decoration:none;display:flex;align-items:center;gap:6px}
+.nav-voltar:hover{color:var(--marinho)}
+.progress-wrap{background:#fff;border-bottom:1px solid var(--borda);padding:16px 32px}
+.progress-steps{display:flex;align-items:center;max-width:600px;margin:0 auto}
+.ps{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;position:relative}
+.ps-circle{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#e8e4de;color:#999;transition:.2s;z-index:1}
+.ps.active .ps-circle{background:var(--laranja);color:#fff}
+.ps.done .ps-circle{background:var(--verde);color:#fff;cursor:pointer}
+.ps.done:hover .ps-circle{transform:scale(1.08)}
+.ps-label{font-size:10px;font-weight:600;color:#aaa;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+.ps.active .ps-label,.ps.done .ps-label{color:var(--marinho)}
+.ps-line{flex:1;height:2px;background:#e8e4de;position:relative;top:-12px;z-index:0}
+.ps-line.done{background:var(--verde)}
+.container{max-width:680px;margin:0 auto;padding:32px 20px 80px}
+.etapa{display:none}
+.etapa.ativa{display:block}
+.etapa-titulo{font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:var(--marinho);margin-bottom:6px}
+.etapa-sub{font-size:14px;color:var(--mut);margin-bottom:32px;line-height:1.6}
+.card{background:#fff;border-radius:16px;padding:24px;border:1px solid var(--borda);margin-bottom:20px}
+.card-titulo{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-bottom:16px}
+.cores-grid{display:flex;gap:10px;flex-wrap:wrap}
+.cor-btn{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:.15s;position:relative;outline:none}
+.cor-btn:hover{transform:scale(1.1)}
+.cor-btn.sel{border-color:var(--marinho);transform:scale(1.12)}
+.cor-btn.sel::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.cor-sortido{background:repeating-linear-gradient(90deg,#41a8b7 0px,#41a8b7 6px,#ff6b35 6px,#ff6b35 12px,#523d6d 12px,#523d6d 18px,#ff5757 18px,#ff5757 24px,#f6d7ef 24px,#f6d7ef 30px,#ffbd59 30px,#ffbd59 36px)}
+.cor-nome{font-size:11px;color:var(--mut);text-align:center;margin-top:4px;font-weight:500}
+.cor-item{display:flex;flex-direction:column;align-items:center;gap:2px}
+.cor-sel-display{font-size:13px;color:var(--marinho);font-weight:600;margin-top:8px;min-height:20px}
+.diario-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.diario-foto{border-radius:14px;overflow:hidden;background:var(--areia2);aspect-ratio:3/4}
+.diario-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.diario-opcoes{display:flex;flex-direction:column;gap:20px}
+.campo-label{font-size:12px;font-weight:700;color:var(--marinho);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.membro-card{background:var(--areia2);border-radius:14px;padding:20px;margin-bottom:14px;position:relative;border:1px solid var(--borda)}
+.membro-card.fixo{background:#fff;border:1.5px solid var(--verde)}
+.membro-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.membro-badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:3px 10px;border-radius:100px}
+.badge-adulto{background:rgba(46,139,139,.12);color:var(--verde)}
+.badge-crianca{background:rgba(255,107,53,.12);color:var(--laranja)}
+.badge-extra{background:rgba(30,58,95,.1);color:var(--marinho)}
+.membro-titulo{font-size:14px;font-weight:600;color:var(--marinho)}
+.membro-remover{position:absolute;top:16px;right:16px;background:none;border:none;color:#ccc;font-size:18px;cursor:pointer;line-height:1;padding:2px 6px;border-radius:6px}
+.membro-remover:hover{background:#fee;color:#e55}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+label{font-size:12px;font-weight:600;color:var(--mut)}
+input,select{width:100%;padding:10px 13px;border:1.5px solid #ddd;border-radius:9px;font-size:14px;font-family:'Inter',sans-serif;color:var(--marinho);background:#fff;outline:none;transition:.15s}
+input:focus,select:focus{border-color:var(--laranja)}
+.erro-msg{font-size:11px;color:#e55;margin-top:3px}
+.btn-add-membro{width:100%;padding:13px;border:2px dashed rgba(30,58,95,.2);background:transparent;border-radius:12px;font-size:14px;font-weight:600;color:var(--marinho);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s;margin-bottom:20px}
+.btn-add-membro:hover{border-color:var(--laranja);color:var(--laranja);background:rgba(255,107,53,.04)}
+.dados-grid{display:flex;flex-direction:column;gap:14px}
+.nav-btns{display:flex;gap:12px;margin-top:28px}
+.btn-prox{flex:1;background:var(--laranja);color:#fff;border:none;padding:16px;border-radius:100px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:.15s}
+.btn-prox:hover{background:#d4521e}
+.btn-prox:disabled{background:#ccc;cursor:not-allowed}
+.btn-voltar-etapa{background:transparent;color:var(--mut);border:1.5px solid #ddd;padding:16px 24px;border-radius:100px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
+.btn-voltar-etapa:hover{border-color:var(--mut);color:var(--marinho)}
+/* Resumo financeiro */
+.fin-linha{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:14px;color:var(--marinho)}
+.fin-linha+.fin-linha{border-top:1px solid var(--borda)}
+.fin-label{color:var(--mut);font-size:13px}
+.fin-desconto{color:var(--verde);font-weight:600}
+.fin-total{font-weight:700;font-size:16px;color:var(--marinho)}
+.fin-total-val{font-weight:700;font-size:18px;color:var(--marinho)}
+.cupom-row{display:flex;gap:8px;margin-top:4px}
+.cupom-row input{flex:1}
+.btn-cupom{padding:10px 18px;background:var(--marinho);color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.cupom-ok{font-size:12px;color:var(--verde);font-weight:600;margin-top:4px}
+.cupom-err{font-size:12px;color:#e55;margin-top:4px}
+/* Etapa 4 — Pagamento */
+.field-card{position:relative}
+.field-card input{padding-right:44px}
+.card-brand{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:18px;pointer-events:none}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.campo-err-pay{font-size:11px;color:#e55;margin-top:3px;display:none}
+.btn-pagar{width:100%;background:var(--laranja);color:#fff;border:none;padding:18px;border-radius:100px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px;transition:opacity .15s,transform .1s;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-pagar:hover{opacity:.92}
+.btn-pagar:active{transform:scale(.98)}
+.btn-pagar:disabled{opacity:.6;cursor:not-allowed}
+.spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seguro-pay{text-align:center;font-size:11px;color:var(--mut);margin-top:12px}
+.erro-geral{background:#FFF0F0;border:1.5px solid #FFCDD2;border-radius:12px;padding:14px 16px;font-size:13px;color:#C62828;margin-bottom:16px;display:none}
+/* Sucesso */
+.sucesso-card{background:#fff;border-radius:20px;padding:40px 28px;text-align:center;border:1px solid var(--borda)}
+.sucesso-emoji{font-size:56px;margin-bottom:16px;display:block}
+.sucesso-titulo{font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:var(--marinho);margin-bottom:10px}
+.sucesso-sub{font-size:14px;color:var(--mut);line-height:1.6;margin-bottom:24px}
+.btn-whats{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:14px 28px;border-radius:100px;font-weight:700;font-size:15px;text-decoration:none;font-family:inherit}
+/* Toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--marinho);color:#fff;padding:12px 24px;border-radius:100px;font-size:13px;font-weight:600;z-index:9999;transition:transform .3s;pointer-events:none;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:600px){
+  .diario-wrap{grid-template-columns:1fr}
+  .diario-foto{aspect-ratio:16/9;margin-bottom:16px}
+  .form-row,.row-2{grid-template-columns:1fr}
+  .nav-btns{flex-direction:column}
+  .btn-voltar-etapa{order:2}
+  .container{padding:20px 16px 80px}
+  .nav{padding:0 16px}
+  .progress-wrap{padding:12px 16px}
+  .card{padding:20px 16px}
+}
+</style>
 </head>
 <body>
 
-<header>
-  <div class="logo">Faz <span>&</span> Conta</div>
-</header>
+<nav class="nav">
+  <a href="/" class="nav-voltar">← Voltar ao site</a>
+  <img src="/img/foto-1.webp" class="nav-logo" alt="Faz&Conta">
+  <div style="width:100px"></div>
+</nav>
 
-<!-- ── TELA DE PAGAMENTO ── -->
-<div class="page" id="tela-pagamento">
-
-  <div class="env-badge" id="env-badge">🧪 Ambiente de testes</div>
-
-  <h1 class="page-titulo" style="font-family:'Fraunces',serif;font-size:26px;font-weight:700;margin-bottom:4px;">Finalizar assinatura 💳</h1>
-  <p class="page-sub" style="font-size:13px;color:var(--mut);margin-bottom:28px;">Pagamento seguro processado pelo Asaas</p>
-
-  <!-- Resumo financeiro -->
-  <div class="card">
-    <div class="card-label">Resumo</div>
-    <div class="fin-linha"><span>Box Mensal</span><span id="fin-base">—</span></div>
-    <div class="fin-linha promo" id="fin-promo-row" style="display:none"><span>Promoção por tempo limitado</span><span id="fin-promo">—</span></div>
-    <div class="fin-linha" id="fin-extras-row" style="display:none"><span id="fin-extras-label">Membro extra</span><span id="fin-extras">—</span></div>
-    <div class="fin-linha"><span>Frete</span><span id="fin-frete">Grátis</span></div>
-    <div class="fin-linha cupom-line" id="fin-cupom-row" style="display:none"><span id="fin-cupom-label">Cupom</span><span id="fin-cupom-val">—</span></div>
-    <hr class="fin-sep">
-    <div class="fin-linha fin-total"><span>Total mensal</span><span id="fin-total">—</span></div>
-  </div>
-
-  <!-- Cupom -->
-  <div class="card">
-    <div class="card-label">Cupom de desconto</div>
-    <div class="cupom-row">
-      <input type="text" id="cupom-input" placeholder="Código do cupom" autocomplete="off">
-      <button class="btn-cupom" onclick="aplicarCupom()">Aplicar</button>
-    </div>
-    <div class="cupom-ok" id="cupom-ok"></div>
-    <div class="cupom-err" id="cupom-err"></div>
-  </div>
-
-  <!-- Dados do cartão -->
-  <div class="card">
-    <div class="card-label">Dados do cartão</div>
-
-    <div class="field field-card">
-      <label>Número do cartão <span>*</span></label>
-      <input type="tel" id="card-number" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric" autocomplete="cc-number">
-      <span class="card-brand" id="card-brand"></span>
-      <div class="campo-erro" id="err-card-number"></div>
-    </div>
-
-    <div class="field">
-      <label>Nome no cartão <span>*</span></label>
-      <input type="text" id="card-name" placeholder="Como aparece no cartão" autocomplete="cc-name" style="text-transform:uppercase">
-      <div class="campo-erro" id="err-card-name"></div>
-    </div>
-
-    <div class="row-2">
-      <div class="field">
-        <label>Validade <span>*</span></label>
-        <input type="tel" id="card-exp" placeholder="MM/AA" maxlength="5" inputmode="numeric" autocomplete="cc-exp">
-        <div class="campo-erro" id="err-card-exp"></div>
-      </div>
-      <div class="field">
-        <label>CVV <span>*</span></label>
-        <input type="tel" id="card-cvv" placeholder="123" maxlength="4" inputmode="numeric" autocomplete="cc-csc">
-        <div class="campo-erro" id="err-card-cvv"></div>
-      </div>
-    </div>
-
-    <div class="field">
-      <label>Parcelas</label>
-      <select id="card-parcelas">
-        <option value="1">1× sem juros</option>
-      </select>
-    </div>
-  </div>
-
-  <!-- Dados do titular (necessário para Asaas) -->
-  <div class="card">
-    <div class="card-label">Dados do titular</div>
-    <div class="field">
-      <label>CPF <span>*</span></label>
-      <input type="tel" id="titular-cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric">
-      <div class="campo-erro" id="err-titular-cpf"></div>
-    </div>
-    <div class="field">
-      <label>Telefone (com DDD) <span>*</span></label>
-      <input type="tel" id="titular-fone" placeholder="(11) 99999-9999" maxlength="15" inputmode="numeric">
-      <div class="campo-erro" id="err-titular-fone"></div>
-    </div>
-    <div class="row-2">
-      <div class="field">
-        <label>CEP <span>*</span></label>
-        <input type="tel" id="titular-cep" placeholder="00000-000" maxlength="9" inputmode="numeric">
-        <div class="campo-erro" id="err-titular-cep"></div>
-      </div>
-      <div class="field">
-        <label>Número <span>*</span></label>
-        <input type="text" id="titular-numero" placeholder="42">
-        <div class="campo-erro" id="err-titular-numero"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Erro geral -->
-  <div class="erro-geral" id="erro-geral"></div>
-
-  <!-- Botão pagar -->
-  <button class="btn-pagar" id="btn-pagar" onclick="processarPagamento()">
-    <span id="btn-texto">Assinar por <span id="btn-valor">R$ —</span>/mês</span>
-    <div class="spinner" id="spinner"></div>
-  </button>
-  <div class="seguro">🔒 Pagamento seguro · Cancele quando quiser</div>
-
-</div>
-
-<!-- ── TELA DE SUCESSO ── -->
-<div id="tela-sucesso" style="display:none;">
-  <div class="page">
-    <div class="sucesso-emoji">🎉</div>
-    <div class="sucesso-titulo">Sua tradição está quase pronta!</div>
-    <div class="sucesso-sub">Pagamento confirmado. Nossa equipe vai entrar em contato em até 2 horas úteis para finalizar o envio da sua box.</div>
-    <a class="btn-whats" id="btn-whats-sucesso" href="#" target="_blank">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.117 1.534 5.84L.057 23.492a.5.5 0 00.614.614l5.652-1.477A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.373l-.36-.213-3.724.973.992-3.623-.234-.373A9.818 9.818 0 1112 21.818z"/></svg>
-      Falar com a equipe
-    </a>
+<div class="progress-wrap">
+  <div class="progress-steps">
+    <div class="ps active" id="ps1"><div class="ps-circle">1</div><div class="ps-label">Diário</div></div>
+    <div class="ps-line" id="pl1"></div>
+    <div class="ps" id="ps2"><div class="ps-circle">2</div><div class="ps-label">Família</div></div>
+    <div class="ps-line" id="pl2"></div>
+    <div class="ps" id="ps3"><div class="ps-circle">3</div><div class="ps-label">Dados</div></div>
+    <div class="ps-line" id="pl3"></div>
+    <div class="ps" id="ps4"><div class="ps-circle">4</div><div class="ps-label">Pagamento</div></div>
   </div>
 </div>
+
+<div class="container">
+
+  <!-- ETAPA 1 -->
+  <div class="etapa ativa" id="etapa1">
+    <h1 class="etapa-titulo">Personalize seu Diário ✨</h1>
+    <p class="etapa-sub">O Diário da Família é personalizado do jeito de vocês. Escolha as cores que mais gostam.</p>
+    <div class="card">
+      <div class="diario-wrap">
+        <div class="diario-foto"><img src="/img/diario-carrinho.webp" alt="Diário da Família" loading="lazy"></div>
+        <div class="diario-opcoes">
+          <div>
+            <div class="campo-label" style="font-size:13px">Cor do Disco</div>
+            <div class="cores-grid" id="cores-disco"></div>
+            <div class="cor-sel-display" id="sel-disco">Nenhuma cor selecionada</div>
+          </div>
+          <div>
+            <div class="campo-label" style="font-size:13px">Cor do Elástico</div>
+            <div class="cores-grid" id="cores-elastico"></div>
+            <div class="cor-sel-display" id="sel-elastico">Nenhuma cor selecionada</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-prox" onclick="irEtapa2()">Próximo: Família →</button>
+    </div>
+  </div>
+
+  <!-- ETAPA 2 -->
+  <div class="etapa" id="etapa2">
+    <h1 class="etapa-titulo">Quem vai participar? 👨‍👩‍👧‍👦</h1>
+    <p class="etapa-sub">Cada membro recebe um kit de atividade completo. Preencha os dados de todos que vão participar.</p>
+    <div id="membros-lista"></div>
+    <button class="btn-add-membro" onclick="adicionarMembro()">+ Adicionar mais um membro</button>
+    <div class="nav-btns">
+      <button class="btn-voltar-etapa" onclick="irEtapa(1)">← Voltar</button>
+      <button class="btn-prox" onclick="irEtapa3()">Próximo: Dados →</button>
+    </div>
+  </div>
+
+  <!-- ETAPA 3 -->
+  <div class="etapa" id="etapa3">
+    <h1 class="etapa-titulo">Seus dados 📋</h1>
+    <p class="etapa-sub">Informe seus dados para finalizarmos o cadastro.</p>
+
+    <!-- BLOCO 1: Dados pessoais -->
+    <div id="bloco-dados">
+      <div class="card">
+        <div class="card-titulo">Plano</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--areia2);border-radius:10px;border:2px solid var(--laranja)">
+          <span style="font-size:14px;font-weight:700;color:var(--marinho);text-transform:uppercase;letter-spacing:.04em">Box Mensal</span>
+          <div style="width:18px;height:18px;border-radius:50%;background:var(--laranja);display:flex;align-items:center;justify-content:center"><div style="width:8px;height:8px;border-radius:50%;background:#fff"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-titulo">Endereço de entrega</div>
+        <div class="dados-grid">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dados-cep">CEP *</label>
+              <input type="text" id="dados-cep" placeholder="00000-000" oninput="mascaraCEP(this)" onblur="buscarCEP()">
+              <div class="erro-msg" id="erro-cep"></div>
+            </div>
+            <div class="form-group" style="align-self:flex-end">
+              <button onclick="buscarCEP()" style="padding:10px 14px;background:var(--areia2);border:1.5px solid var(--borda);border-radius:9px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--marinho);font-weight:600">Buscar CEP</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="dados-rua">Rua / Avenida *</label>
+            <input type="text" id="dados-rua" placeholder="Rua das Flores">
+            <div class="erro-msg" id="erro-rua"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dados-numero">Número *</label>
+              <input type="text" id="dados-numero" placeholder="123">
+              <div class="erro-msg" id="erro-numero"></div>
+            </div>
+            <div class="form-group">
+              <label for="dados-comp">Complemento</label>
+              <input type="text" id="dados-comp" placeholder="Apto 42">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dados-cidade">Cidade *</label>
+              <input type="text" id="dados-cidade" placeholder="São Paulo">
+              <div class="erro-msg" id="erro-cidade"></div>
+            </div>
+            <div class="form-group">
+              <label for="dados-uf">Estado *</label>
+              <input type="text" id="dados-uf" placeholder="SP" maxlength="2" style="text-transform:uppercase">
+              <div class="erro-msg" id="erro-uf"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-titulo">Contato</div>
+        <div class="dados-grid">
+          <div class="form-group">
+            <label for="dados-nome">Nome completo *</label>
+            <input type="text" id="dados-nome" placeholder="Seu nome">
+            <div class="erro-msg" id="erro-dados-nome"></div>
+          </div>
+          <div class="form-group">
+            <label for="dados-whats">WhatsApp *</label>
+            <input type="tel" id="dados-whats" placeholder="(11) 99999-9999" oninput="mascaraWhats(this)">
+            <div class="erro-msg" id="erro-dados-whats"></div>
+          </div>
+          <div class="form-group">
+            <label for="dados-email">E-mail *</label>
+            <input type="email" id="dados-email" placeholder="seu@email.com">
+            <div class="erro-msg" id="erro-dados-email"></div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-voltar-etapa" onclick="irEtapa(2)">← Voltar</button>
+        <button class="btn-prox" onclick="verResumo()">Ver resumo →</button>
+      </div>
+    </div>
+
+    <!-- BLOCO 2: Financeiro + cupom -->
+    <div id="bloco-financeiro" style="display:none">
+      <div class="card">
+        <div class="card-titulo">Resumo financeiro</div>
+        <div class="fin-linha"><span class="fin-label">Box Mensal</span><span id="fin-base">—</span></div>
+        <div class="fin-linha" id="fin-extras-row" style="display:none"><span class="fin-label" id="fin-extras-label">Extras</span><span id="fin-extras-val">—</span></div>
+        <div class="fin-linha" id="fin-promo-row" style="display:none"><span class="fin-label fin-desconto">Promoção por tempo limitado</span><span class="fin-desconto" id="fin-promo-val">—</span></div>
+        <div class="fin-linha"><span class="fin-label">Frete</span><span id="fin-frete-val">Grátis</span></div>
+        <div class="fin-linha" id="fin-cupom-row" style="display:none"><span class="fin-label fin-desconto" id="fin-cupom-label">Cupom</span><span class="fin-desconto" id="fin-cupom-val">—</span></div>
+        <div class="fin-linha"><span class="fin-total">Total mensal</span><span class="fin-total-val" id="fin-total">—</span></div>
+      </div>
+      <div class="card">
+        <div class="card-titulo">Cupom de desconto</div>
+        <div class="cupom-row">
+          <input type="text" id="cupom-input" placeholder="Código do cupom" style="text-transform:uppercase">
+          <button class="btn-cupom" onclick="aplicarCupom()">Aplicar</button>
+        </div>
+        <div id="cupom-ok" class="cupom-ok" style="display:none"></div>
+        <div id="cupom-err" class="cupom-err" style="display:none"></div>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-voltar-etapa" onclick="voltarDados()">← Editar dados</button>
+        <button class="btn-prox" id="btn-confirmar" onclick="confirmarEIrPagar()">Confirmar →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ETAPA 4 — PAGAMENTO ASAAS -->
+  <div class="etapa" id="etapa4">
+    <h1 class="etapa-titulo">Finalizar pagamento 💳</h1>
+    <p class="etapa-sub">Pagamento seguro. Sua assinatura é renovada automaticamente todo mês.</p>
+
+    <!-- Resumo financeiro -->
+    <div class="card">
+      <div class="card-titulo">Resumo</div>
+      <div class="fin-linha"><span class="fin-label">Box Mensal</span><span id="p-fin-base">—</span></div>
+      <div class="fin-linha" id="p-fin-extras-row" style="display:none"><span class="fin-label" id="p-fin-extras-label">Extras</span><span id="p-fin-extras-val">—</span></div>
+      <div class="fin-linha" id="p-fin-promo-row" style="display:none"><span class="fin-label fin-desconto">Promoção por tempo limitado</span><span class="fin-desconto" id="p-fin-promo-val">—</span></div>
+      <div class="fin-linha"><span class="fin-label">Frete</span><span id="p-fin-frete-val">Grátis</span></div>
+      <div class="fin-linha" id="p-fin-cupom-row" style="display:none"><span class="fin-label fin-desconto" id="p-fin-cupom-label">Cupom</span><span class="fin-desconto" id="p-fin-cupom-val">—</span></div>
+      <div class="fin-linha"><span class="fin-total">Total mensal</span><span class="fin-total-val" id="p-fin-total">—</span></div>
+    </div>
+
+    <!-- Cupom (caso queira aplicar aqui também) -->
+    <div class="card">
+      <div class="card-titulo">Cupom de desconto</div>
+      <div class="cupom-row">
+        <input type="text" id="p-cupom-input" placeholder="Código do cupom" style="text-transform:uppercase">
+        <button class="btn-cupom" onclick="aplicarCupomPagamento()">Aplicar</button>
+      </div>
+      <div id="p-cupom-ok" class="cupom-ok" style="display:none"></div>
+      <div id="p-cupom-err" class="cupom-err" style="display:none"></div>
+    </div>
+
+    <!-- Dados do cartão -->
+    <div class="card">
+      <div class="card-titulo">Dados do cartão</div>
+      <div class="form-group field-card" style="margin-bottom:14px">
+        <label>Número do cartão *</label>
+        <input type="tel" id="card-number" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric" autocomplete="cc-number">
+        <span class="card-brand" id="card-brand"></span>
+        <div class="campo-err-pay" id="err-card-number"></div>
+      </div>
+      <div class="form-group" style="margin-bottom:14px">
+        <label>Nome no cartão *</label>
+        <input type="text" id="card-name" placeholder="Como aparece no cartão" autocomplete="cc-name" style="text-transform:uppercase">
+        <div class="campo-err-pay" id="err-card-name"></div>
+      </div>
+      <div class="row-2" style="margin-bottom:14px">
+        <div class="form-group">
+          <label>Validade *</label>
+          <input type="tel" id="card-exp" placeholder="MM/AA" maxlength="5" inputmode="numeric" autocomplete="cc-exp">
+          <div class="campo-err-pay" id="err-card-exp"></div>
+        </div>
+        <div class="form-group">
+          <label>CVV *</label>
+          <input type="tel" id="card-cvv" placeholder="123" maxlength="4" inputmode="numeric" autocomplete="cc-csc">
+          <div class="campo-err-pay" id="err-card-cvv"></div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Parcelas</label>
+        <select id="card-parcelas"><option value="1">1× sem juros</option></select>
+      </div>
+    </div>
+
+    <!-- Dados do titular -->
+    <div class="card">
+      <div class="card-titulo">Dados do titular</div>
+      <div class="form-group" style="margin-bottom:14px">
+        <label>CPF *</label>
+        <input type="tel" id="titular-cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric">
+        <div class="campo-err-pay" id="err-titular-cpf"></div>
+      </div>
+      <div class="form-group" style="margin-bottom:14px">
+        <label>Telefone (com DDD) *</label>
+        <input type="tel" id="titular-fone" placeholder="(11) 99999-9999" maxlength="15" inputmode="numeric">
+        <div class="campo-err-pay" id="err-titular-fone"></div>
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label>CEP *</label>
+          <input type="tel" id="titular-cep" placeholder="00000-000" maxlength="9" inputmode="numeric">
+          <div class="campo-err-pay" id="err-titular-cep"></div>
+        </div>
+        <div class="form-group">
+          <label>Número *</label>
+          <input type="text" id="titular-numero" placeholder="42">
+          <div class="campo-err-pay" id="err-titular-numero"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="erro-geral" id="erro-geral"></div>
+
+    <button class="btn-pagar" id="btn-pagar" onclick="processarPagamento()">
+      <span id="btn-texto">Assinar por <span id="btn-valor">R$ —</span>/mês</span>
+      <div class="spinner" id="spinner"></div>
+    </button>
+    <div class="seguro-pay">🔒 Pagamento seguro · Cancele quando quiser</div>
+
+    <!-- Sucesso -->
+    <div id="tela-sucesso" style="display:none;margin-top:32px">
+      <div class="sucesso-card">
+        <span class="sucesso-emoji">🎉</span>
+        <div class="sucesso-titulo">Sua tradição está quase pronta!</div>
+        <p class="sucesso-sub">Pagamento confirmado! Nossa equipe vai entrar em contato em até 2 horas úteis para finalizar o envio da sua box.</p>
+        <a class="btn-whats" id="btn-whats-sucesso" href="#" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.117 1.534 5.84L.057 23.492a.5.5 0 00.614.614l5.652-1.477A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.373l-.36-.213-3.724.973.992-3.623-.234-.373A9.818 9.818 0 1112 21.818z"/></svg>
+          Falar com a equipe
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
-// ════════════════════════════════════════════════════════════
-//  CONFIG — preencher após criar conta no Asaas
-// ════════════════════════════════════════════════════════════
-const CONFIG = {
-  // 'sandbox' para testes, 'production' para produção
-  asaasEnv: 'sandbox',
-
-  // Endpoint do seu backend que vai chamar a API do Asaas
-  // (nunca chame a API do Asaas direto do frontend — a key ficaria exposta)
-  backendUrl: 'https://www.clubefazeconta.com.br',
-
-  // WhatsApp da equipe para botão pós-pagamento
-  whatsappTel: '5511932532749',
-};
-
 // ════════════════════════════════════════════════════════════
 //  ESTADO
 // ════════════════════════════════════════════════════════════
 const estado = {
-  financeiro: null,
-  cupomAtivo: null,
-  // Dados vindos do carrinho via query string (quando integrado)
-  assinanteId:  new URLSearchParams(location.search).get('aid') || null,
-  nome:         new URLSearchParams(location.search).get('nome') || '',
-  email:        new URLSearchParams(location.search).get('email') || '',
-  whats:        new URLSearchParams(location.search).get('whats') || '',
-  plano:        new URLSearchParams(location.search).get('plano') || 'men',
-  extras:       parseInt(new URLSearchParams(location.search).get('extras') || '0'),
+  etapa: 1,
+  cor_disco: null, cor_elastico: null,
+  plano: 'men', cores: [],
+  membros: [
+    {tipo:'adulto', nome:'', data_nascimento:'', genero:'', fixo:true},
+    {tipo:'crianca', nome:'', data_nascimento:'', genero:'', fixo:true},
+  ],
+  financeiro: null, cupomAtivo: null,
+  assinanteId: null,
 };
 
 // ════════════════════════════════════════════════════════════
 //  INIT
 // ════════════════════════════════════════════════════════════
 (async () => {
-  // Badge de ambiente
-  const badge = document.getElementById('env-badge');
-  if (CONFIG.asaasEnv === 'production') badge.style.display = 'none';
-  else badge.textContent = '🧪 Ambiente sandbox — cartões reais não são cobrados';
-
+  try {
+    const r = await fetch('/api/cores');
+    if (r.ok) { const d = await r.json(); estado.cores = Array.isArray(d) ? d : []; }
+  } catch(e) { console.warn(e); }
+  if (!estado.cores.length) {
+    document.getElementById('cores-disco').innerHTML = '<p style="font-size:13px;color:#e55">Erro ao carregar cores. Recarregue a página.</p>';
+  } else renderizarCores();
   await calcularFinanceiro();
-  atualizarFinanceiro();
 })();
 
 // ════════════════════════════════════════════════════════════
-//  FINANCEIRO
+//  PROGRESS
 // ════════════════════════════════════════════════════════════
-async function calcularFinanceiro() {
-  try {
-    const r = await fetch(`${CONFIG.backendUrl}/api/cupons/calcular`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-      body: JSON.stringify({
-        plano: estado.plano,
-        extras: estado.extras,
-        cupom: estado.cupomAtivo?.codigo || null,
-      }),
-    });
-    if (r.ok) estado.financeiro = await r.json();
-  } catch (e) {
-    console.warn('calcularFinanceiro:', e.message);
+function atualizarProgress(e) {
+  for (let i = 1; i <= 4; i++) {
+    const ps = document.getElementById('ps' + i);
+    const pl = document.getElementById('pl' + (i-1));
+    ps.classList.remove('active','done');
+    if (i < e) { ps.classList.add('done'); ps.style.cursor='pointer'; ps.onclick = ((n) => () => irEtapa(n))(i); }
+    else { ps.style.cursor='default'; ps.onclick=null; if (i===e) ps.classList.add('active'); }
+    if (pl) pl.classList.toggle('done', i <= e);
   }
 }
+function irEtapa(n) {
+  document.getElementById('etapa' + estado.etapa).classList.remove('ativa');
+  estado.etapa = n;
+  document.getElementById('etapa' + n).classList.add('ativa');
+  atualizarProgress(n);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
 
-function fmt(v) {
-  return 'R$ ' + parseFloat(v).toFixed(2).replace('.', ',');
+// ════════════════════════════════════════════════════════════
+//  ETAPA 1: CORES
+// ════════════════════════════════════════════════════════════
+function renderizarCores() {
+  const dc = document.getElementById('cores-disco');
+  const el = document.getElementById('cores-elastico');
+  dc.innerHTML = ''; el.innerHTML = '';
+  estado.cores.forEach(cor => {
+    if (cor.tipo==='Ambos'||cor.tipo==='Disco') dc.appendChild(criarBotaoCor(cor,'disco'));
+    if (cor.tipo==='Ambos'||cor.tipo==='Elástico') el.appendChild(criarBotaoCor(cor,'elastico'));
+  });
+}
+function criarBotaoCor(cor, campo) {
+  const wrap = document.createElement('div'); wrap.className='cor-item';
+  const btn = document.createElement('button'); btn.className='cor-btn'; btn.title=cor.nome;
+  btn.setAttribute('data-nome', cor.nome);
+  if (cor.hex) { btn.style.background=cor.hex; if(['#fafafa','#f6d7ef','#ffbd59'].includes(cor.hex.toLowerCase())) btn.style.boxShadow='inset 0 0 0 1px rgba(0,0,0,.15)'; }
+  else btn.classList.add('cor-sortido');
+  btn.onclick = () => selecionarCor(cor, campo);
+  const nome = document.createElement('div'); nome.className='cor-nome'; nome.textContent=cor.nome;
+  wrap.appendChild(btn); wrap.appendChild(nome); return wrap;
+}
+function selecionarCor(cor, campo) {
+  estado['cor_' + campo] = cor.nome;
+  document.getElementById('cores-' + campo).querySelectorAll('.cor-btn').forEach(b => b.classList.remove('sel'));
+  document.getElementById('cores-' + campo).querySelectorAll('[data-nome="' + cor.nome + '"]').forEach(b => b.classList.add('sel'));
+  document.getElementById('sel-' + campo).textContent = '✓ ' + cor.nome + ' selecionado';
+}
+function irEtapa2() {
+  if (!estado.cor_disco) { mostrarToast('Escolha uma cor para o disco'); return; }
+  if (!estado.cor_elastico) { mostrarToast('Escolha uma cor para o elástico'); return; }
+  renderizarMembros(); irEtapa(2);
+}
+
+// ════════════════════════════════════════════════════════════
+//  ETAPA 2: MEMBROS
+// ════════════════════════════════════════════════════════════
+function renderizarMembros() {
+  const lista = document.getElementById('membros-lista'); lista.innerHTML = '';
+  estado.membros.forEach((m, idx) => lista.appendChild(criarCardMembro(m, idx)));
+}
+function criarCardMembro(m, idx) {
+  const card = document.createElement('div');
+  card.className = 'membro-card' + (m.fixo ? ' fixo' : ''); card.id = 'membro-card-' + idx;
+  const tipoBadge = m.tipo==='adulto'?'badge-adulto':m.tipo==='crianca'?'badge-crianca':'badge-extra';
+  const tipoLabel = m.tipo==='adulto'?'👤 Adulto':m.tipo==='crianca'?'🧒 Criança':'➕ Membro Extra';
+  const tituloCard = m.fixo ? (m.tipo==='adulto'?'(incluso)':'(inclusa)') : '+R$ 25,00';
+  card.innerHTML = `
+    <div class="membro-header">
+      <span class="membro-badge ${tipoBadge}">${tipoLabel}</span>
+      <span class="membro-titulo">${tituloCard}</span>
+    </div>
+    ${!m.fixo ? `<button class="membro-remover" onclick="removerMembro(${idx})">✕</button>` : ''}
+    <div class="form-row">
+      <div class="form-group" style="grid-column:1/-1">
+        <label>Nome completo *</label>
+        <input type="text" id="m-nome-${idx}" value="${m.nome||''}" placeholder="${m.tipo==='adulto'?'Seu nome':m.tipo==='crianca'?'Nome da criança':'Nome do participante'}" oninput="atualizarMembro(${idx},'nome',this.value)">
+        <div class="erro-msg" id="m-err-nome-${idx}"></div>
+      </div>
+      <div class="form-group">
+        <label>Data de nascimento *</label>
+        <input type="date" id="m-nasc-${idx}" value="${m.data_nascimento||''}" max="${new Date().toISOString().split('T')[0]}" oninput="atualizarMembro(${idx},'data_nascimento',this.value)">
+        <div class="erro-msg" id="m-err-nasc-${idx}"></div>
+      </div>
+      <div class="form-group">
+        <label>Gênero *</label>
+        <select id="m-gen-${idx}" onchange="atualizarMembro(${idx},'genero',this.value)">
+          <option value="">Selecionar</option>
+          <option value="Feminino" ${m.genero==='Feminino'?'selected':''}>Feminino</option>
+          <option value="Masculino" ${m.genero==='Masculino'?'selected':''}>Masculino</option>
+          <option value="Prefiro não dizer" ${m.genero==='Prefiro não dizer'?'selected':''}>Prefiro não dizer</option>
+        </select>
+        <div class="erro-msg" id="m-err-gen-${idx}"></div>
+      </div>
+    </div>`;
+  return card;
+}
+function atualizarMembro(idx, campo, valor) {
+  estado.membros[idx][campo] = valor;
+  if (campo === 'data_nascimento') calcularFinanceiro();
+}
+function adicionarMembro() {
+  estado.membros.push({tipo:'extra', nome:'', data_nascimento:'', genero:'', fixo:false});
+  renderizarMembros(); calcularFinanceiro();
+  setTimeout(() => { const n=document.getElementById('membro-card-'+(estado.membros.length-1)); if(n) n.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
+}
+function removerMembro(idx) { estado.membros.splice(idx,1); renderizarMembros(); calcularFinanceiro(); }
+function irEtapa3() {
+  let ok = true;
+  estado.membros.forEach((m, idx) => {
+    if (!m.nome?.trim()) { document.getElementById('m-err-nome-'+idx).textContent='Obrigatório'; ok=false; } else document.getElementById('m-err-nome-'+idx).textContent='';
+    if (!m.data_nascimento) { document.getElementById('m-err-nasc-'+idx).textContent='Obrigatório'; ok=false; } else document.getElementById('m-err-nasc-'+idx).textContent='';
+    if (!m.genero) { document.getElementById('m-err-gen-'+idx).textContent='Selecione'; ok=false; } else document.getElementById('m-err-gen-'+idx).textContent='';
+  });
+  if (!ok) { mostrarToast('Preencha todos os campos'); return; }
+  irEtapa(3);
+}
+
+// ════════════════════════════════════════════════════════════
+//  ETAPA 3: FINANCEIRO + DADOS
+// ════════════════════════════════════════════════════════════
+async function calcularFinanceiro() {
+  const extras = estado.membros.filter(m => !m.fixo).length;
+  const cupom = estado.cupomAtivo?.codigo || null;
+  try {
+    const r = await fetch('/api/cupons/calcular', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+      body: JSON.stringify({plano:'men', extras, cupom})
+    });
+    if (r.ok) { const d = await r.json(); estado.financeiro = d; atualizarFinanceiro(); atualizarFinanceiroPagamento(); }
+  } catch(e) { console.warn(e); }
 }
 
 function atualizarFinanceiro() {
-  const f = estado.financeiro;
-  if (!f) return;
-
-  document.getElementById('fin-base').textContent = fmt(f.precoBase);
-
-  const promoRow = document.getElementById('fin-promo-row');
-  if (f.descontoPromo > 0) {
-    promoRow.style.display = 'flex';
-    document.getElementById('fin-promo').textContent = '- ' + fmt(f.descontoPromo);
-  } else promoRow.style.display = 'none';
-
+  const f = estado.financeiro; if (!f) return;
+  const fmt = v => 'R$ ' + parseFloat(v).toFixed(2).replace('.',',');
+  document.getElementById('fin-base').textContent = fmt(f.precoBase || f.total);
   const extrasRow = document.getElementById('fin-extras-row');
-  if (f.extras > 0) {
-    extrasRow.style.display = 'flex';
-    document.getElementById('fin-extras-label').textContent =
-      f.numExtras + (f.numExtras > 1 ? ' membros extras' : ' membro extra');
-    document.getElementById('fin-extras').textContent = fmt(f.extras);
-  } else extrasRow.style.display = 'none';
-
-  document.getElementById('fin-frete').textContent = f.frete === 0 ? 'Grátis' : fmt(f.frete);
-
+  if (f.extras > 0 && extrasRow) { extrasRow.style.display='flex'; document.getElementById('fin-extras-label').textContent=(f.numExtras||'')+(f.numExtras>1?' membros extras':' membro extra'); document.getElementById('fin-extras-val').textContent=fmt(f.extras); }
+  else if (extrasRow) extrasRow.style.display='none';
+  const promoRow = document.getElementById('fin-promo-row');
+  if (f.descontoPromo > 0 && promoRow) { promoRow.style.display='flex'; document.getElementById('fin-promo-val').textContent='- '+fmt(f.descontoPromo); }
+  else if (promoRow) promoRow.style.display='none';
+  document.getElementById('fin-frete-val').textContent = f.frete===0 ? 'Grátis' : fmt(f.frete);
   const cupomRow = document.getElementById('fin-cupom-row');
-  if (f.descontoCupom > 0) {
-    cupomRow.style.display = 'flex';
-    document.getElementById('fin-cupom-label').textContent =
-      'Cupom ' + (estado.cupomAtivo?.codigo || '');
-    document.getElementById('fin-cupom-val').textContent = '- ' + fmt(f.descontoCupom);
-  } else cupomRow.style.display = 'none';
-
+  if (f.descontoCupom > 0 && cupomRow) { cupomRow.style.display='flex'; document.getElementById('fin-cupom-label').textContent='Cupom '+(estado.cupomAtivo?.codigo||''); document.getElementById('fin-cupom-val').textContent='- '+fmt(f.descontoCupom); }
+  else if (cupomRow) cupomRow.style.display='none';
   document.getElementById('fin-total').textContent = fmt(f.total);
-  document.getElementById('btn-valor').textContent = fmt(f.total);
-
-  // Parcelas (só 1× por enquanto — expandir quando Asaas liberar)
-  const sel = document.getElementById('card-parcelas');
-  sel.innerHTML = `<option value="1">1× sem juros de ${fmt(f.total)}</option>`;
 }
 
-// ════════════════════════════════════════════════════════════
-//  CUPOM
-// ════════════════════════════════════════════════════════════
+function atualizarFinanceiroPagamento() {
+  const f = estado.financeiro; if (!f) return;
+  const fmt = v => 'R$ ' + parseFloat(v).toFixed(2).replace('.',',');
+  const set = (id, val) => { const el=document.getElementById(id); if(el) el.textContent=val; };
+  const show = (id, v) => { const el=document.getElementById(id); if(el) el.style.display=v?'flex':'none'; };
+  set('p-fin-base', fmt(f.precoBase || f.total));
+  show('p-fin-extras-row', f.extras > 0);
+  if (f.extras > 0) { set('p-fin-extras-label',(f.numExtras||'')+' extra(s)'); set('p-fin-extras-val',fmt(f.extras)); }
+  show('p-fin-promo-row', f.descontoPromo > 0);
+  if (f.descontoPromo > 0) set('p-fin-promo-val', '- '+fmt(f.descontoPromo));
+  set('p-fin-frete-val', f.frete===0 ? 'Grátis' : fmt(f.frete));
+  show('p-fin-cupom-row', f.descontoCupom > 0);
+  if (f.descontoCupom > 0) { set('p-fin-cupom-label','Cupom '+(estado.cupomAtivo?.codigo||'')); set('p-fin-cupom-val','- '+fmt(f.descontoCupom)); }
+  set('p-fin-total', fmt(f.total));
+  // Botão pagar
+  const btnValor = document.getElementById('btn-valor');
+  if (btnValor) btnValor.textContent = fmt(f.total);
+  // Parcelas
+  const sel = document.getElementById('card-parcelas');
+  if (sel) sel.innerHTML = `<option value="1">1× sem juros de ${fmt(f.total)}</option>`;
+}
+
 async function aplicarCupom() {
   const codigo = document.getElementById('cupom-input').value.trim().toUpperCase();
   const okEl = document.getElementById('cupom-ok');
   const errEl = document.getElementById('cupom-err');
-  okEl.style.display = 'none'; errEl.style.display = 'none';
+  okEl.style.display='none'; errEl.style.display='none';
   if (!codigo) return;
-
   try {
-    const r = await fetch(`${CONFIG.backendUrl}/api/cupons/validar`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-      body: JSON.stringify({ codigo }),
-    });
+    const r = await fetch('/api/cupons/validar', {method:'POST', headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'}, body:JSON.stringify({codigo})});
     const d = await r.json();
     if (r.ok && d.desconto_pct) {
-      estado.cupomAtivo = { codigo, desconto_pct: d.desconto_pct };
-      okEl.style.display = 'block';
-      okEl.textContent = '✓ Cupom aplicado — ' + d.desconto_pct + '% de desconto';
+      estado.cupomAtivo = {codigo, desconto_pct: d.desconto_pct};
+      okEl.style.display='block'; okEl.textContent='✓ Cupom aplicado — '+d.desconto_pct+'% de desconto';
       await calcularFinanceiro();
-      atualizarFinanceiro();
     } else {
-      errEl.style.display = 'block';
-      errEl.textContent = d.error || 'Cupom inválido ou expirado';
+      errEl.style.display='block'; errEl.textContent=d.error||'Cupom inválido ou expirado';
     }
-  } catch (e) {
-    errEl.style.display = 'block';
-    errEl.textContent = 'Erro ao validar cupom';
-  }
+  } catch(e) { errEl.style.display='block'; errEl.textContent='Erro ao validar cupom'; }
 }
 
-// ════════════════════════════════════════════════════════════
-//  MÁSCARAS
-// ════════════════════════════════════════════════════════════
-document.getElementById('card-number').addEventListener('input', function () {
-  let v = this.value.replace(/\D/g, '').substring(0, 16);
-  this.value = v.replace(/(.{4})/g, '$1 ').trim();
-  detectarBandeira(v);
-});
-
-document.getElementById('card-exp').addEventListener('input', function () {
-  let v = this.value.replace(/\D/g, '').substring(0, 4);
-  if (v.length >= 3) v = v.slice(0, 2) + '/' + v.slice(2);
-  this.value = v;
-});
-
-document.getElementById('card-cvv').addEventListener('input', function () {
-  this.value = this.value.replace(/\D/g, '').substring(0, 4);
-});
-
-document.getElementById('card-name').addEventListener('input', function () {
-  this.value = this.value.toUpperCase();
-});
-
-document.getElementById('titular-cpf').addEventListener('input', function () {
-  let v = this.value.replace(/\D/g, '').substring(0, 11);
-  if (v.length > 9) v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, '$1.$2.$3-$4');
-  else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{1,3})/, '$1.$2.$3');
-  else if (v.length > 3) v = v.replace(/(\d{3})(\d{1,3})/, '$1.$2');
-  this.value = v;
-});
-
-document.getElementById('titular-fone').addEventListener('input', function () {
-  let v = this.value.replace(/\D/g, '').substring(0, 11);
-  if (v.length > 6) v = v.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
-  else if (v.length > 2) v = v.replace(/(\d{2})(\d+)/, '($1) $2');
-  this.value = v;
-});
-
-document.getElementById('titular-cep').addEventListener('input', function () {
-  let v = this.value.replace(/\D/g, '').substring(0, 8);
-  if (v.length > 5) v = v.replace(/(\d{5})(\d{1,3})/, '$1-$2');
-  this.value = v;
-});
-
-// ════════════════════════════════════════════════════════════
-//  BANDEIRA DO CARTÃO
-// ════════════════════════════════════════════════════════════
-function detectarBandeira(num) {
-  const brandEl = document.getElementById('card-brand');
-  if (/^4/.test(num)) brandEl.textContent = '💳'; // Visa
-  else if (/^5[1-5]|^2[2-7]/.test(num)) brandEl.textContent = '💳'; // Master
-  else if (/^3[47]/.test(num)) brandEl.textContent = '💳'; // Amex
-  else if (/^6(?:011|5)/.test(num)) brandEl.textContent = '💳'; // Elo/Discover
-  else brandEl.textContent = num.length >= 4 ? '💳' : '';
+async function aplicarCupomPagamento() {
+  const codigo = document.getElementById('p-cupom-input').value.trim().toUpperCase();
+  const okEl = document.getElementById('p-cupom-ok');
+  const errEl = document.getElementById('p-cupom-err');
+  okEl.style.display='none'; errEl.style.display='none';
+  if (!codigo) return;
+  try {
+    const r = await fetch('/api/cupons/validar', {method:'POST', headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'}, body:JSON.stringify({codigo})});
+    const d = await r.json();
+    if (r.ok && d.desconto_pct) {
+      estado.cupomAtivo = {codigo, desconto_pct: d.desconto_pct};
+      okEl.style.display='block'; okEl.textContent='✓ Cupom aplicado — '+d.desconto_pct+'% de desconto';
+      await calcularFinanceiro();
+    } else {
+      errEl.style.display='block'; errEl.textContent=d.error||'Cupom inválido ou expirado';
+    }
+  } catch(e) { errEl.style.display='block'; errEl.textContent='Erro ao validar cupom'; }
 }
 
-// ════════════════════════════════════════════════════════════
-//  VALIDAÇÃO
-// ════════════════════════════════════════════════════════════
-function setErro(id, msg) {
-  const el = document.getElementById('err-' + id);
-  const input = document.getElementById(id.replace(/-/g, '-'));
-  if (el) { el.textContent = msg; el.style.display = msg ? 'block' : 'none'; }
-}
-
-function limparErros() {
-  document.querySelectorAll('.campo-erro').forEach(e => { e.style.display = 'none'; e.textContent = ''; });
-  document.getElementById('erro-geral').style.display = 'none';
-}
-
-function validarCampos() {
-  limparErros();
+async function verResumo() {
+  const nome = document.getElementById('dados-nome').value.trim();
+  const whats = document.getElementById('dados-whats').value.trim();
+  const email = document.getElementById('dados-email').value.trim();
+  const rua = document.getElementById('dados-rua').value.trim();
+  const numero = document.getElementById('dados-numero').value.trim();
+  const cidade = document.getElementById('dados-cidade').value.trim();
+  const uf = document.getElementById('dados-uf').value.trim().toUpperCase();
   let ok = true;
+  if (!nome) { document.getElementById('erro-dados-nome').textContent='Obrigatório'; ok=false; } else document.getElementById('erro-dados-nome').textContent='';
+  if (!whats||whats.replace(/\D/g,'').length<10) { document.getElementById('erro-dados-whats').textContent='WhatsApp inválido'; ok=false; } else document.getElementById('erro-dados-whats').textContent='';
+  if (!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('erro-dados-email').textContent='E-mail inválido'; ok=false; } else document.getElementById('erro-dados-email').textContent='';
+  if (!rua) { document.getElementById('erro-rua').textContent='Obrigatório'; ok=false; } else document.getElementById('erro-rua').textContent='';
+  if (!numero) { document.getElementById('erro-numero').textContent='Obrigatório'; ok=false; } else document.getElementById('erro-numero').textContent='';
+  if (!cidade) { document.getElementById('erro-cidade').textContent='Obrigatório'; ok=false; } else document.getElementById('erro-cidade').textContent='';
+  if (!uf||uf.length!==2) { document.getElementById('erro-uf').textContent='Ex: SP'; ok=false; } else document.getElementById('erro-uf').textContent='';
+  if (!ok) { mostrarToast('Preencha todos os campos'); return; }
 
-  const num = document.getElementById('card-number').value.replace(/\D/g, '');
-  if (num.length < 13) { setErro('card-number', 'Número inválido'); ok = false; }
+  await calcularFinanceiro();
 
+  // Criar assinante + membros no Notion
+  const cep = document.getElementById('dados-cep').value.replace(/\D/g,'');
+  try {
+    const rAss = await fetch('/api/assinantes', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+      body: JSON.stringify({
+        nome, email, whats, plano:'men', status:'lead',
+        cor_disco: estado.cor_disco||'',
+        cor_elastico: estado.cor_elastico||'',
+        endereco_rua: rua, endereco_numero: numero,
+        endereco_complemento: document.getElementById('dados-comp').value.trim(),
+        endereco_cidade: cidade, endereco_estado: uf,
+        endereco_cep: cep ? cep.replace(/(\d{5})(\d{3})/,'$1-$2') : '',
+        cupom: estado.cupomAtivo?.codigo || null,
+        detalhes_carrinho: montarDetalhesCarrinho(),
+      })
+    });
+    const dAss = await rAss.json();
+    if (rAss.ok && dAss.id) {
+      estado.assinanteId = dAss.id;
+      // Criar membros
+      for (const m of estado.membros) {
+        if (!m.nome) continue;
+        await fetch('/api/membros', {
+          method:'POST',
+          headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+          body: JSON.stringify({assinanteId: dAss.id, nome: m.nome, data_nascimento: m.data_nascimento, genero: m.genero})
+        }).catch(e => console.warn('Membro:', e.message));
+      }
+    }
+  } catch(e) { console.warn('Lead:', e.message); }
+
+  atualizarFinanceiro();
+  document.getElementById('bloco-dados').style.display='none';
+  document.getElementById('bloco-financeiro').style.display='block';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function voltarDados() {
+  document.getElementById('bloco-financeiro').style.display='none';
+  document.getElementById('bloco-dados').style.display='block';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+async function confirmarEIrPagar() {
+  const btn = document.getElementById('btn-confirmar');
+  if (btn) { btn.disabled=true; btn.textContent='Salvando...'; }
+  const nome = document.getElementById('dados-nome').value.trim();
+  const email = document.getElementById('dados-email').value.trim();
+  const whats = document.getElementById('dados-whats').value.trim();
+  const cep = document.getElementById('dados-cep').value.replace(/\D/g,'');
+  const endereco = {
+    rua: document.getElementById('dados-rua').value.trim(),
+    numero: document.getElementById('dados-numero').value.trim(),
+    comp: document.getElementById('dados-comp').value.trim(),
+    cidade: document.getElementById('dados-cidade').value.trim(),
+    uf: document.getElementById('dados-uf').value.trim().toUpperCase(),
+    cep: cep ? cep.replace(/(\d{5})(\d{3})/,'$1-$2') : '',
+  };
+  const extras = estado.membros.filter(m => !m.fixo).length;
+
+  // Confirmar → cria pagamento Pendente no Notion
+  try {
+    const r = await fetch('/api/carrinho/confirmar', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+      body: JSON.stringify({
+        nome, email, whats, plano:'men', extras,
+        cupom: estado.cupomAtivo?.codigo || null,
+        cor_disco: estado.cor_disco||'', cor_elastico: estado.cor_elastico||'',
+        endereco,
+        assinanteId: estado.assinanteId || null,
+        detalhes_carrinho: montarDetalhesCarrinho(),
+      })
+    });
+    const d = await r.json();
+    if (r.ok) {
+      if (d.financeiro) estado.financeiro = d.financeiro;
+      if (d.assinanteId) estado.assinanteId = d.assinanteId;
+    }
+  } catch(e) { console.warn('Confirmar:', e.message); }
+
+  // Ir para etapa de pagamento
+  atualizarFinanceiroPagamento();
+  irEtapa(4);
+  if (btn) { btn.disabled=false; btn.textContent='Confirmar →'; }
+}
+
+// ════════════════════════════════════════════════════════════
+//  ETAPA 4: PAGAMENTO ASAAS
+// ════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('card-number')?.addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'').substring(0,16);
+    this.value = v.replace(/(.{4})/g,'$1 ').trim();
+    detectarBandeira(v);
+  });
+  document.getElementById('card-exp')?.addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'').substring(0,4);
+    if (v.length >= 3) v = v.slice(0,2) + '/' + v.slice(2);
+    this.value = v;
+  });
+  document.getElementById('card-cvv')?.addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g,'').substring(0,4);
+  });
+  document.getElementById('card-name')?.addEventListener('input', function() {
+    this.value = this.value.toUpperCase();
+  });
+  document.getElementById('titular-cpf')?.addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'').substring(0,11);
+    if (v.length > 9) v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/,'$1.$2.$3-$4');
+    else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{1,3})/,'$1.$2.$3');
+    else if (v.length > 3) v = v.replace(/(\d{3})(\d{1,3})/,'$1.$2');
+    this.value = v;
+  });
+  document.getElementById('titular-fone')?.addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'').substring(0,11);
+    if (v.length > 6) v = v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');
+    else if (v.length > 2) v = v.replace(/(\d{2})(\d+)/,'($1) $2');
+    this.value = v;
+  });
+  document.getElementById('titular-cep')?.addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'').substring(0,8);
+    if (v.length > 5) v = v.replace(/(\d{5})(\d{1,3})/,'$1-$2');
+    this.value = v;
+  });
+});
+
+function detectarBandeira(num) {
+  const b = document.getElementById('card-brand');
+  b.textContent = num.length >= 4 ? '💳' : '';
+}
+
+function setErroPay(id, msg) {
+  const el = document.getElementById('err-' + id);
+  if (el) { el.textContent=msg; el.style.display=msg?'block':'none'; }
+}
+function limparErrosPay() {
+  document.querySelectorAll('.campo-err-pay').forEach(e => { e.style.display='none'; e.textContent=''; });
+  document.getElementById('erro-geral').style.display='none';
+}
+function validarCamposPagamento() {
+  limparErrosPay();
+  let ok = true;
+  const num = document.getElementById('card-number').value.replace(/\D/g,'');
+  if (num.length < 13) { setErroPay('card-number','Número inválido'); ok=false; }
   const nome = document.getElementById('card-name').value.trim();
-  if (nome.length < 3) { setErro('card-name', 'Nome inválido'); ok = false; }
-
+  if (nome.length < 3) { setErroPay('card-name','Nome inválido'); ok=false; }
   const exp = document.getElementById('card-exp').value;
-  if (!/^\d{2}\/\d{2}$/.test(exp)) { setErro('card-exp', 'Ex: 08/28'); ok = false; }
+  if (!/^\d{2}\/\d{2}$/.test(exp)) { setErroPay('card-exp','Ex: 08/28'); ok=false; }
   else {
-    const [mm, aa] = exp.split('/').map(Number);
-    const now = new Date();
-    const expDate = new Date(2000 + aa, mm - 1);
-    if (mm < 1 || mm > 12 || expDate < now) { setErro('card-exp', 'Cartão vencido'); ok = false; }
+    const [mm,aa] = exp.split('/').map(Number);
+    const expDate = new Date(2000+aa, mm-1);
+    if (mm<1||mm>12||expDate<new Date()) { setErroPay('card-exp','Cartão vencido'); ok=false; }
   }
-
   const cvv = document.getElementById('card-cvv').value;
-  if (cvv.length < 3) { setErro('card-cvv', 'CVV inválido'); ok = false; }
-
-  const cpf = document.getElementById('titular-cpf').value.replace(/\D/g, '');
-  if (cpf.length !== 11) { setErro('titular-cpf', 'CPF inválido'); ok = false; }
-
-  const cep = document.getElementById('titular-cep').value.replace(/\D/g, '');
-  if (cep.length !== 8) { setErro('titular-cep', 'CEP inválido'); ok = false; }
-
-  const fone = document.getElementById('titular-fone').value.replace(/\D/g, '');
-  if (fone.length < 10) { setErro('titular-fone', 'Telefone inválido'); ok = false; }
-
+  if (cvv.length < 3) { setErroPay('card-cvv','CVV inválido'); ok=false; }
+  const cpf = document.getElementById('titular-cpf').value.replace(/\D/g,'');
+  if (cpf.length !== 11) { setErroPay('titular-cpf','CPF inválido'); ok=false; }
+  const fone = document.getElementById('titular-fone').value.replace(/\D/g,'');
+  if (fone.length < 10) { setErroPay('titular-fone','Telefone inválido'); ok=false; }
+  const cep = document.getElementById('titular-cep').value.replace(/\D/g,'');
+  if (cep.length !== 8) { setErroPay('titular-cep','CEP inválido'); ok=false; }
   const numero = document.getElementById('titular-numero').value.trim();
-  if (!numero) { setErro('titular-numero', 'Obrigatório'); ok = false; }
-
+  if (!numero) { setErroPay('titular-numero','Obrigatório'); ok=false; }
   return ok;
 }
 
-// ════════════════════════════════════════════════════════════
-//  PROCESSAR PAGAMENTO
-// ════════════════════════════════════════════════════════════
 async function processarPagamento() {
-  if (!validarCampos()) return;
-
-  if (!CONFIG.backendUrl) {
-    mostrarErroGeral('Backend não configurado. Defina CONFIG.backendUrl.');
-    return;
-  }
-
+  if (!validarCamposPagamento()) return;
   const btn = document.getElementById('btn-pagar');
   const spinner = document.getElementById('spinner');
   const btnTexto = document.getElementById('btn-texto');
-  btn.disabled = true;
-  spinner.style.display = 'block';
-  btnTexto.style.display = 'none';
+  btn.disabled=true; spinner.style.display='block'; btnTexto.style.display='none';
 
+  const nome = document.getElementById('dados-nome').value.trim();
+  const email = document.getElementById('dados-email').value.trim();
   const [expMes, expAno] = document.getElementById('card-exp').value.split('/');
 
-  const payload = {
-    // Identificação
-    assinanteId: estado.assinanteId,
-    nome:  estado.nome  || document.getElementById('card-name').value.trim(),
-    email: estado.email || '',
-    plano: estado.plano,
-    cupom: estado.cupomAtivo?.codigo || null,
-    valor: estado.financeiro?.total,
-
-    // Cartão
-    cartao: {
-      nome:       document.getElementById('card-name').value.trim(),
-      numero:     document.getElementById('card-number').value.replace(/\D/g, ''),
-      nome:       document.getElementById('card-name').value.trim(),
-      validade:   `${expMes}/20${expAno}`,
-      cvv:        document.getElementById('card-cvv').value,
-      parcelas:   parseInt(document.getElementById('card-parcelas').value),
-    },
-
-    // Titular
-    titular: {
-      cpf:    document.getElementById('titular-cpf').value.replace(/\D/g, ''),
-      fone:   document.getElementById('titular-fone').value.replace(/\D/g, ''),
-      cep:    document.getElementById('titular-cep').value.replace(/\D/g, ''),
-      numero: document.getElementById('titular-numero').value.trim(),
-    },
-  };
-
   try {
-    const r = await fetch(`${CONFIG.backendUrl}/api/asaas/cobrar`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-      body: JSON.stringify(payload),
+    const r = await fetch('/api/asaas/cobrar', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+      body: JSON.stringify({
+        assinanteId: estado.assinanteId,
+        nome, email,
+        plano: estado.plano,
+        cupom: estado.cupomAtivo?.codigo || null,
+        valor: estado.financeiro?.total,
+        cartao: {
+          nome: document.getElementById('card-name').value.trim(),
+          numero: document.getElementById('card-number').value.replace(/\D/g,''),
+          validade: `${expMes}/20${expAno}`,
+          cvv: document.getElementById('card-cvv').value,
+          parcelas: parseInt(document.getElementById('card-parcelas').value),
+        },
+        titular: {
+          cpf: document.getElementById('titular-cpf').value.replace(/\D/g,''),
+          fone: document.getElementById('titular-fone').value.replace(/\D/g,''),
+          cep: document.getElementById('titular-cep').value.replace(/\D/g,''),
+          numero: document.getElementById('titular-numero').value.trim(),
+        },
+      })
     });
     const d = await r.json();
-
     if (r.ok && d.ok) {
-      mostrarSucesso();
+      mostrarSucesso(nome, email);
     } else {
       mostrarErroGeral(d.error || 'Pagamento recusado. Verifique os dados e tente novamente.');
-      btn.disabled = false;
-      spinner.style.display = 'none';
-      btnTexto.style.display = 'inline';
+      btn.disabled=false; spinner.style.display='none'; btnTexto.style.display='inline';
     }
-  } catch (e) {
+  } catch(e) {
     mostrarErroGeral('Erro de conexão. Tente novamente.');
-    btn.disabled = false;
-    spinner.style.display = 'none';
-    btnTexto.style.display = 'inline';
+    btn.disabled=false; spinner.style.display='none'; btnTexto.style.display='inline';
   }
 }
 
 function mostrarErroGeral(msg) {
   const el = document.getElementById('erro-geral');
-  el.textContent = '⚠️ ' + msg;
-  el.style.display = 'block';
-  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.textContent = '⚠️ ' + msg; el.style.display='block';
+  el.scrollIntoView({behavior:'smooth', block:'center'});
 }
 
-function mostrarSucesso() {
-  document.getElementById('tela-pagamento').style.display = 'none';
-  const sucesso = document.getElementById('tela-sucesso');
-  sucesso.style.display = 'block';
-  // Montar link WhatsApp
-  const msg = encodeURIComponent(
-    `Olá! Acabei de finalizar minha assinatura do Faz & Conta 🎉\nNome: ${estado.nome}\nE-mail: ${estado.email}`
-  );
-  document.getElementById('btn-whats-sucesso').href =
-    `https://wa.me/${CONFIG.whatsappTel}?text=${msg}`;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+function mostrarSucesso(nome, email) {
+  document.getElementById('btn-pagar').style.display='none';
+  document.getElementById('tela-sucesso').style.display='block';
+  const msg = encodeURIComponent(`Olá! Acabei de assinar o Faz & Conta 🎉\nNome: ${nome}\nE-mail: ${email}`);
+  document.getElementById('btn-whats-sucesso').href = `https://wa.me/5511947239640?text=${msg}`;
+  window.scrollTo({top:0, behavior:'smooth'});
 }
+
+// ════════════════════════════════════════════════════════════
+//  UTILS
+// ════════════════════════════════════════════════════════════
+function montarDetalhesCarrinho() {
+  const f = estado.financeiro; if (!f) return '';
+  const fmt = v => 'R$ ' + parseFloat(v).toFixed(2).replace('.',',');
+  const linhas = [];
+  linhas.push('Box Mensal: ' + fmt(f.precoBase));
+  if (f.extras > 0) linhas.push((f.numExtras||'') + (f.numExtras>1?' membros extras':' membro extra') + ': ' + fmt(f.extras));
+  if (f.descontoPromo > 0) linhas.push('Promoção por tempo limitado: -' + fmt(f.descontoPromo));
+  linhas.push('Frete: ' + (f.frete===0?'Grátis':fmt(f.frete)));
+  if (f.descontoCupom > 0) linhas.push('Cupom ' + (estado.cupomAtivo?.codigo||'') + ': -' + fmt(f.descontoCupom));
+  linhas.push('Valor mensal: ' + fmt(f.total));
+  return linhas.join('\n');
+}
+function mascaraWhats(el) { let v=el.value.replace(/\D/g,'').substring(0,11); if(v.length>6)v=v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3'); else if(v.length>2)v=v.replace(/(\d{2})(\d{0,5})/,'($1) $2'); else if(v.length)v=v.replace(/(\d{0,2})/,'($1'); el.value=v; }
+function mascaraCEP(el) { let v=el.value.replace(/\D/g,'').substring(0,8); v=v.replace(/(\d{5})(\d)/,'$1-$2'); el.value=v; }
+async function buscarCEP() {
+  const cep = document.getElementById('dados-cep').value.replace(/\D/g,'');
+  if (cep.length!==8) return;
+  try {
+    const ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),5000);
+    const r=await fetch(`https://viacep.com.br/ws/${cep}/json/`,{signal:ctrl.signal}); clearTimeout(t);
+    const d=await r.json();
+    if (!d.erro) { document.getElementById('dados-rua').value=d.logradouro||''; document.getElementById('dados-cidade').value=d.localidade||''; document.getElementById('dados-uf').value=d.uf||''; }
+  } catch(e) {}
+}
+function mostrarToast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3000); }
 </script>
 </body>
 </html>
