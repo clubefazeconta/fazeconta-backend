@@ -229,6 +229,15 @@ async function criarPagamento({ idMP, emailCliente, valor, status, plano, cupom,
   });
 }
 
+async function buscarAssinantePorNotionId(notionId) {
+  try {
+    const page = await notion.pages.retrieve({ page_id: notionId });
+    return page;
+  } catch (e) {
+    return null;
+  }
+}
+
 async function buscarPagamentoPorIdMP(idMP) {
   const res = await notion.databases.query({
     database_id: DB.pagamentos,
@@ -242,6 +251,46 @@ async function atualizarStatusPagamento(pageId, status) {
   await notion.pages.update({
     page_id: pageId,
     properties: { Status: nstatus(statusPagamentoLabel(status)) },
+  });
+}
+
+async function atualizarPagamentoPorIdAsaas(idAsaas, status) {
+  // Busca o pagamento pelo ID do Asaas e atualiza o status
+  const pagamento = await buscarPagamentoPorIdMP(idAsaas);
+  if (pagamento) {
+    await notion.pages.update({
+      page_id: pagamento.id,
+      properties: { Status: nstatus(statusPagamentoLabel(status)) },
+    });
+    return pagamento.id;
+  }
+  return null;
+}
+
+async function criarPagamentoVinculado({ idAsaas, emailCliente, valor, status, plano, cupom, assinanteNotionId }) {
+  // Tenta vincular pelo notionId direto, senão busca pelo email
+  let assinanteId = assinanteNotionId || null;
+  if (!assinanteId && emailCliente) {
+    try {
+      const assinante = await buscarAssinantePorEmail(emailCliente);
+      if (assinante) assinanteId = assinante.id;
+    } catch (e) {
+      console.warn('[Notion] vincular assinante falhou:', e.message);
+    }
+  }
+
+  await notion.pages.create({
+    parent: { database_id: DB.pagamentos },
+    properties: {
+      'ID MP': titulo(String(idAsaas || '')),
+      'E-mail': eml(emailCliente || ''),
+      Valor: num(valor),
+      Status: nstatus(statusPagamentoLabel(status)),
+      Plano: sel(planoLabel(plano)),
+      Cupom: txt(cupom || ''),
+      Data: date(new Date().toISOString()),
+      ...(assinanteId ? { Assinante: { relation: [{ id: assinanteId }] } } : {}),
+    },
   });
 }
 
@@ -328,34 +377,31 @@ function planoLabel(codigo) {
 
 function statusLabel(status) {
   const map = {
-    lead:               'Lead',
+    lead: 'Lead',
     aguardando_pagamento: 'Aguardando pagamento',
-    ativo:              'Ativo',
-    cancelado:          'Cancelado',
-    inativo:            'Inativo',
-    follow_up_exp:      'Follow up Exp',
-    inadimplente:       'Inadimplente',
-    pagamento_recusado: 'Pagamento recusado',
+    ativo: 'Ativo',
+    cancelado: 'Cancelado',
+    inativo: 'Inativo',
+    follow_up_exp: 'Follow up Exp',
   };
   return map[status] || status;
 }
 
 function statusPagamentoLabel(status) {
   const map = {
-    pending:      'Pendente',
-    approved:     'Aprovado',
-    authorized:   'Aprovado',
-    paid:         'Aprovado',
-    rejected:     'Recusado',
-    refunded:     'Reembolsado',
-    cancelled:    'Recusado',
-    in_process:   'Pendente',
+    pending: 'Pendente',
+    approved: 'Aprovado',
+    authorized: 'Aprovado',
+    rejected: 'Recusado',
+    refunded: 'Reembolsado',
+    cancelled: 'Recusado',
+    in_process: 'Pendente',
     charged_back: 'Reembolsado',
   };
   return map[status] || 'Pendente';
 }
 
-const HIERARQUIA = ['Lead', 'Aguardando pagamento', 'Follow up Exp', 'Ativo', 'Inadimplente', 'Pagamento recusado', 'Inativo', 'Cancelado'];
+const HIERARQUIA = ['Lead', 'Aguardando pagamento', 'Follow up Exp', 'Ativo', 'Inativo', 'Cancelado'];
 function podeAtualizarStatus(paginaExistente, novoStatus) {
   const atual = paginaExistente.properties?.Status?.status?.name || '';
   const novo = statusLabel(novoStatus);
@@ -388,6 +434,9 @@ module.exports = {
   listarCores,
   criarPagamento,
   buscarPagamentoPorIdMP,
+  atualizarPagamentoPorIdAsaas,
+  criarPagamentoVinculado,
+  buscarAssinantePorNotionId,
   atualizarStatusPagamento,
   buscarCupom,
   usarCupom,
