@@ -23,9 +23,7 @@ async function calcularTotalBackend({ plano, extras, cupom }) {
   const planoInfo = planos.find((p) => p.codigo === plano);
   if (!planoInfo) throw new Error('Plano inválido');
 
-  const precoOriginal = parseFloat(planoInfo.preco || 0);
   const precoBase = parseFloat(planoInfo.preco_promo || planoInfo.preco);
-  const descontoPromo = precoBase < precoOriginal ? precoOriginal - precoBase : 0;
   const valorExtras = (extras || 0) * 25;
   const subtotal = precoBase + valorExtras;
   const frete = planoInfo.frete_gratis ? 0 : parseFloat(planoInfo.frete || 0);
@@ -48,9 +46,7 @@ async function calcularTotalBackend({ plano, extras, cupom }) {
 
   return {
     total: Math.max(0, subtotal - desconto) + frete,
-    _precoBase: precoOriginal,   // preço cheio para exibir na linha "Box Mensal"
-    _precoSubtotal: precoBase,   // preço efetivo usado no cálculo (com promo)
-    _descontoPromo: descontoPromo,
+    _precoBase: precoBase,
     _valorExtras: valorExtras,
     _frete: frete,
     desconto,
@@ -236,12 +232,12 @@ router.get('/api/mp/pagamento/:id/status', async (req, res) => {
 // Calcula total, salva assinante e cria pagamento pendente no Notion
 router.post('/api/carrinho/confirmar', async (req, res) => {
   try {
-    const { email, nome, whats, plano, extras, cupom, endereco, cor_disco, cor_elastico, detalhes_carrinho } = req.body;
+    const { email, nome, whats, plano, extras, cupom, endereco, cor_disco, cor_elastico, assinanteId, detalhes_carrinho } = req.body;
     if (!email || !nome || !plano) return res.status(400).json({ error: 'Dados obrigatórios ausentes.' });
 
     const { total, _precoBase, _descontoPromo, _valorExtras, _frete, desconto } = await calcularTotalBackend({ plano, extras, cupom });
 
-    // Salvar/atualizar assinante
+    // Atualizar assinante — adiciona cupom e detalhes do carrinho
     const resultado = await notion.upsertAssinante({
       email, nome, plano, status: 'lead',
       whats: whats || '',
@@ -253,31 +249,34 @@ router.post('/api/carrinho/confirmar', async (req, res) => {
       endereco_cep: endereco?.cep || '',
       endereco_cidade: endereco?.cidade || '',
       endereco_estado: endereco?.uf || '',
+      cupom: cupom || '',
       detalhes_carrinho: detalhes_carrinho || '',
     });
 
-    // Criar pagamento pendente no Notion
-    await notion.criarPagamento({
-      idMP: '',
-      emailCliente: email,
-      valor: total,
-      status: 'pending',
+    const notionAssinanteId = resultado?.id || assinanteId || null;
+
+    // Criar pagamento pendente vinculado ao assinante
+    await notion.criarPagamentoVinculado({
+      idAsaas:           '',          // preenchido pelo webhook quando aprovado
+      emailCliente:      email,
+      valor:             total,
+      status:            'pending',
       plano,
-      cupom: cupom || '',
-      external_reference: '',
+      cupom:             cupom || '',
+      assinanteNotionId: notionAssinanteId,
     });
 
     return res.json({
       ok: true,
-      assinanteId: resultado?.id,
+      assinanteId: notionAssinanteId,
       financeiro: {
-        precoBase: _precoBase,
-        extras: _valorExtras,
-        frete: _frete,
-        descontoPromo: _descontoPromo,
-        descontoCupom: desconto,
+        precoBase:      _precoBase,
+        extras:         _valorExtras,
+        frete:          _frete,
+        descontoPromo:  _descontoPromo || 0,
+        descontoCupom:  desconto,
         total,
-        cupomAplicado: cupom && desconto > 0 ? cupom.toUpperCase() : null,
+        cupomAplicado:  cupom && desconto > 0 ? cupom.toUpperCase() : null,
       },
     });
   } catch (err) {
