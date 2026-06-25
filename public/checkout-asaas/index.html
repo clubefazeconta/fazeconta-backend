@@ -587,6 +587,30 @@ function atualizarFinanceiro() {
   document.getElementById('fin-total').textContent = fmt(f.total);
 }
 
+function preencherDadosTitular() {
+  // Puxar dados já preenchidos na etapa 3
+  const whats = document.getElementById('dados-whats')?.value.replace(/\D/g,'') || '';
+  const cep   = document.getElementById('dados-cep')?.value.replace(/\D/g,'') || '';
+  const num   = document.getElementById('dados-numero')?.value.trim() || '';
+
+  const foneEl   = document.getElementById('titular-fone');
+  const cepEl    = document.getElementById('titular-cep');
+  const numEl    = document.getElementById('titular-numero');
+
+  if (foneEl && whats && !foneEl.value) {
+    let v = whats.substring(0,11);
+    if (v.length > 6) v = v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');
+    else if (v.length > 2) v = v.replace(/(\d{2})(\d+)/,'($1) $2');
+    foneEl.value = v;
+  }
+  if (cepEl && cep && !cepEl.value) {
+    cepEl.value = cep.length===8 ? cep.replace(/(\d{5})(\d{3})/,'$1-$2') : cep;
+  }
+  if (numEl && num && !numEl.value) {
+    numEl.value = num;
+  }
+}
+
 function atualizarFinanceiroPagamento() {
   const f = estado.financeiro; if (!f) return;
   const fmt = v => 'R$ ' + parseFloat(v).toFixed(2).replace('.',',');
@@ -752,6 +776,7 @@ async function confirmarEIrPagar() {
 
   // Ir para etapa de pagamento
   atualizarFinanceiroPagamento();
+  preencherDadosTitular();
   irEtapa(4);
   if (btn) { btn.disabled=false; btn.textContent='Confirmar →'; }
 }
