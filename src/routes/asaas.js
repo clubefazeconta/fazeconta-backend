@@ -92,6 +92,8 @@ router.post('/api/asaas/cobrar', async (req, res) => {
         name:         nome,
         email:        email,
         cpfCnpj:      titular.cpf,
+        phone:        titular.fone || '',
+        mobilePhone:  titular.fone || '',
         postalCode:   titular.cep,
         addressNumber: titular.numero,
       },
