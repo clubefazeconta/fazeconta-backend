@@ -23,7 +23,9 @@ async function calcularTotalBackend({ plano, extras, cupom }) {
   const planoInfo = planos.find((p) => p.codigo === plano);
   if (!planoInfo) throw new Error('Plano inválido');
 
+  const precoOriginal = parseFloat(planoInfo.preco || 0);
   const precoBase = parseFloat(planoInfo.preco_promo || planoInfo.preco);
+  const descontoPromo = precoBase < precoOriginal ? precoOriginal - precoBase : 0;
   const valorExtras = (extras || 0) * 25;
   const subtotal = precoBase + valorExtras;
   const frete = planoInfo.frete_gratis ? 0 : parseFloat(planoInfo.frete || 0);
@@ -46,7 +48,9 @@ async function calcularTotalBackend({ plano, extras, cupom }) {
 
   return {
     total: Math.max(0, subtotal - desconto) + frete,
-    _precoBase: precoBase,
+    _precoBase: precoOriginal,   // preço cheio para exibir na linha "Box Mensal"
+    _precoSubtotal: precoBase,   // preço efetivo usado no cálculo (com promo)
+    _descontoPromo: descontoPromo,
     _valorExtras: valorExtras,
     _frete: frete,
     desconto,
@@ -235,10 +239,7 @@ router.post('/api/carrinho/confirmar', async (req, res) => {
     const { email, nome, whats, plano, extras, cupom, endereco, cor_disco, cor_elastico, detalhes_carrinho } = req.body;
     if (!email || !nome || !plano) return res.status(400).json({ error: 'Dados obrigatórios ausentes.' });
 
-    const { total, _precoBase, _valorExtras, _frete, desconto } = await calcularTotalBackend({ plano, extras, cupom });
-    const planos = await notion.listarPlanos();
-    const planoInfo = planos.find(p => p.codigo === plano) || {};
-    const descontoPromo = planoInfo.preco - (planoInfo.preco_promo || planoInfo.preco);
+    const { total, _precoBase, _descontoPromo, _valorExtras, _frete, desconto } = await calcularTotalBackend({ plano, extras, cupom });
 
     // Salvar/atualizar assinante
     const resultado = await notion.upsertAssinante({
@@ -273,7 +274,7 @@ router.post('/api/carrinho/confirmar', async (req, res) => {
         precoBase: _precoBase,
         extras: _valorExtras,
         frete: _frete,
-        descontoPromo: descontoPromo > 0 ? descontoPromo : 0,
+        descontoPromo: _descontoPromo,
         descontoCupom: desconto,
         total,
         cupomAplicado: cupom && desconto > 0 ? cupom.toUpperCase() : null,
