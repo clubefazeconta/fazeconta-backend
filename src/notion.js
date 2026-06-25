@@ -98,6 +98,7 @@ async function _upsertAssinanteImpl(dados) {
     id_assinatura_mp,
     meses_pagos_delta,
     data_inicio,
+    detalhes_carrinho,
   } = dados;
 
   const props = {};
@@ -119,6 +120,7 @@ async function _upsertAssinanteImpl(dados) {
   if (ref_afiliado) props['Ref Afiliado'] = txt(ref_afiliado);
   if (id_assinatura_mp) props['ID Assinatura MP'] = txt(id_assinatura_mp);
   if (data_inicio) props['Data de início'] = date(data_inicio);
+  if (detalhes_carrinho) props['Detalhes do carrinho'] = txt(detalhes_carrinho);
 
   const existente = email ? await buscarAssinantePorEmail(email) : null;
 
