@@ -558,6 +558,28 @@ async function verResumo(){
   if(!cidade){document.getElementById('erro-cidade').textContent='Obrigatório';ok=false;}else document.getElementById('erro-cidade').textContent='';
   if(!uf||uf.length!==2){document.getElementById('erro-uf').textContent='Ex: SP';ok=false;}else document.getElementById('erro-uf').textContent='';
   if(!ok){mostrarToast('Preencha todos os campos');return;}
+  // Criar/atualizar lead no Notion ao avançar para o resumo
+  const cep=document.getElementById('dados-cep').value.replace(/\D/g,'');
+  const enderecoLead={
+    rua:rua,numero:numero,
+    comp:document.getElementById('dados-comp').value.trim(),
+    cidade:cidade,uf:uf,
+    cep:cep?cep.replace(/(\d{5})(\d{3})/,'$1-$2'):'',
+  };
+  try{
+    const rLead=await fetch('/api/assinantes',{method:'POST',
+      headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+      body:JSON.stringify({
+        nome,email,whats,plano:'men',status:'lead',
+        cor_disco:estado.cor_disco||'',cor_elastico:estado.cor_elastico||'',
+        endereco_rua:enderecoLead.rua,endereco_numero:enderecoLead.numero,
+        endereco_complemento:enderecoLead.comp,endereco_cidade:enderecoLead.cidade,
+        endereco_estado:enderecoLead.uf,endereco_cep:enderecoLead.cep,
+        cupom:estado.cupomAtivo?.codigo||null,
+      })});
+    const dLead=await rLead.json();
+    if(rLead.ok&&dLead.id)estado.assinanteId=dLead.id;
+  }catch(e){console.warn('Lead:',e.message);}
   await calcularFinanceiro();
   atualizarFinanceiro();
   document.getElementById('bloco-dados').style.display='none';
@@ -594,15 +616,17 @@ async function finalizarCadastro(){
         cupom:estado.cupomAtivo?.codigo||null,
         cor_disco:estado.cor_disco||'',cor_elastico:estado.cor_elastico||'',
         endereco,
+        assinanteId:estado.assinanteId||null,
       })});
     const d=await r.json();
     if(r.ok){
       if(d.financeiro)estado.financeiro=d.financeiro;
-      // Criar membros
-      if(d.assinanteId){
+      // Usar ID retornado pelo confirmar ou o já salvo no estado (criado no verResumo)
+      const idParaMembros=d.assinanteId||estado.assinanteId;
+      if(idParaMembros){
         try{
           await Promise.all(estado.membros.map(m=>fetch('/api/membros',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
-            body:JSON.stringify({assinanteId:d.assinanteId,nome:m.nome,data_nascimento:m.data_nascimento,genero:m.genero})})));
+            body:JSON.stringify({assinanteId:idParaMembros,nome:m.nome,data_nascimento:m.data_nascimento,genero:m.genero})})));
         }catch(e){console.warn('Membros:',e.message);}
       }
     }
