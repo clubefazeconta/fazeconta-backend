@@ -36,16 +36,30 @@ const asaas = axios.create({
 });
 
 // ── Helper: buscar ou criar cliente no Asaas ──────────────────────────────
-async function buscarOuCriarCliente({ nome, email, cpf, fone }) {
+async function buscarOuCriarCliente({ nome, email, cpf, fone, cep, numero }) {
   const busca = await asaas.get('/customers', { params: { email, limit: 1 } });
-  if (busca.data?.data?.length > 0) return busca.data.data[0].id;
+  if (busca.data?.data?.length > 0) {
+    // Atualiza cliente existente com dados mais recentes
+    const clienteId = busca.data.data[0].id;
+    await asaas.post(`/customers/${clienteId}`, {
+      name:          nome,
+      cpfCnpj:       cpf,
+      phone:         fone || '',
+      mobilePhone:   fone || '',
+      postalCode:    cep || '',
+      addressNumber: numero || '',
+    }).catch(() => {}); // não crítico
+    return clienteId;
+  }
 
   const criacao = await asaas.post('/customers', {
-    name:    nome,
-    email:   email,
-    cpfCnpj: cpf,
-    phone:   fone || '',
-    mobilePhone: fone || '',
+    name:          nome,
+    email:         email,
+    cpfCnpj:       cpf,
+    phone:         fone || '',
+    mobilePhone:   fone || '',
+    postalCode:    cep || '',
+    addressNumber: numero || '',
     notificationDisabled: false,
   });
   return criacao.data.id;
@@ -69,6 +83,7 @@ router.post('/api/asaas/cobrar', async (req, res) => {
     // 1) Buscar ou criar cliente no Asaas
     const customerId = await buscarOuCriarCliente({
       nome, email, cpf: titular.cpf, fone: titular.fone,
+      cep: titular.cep, numero: titular.numero,
     });
 
     // 2) Tokenizar cartão
