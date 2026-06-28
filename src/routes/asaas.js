@@ -263,13 +263,19 @@ router.post('/api/asaas/webhook',
         }
         console.log('[Webhook] assinanteNotionId:', assinanteNotionId || 'NÃO ENCONTRADO');
 
-        // 2) Ativar assinante
-        if (assinanteEmail) {
+        // 2) Ativar assinante — usa ID direto se disponível, senão email
+        if (assinanteNotionId) {
+          await notion.atualizarAssinantePorId(assinanteNotionId, {
+            status: 'ativo',
+            id_assinatura_mp: idAssinatura || idAsaas,
+          }).catch(e => console.warn('[Notion] ativar assinante por ID falhou:', e.message));
+          console.log('[Notion] Assinante ativado:', assinanteNotionId);
+        } else if (assinanteEmail) {
           await notion.upsertAssinante({
             email:            assinanteEmail,
             status:           'ativo',
             id_assinatura_mp: idAssinatura || idAsaas,
-          }).catch(e => console.warn('[Notion] ativar assinante falhou:', e.message));
+          }).catch(e => console.warn('[Notion] ativar assinante por email falhou:', e.message));
         }
 
         // 3) Tentar atualizar pagamento pendente existente (primeira cobrança)
