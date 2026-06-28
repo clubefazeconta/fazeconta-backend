@@ -172,7 +172,6 @@ router.post('/api/asaas/cobrar', async (req, res) => {
 //   PAYMENT_CREDIT_CARD_CAPTURE_REFUSED, SUBSCRIPTION_DELETED,
 //   SUBSCRIPTION_INACTIVATED
 router.post('/api/asaas/webhook',
-  express.json({ limit: '200kb' }),
   async (req, res) => {
     // ── Validar token do Asaas ──────────────────────────────────────────
     const tokenRecebido = req.headers['asaas-access-token'] || '';
@@ -184,8 +183,23 @@ router.post('/api/asaas/webhook',
       return res.status(401).json({ error: 'Token inválido.' });
     }
 
-    const evento = req.body;
+    // Body pode chegar como Buffer (raw) ou objeto (json já parseado)
+    let evento;
+    try {
+      if (Buffer.isBuffer(req.body)) {
+        evento = JSON.parse(req.body.toString('utf8'));
+      } else if (typeof req.body === 'string') {
+        evento = JSON.parse(req.body);
+      } else {
+        evento = req.body;
+      }
+    } catch (e) {
+      console.error('[Asaas Webhook] parse error:', e.message);
+      return res.status(400).json({ error: 'Payload inválido.' });
+    }
+
     if (!evento || !evento.event) {
+      console.error('[Asaas Webhook] evento inválido:', JSON.stringify(evento));
       return res.status(400).json({ error: 'Payload inválido.' });
     }
 
