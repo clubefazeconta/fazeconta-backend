@@ -13,6 +13,7 @@ const assinantesRouter = require('./routes/assinantes');
 const checkoutRouter = require('./routes/checkout');
 const webhookRouter = require('./routes/webhook');
 const cuponsRouter = require('./routes/cupons');
+const asaasRouter  = require('./routes/asaas');
 
 // ── Validação de variáveis obrigatórias ────────────────────────────────────
 const REQUIRED_ENV = [
@@ -123,6 +124,7 @@ app.use(assinantesRouter);
 app.use(checkoutRouter);
 app.use(webhookRouter);
 app.use(cuponsRouter);
+app.use(asaasRouter);
 
 // ── Arquivos estáticos (DEPOIS das rotas /api) ─────────────────────────────
 app.use(express.static(path.join(__dirname, '../public'), {
@@ -143,6 +145,9 @@ app.use(express.static(path.join(__dirname, '../public'), {
 // Rotas explícitas para páginas HTML
 app.get('/', (_req, res) => {
   res.sendFile(path.join(__dirname, '../public/index.html'));
+});
+app.get('/checkout-asaas', (_req, res) => {
+  res.sendFile(path.join(__dirname, '../public/checkout-asaas/index.html'));
 });
 app.get('/carrinho', (_req, res) => {
   res.sendFile(path.join(__dirname, '../public/carrinho.html'));
