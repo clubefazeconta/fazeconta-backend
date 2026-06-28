@@ -102,7 +102,6 @@ app.use(
   }),
 );
 app.use('/api/mp/webhook', express.raw({ type: '*/*' }));
-app.use('/api/asaas/webhook', express.raw({ type: '*/*' }));
 app.use(express.json({ limit: '50kb' }));
 
 // ── Health ─────────────────────────────────────────────────────────────────
@@ -149,6 +148,9 @@ app.get('/', (_req, res) => {
 });
 app.get('/checkout-asaas', (_req, res) => {
   res.sendFile(path.join(__dirname, '../public/checkout-asaas/index.html'));
+});
+app.get('/obrigado-asaas', (_req, res) => {
+  res.sendFile(path.join(__dirname, '../public/obrigado-asaas.html'));
 });
 app.get('/carrinho', (_req, res) => {
   res.sendFile(path.join(__dirname, '../public/carrinho.html'));
