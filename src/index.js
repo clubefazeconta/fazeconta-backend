@@ -1,328 +1,195 @@
-/**
- * src/routes/asaas.js
- *
- * Integração com Asaas — cartão de crédito + assinatura recorrente.
- *
- * SETUP:
- *   1. Adicione no .env (Railway):
- *        ASAAS_API_KEY=sua_chave_aqui   (sandbox: $aact_... / prod: $aasp_...)
- *        ASAAS_ENV=sandbox              (ou 'production')
- *   2. npm install axios  (já feito)
- *   3. Registre no src/index.js:
- *        const asaasRouter = require('./routes/asaas');
- *        app.use(asaasRouter);
- *   4. Configure webhook no painel Asaas:
- *        URL: https://www.clubefazeconta.com.br/api/asaas/webhook
- *        Eventos: PAYMENT_CONFIRMED, PAYMENT_RECEIVED, PAYMENT_OVERDUE,
- *                 PAYMENT_DECLINED, SUBSCRIPTION_DELETED
- */
+require('dotenv').config();
 
 const express = require('express');
-const router  = express.Router();
-const axios   = require('axios');
-const notion  = require('../notion');
+const cors = require('cors');
+const rateLimit = require('express-rate-limit');
+const helmet = require('helmet');
+const path = require('path');
 
-// ── Config ────────────────────────────────────────────────────────────────
-const ASAAS_KEY = process.env.ASAAS_API_KEY || '';
-const ASAAS_ENV = process.env.ASAAS_ENV || 'sandbox';
-const ASAAS_BASE = ASAAS_ENV === 'production'
-  ? 'https://api.asaas.com/v3'
-  : 'https://sandbox.asaas.com/api/v3';
+// Rotas
+const configRouter = require('./routes/config');
+const planosRouter = require('./routes/planos');
+const assinantesRouter = require('./routes/assinantes');
+const checkoutRouter = require('./routes/checkout');
+const webhookRouter = require('./routes/webhook');
+const cuponsRouter = require('./routes/cupons');
+const asaasRouter  = require('./routes/asaas');
 
-const asaas = axios.create({
-  baseURL: ASAAS_BASE,
-  headers: { 'access_token': ASAAS_KEY, 'Content-Type': 'application/json' },
-  timeout: 30_000,
-});
-
-// ── Helper: buscar ou criar cliente no Asaas ──────────────────────────────
-async function buscarOuCriarCliente({ nome, email, cpf, fone, cep, numero }) {
-  const busca = await asaas.get('/customers', { params: { email, limit: 1 } });
-  if (busca.data?.data?.length > 0) {
-    // Atualiza cliente existente com dados mais recentes
-    const clienteId = busca.data.data[0].id;
-    await asaas.post(`/customers/${clienteId}`, {
-      name:          nome,
-      cpfCnpj:       cpf,
-      phone:         fone || '',
-      mobilePhone:   fone || '',
-      postalCode:    cep || '',
-      addressNumber: numero || '',
-    }).catch(() => {}); // não crítico
-    return clienteId;
+// ── Validação de variáveis obrigatórias ────────────────────────────────────
+const REQUIRED_ENV = [
+  'NOTION_TOKEN',
+  'NOTION_DB_ASSINANTES',
+  'NOTION_DB_PAGAMENTOS',
+  'NOTION_DB_CUPONS',
+  'MP_ACCESS_TOKEN',
+  'WEBHOOK_SECRET',
+  'ALLOWED_ORIGINS',
+  'MP_PUBLIC_KEY',
+];
+for (const key of REQUIRED_ENV) {
+  if (!process.env[key]) {
+    console.error(`❌ Variável ausente: ${key}`);
+    process.exit(1);
   }
-
-  const criacao = await asaas.post('/customers', {
-    name:          nome,
-    email:         email,
-    cpfCnpj:       cpf,
-    phone:         fone || '',
-    mobilePhone:   fone || '',
-    postalCode:    cep || '',
-    addressNumber: numero || '',
-    notificationDisabled: false,
-  });
-  return criacao.data.id;
 }
 
-// ── POST /api/asaas/cobrar ────────────────────────────────────────────────
-router.post('/api/asaas/cobrar', async (req, res) => {
-  if (!ASAAS_KEY) {
-    return res.status(500).json({ error: 'ASAAS_API_KEY não configurada no servidor.' });
-  }
+// ── Express ────────────────────────────────────────────────────────────────
+const app = express();
+const PORT = process.env.PORT || 3000;
 
-  const { assinanteId, plano, cupom, valor, cartao, titular } = req.body;
-  const nome  = req.body.nome  || cartao?.nome || 'Cliente';
-  const email = req.body.email || `${titular?.cpf?.replace(/\D/g,'')}@checkout.fazeconta.com.br`;
+// Headers de segurança HTTP
+app.use(
+  helmet({
+    // CSP desabilitado: o SDK do Mercado Pago (Bricks) usa dezenas de
+    // subdomínios dinâmicos de mercadopago.com, mercadolibre.com e mlstatic.com
+    // que não podem ser enumerados estaticamente. A segurança da transação
+    // é garantida pelo próprio SDK do MP (iframe isolado + tokenização).
+    contentSecurityPolicy: false,
+    crossOriginEmbedderPolicy: false,
+  }),
+);
 
-  if (!valor || !cartao?.numero || !cartao?.cvv || !titular?.cpf) {
-    return res.status(400).json({ error: 'Dados incompletos.' });
-  }
+// Railway usa proxy reverso — necessário para rate limit e IPs corretos
+app.set('trust proxy', 1);
 
-  try {
-    // 1) Buscar ou criar cliente no Asaas
-    const customerId = await buscarOuCriarCliente({
-      nome, email, cpf: titular.cpf, fone: titular.fone,
-      cep: titular.cep, numero: titular.numero,
-    });
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
 
-    // 2) Tokenizar cartão
-    const tokenRes = await asaas.post('/creditCard/tokenize', {
-      customer: customerId,
-      creditCard: {
-        holderName:  cartao.nome,
-        number:      cartao.numero,
-        expiryMonth: cartao.validade.split('/')[0],
-        expiryYear:  cartao.validade.split('/')[1],
-        ccv:         cartao.cvv,
-      },
-      creditCardHolderInfo: {
-        name:          nome,
-        email:         email,
-        cpfCnpj:       titular.cpf,
-        phone:         titular.fone || '',
-        mobilePhone:   titular.fone || '',
-        postalCode:    titular.cep,
-        addressNumber: titular.numero,
-      },
-    });
-    const creditCardToken = tokenRes.data.creditCardToken;
+// Adiciona automaticamente a URL do Railway nas origens permitidas
+const railwayDomain = process.env.RAILWAY_PUBLIC_DOMAIN
+  ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}`
+  : null;
+if (railwayDomain && !allowedOrigins.includes(railwayDomain)) {
+  allowedOrigins.push(railwayDomain);
+}
 
-    // 3) Criar assinatura recorrente mensal
-    const dataVenc = new Date(Date.now() + 86_400_000).toISOString().split('T')[0];
+app.use(
+  cors({
+    origin: (origin, cb) => {
+      // Requests sem Origin (server-to-server, health checks, curl) são permitidos
+      if (!origin) return cb(null, true);
+      if (allowedOrigins.includes(origin)) return cb(null, true);
+      cb(new Error(`CORS bloqueado: ${origin}`));
+    },
+    methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+  }),
+);
 
-    const cobrancaRes = await asaas.post('/subscriptions', {
-      customer:          customerId,
-      billingType:       'CREDIT_CARD',
-      value:             parseFloat(valor),
-      nextDueDate:       dataVenc,
-      cycle:             'MONTHLY',
-      description:       `Assinatura Faz & Conta — Plano ${plano || 'Mensal'}`,
-      externalReference: assinanteId || email,
-      creditCardToken,
-    });
-    const assinatura = cobrancaRes.data;
+app.use(rateLimit({ windowMs: 60_000, max: 100, standardHeaders: true, legacyHeaders: false }));
 
-    // 4) Criar/atualizar assinante no Notion
-    //    — funciona com ou sem assinanteId (usa email como chave de upsert)
-    try {
-      await notion.upsertAssinante({
-        email,
-        nome,
-        plano:            plano || 'men',
-        status:           'ativo',
-        id_assinatura_mp: assinatura.id,
-      });
-    } catch (e) {
-      console.warn('[Notion] upsertAssinante falhou:', e.message);
+// A5: Anti-CSRF — exige X-Requested-With em POSTs de API (exceto webhooks externos)
+app.use('/api', (req, res, next) => {
+  if (req.method === 'POST' && 
+      !req.path.startsWith('/mp/webhook') &&
+      !req.path.startsWith('/asaas/webhook')) {
+    if (!req.headers['x-requested-with']) {
+      return res.status(403).json({ error: 'Header X-Requested-With obrigatório.' });
     }
+  }
+  next();
+});
 
-    // 5) Pagamento será registrado no Notion pelo webhook PAYMENT_CONFIRMED
-    //    Apenas atualiza o pagamento pendente com o ID da assinatura Asaas
-    try {
-      const pagPendente = await notion.buscarPagamentoPorIdMP('');
-      // O webhook cuidará disso — nada a fazer aqui
-    } catch (e) { /* silent */ }
+// Webhook precisa do body raw e CORS específico
+app.use(
+  '/api/mp/webhook',
+  cors({
+    origin: true,
+    methods: ['POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'X-Signature', 'X-Request-Id'],
+  }),
+);
+app.use('/api/mp/webhook', express.raw({ type: '*/*' }));
+app.use('/api/asaas/webhook', express.raw({ type: '*/*' }));
+app.use(express.json({ limit: '50kb' }));
 
-    return res.json({ ok: true, assinaturaId: assinatura.id });
+// ── Health ─────────────────────────────────────────────────────────────────
+const notion = require('./notion');
 
+app.get('/health', async (_req, res) => {
+  try {
+    await notion.listarPlanos();
+    res.json({ ok: true, notion: 'ok', timestamp: new Date().toISOString() });
   } catch (err) {
-    const asaasError = err.response?.data;
-    console.error('[Asaas] cobrar error:', JSON.stringify(asaasError || err.message));
-
-    const mensagens = {
-      'invalid_action':      'Dados do cartão inválidos.',
-      'invalid_creditcard':  'Cartão inválido. Verifique os dados.',
-      'creditcard_expired':  'Cartão vencido.',
-      'insufficient_funds':  'Saldo insuficiente.',
-      'creditcard_declined': 'Cartão recusado pela operadora.',
-    };
-    const codigo = asaasError?.errors?.[0]?.code || '';
-    const msg = mensagens[codigo]
-      || asaasError?.errors?.[0]?.description
-      || 'Pagamento recusado. Tente novamente.';
-
-    return res.status(402).json({ error: msg, codigo });
+    console.error('Health check falhou:', err.message);
+    res.status(503).json({ ok: false, error: 'Serviço indisponível' });
   }
 });
 
-// ── POST /api/asaas/webhook ───────────────────────────────────────────────
-// Eventos configurados no Asaas:
-//   PAYMENT_CONFIRMED, PAYMENT_RECEIVED, PAYMENT_OVERDUE,
-//   PAYMENT_CREDIT_CARD_CAPTURE_REFUSED, SUBSCRIPTION_DELETED,
-//   SUBSCRIPTION_INACTIVATED
-router.post('/api/asaas/webhook',
-  async (req, res) => {
-    // ── Validar token do Asaas ──────────────────────────────────────────
-    const tokenRecebido = req.headers['asaas-access-token'] || '';
-    const tokenEsperado = ASAAS_ENV === 'sandbox'
-      ? (process.env.ASAAS_WEBHOOK_TOKEN_SANDBOX || '')
-      : (process.env.ASAAS_WEBHOOK_TOKEN || '');
-    if (tokenEsperado && tokenRecebido !== tokenEsperado) {
-      console.warn('[Asaas Webhook] token inválido');
-      return res.status(401).json({ error: 'Token inválido.' });
+// ── Rotas ─────────────────────────────────────────────────────────────────
+app.use(configRouter);
+app.use(planosRouter);
+app.use(assinantesRouter);
+app.use(checkoutRouter);
+app.use(webhookRouter);
+app.use(cuponsRouter);
+app.use(asaasRouter);
+
+// ── Arquivos estáticos (DEPOIS das rotas /api) ─────────────────────────────
+app.use(express.static(path.join(__dirname, '../public'), {
+  maxAge: '7d',
+  etag: true,
+  setHeaders: (res, filePath) => {
+    // Imagens: cache longo (30 dias)
+    if (/\.(webp|jpg|jpeg|png|gif|svg|ico)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=2592000');
     }
-
-    // Body pode chegar como Buffer (raw) ou objeto (json já parseado)
-    let evento;
-    try {
-      if (Buffer.isBuffer(req.body)) {
-        evento = JSON.parse(req.body.toString('utf8'));
-      } else if (typeof req.body === 'string') {
-        evento = JSON.parse(req.body);
-      } else {
-        evento = req.body;
-      }
-    } catch (e) {
-      console.error('[Asaas Webhook] parse error:', e.message);
-      return res.status(400).json({ error: 'Payload inválido.' });
+    // HTML: sem cache (sempre atualizado)
+    if (/\.html$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-cache');
     }
+  },
+}));
 
-    if (!evento || !evento.event) {
-      console.error('[Asaas Webhook] evento inválido:', JSON.stringify(evento));
-      return res.status(400).json({ error: 'Payload inválido.' });
-    }
+// Rotas explícitas para páginas HTML
+app.get('/', (_req, res) => {
+  res.sendFile(path.join(__dirname, '../public/index.html'));
+});
+app.get('/checkout-asaas', (_req, res) => {
+  res.sendFile(path.join(__dirname, '../public/checkout-asaas/index.html'));
+});
+app.get('/carrinho', (_req, res) => {
+  res.sendFile(path.join(__dirname, '../public/carrinho.html'));
+});
+app.get('/obrigado', (_req, res) => {
+  res.sendFile(path.join(__dirname, '../public/obrigado.html'));
+});
+app.get('/politica-de-privacidade', (_req, res) => {
+  res.sendFile(path.join(__dirname, '../public/politica-de-privacidade.html'));
+});
+app.get('/trocas-e-cancelamento', (_req, res) => {
+  res.sendFile(path.join(__dirname, '../public/trocas-e-cancelamento.html'));
+});
+app.get('/blog', (_req, res) => {
+  res.sendFile(path.join(__dirname, '../public/blog.html'));
+});
+app.get('/blog/:slug', (req, res) => {
+  const file = path.join(__dirname, '../public/blog-' + req.params.slug + '.html');
+  res.sendFile(file, err => {
+    if (err) res.status(404).json({ error: 'Post não encontrado.' });
+  });
+});
 
-    const { event, payment, subscription } = evento;
-    console.log('[Asaas Webhook]', event, payment?.id || subscription?.id || '');
+// ── 404 / Error ────────────────────────────────────────────────────────────
+app.use((_req, res) => res.status(404).json({ error: 'Rota não encontrada.' }));
+app.use((err, _req, res, _next) => {
+  console.error('Erro:', err.message);
+  res.status(500).json({ error: 'Erro interno.' });
+});
 
-    try {
+// ── Start ──────────────────────────────────────────────────────────────────
+const server = app.listen(PORT, () => console.log(`✅ Faz&Conta backend na porta ${PORT}`));
 
-      // ── PAYMENT_CONFIRMED / PAYMENT_RECEIVED ──────────────────────────
-      // Pagamento aprovado → ativa assinante + atualiza/cria pagamento no Notion
-      if (event === 'PAYMENT_CONFIRMED' || event === 'PAYMENT_RECEIVED') {
-        const email          = payment?.customerEmail || '';
-        const assinanteRef   = payment?.externalReference || ''; // notionId do assinante
-        const idAsaas        = payment?.id || '';
-        const idAssinatura   = payment?.subscription || '';
+function gracefulShutdown(signal) {
+  console.log(`${signal} recebido, encerrando graciosamente...`);
+  server.close(() => {
+    console.log('Servidor encerrado.');
+    process.exit(0);
+  });
+  setTimeout(() => process.exit(1), 10000);
+}
 
-        // 1) Buscar assinante pelo notionId (externalReference) ou email
-        let assinanteNotionId = null;
-        let assinanteEmail    = email;
-        if (assinanteRef && assinanteRef.includes('-')) {
-          // É um UUID do Notion
-          const ass = await notion.buscarAssinantePorNotionId(assinanteRef).catch(() => null);
-          if (ass) {
-            assinanteNotionId = ass.id;
-            assinanteEmail = ass.properties?.['E-mail']?.email || email;
-          }
-        }
-        if (!assinanteNotionId && assinanteEmail) {
-          const ass = await notion.buscarAssinantePorEmail(assinanteEmail).catch(() => null);
-          if (ass) assinanteNotionId = ass.id;
-        }
-
-        // 2) Ativar assinante
-        if (assinanteEmail) {
-          await notion.upsertAssinante({
-            email:            assinanteEmail,
-            status:           'ativo',
-            id_assinatura_mp: idAssinatura || idAsaas,
-          }).catch(e => console.warn('[Notion] ativar assinante falhou:', e.message));
-        }
-
-        // 3) Tentar atualizar pagamento pendente existente (primeira cobrança)
-        //    Se não encontrar, cria novo (cobranças recorrentes mensais)
-        const atualizado = await notion.atualizarPagamentoPorIdAsaas(idAsaas, 'approved')
-          .catch(() => null);
-
-        if (!atualizado) {
-          // Cobrança recorrente mensal — cria novo registro vinculado ao assinante
-          await notion.criarPagamentoVinculado({
-            idAsaas,
-            emailCliente:      assinanteEmail,
-            valor:             payment.value,
-            status:            'approved',
-            plano:             'men',
-            cupom:             '',
-            assinanteNotionId,
-          }).catch(e => console.warn('[Notion] criar pagamento recorrente falhou:', e.message));
-        }
-      }
-
-      // ── PAYMENT_OVERDUE ───────────────────────────────────────────────
-      // Cobrança vencida → registra pagamento vencido + marca assinante inadimplente
-      if (event === 'PAYMENT_OVERDUE') {
-        const ref   = payment?.externalReference || '';
-        const email = payment?.customerEmail || '';
-        console.warn('[Asaas] Cobrança vencida:', payment?.id, ref);
-
-        // Registra na BD Pagamentos como vencido
-        await notion.criarPagamento({
-          idMP:               payment?.id || '',
-          emailCliente:       email,
-          valor:              payment?.value || 0,
-          status:             'pending',   // pendente = aguardando pagamento
-          plano:              'men',
-          cupom:              '',
-          external_reference: ref,
-        }).catch(e => console.warn('[Notion] registrar vencido falhou:', e.message));
-
-        // Marca assinante como inadimplente (se tiver email ou ref)
-        if (email) {
-          await notion.upsertAssinante({
-            email,
-            status: 'inadimplente',
-          }).catch(e => console.warn('[Notion] marcar inadimplente falhou:', e.message));
-        }
-      }
-
-      // ── PAYMENT_CREDIT_CARD_CAPTURE_REFUSED ───────────────────────────
-      // Cartão recusado → registra tentativa na BD de Pagamentos
-      if (event === 'PAYMENT_CREDIT_CARD_CAPTURE_REFUSED' || event === 'PAYMENT_DECLINED') {
-        const email = payment?.customerEmail || '';
-        const ref   = payment?.externalReference || '';
-        console.warn('[Asaas] Cartão recusado:', payment?.id, email);
-        await notion.criarPagamento({
-          idMP:               payment?.id || '',
-          emailCliente:       email,
-          valor:              payment?.value || 0,
-          status:             'rejected',
-          plano:              'men',
-          cupom:              '',
-          external_reference: ref,
-        }).catch(e => console.warn('[Notion] registrar recusado falhou:', e.message));
-      }
-
-      // ── SUBSCRIPTION_DELETED / SUBSCRIPTION_INACTIVATED ──────────────
-      // Assinatura cancelada ou inativada → atualiza Notion
-      if (event === 'SUBSCRIPTION_DELETED' || event === 'SUBSCRIPTION_INACTIVATED') {
-        const email = subscription?.customer?.email || '';
-        console.warn('[Asaas] Assinatura cancelada/inativada:', subscription?.id, email);
-        if (email) {
-          await notion.upsertAssinante({
-            email,
-            status: 'cancelado',
-          }).catch(e => console.warn('[Notion] marcar cancelado falhou:', e.message));
-        }
-      }
-
-      res.json({ ok: true });
-    } catch (e) {
-      console.error('[Asaas Webhook] erro:', e.message);
-      res.status(500).json({ error: e.message });
-    }
-  }
-);
-
-module.exports = router;
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+process.on('SIGINT', () => gracefulShutdown('SIGINT'));
