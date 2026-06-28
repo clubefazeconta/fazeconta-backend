@@ -13,7 +13,6 @@ const assinantesRouter = require('./routes/assinantes');
 const checkoutRouter = require('./routes/checkout');
 const webhookRouter = require('./routes/webhook');
 const cuponsRouter = require('./routes/cupons');
-const asaasRouter  = require('./routes/asaas');
 
 // ── Validação de variáveis obrigatórias ────────────────────────────────────
 const REQUIRED_ENV = [
@@ -80,9 +79,11 @@ app.use(
 
 app.use(rateLimit({ windowMs: 60_000, max: 100, standardHeaders: true, legacyHeaders: false }));
 
-// A5: Anti-CSRF — exige X-Requested-With em POSTs de API (exceto webhook, que vem do MP)
+// A5: Anti-CSRF — exige X-Requested-With em POSTs de API (exceto webhooks externos)
 app.use('/api', (req, res, next) => {
-  if (req.method === 'POST' && !req.path.startsWith('/mp/webhook')) {
+  if (req.method === 'POST' && 
+      !req.path.startsWith('/mp/webhook') &&
+      !req.path.startsWith('/asaas/webhook')) {
     if (!req.headers['x-requested-with']) {
       return res.status(403).json({ error: 'Header X-Requested-With obrigatório.' });
     }
@@ -122,7 +123,6 @@ app.use(assinantesRouter);
 app.use(checkoutRouter);
 app.use(webhookRouter);
 app.use(cuponsRouter);
-app.use(asaasRouter);
 
 // ── Arquivos estáticos (DEPOIS das rotas /api) ─────────────────────────────
 app.use(express.static(path.join(__dirname, '../public'), {
@@ -143,9 +143,6 @@ app.use(express.static(path.join(__dirname, '../public'), {
 // Rotas explícitas para páginas HTML
 app.get('/', (_req, res) => {
   res.sendFile(path.join(__dirname, '../public/index.html'));
-});
-app.get('/checkout-asaas', (_req, res) => {
-  res.sendFile(path.join(__dirname, '../public/checkout-asaas/index.html'));
 });
 app.get('/carrinho', (_req, res) => {
   res.sendFile(path.join(__dirname, '../public/carrinho.html'));
