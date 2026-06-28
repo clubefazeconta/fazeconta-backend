@@ -176,9 +176,13 @@ router.post('/api/asaas/webhook',
   async (req, res) => {
     // ── Validar token do Asaas ──────────────────────────────────────────
     const tokenRecebido = req.headers['asaas-access-token'] || '';
-    const tokenEsperado = process.env.ASAAS_WEBHOOK_TOKEN || '';
+    const tokenEsperado = ASAAS_ENV === 'sandbox'
+      ? (process.env.ASAAS_WEBHOOK_TOKEN_SANDBOX || '')
+      : (process.env.ASAAS_WEBHOOK_TOKEN || '');
+    console.log('[Asaas Webhook] ENV:', ASAAS_ENV);
+    console.log('[Asaas Webhook] Recebido length:', tokenRecebido.length, '| Esperado length:', tokenEsperado.length);
+    console.log('[Asaas Webhook] Match:', tokenRecebido === tokenEsperado);
     if (tokenEsperado && tokenRecebido !== tokenEsperado) {
-      console.warn('[Asaas Webhook] token inválido:', tokenRecebido);
       return res.status(401).json({ error: 'Token inválido.' });
     }
 
