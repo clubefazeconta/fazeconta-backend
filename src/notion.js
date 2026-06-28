@@ -46,6 +46,7 @@ function nstatus(v) {
   return { status: { name: String(v || '') } };
 }
 function eml(v) {
+  if (!v || v.trim() === '') return null;
   return { email: String(v || '') };
 }
 function phone(v) {
@@ -217,7 +218,7 @@ async function criarPagamento({ idMP, emailCliente, valor, status, plano, cupom,
     parent: { database_id: DB.pagamentos },
     properties: {
       'ID MP': titulo(String(idMP || '')),
-      'E-mail': eml(emailCliente || ''),
+      ...(emailCliente ? { 'E-mail': eml(emailCliente) } : {}),
       Valor: num(valor),
       Status: nstatus(statusPagamentoLabel(status)),
       Plano: sel(planoLabel(plano)),
@@ -254,14 +255,36 @@ async function atualizarStatusPagamento(pageId, status) {
   });
 }
 
-async function atualizarPagamentoPorIdAsaas(idAsaas, status) {
-  // Busca o pagamento pelo ID do Asaas e atualiza o status
-  const pagamento = await buscarPagamentoPorIdMP(idAsaas);
+async function buscarPagamentoPendentePorAssinante(assinanteId) {
+  const res = await notion.databases.query({
+    database_id: DB.pagamentos,
+    filter: {
+      and: [
+        { property: 'Status', status: { equals: 'Pendente' } },
+        { property: 'Assinante', relation: { contains: assinanteId } },
+      ]
+    },
+    page_size: 1,
+  });
+  return res.results[0] || null;
+}
+
+async function atualizarPagamentoPorIdAsaas(idAsaas, status, assinanteId) {
+  // Tenta buscar pelo ID do Asaas primeiro
+  let pagamento = idAsaas ? await buscarPagamentoPorIdMP(idAsaas) : null;
+
+  // Se não achar, busca o pagamento pendente vinculado ao assinante
+  if (!pagamento && assinanteId) {
+    pagamento = await buscarPagamentoPendentePorAssinante(assinanteId);
+  }
+
   if (pagamento) {
-    await notion.pages.update({
-      page_id: pagamento.id,
-      properties: { Status: nstatus(statusPagamentoLabel(status)) },
-    });
+    const props = { Status: nstatus(statusPagamentoLabel(status)) };
+    // Atualiza o ID MP se ainda estiver vazio
+    if (idAsaas && !pagamento.properties?.['ID MP']?.title?.[0]?.text?.content) {
+      props['ID MP'] = titulo(String(idAsaas));
+    }
+    await notion.pages.update({ page_id: pagamento.id, properties: props });
     return pagamento.id;
   }
   return null;
@@ -283,7 +306,7 @@ async function criarPagamentoVinculado({ idAsaas, emailCliente, valor, status, p
     parent: { database_id: DB.pagamentos },
     properties: {
       'ID MP': titulo(String(idAsaas || '')),
-      'E-mail': eml(emailCliente || ''),
+      ...(emailCliente ? { 'E-mail': eml(emailCliente) } : {}),
       Valor: num(valor),
       Status: nstatus(statusPagamentoLabel(status)),
       Plano: sel(planoLabel(plano)),
@@ -435,6 +458,7 @@ module.exports = {
   criarPagamento,
   buscarPagamentoPorIdMP,
   atualizarPagamentoPorIdAsaas,
+  buscarPagamentoPendentePorAssinante,
   criarPagamentoVinculado,
   buscarAssinantePorNotionId,
   atualizarStatusPagamento,
