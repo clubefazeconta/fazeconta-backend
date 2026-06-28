@@ -132,14 +132,14 @@ router.post('/api/asaas/cobrar', async (req, res) => {
       console.warn('[Asaas] buscar primeira cobrança falhou:', e.message);
     }
 
-    // 4) Criar/atualizar assinante no Notion
-    //    — funciona com ou sem assinanteId (usa email como chave de upsert)
+    // 4) Atualizar assinante no Notion com ID da assinatura
+    //    Status permanece 'lead' até o webhook PAYMENT_CONFIRMED confirmar
     try {
       await notion.upsertAssinante({
         email,
         nome,
         plano:            plano || 'men',
-        status:           'ativo',
+        status:           'aguardando_pagamento',
         id_assinatura_mp: assinatura.id,
       });
     } catch (e) {
