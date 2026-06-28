@@ -432,6 +432,7 @@ const estado = {
   ],
   financeiro: null, cupomAtivo: null,
   assinanteId: null,
+  endereco: {}, nome: '', email: '',
 };
 
 // ════════════════════════════════════════════════════════════
@@ -840,6 +841,17 @@ async function confirmarEIrPagar() {
   } catch(e) { console.warn('Confirmar:', e.message); }
 
   // Ir para etapa de pagamento
+  // Salvar dados no estado para usar na página de obrigado
+  estado.nome = document.getElementById('dados-nome').value.trim();
+  estado.email = document.getElementById('dados-email').value.trim();
+  estado.endereco = {
+    rua: document.getElementById('dados-rua').value.trim(),
+    numero: document.getElementById('dados-numero').value.trim(),
+    comp: document.getElementById('dados-comp').value.trim(),
+    cidade: document.getElementById('dados-cidade').value.trim(),
+    uf: document.getElementById('dados-uf').value.trim().toUpperCase(),
+    cep: document.getElementById('dados-cep').value.trim(),
+  };
   atualizarFinanceiroPagamento();
   preencherDadosTitular();
   irEtapa(4);
@@ -989,6 +1001,8 @@ function mostrarErroGeral(msg) {
 }
 
 function mostrarSucesso(nome, email) {
+  nome = nome || estado.nome || '';
+  email = email || estado.email || '';
   // Salvar dados para a página de obrigado
   const dados = {
     nome,
@@ -998,14 +1012,7 @@ function mostrarSucesso(nome, email) {
     cupom: estado.cupomAtivo,
     cor_disco: estado.cor_disco,
     cor_elastico: estado.cor_elastico,
-    endereco: {
-      rua: document.getElementById('dados-rua')?.value || '',
-      numero: document.getElementById('dados-numero')?.value || '',
-      comp: document.getElementById('dados-comp')?.value || '',
-      cidade: document.getElementById('dados-cidade')?.value || '',
-      uf: document.getElementById('dados-uf')?.value || '',
-      cep: document.getElementById('dados-cep')?.value || '',
-    }
+    endereco: estado.endereco || {}
   };
   sessionStorage.setItem('fazeconta_obrigado', JSON.stringify(dados));
   window.location.href = '/obrigado-asaas';
