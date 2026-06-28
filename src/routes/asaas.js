@@ -227,35 +227,41 @@ router.post('/api/asaas/webhook',
       // Pagamento aprovado → ativa assinante + atualiza/cria pagamento no Notion
       if (event === 'PAYMENT_CONFIRMED' || event === 'PAYMENT_RECEIVED') {
         const email          = payment?.customerEmail || '';
-        const assinanteRef   = payment?.externalReference || ''; // notionId do assinante
+        const assinanteRef   = payment?.externalReference || '';
         const idAsaas        = payment?.id || '';
         const idAssinatura   = payment?.subscription || '';
 
-        // 1) Buscar assinante pelo notionId (externalReference) ou email
+        console.log('[Webhook] email:', email, '| ref:', assinanteRef, '| sub:', idAssinatura);
+
+        // 1) Buscar assinante
         let assinanteNotionId = null;
         let assinanteEmail    = email;
 
         // Tenta pelo externalReference (UUID do Notion)
         if (assinanteRef && assinanteRef.includes('-')) {
           const ass = await notion.buscarAssinantePorNotionId(assinanteRef).catch(() => null);
+          console.log('[Webhook] busca por UUID:', ass ? 'encontrado' : 'não encontrado');
           if (ass) {
             assinanteNotionId = ass.id;
             assinanteEmail = ass.properties?.['E-mail']?.email || email;
           }
         }
-        // Tenta pelo email se ainda não achou
+        // Tenta pelo email
         if (!assinanteNotionId && assinanteEmail) {
           const ass = await notion.buscarAssinantePorEmail(assinanteEmail).catch(() => null);
+          console.log('[Webhook] busca por email:', ass ? 'encontrado' : 'não encontrado');
           if (ass) assinanteNotionId = ass.id;
         }
-        // Tenta pela assinatura do Asaas como último recurso
+        // Tenta pela assinatura do Asaas
         if (!assinanteNotionId && idAssinatura) {
           const ass = await notion.buscarAssinantePorIdAssinatura(idAssinatura).catch(() => null);
+          console.log('[Webhook] busca por assinatura:', ass ? 'encontrado' : 'não encontrado');
           if (ass) {
             assinanteNotionId = ass.id;
             assinanteEmail = ass.properties?.['E-mail']?.email || assinanteEmail;
           }
         }
+        console.log('[Webhook] assinanteNotionId:', assinanteNotionId || 'NÃO ENCONTRADO');
 
         // 2) Ativar assinante
         if (assinanteEmail) {
