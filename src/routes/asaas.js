@@ -123,6 +123,15 @@ router.post('/api/asaas/cobrar', async (req, res) => {
     });
     const assinatura = cobrancaRes.data;
 
+    // 3.1) Buscar ID da primeira cobrança gerada pela assinatura
+    let primeiraCobrancaId = '';
+    try {
+      const cobrancas = await asaas.get(`/subscriptions/${assinatura.id}/payments`, { params: { limit: 1 } });
+      primeiraCobrancaId = cobrancas.data?.data?.[0]?.id || '';
+    } catch (e) {
+      console.warn('[Asaas] buscar primeira cobrança falhou:', e.message);
+    }
+
     // 4) Criar/atualizar assinante no Notion
     //    — funciona com ou sem assinanteId (usa email como chave de upsert)
     try {
@@ -137,12 +146,18 @@ router.post('/api/asaas/cobrar', async (req, res) => {
       console.warn('[Notion] upsertAssinante falhou:', e.message);
     }
 
-    // 5) Pagamento será registrado no Notion pelo webhook PAYMENT_CONFIRMED
-    //    Apenas atualiza o pagamento pendente com o ID da assinatura Asaas
-    try {
-      const pagPendente = await notion.buscarPagamentoPorIdMP('');
-      // O webhook cuidará disso — nada a fazer aqui
-    } catch (e) { /* silent */ }
+    // 5) Atualizar pagamento pendente no Notion com o ID real da cobrança Asaas
+    if (primeiraCobrancaId && assinanteId) {
+      try {
+        const pagPendente = await notion.buscarPagamentoPendentePorAssinante(assinanteId);
+        if (pagPendente) {
+          await notion.atualizarPagamentoPorIdAsaas(primeiraCobrancaId, 'pending', assinanteId);
+          console.log('[Notion] Pagamento pendente atualizado com ID:', primeiraCobrancaId);
+        }
+      } catch (e) {
+        console.warn('[Notion] atualizar ID cobrança falhou:', e.message);
+      }
+    }
 
     return res.json({ ok: true, assinaturaId: assinatura.id });
 
@@ -219,17 +234,27 @@ router.post('/api/asaas/webhook',
         // 1) Buscar assinante pelo notionId (externalReference) ou email
         let assinanteNotionId = null;
         let assinanteEmail    = email;
+
+        // Tenta pelo externalReference (UUID do Notion)
         if (assinanteRef && assinanteRef.includes('-')) {
-          // É um UUID do Notion
           const ass = await notion.buscarAssinantePorNotionId(assinanteRef).catch(() => null);
           if (ass) {
             assinanteNotionId = ass.id;
             assinanteEmail = ass.properties?.['E-mail']?.email || email;
           }
         }
+        // Tenta pelo email se ainda não achou
         if (!assinanteNotionId && assinanteEmail) {
           const ass = await notion.buscarAssinantePorEmail(assinanteEmail).catch(() => null);
           if (ass) assinanteNotionId = ass.id;
+        }
+        // Tenta pela assinatura do Asaas como último recurso
+        if (!assinanteNotionId && idAssinatura) {
+          const ass = await notion.buscarAssinantePorIdAssinatura(idAssinatura).catch(() => null);
+          if (ass) {
+            assinanteNotionId = ass.id;
+            assinanteEmail = ass.properties?.['E-mail']?.email || assinanteEmail;
+          }
         }
 
         // 2) Ativar assinante
@@ -243,7 +268,7 @@ router.post('/api/asaas/webhook',
 
         // 3) Tentar atualizar pagamento pendente existente (primeira cobrança)
         //    Se não encontrar, cria novo (cobranças recorrentes mensais)
-        const atualizado = await notion.atualizarPagamentoPorIdAsaas(idAsaas, 'approved')
+        const atualizado = await notion.atualizarPagamentoPorIdAsaas(idAsaas, 'approved', assinanteNotionId)
           .catch(() => null);
 
         if (!atualizado) {
