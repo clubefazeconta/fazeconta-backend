@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bem-vindos à Faz&Conta! 🎉</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#FAF7F0;color:#1A1A1A;min-height:100vh;overflow-x:hidden}
+:root{
+  --laranja:#FF6B35;--verde:#2E8B8B;--sol:#F7C842;
+  --marinho:#1E3A5F;--mut:#705D50;--borda:rgba(0,0,0,.1);
+}
+/* Confetes */
+#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999}
+.page{max-width:600px;margin:0 auto;padding:40px 20px 80px}
+.hero{text-align:center;padding:40px 20px 32px}
+.hero-emoji{font-size:60px;margin-bottom:16px;display:block;animation:bounce .8s ease infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.hero-titulo{font-family:'Fraunces',serif;font-size:30px;font-weight:700;color:var(--marinho);margin-bottom:12px;line-height:1.2}
+.hero-sub{font-size:15px;color:var(--mut);line-height:1.7;max-width:440px;margin:0 auto 8px}
+.hero-boas-vindas{font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--laranja);margin-top:16px}
+.card{background:#fff;border-radius:16px;padding:22px 20px;border:1px solid var(--borda);margin-bottom:16px}
+.card-titulo{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--mut);margin-bottom:16px}
+.info-linha{display:flex;justify-content:space-between;align-items:flex-start;font-size:14px;padding:8px 0;border-bottom:1px solid var(--borda)}
+.info-linha:last-child{border-bottom:none}
+.info-label{color:var(--mut);font-size:13px;flex-shrink:0;margin-right:12px}
+.info-val{color:var(--marinho);font-weight:500;text-align:right}
+.membro-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--borda)}
+.membro-item:last-child{border-bottom:none}
+.membro-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff;flex-shrink:0}
+.membro-nome{font-size:14px;font-weight:600;color:var(--marinho)}
+.membro-detalhe{font-size:12px;color:var(--mut);margin-top:2px}
+.fin-linha{display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid var(--borda)}
+.fin-linha:last-child{border-bottom:none}
+.fin-desconto{color:var(--verde);font-weight:600}
+.fin-total{font-weight:700;font-size:16px}
+.fin-total-val{font-weight:700;font-size:18px;color:var(--marinho)}
+.whats-section{text-align:center;margin-top:8px;margin-bottom:24px}
+.whats-tel{font-size:13px;color:var(--mut);margin-bottom:12px}
+.btn-whats{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;padding:16px 32px;border-radius:100px;font-weight:700;font-size:16px;text-decoration:none;font-family:inherit;transition:opacity .15s}
+.btn-whats:hover{opacity:.9}
+.cores-tag{display:inline-flex;align-items:center;gap:6px;background:var(--borda);padding:4px 10px;border-radius:100px;font-size:12px;font-weight:600;color:var(--marinho)}
+.cores-dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="page">
+  <div class="hero">
+    <span class="hero-emoji">🎉</span>
+    <h1 class="hero-titulo">Sua tradição está chegando.</h1>
+    <p class="hero-sub">Obrigado por confiar na Faz&Conta para criar tradições com a sua família. Recebemos a personalização da sua caixinha. Você vai receber as próximas informações via e-mail e WhatsApp.</p>
+    <div class="hero-boas-vindas" id="boas-vindas"></div>
+  </div>
+
+  <!-- SOBRE SUA BOX -->
+  <div class="card">
+    <div class="card-titulo">Sobre sua box</div>
+    <div class="info-linha"><span class="info-label">Plano</span><span class="info-val">Box Mensal</span></div>
+    <div class="info-linha" id="info-cores" style="display:none">
+      <span class="info-label">Personalização do Diário</span>
+      <span class="info-val" id="info-cores-val">—</span>
+    </div>
+    <div class="info-linha">
+      <span class="info-label">Endereço de entrega</span>
+      <span class="info-val" id="info-endereco">—</span>
+    </div>
+  </div>
+
+  <!-- MEMBROS -->
+  <div class="card">
+    <div class="card-titulo">Membros da experiência</div>
+    <div id="membros-lista"></div>
+  </div>
+
+  <!-- RESUMO FINANCEIRO -->
+  <div class="card">
+    <div class="card-titulo">Resumo financeiro</div>
+    <div id="fin-lista"></div>
+  </div>
+
+  <!-- WHATSAPP -->
+  <div class="whats-section">
+    <div class="whats-tel">📱 WhatsApp oficial: (11) 94723-9640</div>
+    <a class="btn-whats" id="btn-whats" href="#" target="_blank">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.117 1.534 5.84L.057 23.492a.5.5 0 00.614.614l5.652-1.477A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.373l-.36-.213-3.724.973.992-3.623-.234-.373A9.818 9.818 0 1112 21.818z"/></svg>
+      Falar com a gente agora
+    </a>
+  </div>
+</div>
+
+<script>
+// ── Carregar dados do sessionStorage ────────────────────────────────────
+const raw = sessionStorage.getItem('fazeconta_obrigado');
+const dados = raw ? JSON.parse(raw) : null;
+
+if (!dados) {
+  // Sem dados — redireciona para home
+  window.location.href = '/';
+}
+
+const fmt = v => 'R$ ' + parseFloat(v).toFixed(2).replace('.', ',');
+
+function calcularIdade(dataNasc) {
+  if (!dataNasc) return null;
+  const nasc = new Date(dataNasc);
+  const hoje = new Date();
+  let anos = hoje.getFullYear() - nasc.getFullYear();
+  const m = hoje.getMonth() - nasc.getMonth();
+  if (m < 0 || (m === 0 && hoje.getDate() < nasc.getDate())) anos--;
+  if (anos < 2) {
+    const meses = Math.floor((hoje - nasc) / (1000 * 60 * 60 * 24 * 30.44));
+    return meses + (meses === 1 ? ' mês' : ' meses');
+  }
+  return anos + (anos === 1 ? ' ano' : ' anos');
+}
+
+if (dados) {
+  // Boas-vindas
+  const nomes = (dados.membros || []).filter(m => m.nome).map(m => m.nome);
+  const listaNomes = nomes.length === 0 ? '' :
+    nomes.length === 1 ? nomes[0] :
+    nomes.slice(0, -1).join(', ') + ' e ' + nomes[nomes.length - 1];
+  document.getElementById('boas-vindas').textContent = listaNomes ? listaNomes + ', bem-vindos à Faz&Conta! 💛' : 'Bem-vindos à Faz&Conta! 💛';
+
+  // Cores do diário
+  if (dados.cor_disco || dados.cor_elastico) {
+    document.getElementById('info-cores').style.display = 'flex';
+    document.getElementById('info-cores-val').textContent =
+      'Disco ' + (dados.cor_disco || '—') + ' · Elástico ' + (dados.cor_elastico || '—');
+  }
+
+  // Endereço
+  const end = dados.endereco;
+  if (end) {
+    const partes = [end.rua, end.numero, end.comp, end.cidade, end.uf, end.cep].filter(Boolean);
+    document.getElementById('info-endereco').textContent = partes.join(', ') || '—';
+  }
+
+  // Membros
+  const cores = ['#FF6B35', '#2E8B8B', '#1E3A5F', '#F7C842', '#9B59B6'];
+  const membrosEl = document.getElementById('membros-lista');
+  (dados.membros || []).forEach((m, i) => {
+    if (!m.nome) return;
+    const idade = calcularIdade(m.data_nascimento);
+    const div = document.createElement('div');
+    div.className = 'membro-item';
+    const ini = m.nome.charAt(0).toUpperCase();
+    const cor = cores[i % cores.length];
+    div.innerHTML = `
+      <div class="membro-avatar" style="background:${cor}">${ini}</div>
+      <div>
+        <div class="membro-nome">${m.nome}</div>
+        <div class="membro-detalhe">${idade ? idade : ''}${idade && m.genero ? ' · ' : ''}${m.genero || ''}</div>
+      </div>`;
+    membrosEl.appendChild(div);
+  });
+
+  // Resumo financeiro
+  const f = dados.financeiro;
+  const finEl = document.getElementById('fin-lista');
+  if (f) {
+    const linhas = [
+      { label: 'Box Mensal', val: fmt(f.precoBase || f.total) },
+    ];
+    if (f.extras > 0) linhas.push({ label: (f.numExtras || '') + (f.numExtras > 1 ? ' membros extras' : ' membro extra'), val: fmt(f.extras) });
+    if (f.descontoPromo > 0) linhas.push({ label: 'Promoção por tempo limitado', val: '- ' + fmt(f.descontoPromo), verde: true });
+    linhas.push({ label: 'Frete', val: f.frete === 0 ? 'Grátis' : fmt(f.frete) });
+    if (f.descontoCupom > 0) linhas.push({ label: 'Cupom ' + (dados.cupom?.codigo || ''), val: '- ' + fmt(f.descontoCupom), verde: true });
+    linhas.push({ label: 'Total mensal', val: fmt(f.total), bold: true });
+
+    linhas.forEach(l => {
+      const div = document.createElement('div');
+      div.className = 'fin-linha';
+      div.innerHTML = `
+        <span class="${l.bold ? 'fin-total' : ''} ${l.verde ? 'fin-desconto' : ''}" style="color:${l.verde ? 'var(--verde)' : ''}">${l.label}</span>
+        <span class="${l.bold ? 'fin-total-val' : ''} ${l.verde ? 'fin-desconto' : ''}">${l.val}</span>`;
+      finEl.appendChild(div);
+    });
+  }
+
+  // WhatsApp
+  const msg = encodeURIComponent(`Olá! Acabei de assinar o Faz & Conta 🎉\nNome: ${dados.nome || listaNomes}\nE-mail: ${dados.email || ''}`);
+  document.getElementById('btn-whats').href = `https://wa.me/5511947239640?text=${msg}`;
+}
+
+// ── Confetes ─────────────────────────────────────────────────────────────
+(function() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const cores = ['#FF6B35','#2E8B8B','#F7C842','#1E3A5F','#FF5757','#41A8B7','#9B59B6'];
+  const particulas = Array.from({length: 120}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height,
+    w: Math.random() * 10 + 5,
+    h: Math.random() * 6 + 3,
+    cor: cores[Math.floor(Math.random() * cores.length)],
+    rot: Math.random() * Math.PI * 2,
+    vx: (Math.random() - .5) * 2,
+    vy: Math.random() * 3 + 2,
+    vrot: (Math.random() - .5) * .1,
+    opacidade: 1,
+  }));
+
+  let frame = 0;
+  function animar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particulas.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      if (p.y > canvas.height * .7) p.opacidade = Math.max(0, p.opacidade - .02);
+      if (p.y > canvas.height + 20) { p.y = -20; p.x = Math.random() * canvas.width; p.opacidade = 1; }
+      ctx.save();
+      ctx.globalAlpha = p.opacidade;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.cor;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+    frame++;
+    if (frame < 300) requestAnimationFrame(animar);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  animar();
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+})();
+</script>
+</body>
+</html>
