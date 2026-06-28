@@ -278,11 +278,6 @@ input:focus,select:focus{border-color:var(--laranja)}
         <div class="fin-linha" id="fin-cupom-row" style="display:none"><span class="fin-label fin-desconto" id="fin-cupom-label">Cupom</span><span class="fin-desconto" id="fin-cupom-val">—</span></div>
         <div class="fin-linha"><span class="fin-total">Total mensal</span><span class="fin-total-val" id="fin-total">—</span></div>
       </div>
-      <div id="bloco-tradicao" style="margin-top:4px;margin-bottom:16px;background:linear-gradient(135deg,#FFF8EC,#FFF3F0);border-radius:14px;padding:18px 20px;border:1px solid rgba(255,107,53,.15);text-align:center">
-        <div style="font-size:20px;margin-bottom:6px">✨</div>
-        <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:var(--marinho);margin-bottom:6px">Sua tradição familiar está a um passinho de distância</div>
-        <div id="bloco-tradicao-nomes" style="font-size:13px;color:var(--mut);line-height:1.6"></div>
-      </div>
       <div class="card">
         <div class="card-titulo">Cupom de desconto</div>
         <div class="cupom-row">
@@ -292,9 +287,14 @@ input:focus,select:focus{border-color:var(--laranja)}
         <div id="cupom-ok" class="cupom-ok" style="display:none"></div>
         <div id="cupom-err" class="cupom-err" style="display:none"></div>
       </div>
-      <div class="nav-btns">
-        <button class="btn-voltar-etapa" onclick="voltarDados()">← Editar dados</button>
-        <button class="btn-prox" id="btn-confirmar" onclick="confirmarEIrPagar()">Confirmar →</button>
+      <div id="bloco-tradicao" style="background:linear-gradient(135deg,#FFF8EC,#FFF3F0);border-radius:14px;padding:24px 20px;border:1px solid rgba(255,107,53,.15);text-align:center">
+        <div style="font-size:20px;margin-bottom:8px">✨</div>
+        <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:var(--marinho);margin-bottom:8px">Sua tradição familiar está a um passinho de distância.</div>
+        <div id="bloco-tradicao-nomes" style="font-size:13px;color:var(--mut);line-height:1.6;margin-bottom:20px"></div>
+        <div class="nav-btns" style="margin-top:0">
+          <button class="btn-voltar-etapa" onclick="voltarDados()">← Editar dados</button>
+          <button class="btn-prox" id="btn-confirmar" onclick="confirmarEIrPagar()">Confirmar →</button>
+        </div>
       </div>
     </div>
   </div>
