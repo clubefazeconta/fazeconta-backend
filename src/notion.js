@@ -400,12 +400,14 @@ function planoLabel(codigo) {
 
 function statusLabel(status) {
   const map = {
-    lead: 'Lead',
+    lead:                 'Lead',
     aguardando_pagamento: 'Aguardando pagamento',
-    ativo: 'Ativo',
-    cancelado: 'Cancelado',
-    inativo: 'Inativo',
-    follow_up_exp: 'Follow up Exp',
+    ativo:                'Ativo',
+    cancelado:            'Cancelado',
+    inativo:              'Inativo',
+    inadimplente:         'Inadimplente',
+    afiliado:             'Afiliado',
+    afiliado_cancelado:   'Afiliado Cancelado',
   };
   return map[status] || status;
 }
@@ -432,6 +434,14 @@ function podeAtualizarStatus(paginaExistente, novoStatus) {
   const iNovo = HIERARQUIA.indexOf(novo);
   if (iAtual === -1 || iNovo === -1) return true;
   return iNovo !== iAtual;
+}
+
+async function atualizarAssinantePorId(notionId, { status, id_assinatura_mp }) {
+  const props = {};
+  if (status) props['Status'] = nstatus(statusLabel(status));
+  if (id_assinatura_mp) props['ID Assinatura MP'] = txt(id_assinatura_mp);
+  if (Object.keys(props).length === 0) return;
+  await notion.pages.update({ page_id: notionId, properties: props });
 }
 
 async function buscarAssinantePorIdAssinatura(idAssinaturaMP) {
@@ -461,6 +471,7 @@ module.exports = {
   buscarPagamentoPendentePorAssinante,
   criarPagamentoVinculado,
   buscarAssinantePorNotionId,
+  atualizarAssinantePorId,
   atualizarStatusPagamento,
   buscarCupom,
   usarCupom,
