@@ -1024,8 +1024,15 @@ function mostrarSucesso(nome, email) {
     cor_elastico: estado.cor_elastico,
     endereco: estado.endereco || {}
   };
-  sessionStorage.setItem('fazeconta_obrigado', JSON.stringify(dados));
-  window.location.href = '/obrigado-asaas';
+  try {
+    sessionStorage.setItem('fazeconta_obrigado', JSON.stringify(dados));
+    const verificar = sessionStorage.getItem('fazeconta_obrigado');
+    console.log('[obrigado] sessionStorage salvo:', verificar ? 'OK' : 'FALHOU');
+    console.log('[obrigado] membros:', dados.membros?.length, '| endereco:', JSON.stringify(dados.endereco));
+  } catch(e) {
+    console.error('[obrigado] sessionStorage erro:', e.message);
+  }
+  setTimeout(() => { window.location.href = '/obrigado-asaas'; }, 100);
 }
 
 // ════════════════════════════════════════════════════════════
