@@ -96,14 +96,14 @@ body{font-family:'Inter',sans-serif;background:#FAF7F0;color:#1A1A1A;min-height:
 <script>
 // ── Carregar dados do sessionStorage ────────────────────────────────────
 const raw = sessionStorage.getItem('fazeconta_obrigado');
-const dados = raw ? JSON.parse(raw) : null;
+let dados = null;
+try { dados = raw ? JSON.parse(raw) : null; } catch(e) { dados = null; }
 
 if (!dados) {
-  // Sem dados — redireciona para home
   window.location.href = '/';
 }
 
-const fmt = v => 'R$ ' + parseFloat(v).toFixed(2).replace('.', ',');
+const fmt = v => 'R$ ' + parseFloat(v || 0).toFixed(2).replace('.', ',');
 
 function calcularIdade(dataNasc) {
   if (!dataNasc) return null;
@@ -119,6 +119,7 @@ function calcularIdade(dataNasc) {
   return anos + (anos === 1 ? ' ano' : ' anos');
 }
 
+document.addEventListener('DOMContentLoaded', () => {
 if (dados) {
   // Boas-vindas
   const nomes = (dados.membros || []).filter(m => m.nome).map(m => m.nome);
@@ -187,6 +188,7 @@ if (dados) {
   const msg = encodeURIComponent(`Olá! Acabei de assinar o Faz & Conta 🎉\nNome: ${dados.nome || listaNomes}\nE-mail: ${dados.email || ''}`);
   document.getElementById('btn-whats-hero').href = `https://wa.me/5511947239640?text=${msg}`;
 }
+}); // DOMContentLoaded
 
 // ── Confetes ─────────────────────────────────────────────────────────────
 (function() {
