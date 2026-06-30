@@ -304,6 +304,15 @@ input:focus,select:focus{border-color:var(--laranja)}
     <h1 class="etapa-titulo">Finalizar pagamento 💳</h1>
     <p class="etapa-sub">Pagamento seguro. Sua assinatura é renovada automaticamente todo mês.</p>
 
+    <!-- Resumo da box -->
+    <div class="card">
+      <div class="card-titulo">Sua box</div>
+      <div style="font-size:13px;color:var(--mut);margin-bottom:8px">Personalização do Diário</div>
+      <div id="p-cores-resumo" style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap"></div>
+      <div style="font-size:13px;color:var(--mut);margin-bottom:8px">Membros da assinatura</div>
+      <div id="p-membros-resumo"></div>
+    </div>
+
     <!-- Resumo financeiro -->
     <div class="card">
       <div class="card-titulo">Resumo</div>
@@ -627,6 +636,55 @@ function atualizarFinanceiro() {
   }
 }
 
+function preencherResumoBox() {
+  // Cores
+  const coresEl = document.getElementById('p-cores-resumo');
+  if (coresEl) {
+    coresEl.innerHTML = '';
+    const cores = [
+      { label: 'Disco', valor: estado.cor_disco },
+      { label: 'Elástico', valor: estado.cor_elastico },
+    ];
+    cores.forEach(({ label, valor }) => {
+      if (!valor) return;
+      const div = document.createElement('div');
+      div.style.cssText = 'display:flex;align-items:center;gap:6px;background:#F5F0E8;padding:6px 12px;border-radius:100px';
+      div.innerHTML = `<span style="font-size:12px;color:var(--mut);font-weight:600">${label}:</span><span style="font-size:13px;color:var(--marinho);font-weight:700">${valor}</span>`;
+      coresEl.appendChild(div);
+    });
+  }
+  // Membros
+  const membrosEl = document.getElementById('p-membros-resumo');
+  if (membrosEl) {
+    membrosEl.innerHTML = '';
+    const cores = ['#FF6B35','#2E8B8B','#1E3A5F','#F7C842','#9B59B6'];
+    estado.membros.filter(m => m.nome).forEach((m, i) => {
+      const idade = m.data_nascimento ? calcIdade(m.data_nascimento) : '';
+      const div = document.createElement('div');
+      div.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--borda)';
+      const ini = m.nome.charAt(0).toUpperCase();
+      div.innerHTML = `
+        <div style="width:32px;height:32px;border-radius:50%;background:${cores[i%cores.length]};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0">${ini}</div>
+        <div>
+          <div style="font-size:14px;font-weight:600;color:var(--marinho)">${m.nome}</div>
+          <div style="font-size:12px;color:var(--mut)">${idade}${idade && m.genero ? ' · ' : ''}${m.genero || ''}</div>
+        </div>`;
+      membrosEl.appendChild(div);
+    });
+  }
+}
+
+function calcIdade(dataNasc) {
+  const nasc = new Date(dataNasc);
+  const hoje = new Date();
+  const anos = Math.floor((hoje - nasc) / (1000*60*60*24*365.25));
+  if (anos < 2) {
+    const meses = Math.floor((hoje - nasc) / (1000*60*60*24*30.44));
+    return meses + (meses === 1 ? ' mês' : ' meses');
+  }
+  return anos + (anos === 1 ? ' ano' : ' anos');
+}
+
 function preencherDadosTitular() {
   // Puxar dados já preenchidos na etapa 3
   const whats = document.getElementById('dados-whats')?.value.replace(/\D/g,'') || '';
@@ -864,6 +922,7 @@ async function confirmarEIrPagar() {
   };
   atualizarFinanceiroPagamento();
   preencherDadosTitular();
+  preencherResumoBox();
   irEtapa(4);
   if (btn) { btn.disabled=false; btn.textContent='Confirmar →'; }
 }
