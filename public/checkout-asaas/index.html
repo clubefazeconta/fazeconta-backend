@@ -757,6 +757,16 @@ async function verResumo() {
 
   await calcularFinanceiro();
 
+  // Salvar dados no estado imediatamente
+  estado.nome = nome;
+  estado.email = email;
+  estado.endereco = {
+    rua, numero,
+    comp: document.getElementById('dados-comp').value.trim(),
+    cidade, uf,
+    cep: document.getElementById('dados-cep').value.trim(),
+  };
+
   // Criar assinante + membros no Notion
   const cep = document.getElementById('dados-cep').value.replace(/\D/g,'');
   try {
