@@ -269,6 +269,17 @@ input:focus,select:focus{border-color:var(--laranja)}
 
     <!-- BLOCO 2: Financeiro + cupom -->
     <div id="bloco-financeiro" style="display:none">
+      <div class="card" id="card-sobre-box-3">
+        <div class="card-titulo">Sobre sua box</div>
+        <div style="margin-bottom:12px">
+          <div style="font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Personalização do Diário</div>
+          <div id="sobre-cores-3" style="font-size:13px;color:var(--marinho)">—</div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Membros da assinatura</div>
+          <div id="sobre-membros-3" style="font-size:13px;color:var(--marinho)">—</div>
+        </div>
+      </div>
       <div class="card">
         <div class="card-titulo">Resumo financeiro</div>
         <div class="fin-linha"><span class="fin-label">Box Mensal</span><span id="fin-base">—</span></div>
@@ -311,6 +322,19 @@ input:focus,select:focus{border-color:var(--laranja)}
       <div id="p-cores-resumo" style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap"></div>
       <div style="font-size:13px;color:var(--mut);margin-bottom:8px">Membros da assinatura</div>
       <div id="p-membros-resumo"></div>
+    </div>
+
+    <!-- Sobre sua box -->
+    <div class="card" id="card-sobre-box-4">
+      <div class="card-titulo">Sobre sua box</div>
+      <div style="margin-bottom:12px">
+        <div style="font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Personalização do Diário</div>
+        <div id="sobre-cores-4" style="font-size:13px;color:var(--marinho)">—</div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Membros da assinatura</div>
+        <div id="sobre-membros-4" style="font-size:13px;color:var(--marinho)">—</div>
+      </div>
     </div>
 
     <!-- Resumo financeiro -->
@@ -859,6 +883,7 @@ async function verResumo() {
   } catch(e) { console.warn('Lead:', e.message); }
 
   atualizarFinanceiro();
+  preencherSobreBox('3');
   document.getElementById('bloco-dados').style.display='none';
   document.getElementById('bloco-financeiro').style.display='block';
   window.scrollTo({top:0, behavior:'smooth'});
