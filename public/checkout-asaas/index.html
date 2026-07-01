@@ -927,8 +927,21 @@ async function verResumo() {
     cep: document.getElementById('dados-cep').value.trim(),
   };
 
-  // Criar assinante + membros no Notion
+  // Já mostra a tela de resumo — não espera o Notion responder pra trocar de tela
+  atualizarFinanceiro();
+  renderizarBoxCard('box3-cores','box3-membros');
+  document.getElementById('bloco-dados').style.display='none';
+  document.getElementById('bloco-financeiro').style.display='block';
+  if (btnVR) { btnVR.disabled=false; btnVR.textContent='Ver resumo →'; }
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  // Cria assinante + membros no Notion em segundo plano (não bloqueia mais a UI).
+  // Guardamos a promise pra garantir que termine antes do usuário confirmar o pagamento.
   const cep = document.getElementById('dados-cep').value.replace(/\D/g,'');
+  estado.leadPromise = criarLeadNotion({ nome, whats, email, rua, numero, cidade, uf, cep });
+}
+
+async function criarLeadNotion({ nome, whats, email, rua, numero, cidade, uf, cep }) {
   try {
     const rAss = await fetch('/api/assinantes', {
       method:'POST',
@@ -959,13 +972,6 @@ async function verResumo() {
       }
     }
   } catch(e) { console.warn('Lead:', e.message); }
-
-  atualizarFinanceiro();
-  renderizarBoxCard('box3-cores','box3-membros');
-  document.getElementById('bloco-dados').style.display='none';
-  document.getElementById('bloco-financeiro').style.display='block';
-  if (btnVR) { btnVR.disabled=false; btnVR.textContent='Ver resumo →'; }
-  window.scrollTo({top:0, behavior:'smooth'});
 }
 
 function voltarDados() {
@@ -977,6 +983,11 @@ function voltarDados() {
 async function confirmarEIrPagar() {
   const btn = document.getElementById('btn-confirmar');
   if (btn) { btn.disabled=true; btn.textContent='Salvando...'; }
+
+  // Garante que a criação do Lead (disparada em segundo plano no "Ver resumo")
+  // já terminou, pra ter o assinanteId antes de criar o pagamento pendente.
+  if (estado.leadPromise) { await estado.leadPromise; }
+
   const nome = document.getElementById('dados-nome').value.trim();
   const email = document.getElementById('dados-email').value.trim();
   const whats = document.getElementById('dados-whats').value.trim();
