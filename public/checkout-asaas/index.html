@@ -781,6 +781,21 @@ async function removerCupomPagamento() {
   atualizarTagCupom();
 }
 
+function preencherSobreBox(sufixo) {
+  const coresEl = document.getElementById('sobre-cores-' + sufixo);
+  if (coresEl) {
+    const partes = [];
+    if (estado.cor_disco) partes.push('Disco: ' + estado.cor_disco);
+    if (estado.cor_elastico) partes.push('Elástico: ' + estado.cor_elastico);
+    coresEl.textContent = partes.join(' · ') || '—';
+  }
+  const membrosEl = document.getElementById('sobre-membros-' + sufixo);
+  if (membrosEl) {
+    const nomes = estado.membros.filter(m => m.nome).map(m => m.nome);
+    membrosEl.textContent = nomes.length ? nomes.join(', ') : '—';
+  }
+}
+
 async function aplicarCupom() {
   const codigo = document.getElementById('cupom-input').value.trim().toUpperCase();
   const okEl = document.getElementById('cupom-ok');
