@@ -180,7 +180,7 @@ input:focus,select:focus{border-color:var(--laranja)}
     <button class="btn-add-membro" onclick="adicionarMembro()">+ Adicionar mais um membro</button>
     <div class="nav-btns">
       <button class="btn-voltar-etapa" onclick="irEtapa(1)">← Voltar</button>
-      <button class="btn-prox" onclick="irEtapa3()">Próximo: Dados →</button>
+      <button class="btn-prox" id="btn-etapa3" onclick="irEtapa3()">Próximo: Dados →</button>
     </div>
   </div>
 
@@ -615,7 +615,7 @@ function adicionarMembro() {
   setTimeout(() => { const n=document.getElementById('membro-card-'+(estado.membros.length-1)); if(n) n.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
 }
 function removerMembro(idx) { estado.membros.splice(idx,1); renderizarMembros(); calcularFinanceiro(); }
-function irEtapa3() {
+async function irEtapa3() {
   let ok = true;
   estado.membros.forEach((m, idx) => {
     if (!m.nome?.trim()) { document.getElementById('m-err-nome-'+idx).textContent='Obrigatório'; ok=false; } else document.getElementById('m-err-nome-'+idx).textContent='';
@@ -623,7 +623,11 @@ function irEtapa3() {
     if (!m.genero) { document.getElementById('m-err-gen-'+idx).textContent='Selecione'; ok=false; } else document.getElementById('m-err-gen-'+idx).textContent='';
   });
   if (!ok) { mostrarToast('Preencha todos os campos'); return; }
+  const btn = document.getElementById('btn-etapa3');
+  if (btn) { btn.disabled=true; btn.textContent='Criando seu plano...'; }
+  await calcularFinanceiro();
   irEtapa(3);
+  if (btn) { btn.disabled=false; btn.textContent='Próximo: Dados →'; }
 }
 
 // ════════════════════════════════════════════════════════════
