@@ -821,16 +821,6 @@ function renderizarBoxCard(coresId, membrosId) {
   }
 }
 
-function calcIdade(dataNasc) {
-  var nasc = new Date(dataNasc);
-  var hoje = new Date();
-  var anos = Math.floor((hoje - nasc) / (1000*60*60*24*365.25));
-  if (anos < 2) {
-    var meses = Math.floor((hoje - nasc) / (1000*60*60*24*30.44));
-    return meses + (meses === 1 ? ' mes' : ' meses');
-  }
-  return anos + (anos === 1 ? ' ano' : ' anos');
-}
 
 function lancarConfetes() {
   var canvas = document.createElement('canvas');
@@ -1218,9 +1208,7 @@ function mostrarSucesso(nome, email) {
     });
   }
 
-  var msg = encodeURIComponent('Ola! Acabei de assinar o Faz e Conta
-Nome: '+nome+'
-E-mail: '+email);
+  var msg = encodeURIComponent('Ola! Acabei de assinar o Faz e Conta\nNome: '+nome+'\nE-mail: '+email);
   var btnW = document.getElementById('btn-whats-sucesso');
   if (btnW) btnW.href = 'https://wa.me/5511947239640?text='+msg;
 
