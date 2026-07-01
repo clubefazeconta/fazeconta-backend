@@ -269,17 +269,6 @@ input:focus,select:focus{border-color:var(--laranja)}
 
     <!-- BLOCO 2: Financeiro + cupom -->
     <div id="bloco-financeiro" style="display:none">
-      <div class="card" id="card-sobre-box-3">
-        <div class="card-titulo">Sobre sua box</div>
-        <div style="margin-bottom:16px">
-          <div style="font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Personalização do Diário</div>
-          <div id="p-cores-resumo-3" style="display:flex;gap:8px;flex-wrap:wrap"></div>
-        </div>
-        <div>
-          <div style="font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Membros da assinatura</div>
-          <div id="p-membros-resumo-3"></div>
-        </div>
-      </div>
       <div class="card">
         <div class="card-titulo">Resumo financeiro</div>
         <div class="fin-linha"><span class="fin-label">Box Mensal</span><span id="fin-base">—</span></div>
@@ -421,42 +410,17 @@ input:focus,select:focus{border-color:var(--laranja)}
     </button>
     <div class="seguro-pay">🔒 Pagamento seguro · Cancele quando quiser</div>
 
-    <!-- Sucesso inline -->
-    <div id="tela-sucesso" style="display:none">
-
-      <div class="sucesso-card" style="margin-bottom:16px">
+    <!-- Sucesso -->
+    <div id="tela-sucesso" style="display:none;margin-top:32px">
+      <div class="sucesso-card">
         <span class="sucesso-emoji">🎉</span>
-        <div class="sucesso-titulo">Sua caixinha está chegando.</div>
-        <p class="sucesso-sub">Obrigado por confiar na Faz&Conta para criar tradições com a sua família.<br>Você vai receber as próximas informações via e-mail e WhatsApp.</p>
-        <div style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--laranja);margin-bottom:20px" id="sucesso-boas-vindas">Bem-vindos à Faz&Conta! 💛</div>
-        <div style="font-size:13px;color:var(--mut);margin-bottom:10px">📱 WhatsApp oficial: (11) 94723-9640</div>
+        <div class="sucesso-titulo">Sua tradição está quase pronta!</div>
+        <p class="sucesso-sub">Pagamento confirmado! Nossa equipe vai entrar em contato em até 2 horas úteis para finalizar o envio da sua box.</p>
         <a class="btn-whats" id="btn-whats-sucesso" href="#" target="_blank">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.117 1.534 5.84L.057 23.492a.5.5 0 00.614.614l5.652-1.477A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.373l-.36-.213-3.724.973.992-3.623-.234-.373A9.818 9.818 0 1112 21.818z"/></svg>
-          Falar com a gente agora
+          Falar com a equipe
         </a>
       </div>
-
-      <div class="card" style="margin-bottom:16px">
-        <div class="card-titulo">Sobre sua box</div>
-        <div style="margin-bottom:16px">
-          <div style="font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Personalização do Diário</div>
-          <div id="sucesso-cores" style="display:flex;gap:8px;flex-wrap:wrap"></div>
-        </div>
-        <div style="margin-bottom:16px">
-          <div style="font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Membros da assinatura</div>
-          <div id="sucesso-membros"></div>
-        </div>
-        <div>
-          <div style="font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Endereço de entrega</div>
-          <div id="sucesso-endereco" style="font-size:13px;color:var(--marinho)">—</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-titulo">Resumo financeiro</div>
-        <div id="sucesso-fin-lista"></div>
-      </div>
-
     </div>
   </div>
 
@@ -672,40 +636,42 @@ function atualizarFinanceiro() {
   }
 }
 
-function renderizarBoxCard(coresId, membrosId) {
-  const avatarCores = ['#FF6B35','#2E8B8B','#1E3A5F','#F7C842','#9B59B6'];
+function preencherResumoBox() {
   // Cores
-  const coresEl = document.getElementById(coresId);
+  const coresEl = document.getElementById('p-cores-resumo');
   if (coresEl) {
     coresEl.innerHTML = '';
-    [{ label:'Disco', valor:estado.cor_disco },{ label:'Elástico', valor:estado.cor_elastico }].forEach(({ label, valor }) => {
+    const cores = [
+      { label: 'Disco', valor: estado.cor_disco },
+      { label: 'Elástico', valor: estado.cor_elastico },
+    ];
+    cores.forEach(({ label, valor }) => {
       if (!valor) return;
       const div = document.createElement('div');
       div.style.cssText = 'display:flex;align-items:center;gap:6px;background:#F5F0E8;padding:6px 12px;border-radius:100px';
-      div.innerHTML = '<span style="font-size:12px;color:var(--mut);font-weight:600">'+label+':</span><span style="font-size:13px;color:var(--marinho);font-weight:700"> '+valor+'</span>';
+      div.innerHTML = `<span style="font-size:12px;color:var(--mut);font-weight:600">${label}:</span><span style="font-size:13px;color:var(--marinho);font-weight:700">${valor}</span>`;
       coresEl.appendChild(div);
     });
   }
   // Membros
-  const membrosEl = document.getElementById(membrosId);
+  const membrosEl = document.getElementById('p-membros-resumo');
   if (membrosEl) {
     membrosEl.innerHTML = '';
+    const cores = ['#FF6B35','#2E8B8B','#1E3A5F','#F7C842','#9B59B6'];
     estado.membros.filter(m => m.nome).forEach((m, i) => {
       const idade = m.data_nascimento ? calcIdade(m.data_nascimento) : '';
       const div = document.createElement('div');
       div.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--borda)';
       const ini = m.nome.charAt(0).toUpperCase();
-      const cor = avatarCores[i % avatarCores.length];
-      div.innerHTML = '<div style="width:32px;height:32px;border-radius:50%;background:'+cor+';display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0">'+ini+'</div>'
-        +'<div><div style="font-size:14px;font-weight:600;color:var(--marinho)">'+m.nome+'</div>'
-        +'<div style="font-size:12px;color:var(--mut)">'+idade+(idade && m.genero ? ' · ' : '')+(m.genero || '')+'</div></div>';
+      div.innerHTML = `
+        <div style="width:32px;height:32px;border-radius:50%;background:${cores[i%cores.length]};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0">${ini}</div>
+        <div>
+          <div style="font-size:14px;font-weight:600;color:var(--marinho)">${m.nome}</div>
+          <div style="font-size:12px;color:var(--mut)">${idade}${idade && m.genero ? ' · ' : ''}${m.genero || ''}</div>
+        </div>`;
       membrosEl.appendChild(div);
     });
   }
-}
-
-function preencherResumoBox() {
-  renderizarBoxCard('p-cores-resumo', 'p-membros-resumo');
 }
 
 function calcIdade(dataNasc) {
@@ -789,11 +755,6 @@ async function removerCupomPagamento() {
   document.getElementById('p-cupom-input').value = '';
   await calcularFinanceiro();
   atualizarTagCupom();
-}
-
-function preencherSobreBox(sufixo) {
-  // Usa o mesmo estilo visual bonito da etapa 4
-  renderizarBoxCard('p-cores-resumo-' + sufixo, 'p-membros-resumo-' + sufixo);
 }
 
 async function aplicarCupom() {
@@ -898,7 +859,6 @@ async function verResumo() {
   } catch(e) { console.warn('Lead:', e.message); }
 
   atualizarFinanceiro();
-  preencherSobreBox('3');
   document.getElementById('bloco-dados').style.display='none';
   document.getElementById('bloco-financeiro').style.display='block';
   window.scrollTo({top:0, behavior:'smooth'});
@@ -1112,95 +1072,26 @@ function mostrarErroGeral(msg) {
 function mostrarSucesso(nome, email) {
   nome = nome || estado.nome || '';
   email = email || estado.email || '';
-
-  // Esconder formulário de pagamento
-  document.getElementById('btn-pagar').style.display = 'none';
-  document.querySelector('.seguro-pay').style.display = 'none';
-  document.querySelectorAll('#etapa4 .card').forEach(el => el.style.display = 'none');
-
-  // Mostrar tela de sucesso
-  const sucesso = document.getElementById('tela-sucesso');
-  sucesso.style.display = 'block';
-
-  // Nomes para boas-vindas
-  const nomes = estado.membros.filter(m => m.nome).map(m => m.nome);
-  const listaNomes = nomes.length === 0 ? '' :
-    nomes.length === 1 ? nomes[0] :
-    nomes.slice(0,-1).join(', ') + ' e ' + nomes[nomes.length-1];
-  const boasVindasEl = document.getElementById('sucesso-boas-vindas');
-  if (boasVindasEl) boasVindasEl.textContent = listaNomes ? listaNomes + ', bem-vindos à Faz&Conta! 💛' : 'Bem-vindos à Faz&Conta! 💛';
-
-  // Box resumo no sucesso
-  renderizarBoxCard('sucesso-cores', 'sucesso-membros');
-
-  // Endereço
-  const end = estado.endereco || {};
-  const endStr = [end.rua, end.numero, end.comp, end.cidade, end.uf, end.cep].filter(Boolean).join(', ');
-  const endEl = document.getElementById('sucesso-endereco');
-  if (endEl) endEl.textContent = endStr || '—';
-
-  // Resumo financeiro
-  const f = estado.financeiro;
-  const finEl = document.getElementById('sucesso-fin-lista');
-  if (f && finEl) {
-    finEl.innerHTML = '';
-    const fmt2 = v => 'R$ ' + parseFloat(v||0).toFixed(2).replace('.',',');
-    const linhas = [{label:'Box Mensal', val:fmt2(f.precoBase||f.total)}];
-    if (f.extras>0) linhas.push({label:(f.numExtras||'')+(f.numExtras>1?' membros extras':' membro extra'), val:fmt2(f.extras)});
-    if (f.descontoPromo>0) linhas.push({label:'Promoção por tempo limitado', val:'- '+fmt2(f.descontoPromo), verde:true});
-    linhas.push({label:'Frete', val:f.frete===0?'Grátis':fmt2(f.frete)});
-    if (f.descontoCupom>0) linhas.push({label:'Cupom '+(estado.cupomAtivo?.codigo||''), val:'- '+fmt2(f.descontoCupom), verde:true});
-    linhas.push({label:'Total mensal', val:fmt2(f.total), bold:true});
-    linhas.forEach(l => {
-      const div = document.createElement('div');
-      div.className = 'fin-linha';
-      const cor = l.verde ? 'color:var(--verde);font-weight:600' : '';
-      div.innerHTML = '<span class="'+(l.bold?'fin-total':'')+'" style="'+cor+'">'+l.label+'</span>'
-        +'<span class="'+(l.bold?'fin-total-val':'')+'" style="'+cor+'">'+l.val+'</span>';
-      finEl.appendChild(div);
-    });
+  // Salvar dados para a página de obrigado
+  const dados = {
+    nome,
+    email,
+    membros: estado.membros,
+    financeiro: estado.financeiro,
+    cupom: estado.cupomAtivo,
+    cor_disco: estado.cor_disco,
+    cor_elastico: estado.cor_elastico,
+    endereco: estado.endereco || {}
+  };
+  try {
+    sessionStorage.setItem('fazeconta_obrigado', JSON.stringify(dados));
+    const verificar = sessionStorage.getItem('fazeconta_obrigado');
+    console.log('[obrigado] sessionStorage salvo:', verificar ? 'OK' : 'FALHOU');
+    console.log('[obrigado] membros:', dados.membros?.length, '| endereco:', JSON.stringify(dados.endereco));
+  } catch(e) {
+    console.error('[obrigado] sessionStorage erro:', e.message);
   }
-
-  // WhatsApp
-  const msg = encodeURIComponent('Olá! Acabei de assinar o Faz & Conta 🎉
-Nome: '+nome+'
-E-mail: '+email);
-  const btnWhats = document.getElementById('btn-whats-sucesso');
-  if (btnWhats) btnWhats.href = 'https://wa.me/5511947239640?text='+msg;
-
-  // Confetes
-  lancarConfetes();
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-
-function lancarConfetes() {
-  const canvas = document.createElement('canvas');
-  canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999';
-  document.body.appendChild(canvas);
-  const ctx = canvas.getContext('2d');
-  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-  const paleta = ['#FF6B35','#2E8B8B','#F7C842','#1E3A5F','#FF5757','#41A8B7'];
-  const parts = Array.from({length:100}, () => ({
-    x:Math.random()*canvas.width, y:Math.random()*-canvas.height,
-    w:Math.random()*10+5, h:Math.random()*6+3,
-    cor:paleta[Math.floor(Math.random()*paleta.length)],
-    rot:Math.random()*Math.PI*2, vx:(Math.random()-.5)*2,
-    vy:Math.random()*3+2, vrot:(Math.random()-.5)*.1, op:1,
-  }));
-  let frame=0;
-  (function animar(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    parts.forEach(p=>{
-      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vrot;
-      if(p.y>canvas.height*.7) p.op=Math.max(0,p.op-.02);
-      if(p.y>canvas.height+20){p.y=-20;p.x=Math.random()*canvas.width;p.op=1;}
-      ctx.save();ctx.globalAlpha=p.op;ctx.translate(p.x,p.y);ctx.rotate(p.rot);
-      ctx.fillStyle=p.cor;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
-    });
-    frame++;
-    if(frame<250) requestAnimationFrame(animar);
-    else canvas.remove();
-  })();
+  setTimeout(() => { window.location.href = '/obrigado-asaas'; }, 100);
 }
 
 // ════════════════════════════════════════════════════════════
