@@ -624,10 +624,10 @@ async function irEtapa3() {
   });
   if (!ok) { if (btnVR) { btnVR.disabled=false; btnVR.textContent='Ver resumo →'; } mostrarToast('Preencha todos os campos'); return; }
   const btn = document.getElementById('btn-etapa3');
-  if (btn) { btn.disabled=true; btn.textContent='Criando seu plano...'; }
+  if (btn) btn.disabled=true;
   await calcularFinanceiro();
   irEtapa(3);
-  if (btn) { btn.disabled=false; btn.textContent='Próximo: Dados →'; }
+  if (btn) btn.disabled=false;
 }
 
 // ════════════════════════════════════════════════════════════
