@@ -263,7 +263,7 @@ input:focus,select:focus{border-color:var(--laranja)}
       </div>
       <div class="nav-btns">
         <button class="btn-voltar-etapa" onclick="irEtapa(2)">← Voltar</button>
-        <button class="btn-prox" onclick="verResumo()">Ver resumo →</button>
+        <button class="btn-prox" id="btn-ver-resumo" onclick="verResumo()">Ver resumo →</button>
       </div>
     </div>
 
@@ -622,7 +622,7 @@ async function irEtapa3() {
     if (!m.data_nascimento) { document.getElementById('m-err-nasc-'+idx).textContent='Obrigatório'; ok=false; } else document.getElementById('m-err-nasc-'+idx).textContent='';
     if (!m.genero) { document.getElementById('m-err-gen-'+idx).textContent='Selecione'; ok=false; } else document.getElementById('m-err-gen-'+idx).textContent='';
   });
-  if (!ok) { mostrarToast('Preencha todos os campos'); return; }
+  if (!ok) { if (btnVR) { btnVR.disabled=false; btnVR.textContent='Ver resumo →'; } mostrarToast('Preencha todos os campos'); return; }
   const btn = document.getElementById('btn-etapa3');
   if (btn) { btn.disabled=true; btn.textContent='Criando seu plano...'; }
   await calcularFinanceiro();
@@ -896,6 +896,8 @@ async function aplicarCupomPagamento() {
 }
 
 async function verResumo() {
+  const btnVR = document.getElementById('btn-ver-resumo');
+  if (btnVR) { btnVR.disabled=true; btnVR.textContent='Criando seu plano...'; }
   const nome = document.getElementById('dados-nome').value.trim();
   const whats = document.getElementById('dados-whats').value.trim();
   const email = document.getElementById('dados-email').value.trim();
@@ -962,6 +964,7 @@ async function verResumo() {
   renderizarBoxCard('box3-cores','box3-membros');
   document.getElementById('bloco-dados').style.display='none';
   document.getElementById('bloco-financeiro').style.display='block';
+  if (btnVR) { btnVR.disabled=false; btnVR.textContent='Ver resumo →'; }
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
