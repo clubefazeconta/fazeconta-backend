@@ -279,12 +279,29 @@ async function atualizarPagamentoPorIdAsaas(idAsaas, status, assinanteId) {
   }
 
   if (pagamento) {
-    const props = { Status: nstatus(statusPagamentoLabel(status)) };
+    const props = {};
+    const statusAtual = pagamento.properties?.Status?.status?.name || '';
+    const novoLabel = statusPagamentoLabel(status);
+
+    // Proteção contra corrida com o webhook: como a cobrança agora é processada
+    // imediatamente (nextDueDate = hoje), o webhook PAYMENT_CONFIRMED pode chegar
+    // e aprovar o pagamento ANTES do próprio fluxo de /api/asaas/cobrar terminar
+    // de gravar "pending" no Notion (passo pós-criação da assinatura). Sem essa
+    // checagem, essa escrita tardia reverteria um pagamento já Aprovado de volta
+    // pra Pendente.
+    const ESTADOS_FINAIS = ['Aprovado', 'Recusado', 'Reembolsado'];
+    if (!(novoLabel === 'Pendente' && ESTADOS_FINAIS.includes(statusAtual))) {
+      props.Status = nstatus(novoLabel);
+    }
+
     // Atualiza o ID MP se ainda estiver vazio
     if (idAsaas && !pagamento.properties?.['ID MP']?.title?.[0]?.text?.content) {
       props['ID MP'] = titulo(String(idAsaas));
     }
-    await notion.pages.update({ page_id: pagamento.id, properties: props });
+
+    if (Object.keys(props).length > 0) {
+      await notion.pages.update({ page_id: pagamento.id, properties: props });
+    }
     return pagamento.id;
   }
   return null;
@@ -426,14 +443,21 @@ function statusPagamentoLabel(status) {
   return map[status] || 'Pendente';
 }
 
-const HIERARQUIA = ['Lead', 'Aguardando pagamento', 'Follow up Exp', 'Ativo', 'Inativo', 'Cancelado'];
 function podeAtualizarStatus(paginaExistente, novoStatus) {
   const atual = paginaExistente.properties?.Status?.status?.name || '';
   const novo = statusLabel(novoStatus);
-  const iAtual = HIERARQUIA.indexOf(atual);
-  const iNovo = HIERARQUIA.indexOf(novo);
-  if (iAtual === -1 || iNovo === -1) return true;
-  return iNovo !== iAtual;
+  if (atual === novo) return false;
+
+  // Proteção contra corrida com o webhook: como a cobrança agora é processada
+  // imediatamente, o webhook PAYMENT_CONFIRMED pode ativar o assinante ANTES do
+  // próprio fluxo de /api/asaas/cobrar terminar de gravar "Aguardando pagamento".
+  // Sem essa checagem, essa escrita tardia reverteria um assinante já Ativo (ou
+  // Inativo/Cancelado) de volta pra Aguardando pagamento.
+  if (novo === 'Aguardando pagamento' && ['Ativo', 'Inativo', 'Cancelado'].includes(atual)) {
+    return false;
+  }
+
+  return true;
 }
 
 async function atualizarAssinantePorId(notionId, { status, id_assinatura_mp }) {
