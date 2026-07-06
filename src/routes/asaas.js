@@ -109,7 +109,11 @@ router.post('/api/asaas/cobrar', async (req, res) => {
     const creditCardToken = tokenRes.data.creditCardToken;
 
     // 3) Criar assinatura recorrente mensal
-    const dataVenc = new Date(Date.now() + 86_400_000).toISOString().split('T')[0];
+    // nextDueDate = hoje (fuso de Brasília) → Asaas cobra o cartão imediatamente na criação.
+    // Usamos toLocaleDateString('en-CA', ...) pois retorna YYYY-MM-DD já no fuso certo,
+    // evitando o bug de Date.now()/toISOString() (que usa UTC e podia pular pro dia errado
+    // dependendo da hora do dia em que a assinatura era criada).
+    const dataVenc = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
 
     const cobrancaRes = await asaas.post('/subscriptions', {
       customer:          customerId,
