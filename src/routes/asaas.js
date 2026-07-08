@@ -35,6 +35,44 @@ const asaas = axios.create({
   timeout: 30_000,
 });
 
+// ── Trava contra chamadas duplicadas de /api/asaas/cobrar ──────────────────
+// Problema real que já aconteceu: duplo clique, reload da página, app do banco
+// derrubando a aba (comum ao trocar de app pra pegar o CVV) — qualquer um desses
+// disparava uma assinatura NOVA no Asaas a cada chamada, sem checar se o mesmo
+// cliente já tinha uma em andamento. Como a cobrança agora é imediata, isso
+// virava uma cobrança real duplicada na hora, sem nenhuma proteção.
+//
+// Duas camadas de proteção:
+//  1) Lock em memória por e-mail — serializa chamadas simultâneas (ex: duplo
+//     clique, onde as duas requisições chegam quase juntas).
+//  2) Checagem de assinatura ativa já existente no próprio Asaas — pega o caso
+//     de chamadas não-simultâneas (ex: segunda tentativa minutos depois).
+const _locksCobranca = new Map();
+async function withLockCobranca(chave, fn) {
+  while (_locksCobranca.has(chave)) await _locksCobranca.get(chave);
+  let liberar;
+  const p = new Promise((r) => { liberar = r; });
+  _locksCobranca.set(chave, p);
+  try {
+    return await fn();
+  } finally {
+    _locksCobranca.delete(chave);
+    liberar();
+  }
+}
+
+// Verifica se o cliente já tem uma assinatura ativa no Asaas.
+// Retorna a assinatura existente (pra reaproveitar) ou null se não achar nenhuma.
+async function buscarAssinaturaAtivaDoCliente(customerId) {
+  try {
+    const r = await asaas.get('/subscriptions', { params: { customer: customerId, status: 'ACTIVE' } });
+    return r.data?.data?.[0] || null;
+  } catch (e) {
+    console.warn('[Asaas] buscar assinatura ativa falhou:', e.message);
+    return null;
+  }
+}
+
 // ── Helper: buscar ou criar cliente no Asaas ──────────────────────────────
 async function buscarOuCriarCliente({ nome, email, cpf, fone, cep, numero }) {
   const busca = await asaas.get('/customers', { params: { email, limit: 1 } });
@@ -79,91 +117,113 @@ router.post('/api/asaas/cobrar', async (req, res) => {
     return res.status(400).json({ error: 'Dados incompletos.' });
   }
 
+  const chaveLock = email.toLowerCase().trim();
+
   try {
-    // 1) Buscar ou criar cliente no Asaas
-    const customerId = await buscarOuCriarCliente({
-      nome, email, cpf: titular.cpf, fone: titular.fone,
-      cep: titular.cep, numero: titular.numero,
-    });
-
-    // 2) Tokenizar cartão
-    const tokenRes = await asaas.post('/creditCard/tokenize', {
-      customer: customerId,
-      creditCard: {
-        holderName:  cartao.nome,
-        number:      cartao.numero,
-        expiryMonth: cartao.validade.split('/')[0],
-        expiryYear:  cartao.validade.split('/')[1],
-        ccv:         cartao.cvv,
-      },
-      creditCardHolderInfo: {
-        name:          nome,
-        email:         email,
-        cpfCnpj:       titular.cpf,
-        phone:         titular.fone || '',
-        mobilePhone:   titular.fone || '',
-        postalCode:    titular.cep,
-        addressNumber: titular.numero,
-      },
-    });
-    const creditCardToken = tokenRes.data.creditCardToken;
-
-    // 3) Criar assinatura recorrente mensal
-    // nextDueDate = hoje (fuso de Brasília) → Asaas cobra o cartão imediatamente na criação.
-    // Usamos toLocaleDateString('en-CA', ...) pois retorna YYYY-MM-DD já no fuso certo,
-    // evitando o bug de Date.now()/toISOString() (que usa UTC e podia pular pro dia errado
-    // dependendo da hora do dia em que a assinatura era criada).
-    const dataVenc = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
-
-    const cobrancaRes = await asaas.post('/subscriptions', {
-      customer:          customerId,
-      billingType:       'CREDIT_CARD',
-      value:             parseFloat(valor),
-      nextDueDate:       dataVenc,
-      cycle:             'MONTHLY',
-      description:       `Assinatura Faz & Conta — Plano ${plano || 'Mensal'}`,
-      externalReference: assinanteId || email,
-      creditCardToken,
-    });
-    const assinatura = cobrancaRes.data;
-
-    // 3.1) Buscar ID da primeira cobrança gerada pela assinatura
-    let primeiraCobrancaId = '';
-    try {
-      const cobrancas = await asaas.get(`/subscriptions/${assinatura.id}/payments`, { params: { limit: 1 } });
-      primeiraCobrancaId = cobrancas.data?.data?.[0]?.id || '';
-    } catch (e) {
-      console.warn('[Asaas] buscar primeira cobrança falhou:', e.message);
-    }
-
-    // 4) Atualizar assinante no Notion com ID da assinatura
-    //    Status permanece 'lead' até o webhook PAYMENT_CONFIRMED confirmar
-    try {
-      await notion.upsertAssinante({
-        email,
-        nome,
-        plano:            plano || 'men',
-        status:           'aguardando_pagamento',
-        id_assinatura_mp: assinatura.id,
+    return await withLockCobranca(chaveLock, async () => {
+      // 1) Buscar ou criar cliente no Asaas
+      const customerId = await buscarOuCriarCliente({
+        nome, email, cpf: titular.cpf, fone: titular.fone,
+        cep: titular.cep, numero: titular.numero,
       });
-    } catch (e) {
-      console.warn('[Notion] upsertAssinante falhou:', e.message);
-    }
 
-    // 5) Atualizar pagamento pendente no Notion com o ID real da cobrança Asaas
-    if (primeiraCobrancaId && assinanteId) {
-      try {
-        const pagPendente = await notion.buscarPagamentoPendentePorAssinante(assinanteId);
-        if (pagPendente) {
-          await notion.atualizarPagamentoPorIdAsaas(primeiraCobrancaId, 'pending', assinanteId);
-          console.log('[Notion] Pagamento pendente atualizado com ID:', primeiraCobrancaId);
+      // 1.1) Já existe assinatura ativa pra esse cliente? Não cria outra —
+      //      reaproveita a que já existe (protege contra chamadas repetidas
+      //      que não foram simultâneas, ex: nova tentativa minutos depois).
+      const assinaturaExistente = await buscarAssinaturaAtivaDoCliente(customerId);
+      if (assinaturaExistente) {
+        console.warn('[Asaas] Assinatura já existe pra esse cliente, ignorando duplicata:', assinaturaExistente.id);
+        try {
+          await notion.upsertAssinante({
+            email, nome, plano: plano || 'men',
+            status: 'aguardando_pagamento',
+            id_assinatura_mp: assinaturaExistente.id,
+          });
+        } catch (e) {
+          console.warn('[Notion] upsertAssinante (duplicata) falhou:', e.message);
         }
-      } catch (e) {
-        console.warn('[Notion] atualizar ID cobrança falhou:', e.message);
+        return res.json({ ok: true, assinaturaId: assinaturaExistente.id, jaExistia: true });
       }
-    }
 
-    return res.json({ ok: true, assinaturaId: assinatura.id });
+      // 2) Tokenizar cartão
+      const tokenRes = await asaas.post('/creditCard/tokenize', {
+        customer: customerId,
+        creditCard: {
+          holderName:  cartao.nome,
+          number:      cartao.numero,
+          expiryMonth: cartao.validade.split('/')[0],
+          expiryYear:  cartao.validade.split('/')[1],
+          ccv:         cartao.cvv,
+        },
+        creditCardHolderInfo: {
+          name:          nome,
+          email:         email,
+          cpfCnpj:       titular.cpf,
+          phone:         titular.fone || '',
+          mobilePhone:   titular.fone || '',
+          postalCode:    titular.cep,
+          addressNumber: titular.numero,
+        },
+      });
+      const creditCardToken = tokenRes.data.creditCardToken;
+
+      // 3) Criar assinatura recorrente mensal
+      // nextDueDate = hoje (fuso de Brasília) → Asaas cobra o cartão imediatamente na criação.
+      // Usamos toLocaleDateString('en-CA', ...) pois retorna YYYY-MM-DD já no fuso certo,
+      // evitando o bug de Date.now()/toISOString() (que usa UTC e podia pular pro dia errado
+      // dependendo da hora do dia em que a assinatura era criada).
+      const dataVenc = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+
+      const cobrancaRes = await asaas.post('/subscriptions', {
+        customer:          customerId,
+        billingType:       'CREDIT_CARD',
+        value:             parseFloat(valor),
+        nextDueDate:       dataVenc,
+        cycle:             'MONTHLY',
+        description:       `Assinatura Faz & Conta — Plano ${plano || 'Mensal'}`,
+        externalReference: assinanteId || email,
+        creditCardToken,
+      });
+      const assinatura = cobrancaRes.data;
+
+      // 3.1) Buscar ID da primeira cobrança gerada pela assinatura
+      let primeiraCobrancaId = '';
+      try {
+        const cobrancas = await asaas.get(`/subscriptions/${assinatura.id}/payments`, { params: { limit: 1 } });
+        primeiraCobrancaId = cobrancas.data?.data?.[0]?.id || '';
+      } catch (e) {
+        console.warn('[Asaas] buscar primeira cobrança falhou:', e.message);
+      }
+
+      // 4) Atualizar assinante no Notion com ID da assinatura
+      //    Status permanece 'lead' até o webhook PAYMENT_CONFIRMED confirmar
+      try {
+        await notion.upsertAssinante({
+          email,
+          nome,
+          plano:            plano || 'men',
+          status:           'aguardando_pagamento',
+          id_assinatura_mp: assinatura.id,
+        });
+      } catch (e) {
+        console.warn('[Notion] upsertAssinante falhou:', e.message);
+      }
+
+      // 5) Atualizar pagamento pendente no Notion com o ID real da cobrança Asaas
+      if (primeiraCobrancaId && assinanteId) {
+        try {
+          const pagPendente = await notion.buscarPagamentoPendentePorAssinante(assinanteId);
+          if (pagPendente) {
+            await notion.atualizarPagamentoPorIdAsaas(primeiraCobrancaId, 'pending', assinanteId);
+            console.log('[Notion] Pagamento pendente atualizado com ID:', primeiraCobrancaId);
+          }
+        } catch (e) {
+          console.warn('[Notion] atualizar ID cobrança falhou:', e.message);
+        }
+      }
+
+      return res.json({ ok: true, assinaturaId: assinatura.id });
+    });
 
   } catch (err) {
     const asaasError = err.response?.data;
