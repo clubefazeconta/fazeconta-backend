@@ -48,7 +48,10 @@
 .lp-hv-11:hover { color:#F5CE66 }
 .lp-hv-12:hover { transform:translateY(-3px); box-shadow:0 18px 38px rgba(30,58,95,.3); color:#1E3A5F }
 
-  /* ---- responsivo: desktop >=860px (mobile é o padrão, já embutido no HTML) ---- */
+  /* ---- responsivo ----
+     Os elementos abaixo já nascem no HTML com o visual de DESKTOP no atributo
+     style="" (line-based, ícones em coluna, etc). Por isso as regras de celular
+     precisam de !important pra vencer o inline, e o bloco desktop é só reforço. */
   @media (min-width: 860px) {
     [data-desk-nav] { display: flex !important; }
     [data-mob-nav] { display: none !important; }
@@ -72,6 +75,16 @@
   @media (max-width: 859.98px) {
     [data-box-textcol] { order: -1; }
     #lp-box-title-desk { text-align: center; font-size: clamp(1.4rem, 6vw, 1.8rem); }
+    [data-box-tab] { min-height: 46px !important; font-size: 13.5px !important; padding: 8px 10px !important; }
+    [data-box-photo] [style*="aspect-ratio"] { aspect-ratio: 4 / 5 !important; height: 260px !important; width: auto !important; margin: 0 auto !important; }
+    [data-depo-section] { padding-left: 10px !important; padding-right: 10px !important; }
+    [data-depo-card] { padding: 6px 6px 10px !important; }
+    [data-steps-row] { flex-direction: column !important; gap: 26px !important; align-items: stretch !important; }
+    [data-steps-line] { display: none !important; }
+    [data-steps-vline] { display: block !important; }
+    [data-step] { flex-direction: row !important; align-items: flex-start !important; text-align: left !important; gap: 18px !important; padding: 0 !important; }
+    [data-step-icon] { width: 84px !important; }
+    [data-step-body] { padding-top: 10px !important; }
   }
 </style>
 </head>
