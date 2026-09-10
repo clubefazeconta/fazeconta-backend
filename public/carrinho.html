@@ -355,6 +355,16 @@ input:focus,select:focus{border-color:var(--laranja)}
 <div class="toast" id="toast"></div>
 
 <script>
+// ── SEGURANÇA: escapa texto digitado pelo usuário antes de inserir via innerHTML ──
+// Sem isso, um nome de membro ou endereço com "<script>" ou aspas quebrando um
+// atributo HTML consegue injetar código na página (XSS). Usa o próprio navegador
+// pra fazer o escape (via textContent), que é a forma mais confiável.
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str == null ? '' : String(str);
+  return div.innerHTML;
+}
+
 // ── ESTADO ────────────────────────────────────────────────────────
 const estado={
   etapa:1,cor_disco:null,cor_elastico:null,plano:'men',cores:[],
@@ -448,7 +458,7 @@ function criarCardMembro(m,idx){
     <div class="form-row">
       <div class="form-group" style="grid-column:1/-1">
         <label>Nome completo *</label>
-        <input type="text" id="m-nome-${idx}" value="${m.nome||''}" placeholder="${m.tipo==='adulto'?'Seu nome':m.tipo==='crianca'?'Nome da criança':'Nome do participante'}" oninput="atualizarMembro(${idx},'nome',this.value)">
+        <input type="text" id="m-nome-${idx}" value="${escapeHtml(m.nome||'')}" placeholder="${m.tipo==='adulto'?'Seu nome':m.tipo==='crianca'?'Nome da criança':'Nome do participante'}" oninput="atualizarMembro(${idx},'nome',this.value)">
         <div class="erro-msg" id="m-err-nome-${idx}"></div>
       </div>
       <div class="form-group">
@@ -689,15 +699,15 @@ function renderizarConfirmacao(nome,email,whats,endereco){
     let idade=hoje.getFullYear()-nasc.getFullYear();
     if(hoje.getMonth()-nasc.getMonth()<0||(hoje.getMonth()-nasc.getMonth()===0&&hoje.getDate()<nasc.getDate()))idade--;
     const li=document.createElement('li');li.className='resumo-membro';
-    li.innerHTML=`<div class="resumo-membro-avatar" style="background:${bg}">${ini}</div><div><div class="resumo-membro-nome">${m.nome}</div><div class="resumo-membro-detalhe">${m.data_nascimento?idade+' anos':''} ${m.genero?'· '+m.genero:''}</div></div>`;
+    li.innerHTML=`<div class="resumo-membro-avatar" style="background:${bg}">${escapeHtml(ini)}</div><div><div class="resumo-membro-nome">${escapeHtml(m.nome)}</div><div class="resumo-membro-detalhe">${m.data_nascimento?idade+' anos':''} ${m.genero?'· '+escapeHtml(m.genero):''}</div></div>`;
     lista.appendChild(li);
   });
   // Endereço
   const elEnd=document.getElementById('r-endereco');
   if(elEnd){
     const linhas=[
-      endereco.rua&&endereco.numero?endereco.rua+', '+endereco.numero+(endereco.comp?' — '+endereco.comp:''):'',
-      endereco.cidade&&endereco.uf?endereco.cidade+' — '+endereco.uf+(endereco.cep?' · CEP '+endereco.cep:''):'',
+      endereco.rua&&endereco.numero?escapeHtml(endereco.rua)+', '+escapeHtml(endereco.numero)+(endereco.comp?' — '+escapeHtml(endereco.comp):''):'',
+      endereco.cidade&&endereco.uf?escapeHtml(endereco.cidade)+' — '+escapeHtml(endereco.uf)+(endereco.cep?' · CEP '+escapeHtml(endereco.cep):''):'',
     ].filter(Boolean);
     elEnd.innerHTML=linhas.join('<br>')||'—';
   }
