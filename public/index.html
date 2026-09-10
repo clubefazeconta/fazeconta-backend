@@ -2,1578 +2,714 @@
 <html lang="pt-BR">
 <head>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","wyn81w6rig");</script>
+<!-- Meta Pixel: cole o snippet oficial aqui quando tiver o Pixel ID -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Faz&Conta — Faça juntos. Conte para sempre.</title>
+<title>Faz&Conta — O jeito mais significativo de construir memórias com nossas crianças</title>
+<meta name="description" content="A caixinha de assinatura que une brincar e registrar histórias em família. Para famílias com crianças de 2 a 10 anos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/img/box-aberta-opt.jpg">
+<link rel="preload" as="image" href="/img/atividade-surpresa-opt.jpg">
+<script async src="https://www.instagram.com/embed.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:"Inter",sans-serif;background:#FAF7F0;color:#1A1A1A;overflow-x:hidden}
-:root{
-  --sol:#F7C842;--mel:#F7C842;--laranja:#FF6B35;
-  --verde:#2E8B8B;--rosa:#E8659A;--marinho:#1E3A5F;
-  --areia:#FAF7F0;--areia2:#F5F0E8;--esc:#1A1A1A;--mut:#705D50;
-}
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #FDF9EF; -webkit-font-smoothing: antialiased; }
+  a { color: #F47C5A; text-decoration: none; }
+  a:hover { color: #D9603E; }
+  @keyframes fc-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(6deg); } }
+  @keyframes fc-float-slow { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(10px) rotate(-5deg); } }
+  @keyframes fc-spin { to { transform: rotate(360deg); } }
+  @keyframes fc-pulse { 0% { transform: scale(1); opacity: .5; } 70% { transform: scale(1.45); opacity: 0; } 100% { transform: scale(1.45); opacity: 0; } }
+  @keyframes fc-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    [data-anim] { animation: none !important; }
+  }
 
-/* NAV */
-.nav{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 48px;height:64px;border-bottom:1px solid rgba(0,0,0,.06);position:sticky;top:0;z-index:300;gap:16px}
-.nav-logo img{height:36px;width:auto;display:block}
-.nav-links{display:flex;gap:24px;list-style:none}
-.nav-links a{font-size:12px;font-weight:500;color:#555;text-decoration:none}
-.nav-links a:hover{color:var(--verde)}
-.nav-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
-.nav-ig{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:#555;text-decoration:none}
-.nav-icon{background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center}
-.nav-cta{background:var(--verde);color:#fff;padding:10px 22px;border-radius:100px;font-size:13px;font-weight:600;border:none;cursor:pointer}
-.nav-cta:hover{background:#236060}
+  /* ---- hover states (portados dos atributos style-hover do design) ---- */
+.lp-hv-0:hover { transform:translateY(-2px); box-shadow:0 8px 18px rgba(244,124,90,.35); color:#fff }
+.lp-hv-1:hover { transform:translateY(-3px); box-shadow:0 12px 26px rgba(244,124,90,.36); color:#fff }
+.lp-hv-2:hover { transform:translateY(-3px); box-shadow:0 10px 22px rgba(30,58,95,.16); color:#1E3A5F }
+.lp-hv-3:hover { transform:translateY(-3px); box-shadow:0 12px 26px rgba(244,124,90,.36); color:#fff }
+.lp-hv-4:hover { transform:translateY(-3px); box-shadow:0 10px 22px rgba(30,58,95,.16); color:#1E3A5F }
+.lp-hv-5:hover { background:rgba(253,249,239,.22); color:#FDF9EF }
+.lp-hv-6:hover { transform:translateY(-2px); box-shadow:0 10px 22px rgba(0,0,0,.25); color:#fff }
+.lp-hv-7:hover { color:#fff }
+.lp-hv-8:hover { color:#fff }
+.lp-hv-9:hover { color:#F5CE66 }
+.lp-hv-10:hover { color:#F5CE66 }
+.lp-hv-11:hover { color:#F5CE66 }
+.lp-hv-12:hover { transform:translateY(-3px); box-shadow:0 18px 38px rgba(30,58,95,.3); color:#1E3A5F }
 
-/* HERO */
-.hero{background:var(--areia2);padding:52px 28px 0;position:relative;overflow:hidden;min-height:520px}
-
-/* Bolinhas de fundo */
-.hb{position:absolute;border-radius:50%;pointer-events:none}
-.hb1{width:300px;height:300px;background:rgba(46,139,139,.1);top:-80px;right:-80px;opacity:.7}
-.hb2{width:160px;height:160px;background:rgba(247,200,66,.15);bottom:60px;left:-50px}
-.hb3{width:80px;height:80px;background:rgba(232,101,154,.12);top:40%;right:6%}
-
-/* Layout */
-.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px;position:relative;z-index:2}
-.hero-left{padding-bottom:48px}
-
-/* Eyebrow */
-.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(46,139,139,.1);color:var(--verde);font-size:12px;font-weight:800;padding:6px 16px;border-radius:100px;margin-bottom:20px;border:1.5px solid rgba(46,139,139,.18)}
-
-/* Título */
-.hero-h1{font-family:"Nunito",sans-serif;font-size:clamp(32px,4.5vw,52px);font-weight:900;color:var(--marinho);line-height:1.1;margin-bottom:14px}
-.hero-h1 .hi{color:var(--verde)}
-.hero-h1 .ho{color:var(--laranja)}
-
-/* Subtítulo */
-.hero-sub1{font-size:16px;color:var(--mut);line-height:1.7;font-weight:600;margin-bottom:24px;max-width:420px}
-
-/* Pills */
-.hero-pills{display:flex;flex-direction:column;gap:10px;margin-bottom:26px}
-.hero-pill{display:flex;align-items:center;gap:14px;background:#fff;color:var(--marinho);font-size:13px;font-weight:700;padding:14px 18px;border-radius:14px;border:1.5px solid rgba(0,0,0,.08);box-shadow:0 2px 8px rgba(0,0,0,.04);text-align:left}
-.hero-pill-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
-.hero-pill-txt strong{display:block;font-size:13px;font-weight:800;color:var(--marinho);margin-bottom:2px}
-.hero-pill-txt span{font-size:12px;font-weight:500;color:var(--mut)}
-
-/* Prova social */
-.hero-proof{display:flex;align-items:center;gap:10px;margin-bottom:28px}
-.hero-avs{display:flex}
-.hero-av{width:30px;height:30px;border-radius:50%;border:2px solid #fff;margin-left:-7px;font-size:11px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.hero-av:first-child{margin-left:0}
-.hero-proof-lbl{font-size:13px;color:var(--mut);font-weight:700}
-.hero-proof-lbl strong{color:var(--marinho)}
-
-/* CTA */
-.hero-cta{background:var(--laranja);color:#fff;padding:16px 36px;border-radius:100px;font-size:16px;font-weight:800;text-decoration:none;display:inline-block;box-shadow:0 4px 18px rgba(255,107,53,.3);transition:transform .15s,opacity .15s;font-family:"Inter",sans-serif}
-.hero-cta:hover{transform:translateY(-2px);opacity:.92}
-
-/* Foto — moldura orgânica */
-.hero-right{display:flex;align-items:flex-end;justify-content:center;position:relative}
-.hpbg{position:absolute;width:92%;height:92%;background:rgba(46,139,139,.1);border-radius:60% 40% 55% 45% / 50% 50% 50% 50%;bottom:0;left:4%;z-index:0;animation:morph 8s ease-in-out infinite}
-@keyframes morph{0%,100%{border-radius:60% 40% 55% 45% / 50% 50% 50% 50%}50%{border-radius:40% 60% 45% 55% / 50% 50% 50% 50%}}
-.hphoto{position:relative;z-index:1;width:90%;border-radius:55% 45% 50% 50% / 50% 50% 46% 54%;overflow:hidden;box-shadow:0 14px 44px rgba(46,139,139,.18);animation:morph2 8s ease-in-out infinite}
-@keyframes morph2{0%,100%{border-radius:55% 45% 50% 50% / 50% 50% 46% 54%}50%{border-radius:45% 55% 50% 50% / 54% 46% 50% 50%}}
-.hphoto img{width:100%;object-fit:cover;object-position:center top;height:480px;display:block}
-
-/* Partículas */
-.hd{position:absolute;border-radius:50%;z-index:3;pointer-events:none;animation:hd-fl 4s ease-in-out infinite}
-@keyframes hd-fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.hs{position:absolute;z-index:3;font-weight:900;pointer-events:none;animation:hs-sf 5s ease-in-out infinite}
-@keyframes hs-sf{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(18deg)}}
-
-/* Garantias */
-.hero-garantias{background:var(--areia2);padding:0 28px 40px}
-.hero-garantias-inner{max-width:1100px;margin:0 auto;display:flex;align-items:stretch;justify-content:center;gap:16px}
-.hero-garantia{display:flex;align-items:center;gap:12px;background:var(--verde);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:16px 28px;border-radius:12px;flex:1;max-width:340px;justify-content:center}
-.hero-garantia svg{flex-shrink:0;opacity:.9}
-
-/* Mobile */
-@media(max-width:768px){
-  .hero{padding:40px 20px 0}
-  .hero-inner{grid-template-columns:1fr;gap:0}
-  .hero-left{padding-bottom:24px}
-  .hero-h1{font-size:32px}
-  .hero-right{margin-bottom:0}
-  .hpbg{display:none}
-  .hb,.hd,.hs{display:none}
-  .hero-garantias{padding:0 20px 32px}
-  .hero-garantias-inner{gap:10px;flex-wrap:wrap}
-  .hero-garantia{font-size:10px;padding:14px 16px;flex:1 1 100%}
-}
-@media(max-width:480px){
-  .hero-h1{font-size:26px}
-}
-
-/* SEÇÕES */
-.sec{padding:88px 52px}
-.si{max-width:1080px;margin:0 auto}
-.ey{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--laranja);margin-bottom:12px}
-.eyc{text-align:center}
-.sh2{font-family:"Nunito",sans-serif;font-size:42px;font-weight:700;line-height:1.12;margin-bottom:16px}
-.sh2 em{font-style:italic;color:var(--verde)}
-
-/* ESPELHO EMOCIONAL */
-.sec-espelho{background:#FAF7F0}
-.espelho-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:48px}
-.espelho-txt p{font-size:17px;color:var(--mut);line-height:1.82;margin-bottom:18px}
-.espelho-txt p strong{color:var(--esc);font-weight:600}
-.espelho-resolucao{margin-top:32px;background:var(--verde);border-radius:18px;padding:28px 36px;display:flex;align-items:center;gap:24px}
-.er-icon{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.15);flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.er-txt h3{font-family:"Nunito",sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;line-height:1.3}
-.er-txt p{font-size:14px;color:rgba(255,255,255,.7);line-height:1.65;margin:0}
-.espelho-cards{display:flex;flex-direction:column;gap:14px}
-.ec{background:#fff;border-radius:16px;padding:22px 24px;border:1px solid rgba(0,0,0,.06);display:flex;gap:16px;align-items:flex-start}
-.ec-icon{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.ec h4{font-family:"Nunito",sans-serif;font-size:16px;font-weight:700;margin-bottom:5px}
-.ec p{font-size:13px;color:var(--mut);line-height:1.6;margin:0}
-
-/* HISTÓRIA */
-.sec-hist{background:#F5F0E8}
-.hist-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.hist-ey{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.4px;color:var(--laranja);margin-bottom:14px}
-.hist-h2{font-family:"Nunito",sans-serif;font-size:40px;font-weight:700;color:#1a3a5c;line-height:1.15;margin-bottom:0}
-.hist-h2 em{font-style:italic;color:var(--sol)}
-.hist-quote{font-family:"Nunito",sans-serif;font-style:italic;font-size:16px;color:#705D50;line-height:1.72;border-left:3px solid var(--laranja);padding-left:18px;margin:22px 0}
-.hist-p{font-size:15px;color:#705D50;line-height:1.82;margin-bottom:14px}
-.hist-p strong{color:#1a3a5c;font-weight:600}
-.hist-assin{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(0,0,0,.1)}
-.hist-av{width:46px;height:46px;border-radius:50%;background:#e8521a;display:flex;align-items:center;justify-content:center;font-family:"Nunito",sans-serif;font-size:17px;font-weight:700;color:#fff;flex-shrink:0}
-.hist-nome{font-size:14px;font-weight:600;color:#1a3a5c}
-.hist-cargo{font-size:12px;color:#705D50}
-.hist-vis{display:flex;flex-direction:column;gap:14px}
-.hv{background:rgba(255,255,255,.07);border-radius:16px;padding:24px;border:1px solid rgba(255,255,255,.08)}
-.hv-q{font-family:"Nunito",sans-serif;font-style:italic;font-size:16px;color:rgba(255,255,255,.8);line-height:1.6;margin:0}
-.hv-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.hv-num{font-family:"Nunito",sans-serif;font-size:40px;font-weight:700;color:var(--sol);line-height:1;margin-bottom:5px}
-.hv-lbl{font-size:13px;color:rgba(255,255,255,.5);line-height:1.5}
-.hv-lbl strong{color:rgba(255,255,255,.82);font-weight:500}
-
-/* COMO FUNCIONA */
-.sec-como{background:#FAF7F0}
-
-/* Grid de 2 cards lado a lado */
-.momentos-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-bottom:56px;padding:0 32px}
-.momento-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,.06)}
-
-/* Foto com tag sobreposta */
-.momento-card-foto{position:relative;aspect-ratio:1/1;overflow:hidden}
-.momento-card-foto img{width:100%;height:100%;object-fit:cover;display:block}
-.momento-card-tag{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:11px;font-weight:700;padding:5px 13px;border-radius:100px;letter-spacing:.05em;text-transform:uppercase}
-.momento-card-tag::before{content:'★';font-size:11px;font-weight:900}
-
-/* Conteúdo textual */
-.momento-card-body{padding:24px 28px 28px}
-.momento-card-titulo{font-family:'Nunito',sans-serif;font-size:22px;font-weight:700;color:#1a3a5c;line-height:1.2;margin-bottom:10px}
-.momento-card-desc{font-size:14px;color:var(--mut);line-height:1.72;margin-bottom:18px}
-
-/* Bullets */
-.momento-card-lista{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
-.momento-card-lista li{display:flex;align-items:center;gap:9px;font-size:13px;color:#1a3a5c;font-weight:500;line-height:1.4}
-.momento-card-lista li::before{content:'';width:18px;height:18px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background-size:10px;background-repeat:no-repeat;background-position:center}
-.momento-bullet-faz li::before{background-color:var(--laranja);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='5' x2='12' y2='19'/%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E")}
-.momento-bullet-conta li::before{background-color:var(--verde);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='5' x2='12' y2='19'/%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E")}
-
-@media(max-width:768px){
-  .momentos-grid{grid-template-columns:1fr;gap:20px}
-  .momento-card-titulo{font-size:20px}
-}
-
-/* legados — mantidos para não quebrar nada */
-.fazeconta-blocos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px}
-.fb{border-radius:24px;padding:44px 40px;position:relative;overflow:hidden}
-.fb-faz{background:var(--laranja)}
-.fb-conta{background:var(--verde)}
-.fb-letra{font-family:"Nunito",sans-serif;font-size:120px;font-weight:700;color:rgba(255,255,255,.08);position:absolute;top:-20px;right:16px;line-height:1;pointer-events:none}
-.fb-tag{display:inline-block;background:rgba(255,255,255,.2);color:#fff;font-size:11px;font-weight:600;padding:4px 14px;border-radius:100px;margin-bottom:16px;text-transform:uppercase;letter-spacing:.6px}
-.fb h3{font-family:"Nunito",sans-serif;font-size:32px;font-weight:700;color:#fff;margin-bottom:12px}
-.fb p{font-size:15px;color:rgba(255,255,255,.78);line-height:1.72;max-width:340px}
-.como-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:52px}
-.cs{text-align:center}
-.cs-num{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:"Nunito",sans-serif;font-size:22px;font-weight:700;color:#fff}
-.sn1{background:var(--laranja)}.sn2{background:var(--verde)}.sn3{background:var(--sol);color:var(--esc)}.sn4{background:var(--rosa)}
-.cs h4{font-family:"Nunito",sans-serif;font-size:16px;font-weight:700;margin-bottom:6px}
-.cs p{font-size:13px;color:var(--mut);line-height:1.65}
-
-/* PLANOS */
-.sec-planos{background:#F5F0E8}
-.planos-nota{text-align:center;font-size:13px;color:var(--mut);margin-top:8px;margin-bottom:48px}
-.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:680px;margin-left:auto;margin-right:auto}
-.pgrid:has(>.pcard:only-child),.pgrid:has(>:not([style*="display:none"]):only-child){grid-template-columns:1fr;max-width:400px}
-.pcard{background:#fff;border-radius:22px;padding:36px 28px;border:2px solid transparent;position:relative}
-.pcard.dest{border-color:var(--laranja)}
-.pbadge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--laranja);color:#fff;font-size:11px;font-weight:600;padding:4px 16px;border-radius:100px;white-space:nowrap;text-transform:uppercase;letter-spacing:.5px}
-.pnome{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--mut);margin-bottom:6px}
-.pdesc{font-size:13px;color:var(--mut);margin-bottom:18px;line-height:1.55}
-.ppreco{display:flex;align-items:baseline;gap:2px;margin-bottom:4px}
-.ppc{font-family:"Nunito",sans-serif;font-size:18px;font-weight:700;color:var(--esc);margin-top:10px}
-.ppv{font-family:"Nunito",sans-serif;font-size:54px;font-weight:700;color:var(--esc);line-height:1}
-.ppct{font-family:"Nunito",sans-serif;font-size:24px;font-weight:700;color:var(--esc)}
-.pfrete{font-size:12px;color:var(--mut);margin-bottom:6px}
-.tag-promo{display:inline-flex;align-items:center;background:var(--laranja);
-  color:#fff;border-radius:100px;font-size:10px;font-weight:700;padding:4px 11px;
-  letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
-.tag-frete{display:inline-flex;align-items:center;background:var(--verde);
-  color:#fff;border-radius:100px;font-size:10px;font-weight:700;padding:4px 11px;
-  letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
-.pcard-tags{display:flex;flex-wrap:nowrap;gap:6px;justify-content:flex-start;margin-top:16px;margin-bottom:4px}
-.ppreco-orig{font-size:13px;color:var(--mut);text-decoration:line-through;margin-bottom:2px}
-.pcancela{font-size:12px;font-weight:500;margin-bottom:24px}
-.pbtn{width:100%;padding:15px;border-radius:100px;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:"Inter",sans-serif;text-decoration:none;display:block;text-align:center}
-.pbtn-o{background:transparent;color:var(--verde);border:2px solid var(--verde)}
-.pbtn-o:hover{background:var(--verde);color:#fff}
-.pbtn-f{background:var(--laranja);color:#fff}
-.pbtn-f:hover{background:#d4521e}
-.pwapp{text-align:center;margin-top:10px;font-size:12px;color:var(--mut)}
-.pwapp a{color:var(--verde);font-weight:500;text-decoration:none}
-.planos-idade{text-align:center;margin-top:28px;background:rgba(245,166,35,.1);border:1.5px solid rgba(245,166,35,.3);border-radius:14px;padding:14px 24px;display:inline-flex;align-items:center;gap:10px;max-width:520px}
-.planos-idade-wrap{display:flex;justify-content:center;margin-top:24px}
-
-
-/* ── Ondinhas divisoras ── */
-.onda-div { display: block; width: 100%; overflow: hidden; line-height: 0; margin: 0; }
-.onda-div svg { display: block; width: 100%; }
-
-/* FAQ */
-
-/* ── Depoimentos ── */
-.sec-dep { background: #FAF7F0; }
-.dep-header { text-align: center; margin-bottom: 40px; }
-.dep-carousel-wrap { position: relative; }
-.dep-carousel {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding-bottom: 8px;
-}
-.dep-carousel::-webkit-scrollbar { display: none; }
-.dep-reel {
-  flex: 0 0 320px;
-  scroll-snap-align: start;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #000;
-}
-.dep-reel blockquote.instagram-media {
-  margin: 0 !important;
-  min-width: unset !important;
-  max-width: 100% !important;
-  width: 320px !important;
-}
-.dep-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  margin-top: 24px;
-}
-.dep-btn {
-  background: #fff;
-  border: 1.5px solid rgba(0,0,0,0.12);
-  border-radius: 50%;
-  width: 40px; height: 40px;
-  cursor: pointer;
-  font-size: 18px;
-  display: flex; align-items: center; justify-content: center;
-  transition: background .15s, border-color .15s;
-}
-.dep-btn:hover { background: var(--laranja); border-color: var(--laranja); color: #fff; }
-.dep-dots { display: flex; gap: 6px; }
-.dep-dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: rgba(0,0,0,0.15);
-  cursor: pointer;
-  transition: background .2s, transform .2s;
-}
-.dep-dot.active { background: var(--laranja); transform: scale(1.3); }
-@media(max-width:768px) {
-  .dep-reel { flex: 0 0 280px; }
-  .dep-reel blockquote.instagram-media { width: 280px !important; }
-}
-
-.sec-faq{background:#F5F0E8}
-.fwrap{max-width:700px;margin:0 auto}
-.flist{margin-top:40px}
-.fi{border-bottom:1px solid rgba(0,0,0,.07)}
-.faq-bloco{border-left:3px solid;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:8px}
-.faq-bloco-faz{border-color:var(--laranja)}
-.faq-bloco-faz .faq-bloco-title{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--laranja);margin-bottom:6px}
-.faq-bloco-conta{border-color:#c8960a}
-.faq-bloco-conta .faq-bloco-title{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#9a7000;margin-bottom:6px}
-.faq-bloco-body{font-size:13px;color:var(--mut);line-height:1.65}
-.faq-bloco-intro{font-size:14px;color:var(--mut);margin-bottom:10px}
-.faq-row{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--mut);line-height:1.65;margin-bottom:5px}
-.faq-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px}
-.faq-bloco-exp{border-color:var(--laranja)}
-.faq-bloco-exp .faq-bloco-title{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--laranja);margin-bottom:6px}
-.faq-bloco-ass{border-color:var(--verde)}
-.faq-bloco-ass .faq-bloco-title{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--verde);margin-bottom:6px}
-.faq-bullet{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px}
-.faq-bullet li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--mut);line-height:1.55}
-.faq-bullet li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#c8960a;flex-shrink:0;margin-top:5px}
-.fq{display:flex;justify-content:space-between;align-items:center;padding:20px 0;cursor:pointer;font-size:15px;font-weight:500;gap:16px;user-select:none;color:var(--esc)}
-.farr{width:26px;height:26px;border-radius:50%;background:var(--areia2);border:1px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:transform .2s,background .2s}
-.fi.open .farr{transform:rotate(180deg);background:var(--verde);color:#fff;border-color:var(--verde)}
-.fa{font-size:14px;color:var(--mut);line-height:1.78;padding:0 0 20px;display:none;max-width:580px}
-.fi.open .fa{display:block}
-.btn-faq{display:block;margin:32px auto 0;background:var(--sol);color:var(--esc);padding:13px 32px;border-radius:100px;font-size:14px;font-weight:600;border:none;cursor:pointer}
-
-/* FOOTER */
-footer{background:var(--laranja);padding:56px 52px 32px}
-.ftin{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.25);margin-bottom:24px}
-.ftlogo img{height:36px;width:auto;margin-bottom:10px;display:block}
-.ftslogan{font-size:12px;font-style:italic;color:rgba(255,255,255,.75);font-family:"Nunito",sans-serif;margin-bottom:10px}
-.ftdesc{font-size:13px;color:rgba(255,255,255,.75);line-height:1.65}
-.ftcol h4{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.55);margin-bottom:14px}
-.ftcol a{display:flex;align-items:center;gap:6px;font-size:13px;color:#fff;text-decoration:none;margin-bottom:9px}
-.ftcol a:hover{color:rgba(255,255,255,.75)}
-.ftbot{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.ftcopy{font-size:12px;color:rgba(255,255,255,.55)}
-
-/* MOBILE */
-@media(max-width:768px){
-  .nav{padding:0 18px;height:56px}
-  .nav-logo img{height:26px}
-  .nav-links{display:none}
-  .nav-ig{display:none}
-  .nav-icon{display:none}
-  .nav-cta{padding:8px 14px;font-size:12px}
-
-  /* hero mobile já definido no bloco hero acima */
-
-  .sec{padding:48px 20px}
-  .sh2{font-size:26px;line-height:1.15}
-
-  /* DOR */
-  .sec-espelho .si > div[style*="grid-template-columns:repeat(3"]{grid-template-columns:1fr!important}
-  .sec-espelho .si > div[style*="padding:32px 44px"]{padding:24px 22px!important}
-
-  /* HISTÓRIA */
-  .hist-grid{grid-template-columns:1fr;gap:32px}
-  #familia .si > div{grid-template-columns:1fr!important;gap:32px!important}
-  .hist-h2{font-size:28px}
-  .hist-vis{display:flex;flex-direction:column;gap:12px}
-
-  /* CAIXINHA */
-  .fazeconta-blocos{grid-template-columns:1fr;gap:16px}
-  #como .si > div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
-  #como .si > div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
-  .fb{padding:32px 28px}
-  .fb h3{font-size:26px}
-  .como-steps{grid-template-columns:1fr 1fr;gap:16px}
-
-  /* PLANOS */
-  .pgrid{grid-template-columns:1fr;max-width:100%}
-  .pcard{padding:28px 22px}
-  .ppv{font-size:44px}
-
-  
-/* ── Ondinhas divisoras ── */
-.onda-div { display: block; width: 100%; overflow: hidden; line-height: 0; margin: 0; }
-.onda-div svg { display: block; width: 100%; }
-
-/* FAQ */
-  .fwrap{max-width:100%}
-  .fq{font-size:14px}
-
-  /* FOOTER */
-  .ftin{grid-template-columns:1fr 1fr;gap:24px}
-  footer{padding:40px 20px 24px}
-}
-@media(max-width:480px){
-  .sh2{font-size:22px}
-  .como-steps{grid-template-columns:1fr}
-  .ftin{grid-template-columns:1fr}
-  .fb-letra{font-size:80px}
-  .ftbot{flex-direction:column;gap:4px;text-align:center}
-}
+  /* ---- responsivo: desktop >=860px (mobile é o padrão, já embutido no HTML) ---- */
+  @media (min-width: 860px) {
+    [data-desk-nav] { display: flex !important; }
+    [data-mob-nav] { display: none !important; }
+    [data-box-title-mob] { display: none !important; }
+    #lp-box-title-desk { text-align: left; font-size: clamp(1.4rem, 2.8vw, 1.8rem); }
+    [data-box-textcol] { order: 0; }
+    [data-box-tabs] { margin-top: 38px; gap: 10px; }
+    [data-box-tab] { min-height: 58px; font-size: 15px; padding: 12px; }
+    [data-box-grid] { gap: 40px; }
+    [data-box-photo] { padding: 26px; width: auto; margin: 0; }
+    [data-box-photo] [style*="aspect-ratio"] { aspect-ratio: 3 / 4 !important; height: auto !important; width: auto; margin: 0; }
+    [data-depo-section] { padding-left: 20px; padding-right: 20px; }
+    [data-depo-card] { padding: 16px; }
+    [data-steps-row] { flex-direction: row; gap: 0; align-items: flex-start; }
+    [data-steps-line] { display: block; }
+    [data-steps-vline] { display: none; }
+    [data-step] { flex-direction: column; align-items: center; text-align: center; gap: 0; padding: 0 10px; }
+    [data-step-icon] { width: auto; }
+    [data-step-body] { padding-top: 0; }
+  }
+  @media (max-width: 859.98px) {
+    [data-box-textcol] { order: -1; }
+    #lp-box-title-desk { text-align: center; font-size: clamp(1.4rem, 6vw, 1.8rem); }
+  }
 </style>
 </head>
 <body>
+<div id="lp-root" style="background:#FDF9EF; color:#1E3A5F; font-family:Inter, system-ui, sans-serif; overflow-x:hidden">
 
-<!-- NAV -->
-<nav class="nav">
-  <a class="nav-logo" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">
-    <img src="/img/foto-1.webp" alt="Faz &amp; Conta"/>
+
+
+  <header id="lp-header" style="position:fixed; top:0; left:0; right:0; z-index:50; transition:background .25s ease, box-shadow .25s ease, backdrop-filter .25s ease; background:transparent; box-shadow:none; backdrop-filter:none">
+    <div style="max-width:1160px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px">
+      <a href="#top" style="display:flex; align-items:center; gap:10px">
+        <img src="./logo-faz-e-conta.png" alt="Faz &amp; Conta" style="width:52px; height:52px; display:block">
+      </a>
+      <nav style="display:flex; align-items:center; gap:28px">
+        <div style="display:none; gap:26px; align-items:center" data-desk-nav="1">
+          <a href="#metodo" style="color:#1E3A5F; font-size:15px; font-weight:500">Como funciona</a>
+          <a href="#box" style="color:#1E3A5F; font-size:15px; font-weight:500">O que vem</a>
+          <a href="#planos" style="color:#1E3A5F; font-size:15px; font-weight:500">Planos</a>
+          <a href="#depoimentos" style="color:#1E3A5F; font-size:15px; font-weight:500">Depoimentos</a>
+          <a href="#faq" style="color:#1E3A5F; font-size:15px; font-weight:500">FAQ</a>
+        </div>
+        <a href="/carrinho?plano=men" style="display:none; background:#F47C5A; color:#fff; font-weight:700; font-size:14px; padding:11px 22px; border-radius:50px; transition:transform .2s ease, box-shadow .2s ease" class="lp-hv-0" data-desk-nav="1">Assinar</a>
+        <button type="button" onclick="lpToggleMenu()" aria-label="Abrir menu" style="display:flex; flex-direction:column; justify-content:center; gap:5px; width:48px; height:48px; padding:0 12px; border:0; background:transparent; cursor:pointer" data-mob-nav="1">
+          <span style="display:block; height:3px; border-radius:3px; background:#1E3A5F"></span>
+          <span style="display:block; height:3px; border-radius:3px; background:#1E3A5F"></span>
+          <span style="display:block; height:3px; border-radius:3px; background:#1E3A5F"></span>
+        </button>
+      </nav>
+    </div>
+    <div id="lp-mobile-menu" style="overflow:hidden; transition:max-height .3s ease; max-height:0px">
+      <div style="background:#FDF9EF; border-top:1px solid rgba(30,58,95,.08); padding:8px 20px 22px; display:flex; flex-direction:column">
+        <a href="#metodo" onclick="lpCloseMenu()" style="color:#1E3A5F; font-family:Fredoka, sans-serif; font-size:20px; font-weight:500; padding:14px 4px">Como funciona</a>
+        <a href="#box" onclick="lpCloseMenu()" style="color:#1E3A5F; font-family:Fredoka, sans-serif; font-size:20px; font-weight:500; padding:14px 4px">O que vem na box</a>
+        <a href="#planos" onclick="lpCloseMenu()" style="color:#1E3A5F; font-family:Fredoka, sans-serif; font-size:20px; font-weight:500; padding:14px 4px">Planos</a>
+        <a href="#depoimentos" onclick="lpCloseMenu()" style="color:#1E3A5F; font-family:Fredoka, sans-serif; font-size:20px; font-weight:500; padding:14px 4px">Depoimentos</a>
+        <a href="#faq" onclick="lpCloseMenu()" style="color:#1E3A5F; font-family:Fredoka, sans-serif; font-size:20px; font-weight:500; padding:14px 4px">FAQ</a>
+        <a href="/carrinho?plano=men" onclick="lpCloseMenu()" style="margin-top:12px; text-align:center; background:#F47C5A; color:#fff; font-weight:700; font-size:16px; padding:16px 22px; border-radius:50px">Assinar</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="top" data-screen-label="Hero" style="position:relative; padding:120px 20px 0; background:linear-gradient(180deg, #F3F8FC 0%, #FDF9EF 100%)">
+    <div data-anim="1" style="position:absolute; top:40px; right:-130px; width:420px; height:420px; pointer-events:none; animation:fc-float 11s ease-in-out infinite">
+      <svg viewBox="0 0 200 200" style="width:100%; height:100%; display:block" aria-hidden="true"><g fill="#8CC9F0" opacity=".4"><path d="M100 4 111 108 89 108Z"></path><path d="M100 4 111 108 89 108Z" transform="rotate(30 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(60 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(90 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(120 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(150 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(180 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(210 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(240 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(270 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(300 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(330 100 100)"></path></g></svg>
+    </div>
+    <div data-anim="1" style="position:absolute; top:430px; left:-80px; width:230px; height:230px; pointer-events:none; animation:fc-float-slow 14s ease-in-out infinite">
+      
+    </div>
+
+    <div style="position:relative; max-width:1160px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:48px; align-items:center; padding-bottom:120px">
+      <div data-reveal="1">
+        <div style="display:inline-flex; align-items:center; gap:8px; background:#F5CE66; color:#1E3A5F; font-size:13px; font-weight:600; padding:8px 16px; border-radius:16px">Para famílias com crianças de 2 a 10 anos</div>
+        <h1 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:clamp(2rem, 4.6vw, 2.9rem); line-height:1.12; letter-spacing:-.01em; margin:22px 0 0; text-wrap:pretty">O jeito mais significativo de construir memórias com nossas crianças.</h1>
+        <p style="font-size:clamp(1rem, 1.6vw, 1.15rem); line-height:1.6; max-width:34ch; margin:20px 0 0; color:rgba(30,58,95,.85); text-wrap:pretty">Transforme o tempo juntos hoje nas lembranças que seu filho vai guardar para sempre.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:34px">
+          <a href="#metodo" style="background:#F47C5A; color:#fff; font-weight:700; font-size:17px; padding:18px 34px; border-radius:50px; box-shadow:0 6px 16px rgba(244,124,90,.28); transition:transform .2s ease, box-shadow .2s ease" class="lp-hv-1">Conhecer a box</a>
+          <a href="/carrinho?plano=men" style="border:2px solid #1E3A5F; color:#1E3A5F; font-weight:700; font-size:17px; padding:16px 32px; border-radius:50px; transition:transform .2s ease, box-shadow .2s ease" class="lp-hv-2">Assinar</a>
+        </div>
+        <div data-anim="1" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:26px; animation:fc-rise .7s ease-out .35s both">
+          <div style="display:flex; align-items:center" aria-hidden="true">
+            <span style="width:42px; height:42px; margin-left:0; border-radius:50%; background:#F47C5A; color:#fff; border:3px solid #FDF9EF; display:flex; align-items:center; justify-content:center; font-family:Fredoka, sans-serif; font-weight:600; font-size:16px; line-height:1">M</span>
+            <span style="width:42px; height:42px; margin-left:-12px; border-radius:50%; background:#F5CE66; color:#1E3A5F; border:3px solid #FDF9EF; display:flex; align-items:center; justify-content:center; font-family:Fredoka, sans-serif; font-weight:600; font-size:16px; line-height:1">A</span>
+            <span style="width:42px; height:42px; margin-left:-12px; border-radius:50%; background:#8CC9F0; color:#1E3A5F; border:3px solid #FDF9EF; display:flex; align-items:center; justify-content:center; font-family:Fredoka, sans-serif; font-weight:600; font-size:16px; line-height:1">L</span>
+            <span style="width:42px; height:42px; margin-left:-12px; border-radius:50%; background:#1E3A5F; color:#fff; border:3px solid #FDF9EF; display:flex; align-items:center; justify-content:center; font-family:Fredoka, sans-serif; font-weight:600; font-size:16px; line-height:1">C</span>
+          </div>
+          <p style="font-size:15px; font-weight:500; line-height:1.4; margin:0; max-width:22ch">+100 famílias já vivem essa experiência</p>
+        </div>
+      </div>
+
+      <div data-reveal="1" style="position:relative">
+        <div data-anim="1" style="position:absolute; top:-8%; left:50%; transform:translateX(-50%); width:118%; max-width:560px; aspect-ratio:1/1; pointer-events:none; animation:fc-spin 80s linear infinite">
+          <svg viewBox="0 0 200 200" style="width:100%; height:100%; display:block" aria-hidden="true"><g fill="#F47C5A" opacity=".2"><path d="M71.0 49.8C49.2 -14.2 150.8 -14.2 129.0 49.8C173.5 -1.1 224.3 86.9 158.0 100.0C224.3 113.1 173.5 201.1 129.0 150.2C150.8 214.2 49.2 214.2 71.0 150.2C26.5 201.1 -24.3 113.1 42.0 100.0C-24.3 86.9 26.5 -1.1 71.0 49.8Z"></path></g></svg>
+        </div>
+        <div id="lp-hero-video-wrap" onclick="lpPlayHeroVideo()" style="position:relative; max-width:420px; margin:0 auto; border-radius:24px; overflow:hidden; box-shadow:0 18px 44px rgba(30,58,95,.14); aspect-ratio:9/16; cursor:pointer">
+          <img id="hero-video-capa" src="/img/hero-frame-9x16.jpg" alt="Capa do vídeo Faz &amp; Conta" loading="eager" style="width:100%; height:100%; object-fit:cover; display:block">
+          <div id="lp-hero-play-btn" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none">
+            <div style="position:relative; width:78px; height:78px; display:flex; align-items:center; justify-content:center">
+              <div data-anim="1" style="position:absolute; inset:0; border-radius:50%; background:rgba(253,249,239,.75); animation:fc-pulse 2.8s ease-out infinite"></div>
+              <div style="position:relative; width:78px; height:78px; border-radius:50%; background:rgba(253,249,239,.94); box-shadow:0 10px 26px rgba(30,58,95,.22); display:flex; align-items:center; justify-content:center">
+                <div style="width:0; height:0; margin-left:6px; border-style:solid; border-width:14px 0 14px 24px; border-color:transparent transparent transparent #F47C5A"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:12px; color:rgba(30,58,95,.6); margin:14px 4px 0; text-align:center">Vídeo demonstrativo, cerca de 40s, com legenda.</p>
+      </div>
+    </div>
+
+    <div style="position:absolute; left:-2%; right:-2%; bottom:-1px; height:78px; background:#FDF9EF; border-radius:50% 50% 0 0 / 100% 100% 0 0"></div>
+  </section>
+
+  <section id="consciencia" data-screen-label="Consciência e Solução" style="position:relative; background:#FDF9EF; padding:56px 20px 0; scroll-margin-top:88px; overflow:hidden">
+    <div style="position:absolute; top:70px; left:-110px; width:300px; height:300px; pointer-events:none">
+      <svg viewBox="0 0 200 200" style="width:100%; height:100%; display:block" aria-hidden="true"><g fill="#F5CE66" opacity=".34"><rect x="52" y="52" width="96" height="96" rx="28"></rect><circle cx="46" cy="46" r="30"></circle><circle cx="100" cy="40" r="30"></circle><circle cx="154" cy="46" r="30"></circle><circle cx="160" cy="100" r="30"></circle><circle cx="154" cy="154" r="30"></circle><circle cx="100" cy="160" r="30"></circle><circle cx="46" cy="154" r="30"></circle><circle cx="40" cy="100" r="30"></circle></g></svg>
+    </div>
+    <div style="position:relative; max-width:1060px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:44px; align-items:center">
+      <div>
+      <div data-reveal="1">
+        <span style="display:inline-block; font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#F47C5A">Onde vocês já estão</span>
+        <p style="font-family:Inter, sans-serif; font-weight:400; font-size:clamp(1rem, 2vw, 1.15rem); line-height:1.5; color:rgba(30,58,95,.72); margin:20px 0 0; max-width:34ch; text-wrap:pretty">Vocês vivem o agora criando momentos significativos, juntos.</p>
+        <p style="font-family:Fredoka, sans-serif; font-weight:600; font-size:clamp(1.6rem, 4vw, 2.3rem); line-height:1.2; color:#1E3A5F; margin:10px 0 0; max-width:26ch; text-wrap:pretty">Mas o futuro pode deixar boa parte disso esquecido.</p>
+      </div>
+
+      <div data-reveal="1" style="display:flex; align-items:center; gap:14px; margin:38px 0 34px">
+        <div style="width:44px; height:44px; flex:0 0 auto">
+          <svg viewBox="0 0 200 200" style="width:100%; height:100%; display:block" aria-hidden="true"><g fill="#8CC9F0"><path d="M100 4 111 108 89 108Z"></path><path d="M100 4 111 108 89 108Z" transform="rotate(30 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(60 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(90 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(120 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(150 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(180 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(210 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(240 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(270 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(300 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(330 100 100)"></path></g></svg>
+        </div>
+        <div style="flex:1 1 auto; height:3px; background:rgba(140,201,240,.5); border-radius:3px"></div>
+      </div>
+
+      <div data-reveal="1" style="max-width:60ch">
+        <h2 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.6vw, 2.1rem); line-height:1.2; margin:0; text-wrap:pretty">E se a brincadeira criasse permanência pra esse agora?</h2>
+        <p style="font-family:Inter, sans-serif; font-weight:400; font-size:16px; line-height:1.65; color:rgba(30,58,95,.74); margin:18px 0 0; text-wrap:pretty">A Faz &amp; Conta acrescenta uma nova camada na criação dos momentos significativos, com uma box por assinatura que chega pronta pra vocês viverem juntos, todo mês.</p>
+      </div>
+      </div>
+
+      <div data-reveal="1" style="position:relative; width:100%; max-width:520px; margin:0 auto; aspect-ratio:4/3">
+        <div style="position:absolute; left:14%; top:2%; width:86%; height:92%; pointer-events:none">
+          <svg viewBox="0 0 200 200" style="width:100%; height:100%; display:block" aria-hidden="true"><g fill="#F47C5A" opacity=".85"><path d="M71.0 49.8C49.2 -14.2 150.8 -14.2 129.0 49.8C173.5 -1.1 224.3 86.9 158.0 100.0C224.3 113.1 173.5 201.1 129.0 150.2C150.8 214.2 49.2 214.2 71.0 150.2C26.5 201.1 -24.3 113.1 42.0 100.0C-24.3 86.9 26.5 -1.1 71.0 49.8Z"></path></g></svg>
+        </div>
+        <div style="position:absolute; right:0; top:0; width:68%; aspect-ratio:4/3; transform:rotate(2.5deg); border-radius:20px; background:#FFFDF7; padding:6px; box-shadow:0 12px 28px rgba(30,58,95,.18)">
+          <div style="position:relative; width:100%; height:100%; border-radius:18px; overflow:hidden; background:#FDF9EF">
+            <img id="consciencia-foto-b" src="/img/consciencia-foto-b.webp" alt="brincadeira em família" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block">
+          </div>
+        </div>
+        <div style="position:absolute; left:0; bottom:0; width:60%; aspect-ratio:4/3; transform:rotate(-4deg); border-radius:20px; background:#FFFDF7; padding:6px; box-shadow:0 14px 32px rgba(30,58,95,.2)">
+          <div style="position:relative; width:100%; height:100%; border-radius:18px; overflow:hidden; background:#FDF9EF">
+            <img id="consciencia-foto" src="/img/consciencia-foto.webp" alt="mãe e filha se abraçando ao ar livre" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="metodo" data-screen-label="Método" style="position:relative; background:#FDF9EF; padding:72px 20px 0; scroll-margin-top:88px; overflow:hidden">
+    <div style="max-width:940px; margin:0 auto">
+      <div data-reveal="1" style="text-align:center">
+        <h2 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:clamp(2.1rem, 5vw, 3.1rem); line-height:1.1; letter-spacing:-.01em; margin:0">Método Lena</h2>
+        <p style="font-size:17px; line-height:1.65; color:rgba(30,58,95,.85); max-width:56ch; margin:20px auto 0; text-wrap:pretty">Nosso método garante o registro de histórias de forma simples e divertida, e a criação de um presente para um futuro próximo de quem a gente ama.</p>
+      </div>
+
+      <div data-reveal="1" style="display:flex; flex-wrap:wrap; align-items:stretch; justify-content:center; gap:0; margin-top:48px">
+        <div style="flex:1 1 300px; position:relative; background:#FFFDF7; border-radius:24px 24px 24px 24px; box-shadow:0 8px 24px rgba(30,58,95,.07); padding:30px; border-top:5px solid #F47C5A">
+          <div style="display:flex; align-items:center; gap:12px">
+            <div style="width:14px; height:14px; border-radius:50%; background:#F47C5A"></div>
+            <h3 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:22px; margin:0">Momento Faz</h3>
+          </div>
+          <p style="font-size:16px; line-height:1.6; color:rgba(30,58,95,.85); margin:14px 0 0">Novas atividades com tudo pronto pra família brincar, contar e relembrar histórias de forma lúdica e flexível, no ritmo da criança.</p>
+        </div>
+
+        <div style="flex:0 0 auto; display:flex; align-items:center; justify-content:center; align-self:center; z-index:2; margin:-14px -18px">
+          <div style="width:64px; height:64px; border-radius:50%; background:#F5CE66; box-shadow:0 8px 20px rgba(30,58,95,.14); display:flex; align-items:center; justify-content:center; font-family:Fredoka, sans-serif; font-size:34px; font-weight:600; color:#1E3A5F; line-height:1" aria-hidden="true">+</div>
+        </div>
+
+        <div style="flex:1 1 300px; position:relative; background:#FFFDF7; border-radius:24px; box-shadow:0 8px 24px rgba(30,58,95,.07); padding:30px; border-top:5px solid #F5CE66">
+          <div style="display:flex; align-items:center; gap:12px">
+            <div style="width:14px; height:14px; border-radius:50%; background:#F5CE66"></div>
+            <h3 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:22px; margin:0">Momento Conta</h3>
+          </div>
+          <p style="font-size:16px; line-height:1.6; color:rgba(30,58,95,.85); margin:14px 0 0">Completem juntos, ou o adulto sozinho, mês a mês o Diário da Família com novas folhas no caderno de discos.</p>
+        </div>
+      </div>
+
+      <p data-reveal="1" style="text-align:center; font-size:16px; line-height:1.6; color:rgba(30,58,95,.7); max-width:52ch; margin:34px auto 0; text-wrap:pretty">Não são duas etapas separadas no tempo: o registro nasce dentro da brincadeira, e a família escolhe quando fechar a página.</p>
+
+      <div data-reveal="1" style="margin-top:72px">
+        <h3 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:clamp(1.5rem, 3vw, 2rem); text-align:center; margin:0 0 44px">Como funciona</h3>
+        <div data-steps-track="1" style="overflow:hidden; padding:4px 0">
+          <ol data-steps-row="1" style="list-style:none; padding:0; margin:0; position:relative; display:flex; align-items:flex-start; gap:0">
+            <div data-steps-line="1" style="position:absolute; z-index:0; top:32px; left:10%; right:10%; height:3px; background:rgba(140,201,240,.55); border-radius:3px" aria-hidden="true"></div>
+            <div data-steps-vline="1" style="display:none; position:absolute; z-index:0; top:32px; bottom:32px; left:41px; width:3px; background:rgba(140,201,240,.55); border-radius:3px" aria-hidden="true"></div>
+            <li data-step="1" style="position:relative; z-index:1; flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; gap:0; padding:0 10px">
+              <div data-step-icon="1" style="flex:0 0 auto; display:flex; flex-direction:column; align-items:center">
+                <div style="width:64px; height:64px; border-radius:50%; background:#F47C5A; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(244,124,90,.3)">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"></path></svg>
+                </div>
+                <div style="font-family:Fredoka, sans-serif; font-weight:600; font-size:14px; color:#F47C5A; margin:12px 0 4px">1</div>
+              </div>
+              <div data-step-body="1" style="flex:1 1 auto; min-width:0">
+                <h4 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:17px; margin:0 0 8px">Assine e Personalize</h4>
+                <p style="font-size:14px; line-height:1.55; color:rgba(30,58,95,.82); margin:0">Assine seu plano, personalize o Diário da Família (cor dos discos e elástico).</p>
+              </div>
+            </li>
+            <li data-step="1" style="position:relative; z-index:1; flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; gap:0; padding:0 10px">
+              <div data-step-icon="1" style="flex:0 0 auto; display:flex; flex-direction:column; align-items:center">
+                <div style="width:64px; height:64px; border-radius:50%; background:#F47C5A; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(244,124,90,.3)">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v12H3z"></path><path d="M3 8l2-4h14l2 4"></path><path d="M12 4v16"></path></svg>
+                </div>
+                <div style="font-family:Fredoka, sans-serif; font-weight:600; font-size:14px; color:#F47C5A; margin:12px 0 4px">2</div>
+              </div>
+              <div data-step-body="1" style="flex:1 1 auto; min-width:0">
+                <h4 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:17px; margin:0 0 8px">Receba</h4>
+                <p style="font-size:14px; line-height:1.55; color:rgba(30,58,95,.82); margin:0">Receba todo mês uma nova box com a atividade e as novas folhas do Diário.</p>
+              </div>
+            </li>
+            <li data-step="1" style="position:relative; z-index:1; flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; gap:0; padding:0 10px">
+              <div data-step-icon="1" style="flex:0 0 auto; display:flex; flex-direction:column; align-items:center">
+                <div style="width:64px; height:64px; border-radius:50%; background:#F47C5A; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(244,124,90,.3)">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z"></path></svg>
+                </div>
+                <div style="font-family:Fredoka, sans-serif; font-weight:600; font-size:14px; color:#F47C5A; margin:12px 0 4px">3</div>
+              </div>
+              <div data-step-body="1" style="flex:1 1 auto; min-width:0">
+                <h4 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:17px; margin:0 0 8px">Vivam</h4>
+                <p style="font-size:14px; line-height:1.55; color:rgba(30,58,95,.82); margin:0">A família brinca e resgata lembranças. A criança guia a experiência.</p>
+              </div>
+            </li>
+            <li data-step="1" style="position:relative; z-index:1; flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; gap:0; padding:0 10px">
+              <div data-step-icon="1" style="flex:0 0 auto; display:flex; flex-direction:column; align-items:center">
+                <div style="width:64px; height:64px; border-radius:50%; background:#F47C5A; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(244,124,90,.3)">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"></path><path d="M9 8h6"></path><path d="M9 12h6"></path></svg>
+                </div>
+                <div style="font-family:Fredoka, sans-serif; font-weight:600; font-size:14px; color:#F47C5A; margin:12px 0 4px">4</div>
+              </div>
+              <div data-step-body="1" style="flex:1 1 auto; min-width:0">
+                <h4 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:17px; margin:0 0 8px">Registre</h4>
+                <p style="font-size:14px; line-height:1.55; color:rgba(30,58,95,.82); margin:0">Registrem no Diário da Família, durante ou depois da brincadeira, sozinho ou com a criança, do jeito que preferirem.</p>
+              </div>
+            </li>
+            <li data-step="1" style="position:relative; z-index:1; flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; gap:0; padding:0 10px">
+              <div data-step-icon="1" style="flex:0 0 auto; display:flex; flex-direction:column; align-items:center">
+                <div style="width:64px; height:64px; border-radius:50%; background:#F47C5A; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(244,124,90,.3)">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.3 4.9 5.2.7-3.8 3.7.9 5.3-4.6-2.6-4.6 2.6.9-5.3L4.5 9.6l5.2-.7z"></path></svg>
+                </div>
+                <div style="font-family:Fredoka, sans-serif; font-weight:600; font-size:14px; color:#F47C5A; margin:12px 0 4px">5</div>
+              </div>
+              <div data-step-body="1" style="flex:1 1 auto; min-width:0">
+                <h4 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:17px; margin:0 0 8px">Criem essa tradição</h4>
+                <p style="font-size:14px; line-height:1.55; color:rgba(30,58,95,.82); margin:0">Participem das experiências e ganhem brindes. Indiquem e ganhem benefícios.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="box" data-screen-label="O que vem na box" style="background:#FDF9EF; padding:76px 20px 0; scroll-margin-top:88px">
+    <div style="max-width:940px; margin:0 auto">
+      <div data-reveal="1" style="text-align:center">
+        <h2 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:clamp(1.8rem, 4vw, 2.5rem); line-height:1.15; margin:0 auto">O que vem na box</h2>
+      </div>
+
+      <div data-reveal="1" data-box-tabs="1" style="margin-top:38px; display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); grid-auto-rows:1fr; gap:10px; padding:4px">
+        <button type="button" onclick="lpPickItem(0)" data-box-tab="1" id="lp-tab-0" style="cursor:pointer; font-family:Inter, sans-serif; font-size:15px; font-weight:600; padding:12px; min-height:58px; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.25; border-radius:50px; transition:all .2s ease; border:2px solid rgba(30,58,95,.18); background:#F47C5A; color:#ffffff">A Box</button>
+        <button type="button" onclick="lpPickItem(1)" data-box-tab="1" id="lp-tab-1" style="cursor:pointer; font-family:Inter, sans-serif; font-size:15px; font-weight:600; padding:12px; min-height:58px; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.25; border-radius:50px; transition:all .2s ease; border:2px solid rgba(30,58,95,.18); background:transparent; color:#1E3A5F">Atividade Surpresa</button>
+        <button type="button" onclick="lpPickItem(2)" data-box-tab="1" id="lp-tab-2" style="cursor:pointer; font-family:Inter, sans-serif; font-size:15px; font-weight:600; padding:12px; min-height:58px; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.25; border-radius:50px; transition:all .2s ease; border:2px solid rgba(30,58,95,.18); background:transparent; color:#1E3A5F">Diário da Família</button>
+        <button type="button" onclick="lpPickItem(3)" data-box-tab="1" id="lp-tab-3" style="cursor:pointer; font-family:Inter, sans-serif; font-size:15px; font-weight:600; padding:12px; min-height:58px; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.25; border-radius:50px; transition:all .2s ease; border:2px solid rgba(30,58,95,.18); background:transparent; color:#1E3A5F">Capítulo da Vida</button>
+      </div>
+
+      <div data-box-grid="1" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:40px; align-items:center; margin-top:32px">
+        <div style="min-width:0">
+        <h3 data-box-title-mob="1" id="lp-box-title-mob" style="display:none; font-family:Fredoka, sans-serif; font-weight:600; font-size:clamp(1.4rem, 6vw, 1.8rem); line-height:1.2; margin:0 0 6px; text-align:center">A Box</h3>
+        <div data-box-photo="1" style="position:relative; padding:26px">
+          <div style="position:absolute; inset:-8%; pointer-events:none">
+            <svg viewBox="0 0 200 200" style="width:100%; height:100%; display:block" aria-hidden="true"><g fill="#F47C5A" opacity=".2"><path d="M71.0 49.8C49.2 -14.2 150.8 -14.2 129.0 49.8C173.5 -1.1 224.3 86.9 158.0 100.0C224.3 113.1 173.5 201.1 129.0 150.2C150.8 214.2 49.2 214.2 71.0 150.2C26.5 201.1 -24.3 113.1 42.0 100.0C-24.3 86.9 26.5 -1.1 71.0 49.8Z"></path></g></svg>
+          </div>
+          <div id="lp-box-photo-0" style="display:block"><div style="position:relative; border-radius:38% 62% 55% 45% / 48% 42% 58% 52%; overflow:hidden; box-shadow:0 14px 34px rgba(30,58,95,.14); aspect-ratio:3/4">
+              <img id="box-item-caixa" src="/img/box-aberta-opt.jpg" alt="foto da caixinha" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block">
+            </div></div>
+          <div id="lp-box-photo-1" style="display:none"><div style="position:relative; border-radius:38% 62% 55% 45% / 48% 42% 58% 52%; overflow:hidden; box-shadow:0 14px 34px rgba(30,58,95,.14); aspect-ratio:3/4">
+              
+            <img id="box-item-atividade" src="/img/atividade-surpresa-opt.jpg" alt="foto da atividade surpresa" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block"></div></div>
+          <div id="lp-box-photo-2" style="display:none"><div style="position:relative; border-radius:38% 62% 55% 45% / 48% 42% 58% 52%; overflow:hidden; box-shadow:0 14px 34px rgba(30,58,95,.14); aspect-ratio:3/4">
+              <img id="box-item-diario" src="/img/diario-da-familia-opt.jpg" alt="foto do Diário da Família" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block">
+            </div></div>
+          <div id="lp-box-photo-3" style="display:none"><div style="position:relative; border-radius:38% 62% 55% 45% / 48% 42% 58% 52%; overflow:hidden; box-shadow:0 14px 34px rgba(30,58,95,.14); aspect-ratio:3/4">
+              <img id="box-item-capitulo" src="/img/capitulo-da-vida.jpg" alt="foto das folhas no envelope azul marinho" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block">
+            </div></div>
+        </div>
+        </div>
+
+        <div style="min-width:0" data-box-textcol="1">
+          <h3 data-box-title-desk="1" id="lp-box-title-desk" style="font-family:Fredoka, sans-serif; font-weight:600; font-size:clamp(1.4rem, 2.8vw, 1.8rem); margin:0">A Box</h3>
+          <p data-box-text="1" id="lp-box-text" style="font-size:17px; line-height:1.65; color:rgba(30,58,95,.85); margin:16px 0 0; text-wrap:pretty">Nossa caixinha chega para vocês com tudo incluso para todos os membros da experiência e com cheirinho de flor de algodão.</p>
+          <p data-box-nota="1" id="lp-box-nota" style="font-size:14px; line-height:1.6; color:rgba(30,58,95,.6); margin:18px 0 0">Chega todo mês, pronta pra abrir junto.</p>
+        </div>
+      </div>
+
+      <p data-reveal="1" style="font-size:14px; color:rgba(30,58,95,.6); text-align:center; margin:48px 0 0">O Diário chega no primeiro mês e não vem pronto: cada Capítulo da Vida se encaixa nele mês a mês.</p>
+    </div>
+
+    <div style="position:relative; margin-top:80px; height:78px">
+      <div style="position:absolute; left:-2%; right:-2%; bottom:0; height:78px; background:#F3F8FC; border-radius:50% 50% 0 0 / 100% 100% 0 0"></div>
+    </div>
+  </section>
+
+  <section id="beneficios" data-screen-label="Benefícios" style="position:relative; background:#F3F8FC; padding:20px 20px 0; scroll-margin-top:88px; overflow:hidden">
+    <div style="position:absolute; top:120px; right:-120px; width:300px; height:300px; pointer-events:none">
+      <svg viewBox="0 0 200 200" style="width:100%; height:100%; display:block" aria-hidden="true"><g fill="#F5CE66" opacity=".34"><rect x="52" y="52" width="96" height="96" rx="28"></rect><circle cx="46" cy="46" r="30"></circle><circle cx="100" cy="40" r="30"></circle><circle cx="154" cy="46" r="30"></circle><circle cx="160" cy="100" r="30"></circle><circle cx="154" cy="154" r="30"></circle><circle cx="100" cy="160" r="30"></circle><circle cx="46" cy="154" r="30"></circle><circle cx="40" cy="100" r="30"></circle></g></svg>
+    </div>
+    <div style="position:relative; max-width:940px; margin:0 auto">
+      <div data-reveal="1" style="text-align:center">
+        <span style="display:inline-block; font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#F47C5A">Benefícios</span>
+        <h2 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:clamp(1.6rem, 3.6vw, 2.1rem); line-height:1.2; margin:14px auto 0; max-width:24ch; text-wrap:pretty">O que a experiência acrescenta</h2>
+      </div>
+      <div data-reveal="1" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:20px; margin-top:44px">
+        <div style="background:#FDF9EF; border-radius:24px; padding:28px; box-shadow:0 8px 22px rgba(30,58,95,.07); display:flex; flex-direction:column; gap:16px">
+          <div style="width:34px; height:34px; flex:0 0 auto">
+            <svg viewBox="0 0 200 200" style="width:100%; height:100%; display:block" aria-hidden="true"><g fill="#F47C5A"><path d="M71.0 49.8C49.2 -14.2 150.8 -14.2 129.0 49.8C173.5 -1.1 224.3 86.9 158.0 100.0C224.3 113.1 173.5 201.1 129.0 150.2C150.8 214.2 49.2 214.2 71.0 150.2C26.5 201.1 -24.3 113.1 42.0 100.0C-24.3 86.9 26.5 -1.1 71.0 49.8Z"></path></g></svg>
+          </div>
+          <p style="font-size:17px; line-height:1.55; margin:0; text-wrap:pretty">Recorde histórias que você nem lembrava que tinha para contar.</p>
+        </div>
+        <div style="background:#FDF9EF; border-radius:24px; padding:28px; box-shadow:0 8px 22px rgba(30,58,95,.07); display:flex; flex-direction:column; gap:16px">
+          <div style="width:34px; height:34px; flex:0 0 auto">
+            <svg viewBox="0 0 200 200" style="width:100%; height:100%; display:block" aria-hidden="true"><g fill="#F47C5A"><path d="M71.0 49.8C49.2 -14.2 150.8 -14.2 129.0 49.8C173.5 -1.1 224.3 86.9 158.0 100.0C224.3 113.1 173.5 201.1 129.0 150.2C150.8 214.2 49.2 214.2 71.0 150.2C26.5 201.1 -24.3 113.1 42.0 100.0C-24.3 86.9 26.5 -1.1 71.0 49.8Z"></path></g></svg>
+          </div>
+          <p style="font-size:17px; line-height:1.55; margin:0; text-wrap:pretty">Crie mais espaço para proximidade, confiança e troca.</p>
+        </div>
+        <div style="background:#FDF9EF; border-radius:24px; padding:28px; box-shadow:0 8px 22px rgba(30,58,95,.07); display:flex; flex-direction:column; gap:16px">
+          <div style="width:34px; height:34px; flex:0 0 auto">
+            <svg viewBox="0 0 200 200" style="width:100%; height:100%; display:block" aria-hidden="true"><g fill="#F47C5A"><path d="M71.0 49.8C49.2 -14.2 150.8 -14.2 129.0 49.8C173.5 -1.1 224.3 86.9 158.0 100.0C224.3 113.1 173.5 201.1 129.0 150.2C150.8 214.2 49.2 214.2 71.0 150.2C26.5 201.1 -24.3 113.1 42.0 100.0C-24.3 86.9 26.5 -1.1 71.0 49.8Z"></path></g></svg>
+          </div>
+          <p style="font-size:17px; line-height:1.55; margin:0; text-wrap:pretty">Saia do óbvio com uma proposta diferente para viver em família.</p>
+        </div>
+        <div style="background:#FDF9EF; border-radius:24px; padding:28px; box-shadow:0 8px 22px rgba(30,58,95,.07); display:flex; flex-direction:column; gap:16px">
+          <div style="width:34px; height:34px; flex:0 0 auto">
+            <svg viewBox="0 0 200 200" style="width:100%; height:100%; display:block" aria-hidden="true"><g fill="#F47C5A"><path d="M71.0 49.8C49.2 -14.2 150.8 -14.2 129.0 49.8C173.5 -1.1 224.3 86.9 158.0 100.0C224.3 113.1 173.5 201.1 129.0 150.2C150.8 214.2 49.2 214.2 71.0 150.2C26.5 201.1 -24.3 113.1 42.0 100.0C-24.3 86.9 26.5 -1.1 71.0 49.8Z"></path></g></svg>
+          </div>
+          <p style="font-size:17px; line-height:1.55; margin:0; text-wrap:pretty">Crie recordação que perdura além das fotos e vídeos.</p>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative; margin-top:80px; height:78px">
+      <div style="position:absolute; left:-2%; right:-2%; bottom:0; height:78px; background:#FDF9EF; border-radius:50% 50% 0 0 / 100% 100% 0 0"></div>
+    </div>
+  </section>
+
+  <section id="depoimentos" data-depo-section="1" data-screen-label="Depoimentos" style="position:relative; background:#FDF9EF; padding:20px 20px 0; scroll-margin-top:88px; overflow:hidden">
+    <div style="position:absolute; top:150px; left:-130px; width:320px; height:320px; pointer-events:none">
+      <svg viewBox="0 0 200 200" style="width:100%; height:100%; display:block" aria-hidden="true"><g fill="#8CC9F0" opacity=".3"><path d="M100 4 111 108 89 108Z"></path><path d="M100 4 111 108 89 108Z" transform="rotate(30 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(60 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(90 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(120 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(150 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(180 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(210 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(240 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(270 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(300 100 100)"></path><path d="M100 4 111 108 89 108Z" transform="rotate(330 100 100)"></path></g></svg>
+    </div>
+    <div style="position:relative; max-width:1160px; margin:0 auto">
+      <div data-reveal="1" style="text-align:center">
+        <span style="display:inline-block; font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#F47C5A">Depoimentos</span>
+        <h2 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:clamp(1.6rem, 3.6vw, 2.1rem); line-height:1.2; margin:14px auto 0">Quem já viveu, conta.</h2>
+      </div>
+      <div data-reveal="1" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 358px), 1fr)); gap:24px; margin-top:44px">
+        <div data-depo-card="1" style="background:#FFFDF7; border-radius:24px; padding:16px; box-shadow:0 8px 22px rgba(30,58,95,.07)">
+          <div class="lp-depo-embed" data-permalink="https://www.instagram.com/reel/DYa1JxzR00E/" style="position:relative; border-radius:18px; overflow:hidden; min-height:420px; background:#000"></div>
+          <p style="font-size:13px; color:rgba(30,58,95,.6); margin:14px 6px 6px">Vídeo do Instagram</p>
+        </div>
+        <div data-depo-card="1" style="background:#FFFDF7; border-radius:24px; padding:16px; box-shadow:0 8px 22px rgba(30,58,95,.07)">
+          <div class="lp-depo-embed" data-permalink="https://www.instagram.com/reel/Dak9q5BRsDX/" style="position:relative; border-radius:18px; overflow:hidden; min-height:420px; background:#000"></div>
+          <p style="font-size:13px; color:rgba(30,58,95,.6); margin:14px 6px 6px">Vídeo do Instagram</p>
+        </div>
+        <div data-depo-card="1" style="background:#FFFDF7; border-radius:24px; padding:16px; box-shadow:0 8px 22px rgba(30,58,95,.07)">
+          <div class="lp-depo-embed" data-permalink="https://www.instagram.com/reel/DZLG461qM0k/" style="position:relative; border-radius:18px; overflow:hidden; min-height:420px; background:#000"></div>
+          <p style="font-size:13px; color:rgba(30,58,95,.6); margin:14px 6px 6px">Vídeo do Instagram</p>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative; margin-top:80px; height:78px">
+      <div style="position:absolute; left:-2%; right:-2%; bottom:0; height:78px; background:#F3F8FC; border-radius:50% 50% 0 0 / 100% 100% 0 0"></div>
+    </div>
+  </section>
+
+  <section id="planos" data-screen-label="Planos" style="position:relative; background:#F3F8FC; padding:20px 20px 0; scroll-margin-top:88px; overflow:hidden">
+    <div style="position:absolute; top:90px; right:-140px; width:340px; height:340px; pointer-events:none">
+      <svg viewBox="0 0 200 200" style="width:100%; height:100%; display:block" aria-hidden="true"><g fill="#F5CE66" opacity=".38"><rect x="52" y="52" width="96" height="96" rx="28"></rect><circle cx="46" cy="46" r="30"></circle><circle cx="100" cy="40" r="30"></circle><circle cx="154" cy="46" r="30"></circle><circle cx="160" cy="100" r="30"></circle><circle cx="154" cy="154" r="30"></circle><circle cx="100" cy="160" r="30"></circle><circle cx="46" cy="154" r="30"></circle><circle cx="40" cy="100" r="30"></circle></g></svg>
+    </div>
+    <div style="position:relative; max-width:940px; margin:0 auto">
+      <div data-reveal="1" style="text-align:center">
+        <span style="display:inline-block; font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#F47C5A">Planos</span>
+        <h2 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:clamp(1.6rem, 3.6vw, 2.1rem); line-height:1.2; margin:14px auto 0">Uma assinatura, tudo incluso.</h2>
+      </div>
+
+      <div data-reveal="1" style="background:#FDF9EF; border-radius:24px; box-shadow:0 12px 30px rgba(30,58,95,.09); padding:34px; margin-top:40px; max-width:560px; margin-left:auto; margin-right:auto">
+        <div style="display:inline-block; background:#F5CE66; color:#1E3A5F; font-size:13px; font-weight:600; padding:8px 16px; border-radius:16px">Assinatura Mensal</div>
+        <div style="display:flex; align-items:baseline; gap:8px; margin-top:20px; flex-wrap:wrap">
+          <span id="preco-men" style="font-family:Fredoka, sans-serif; font-weight:600; font-size:clamp(2.2rem, 6vw, 3rem); line-height:1">R$ 159,00</span>
+          <span style="font-size:17px; color:rgba(30,58,95,.75)">/mês</span>
+        </div>
+        <ul style="list-style:none; padding:0; margin:26px 0 0; display:flex; flex-direction:column; gap:14px">
+          <li style="display:flex; align-items:flex-start; gap:12px; font-size:16px; line-height:1.5"><span style="width:9px; height:9px; margin-top:8px; border-radius:50%; background:#F47C5A; flex:0 0 auto"></span>Frete grátis para todo o Brasil</li>
+          <li style="display:flex; align-items:flex-start; gap:12px; font-size:16px; line-height:1.5"><span style="width:9px; height:9px; margin-top:8px; border-radius:50%; background:#F47C5A; flex:0 0 auto"></span>Feito para 1 criança + 1 adulto</li>
+          <li style="display:flex; align-items:flex-start; gap:12px; font-size:16px; line-height:1.5"><span style="width:9px; height:9px; margin-top:8px; border-radius:50%; background:#F47C5A; flex:0 0 auto"></span>Membro adicional: + R$ 15 cada um</li>
+          <li style="display:flex; align-items:flex-start; gap:12px; font-size:16px; line-height:1.5"><span style="width:9px; height:9px; margin-top:8px; border-radius:50%; background:#F47C5A; flex:0 0 auto"></span>Programa de benefícios incluso</li>
+        </ul>
+        <div style="display:flex; flex-direction:column; gap:12px; margin-top:30px">
+          <a href="/carrinho?plano=men" style="text-align:center; background:#F47C5A; color:#fff; font-weight:700; font-size:17px; padding:18px 30px; border-radius:50px; box-shadow:0 6px 16px rgba(244,124,90,.28); transition:transform .2s ease, box-shadow .2s ease" class="lp-hv-3">QUERO ASSINAR</a>
+          <a href="#box" style="text-align:center; border:2px solid #1E3A5F; color:#1E3A5F; font-weight:700; font-size:16px; padding:15px 28px; border-radius:50px; transition:transform .2s ease, box-shadow .2s ease" class="lp-hv-4">O que vem na minha box</a>
+        </div>
+        <p style="font-size:14px; line-height:1.6; color:rgba(30,58,95,.7); margin:22px 0 0">Cancelamento sem burocracia, cancele a qualquer momento. Basta entrar em contato com nosso suporte.</p>
+      </div>
+
+      <div data-reveal="1" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:16px; margin-top:36px">
+        <div style="background:#FDF9EF; border-radius:24px; padding:22px; box-shadow:0 6px 18px rgba(30,58,95,.06)">
+          <h3 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:17px; margin:0">Frete grátis</h3>
+          <p style="font-size:14px; color:rgba(30,58,95,.75); margin:6px 0 0">Pra todo o Brasil</p>
+        </div>
+        <div style="background:#FDF9EF; border-radius:24px; padding:22px; box-shadow:0 6px 18px rgba(30,58,95,.06)">
+          <h3 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:17px; margin:0">Cancele quando quiser</h3>
+          <p style="font-size:14px; color:rgba(30,58,95,.75); margin:6px 0 0">Sem burocracia</p>
+        </div>
+        <div style="background:#FDF9EF; border-radius:24px; padding:22px; box-shadow:0 6px 18px rgba(30,58,95,.06)">
+          <h3 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:17px; margin:0">2 a 10 anos</h3>
+          <p style="font-size:14px; color:rgba(30,58,95,.75); margin:6px 0 0">Feito pra essa fase</p>
+        </div>
+        <div style="background:#FDF9EF; border-radius:24px; padding:22px; box-shadow:0 6px 18px rgba(30,58,95,.06)">
+          <h3 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:17px; margin:0">Indique e ganhe</h3>
+          <p style="font-size:14px; color:rgba(30,58,95,.75); margin:6px 0 0">Brindes exclusivos</p>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative; margin-top:80px; height:78px">
+      <div style="position:absolute; left:-2%; right:-2%; bottom:0; height:78px; background:#FDF9EF; border-radius:50% 50% 0 0 / 100% 100% 0 0"></div>
+    </div>
+  </section>
+
+  <section id="faq" data-screen-label="FAQ" style="position:relative; background:#FDF9EF; padding:20px 20px 90px; scroll-margin-top:88px; overflow:hidden">
+    <div style="position:absolute; bottom:40px; left:-120px; width:280px; height:280px; pointer-events:none">
+      <svg viewBox="0 0 200 200" style="width:100%; height:100%; display:block" aria-hidden="true"><g fill="#F47C5A" opacity=".14"><path d="M71.0 49.8C49.2 -14.2 150.8 -14.2 129.0 49.8C173.5 -1.1 224.3 86.9 158.0 100.0C224.3 113.1 173.5 201.1 129.0 150.2C150.8 214.2 49.2 214.2 71.0 150.2C26.5 201.1 -24.3 113.1 42.0 100.0C-24.3 86.9 26.5 -1.1 71.0 49.8Z"></path></g></svg>
+    </div>
+    <div style="position:relative; max-width:760px; margin:0 auto">
+      <div data-reveal="1" style="text-align:center">
+        <span style="display:inline-block; font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#F47C5A">FAQ</span>
+        <h2 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:clamp(1.6rem, 3.6vw, 2.1rem); line-height:1.2; margin:14px auto 0">Perguntas frequentes</h2>
+      </div>
+      <div data-reveal="1" style="display:flex; flex-direction:column; gap:12px; margin-top:40px">
+        <div style="background:#FFFDF7; border-radius:24px; box-shadow:0 6px 18px rgba(30,58,95,.06); overflow:hidden">
+          <button type="button" onclick="lpToggleFaq(this)" data-faq="0" id="lp-faq-sign-wrap-0" style="width:100%; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:16px; background:transparent; border:0; cursor:pointer; padding:22px 24px; font-family:Fredoka, sans-serif; font-weight:500; font-size:17px; color:#1E3A5F">Para qual idade é indicado?<span style="font-family:Fredoka, sans-serif; font-size:22px; color:#F47C5A; line-height:1">+</span></button>
+          <div id="lp-faq-answer-0" style="display:none"><p style="font-size:16px; line-height:1.6; color:rgba(30,58,95,.85); margin:0; padding:0 24px 24px">Para crianças de 2 a 10 anos.</p></div>
+        </div>
+        <div style="background:#FFFDF7; border-radius:24px; box-shadow:0 6px 18px rgba(30,58,95,.06); overflow:hidden">
+          <button type="button" onclick="lpToggleFaq(this)" data-faq="1" id="lp-faq-sign-wrap-1" style="width:100%; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:16px; background:transparent; border:0; cursor:pointer; padding:22px 24px; font-family:Fredoka, sans-serif; font-weight:500; font-size:17px; color:#1E3A5F">Preciso comprar algum material por fora?<span style="font-family:Fredoka, sans-serif; font-size:22px; color:#F47C5A; line-height:1">+</span></button>
+          <div id="lp-faq-answer-1" style="display:none"><p style="font-size:16px; line-height:1.6; color:rgba(30,58,95,.85); margin:0; padding:0 24px 24px">Não, a box já traz tudo daquela experiência.</p></div>
+        </div>
+        <div style="background:#FFFDF7; border-radius:24px; box-shadow:0 6px 18px rgba(30,58,95,.06); overflow:hidden">
+          <button type="button" onclick="lpToggleFaq(this)" data-faq="2" id="lp-faq-sign-wrap-2" style="width:100%; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:16px; background:transparent; border:0; cursor:pointer; padding:22px 24px; font-family:Fredoka, sans-serif; font-weight:500; font-size:17px; color:#1E3A5F">Como funciona o cancelamento?<span style="font-family:Fredoka, sans-serif; font-size:22px; color:#F47C5A; line-height:1">+</span></button>
+          <div id="lp-faq-answer-2" style="display:none"><p style="font-size:16px; line-height:1.6; color:rgba(30,58,95,.85); margin:0; padding:0 24px 24px">Sem burocracia. Cancele a qualquer momento, basta entrar em contato com o suporte.</p></div>
+        </div>
+        <div style="background:#FFFDF7; border-radius:24px; box-shadow:0 6px 18px rgba(30,58,95,.06); overflow:hidden">
+          <button type="button" onclick="lpToggleFaq(this)" data-faq="3" id="lp-faq-sign-wrap-3" style="width:100%; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:16px; background:transparent; border:0; cursor:pointer; padding:22px 24px; font-family:Fredoka, sans-serif; font-weight:500; font-size:17px; color:#1E3A5F">Posso adicionar mais membros da família?<span style="font-family:Fredoka, sans-serif; font-size:22px; color:#F47C5A; line-height:1">+</span></button>
+          <div id="lp-faq-answer-3" style="display:none"><p style="font-size:16px; line-height:1.6; color:rgba(30,58,95,.85); margin:0; padding:0 24px 24px">Sim, R$ 15 por membro adicional.</p></div>
+        </div>
+        <div style="background:#FFFDF7; border-radius:24px; box-shadow:0 6px 18px rgba(30,58,95,.06); overflow:hidden">
+          <button type="button" onclick="lpToggleFaq(this)" data-faq="4" id="lp-faq-sign-wrap-4" style="width:100%; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:16px; background:transparent; border:0; cursor:pointer; padding:22px 24px; font-family:Fredoka, sans-serif; font-weight:500; font-size:17px; color:#1E3A5F">Preciso fazer o registro das memórias enquanto brinco?<span style="font-family:Fredoka, sans-serif; font-size:22px; color:#F47C5A; line-height:1">+</span></button>
+          <div id="lp-faq-answer-4" style="display:none"><p style="font-size:16px; line-height:1.6; color:rgba(30,58,95,.85); margin:0; padding:0 24px 24px">Não. Quem dita o ritmo é a criança; dá pra preencher juntos ou o adulto registrar depois, com calma.</p></div>
+        </div>
+        <div style="background:#FFFDF7; border-radius:24px; box-shadow:0 6px 18px rgba(30,58,95,.06); overflow:hidden">
+          <button type="button" onclick="lpToggleFaq(this)" data-faq="5" id="lp-faq-sign-wrap-5" style="width:100%; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:16px; background:transparent; border:0; cursor:pointer; padding:22px 24px; font-family:Fredoka, sans-serif; font-weight:500; font-size:17px; color:#1E3A5F">Adicionei um membro. O que ele recebe a mais?<span style="font-family:Fredoka, sans-serif; font-size:22px; color:#F47C5A; line-height:1">+</span></button>
+          <div id="lp-faq-answer-5" style="display:none"><p style="font-size:16px; line-height:1.6; color:rgba(30,58,95,.85); margin:0; padding:0 24px 24px">Um novo membro criança recebe o kit de atividade pra participar da experiência. Um novo membro adulto recebe o kit de atividade pra participar, e também novas folhas de memórias pra registrar as histórias dele.</p></div>
+        </div>
+        <div style="background:#FFFDF7; border-radius:24px; box-shadow:0 6px 18px rgba(30,58,95,.06); overflow:hidden">
+          <button type="button" onclick="lpToggleFaq(this)" data-faq="6" id="lp-faq-sign-wrap-6" style="width:100%; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:16px; background:transparent; border:0; cursor:pointer; padding:22px 24px; font-family:Fredoka, sans-serif; font-weight:500; font-size:17px; color:#1E3A5F">Quem pode ser membro adicional?<span style="font-family:Fredoka, sans-serif; font-size:22px; color:#F47C5A; line-height:1">+</span></button>
+          <div id="lp-faq-answer-6" style="display:none"><p style="font-size:16px; line-height:1.6; color:rgba(30,58,95,.85); margin:0; padding:0 24px 24px">Qualquer pessoa da família: irmãos, papai, mamãe, avó, avô, titia. Quem quiser criar memórias em família.</p></div>
+        </div>
+        <div style="background:#FFFDF7; border-radius:24px; box-shadow:0 6px 18px rgba(30,58,95,.06); overflow:hidden">
+          <button type="button" onclick="lpToggleFaq(this)" data-faq="7" id="lp-faq-sign-wrap-7" style="width:100%; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:16px; background:transparent; border:0; cursor:pointer; padding:22px 24px; font-family:Fredoka, sans-serif; font-weight:500; font-size:17px; color:#1E3A5F">Em quantos dias chega a primeira caixinha?<span style="font-family:Fredoka, sans-serif; font-size:22px; color:#F47C5A; line-height:1">+</span></button>
+          <div id="lp-faq-answer-7" style="display:none"><p style="font-size:16px; line-height:1.6; color:rgba(30,58,95,.85); margin:0; padding:0 24px 24px">Após o pagamento, sua caixinha entra em produção e é postada em até 3 dias.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer data-screen-label="Rodapé" style="background:#1E3A5F; color:#FDF9EF; padding:56px 20px 40px">
+    <div style="max-width:940px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:36px">
+      <div>
+        <img src="./logo-faz-e-conta.png" alt="Faz &amp; Conta" style="width:64px; height:64px; display:block; background:#FDF9EF; border-radius:18px; padding:6px">
+        <p style="font-family:Fredoka, sans-serif; font-weight:500; font-size:20px; line-height:1.35; margin:18px 0 0; max-width:22ch">A infância passa. Mas as memórias ficam.</p>
+        <a href="https://instagram.com/boxfazeconta" target="_blank" rel="noopener" aria-label="Instagram da Faz &amp; Conta" style="display:inline-flex; align-items:center; justify-content:center; width:48px; height:48px; margin-top:22px; border-radius:16px; background:rgba(253,249,239,.12); color:#FDF9EF; transition:background .2s ease" class="lp-hv-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"></circle></svg>
+        </a>
+      </div>
+      <div>
+        <h3 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:17px; margin:0 0 16px; color:#F5CE66">Fale com a gente</h3>
+        <a href="https://wa.me/5511947239640" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:10px; background:#F47C5A; color:#fff; font-weight:700; font-size:15px; padding:14px 22px; border-radius:50px; transition:transform .2s ease, box-shadow .2s ease" class="lp-hv-6">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15.5a2 2 0 0 1-2.2 2 16 16 0 0 1-12.3-12.3A2 2 0 0 1 8.5 3l1.3 3-1.6 1.6a12 12 0 0 0 5.2 5.2L15 11.2l3 1.3z"></path></svg>
+          WhatsApp
+        </a>
+        <p style="font-size:15px; line-height:1.6; margin:18px 0 0; color:rgba(253,249,239,.85)">+55 11 94723-9640</p>
+        <p style="font-size:15px; line-height:1.6; margin:8px 0 0"><a href="mailto:contato@clubefazeconta.com.br" style="color:#F5CE66" class="lp-hv-7">contato@clubefazeconta.com.br</a></p>
+        <p style="font-size:15px; line-height:1.6; margin:8px 0 0"><a href="mailto:parceiros@clubefazeconta.com.br" style="color:#F5CE66" class="lp-hv-8">parceiros@clubefazeconta.com.br</a></p>
+        <p style="font-size:12px; line-height:1.6; margin:6px 0 0; color:rgba(253,249,239,.6)">Parcerias</p>
+      </div>
+      <div>
+        <h3 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:17px; margin:0 0 16px; color:#F5CE66">Institucional</h3>
+        <div style="display:flex; flex-direction:column; gap:0; align-items:flex-start">
+          <a href="#faq" style="font-size:15px; color:rgba(253,249,239,.9); padding:13px 0; display:block" class="lp-hv-9">Perguntas frequentes</a>
+          <a href="#termos" style="font-size:15px; color:rgba(253,249,239,.9); padding:13px 0; display:block" class="lp-hv-10">Termos de uso</a>
+          <a href="/politica-de-privacidade" style="font-size:15px; color:rgba(253,249,239,.9); padding:13px 0; display:block" class="lp-hv-11">Política de privacidade</a>
+          <a href="/trocas-e-cancelamento" style="font-size:15px; color:rgba(253,249,239,.9); padding:13px 0; display:block" class="lp-hv-11">Trocas e cancelamento</a>
+        </div>
+        <p style="font-size:12px; line-height:1.6; margin:26px 0 0; color:rgba(253,249,239,.6)">© 2026 Faz &amp; Conta. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5511947239640" target="_blank" rel="noopener" aria-label="Falar com a Faz &amp; Conta no WhatsApp" style="position:fixed; z-index:60; right:20px; bottom:20px; display:flex; align-items:center; gap:12px; padding:10px 18px 10px 10px; border-radius:50px; background:#FFFDF7; color:#1E3A5F; box-shadow:0 12px 30px rgba(30,58,95,.22); transition:transform .2s ease, box-shadow .2s ease" class="lp-hv-12">
+    <span style="width:52px; height:52px; flex:0 0 auto; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8c1.9 1 4 1.6 6.2 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3z"></path><path d="M11.4 9.3c-.3 0-.7.1-1 .4-.4.4-1.2 1.2-1.2 2.5 0 1.4.9 2.7 1.1 3 .2.3 2 3.2 5 4.4 2.4 1 3 .9 3.5.8.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.4-.3-.8-.5l-2-1c-.3-.1-.6-.2-.8.1l-.9 1.1c-.2.2-.4.3-.7.1-.4-.2-1.5-.6-2.6-1.7-.9-.9-1.4-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.7-.8c.2-.2.2-.5.1-.8l-.8-2c-.2-.4-.4-.6-.6-.7-.1-.1-.3-.1-.5-.1h-.4z" fill="#25D366"></path></svg>
+    </span>
+    <span style="display:flex; flex-direction:column; gap:2px">
+      <span style="font-family:Fredoka, sans-serif; font-weight:600; font-size:16px; line-height:1.15">Faz &amp; Conta</span>
+      <span style="display:flex; align-items:center; gap:6px; font-size:13px; color:rgba(30,58,95,.72); line-height:1.15"><span style="width:8px; height:8px; border-radius:50%; background:#25D366"></span>Online · Falar agora</span>
+    </span>
   </a>
-  <ul class="nav-links">
-    <li><a href="#historia" onclick="to(event,'historia')">Nossa história</a></li>
-    <li><a href="#como" onclick="to(event,'como')">Como funciona</a></li>
-    <li><a href="#planos" onclick="to(event,'planos')">Planos</a></li>
-    <li><a href="#faq" onclick="to(event,'faq')">Dúvidas</a></li>
-    <li><a href="/blog">Blog</a></li>
-  </ul>
-  <div class="nav-right">
-    <a class="nav-ig" href="https://www.instagram.com/boxfazeconta" target="_blank">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
-      @boxfazeconta
-    </a>
-    <button class="nav-icon" onclick="window.open('https://wa.me/5511947239640','_blank')" aria-label="WhatsApp">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-    </button>
-    <button class="nav-cta" onclick="to2('planos')">Assinar agora</button>
-  </div>
-</nav>
 
-<!-- FAIXA PROMOCIONAL -->
-<div id="faixa-wrapper" style="width:100%;overflow:hidden;background:#E8521A;padding:11px 0;position:sticky;top:64px;z-index:299;">
-  <div id="faixa-track" style="display:flex;width:max-content;animation:faixaRolar 18s linear infinite;"></div>
-</div>
-<style>
-  @keyframes faixaRolar {
-    0%   { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-  #faixa-track:hover { animation-play-state: paused; }
-  .faixa-item {
-    display: flex; align-items: center; gap: 10px;
-    padding: 0 32px; white-space: nowrap;
-    font-family: 'Inter', sans-serif; font-size: 13px;
-    font-weight: 700; letter-spacing: 0.12em;
-    text-transform: uppercase; color: #fff;
-  }
-  .faixa-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: rgba(255,255,255,0.55); flex-shrink: 0;
-  }
-  @media(max-width:768px) {
-    #faixa-track { animation-duration: 14s; }
-    .faixa-item { font-size: 11px; padding: 0 20px; }
-  }
-</style>
 
-<style>
-/* ── Banner Oferta ─────────────────────────────────────────────────────── */
-#banner-oferta {
-  display: none;
-  background: #1a3a5c;
-  color: #fff;
-  padding: 14px 32px;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  position: relative;
-  z-index: 298;
-  overflow: hidden;
-}
-@media(min-width: 769px) {
-  #banner-oferta { position: sticky; top: 100px; }
-}#banner-oferta.visivel { display: flex; }
-.banner-bg-layer { position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; z-index: 0; }
-.banner-bolinha { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.06); z-index: 0; }
-.banner-estrela { position: absolute; z-index: 0; }
-.banner-linha1 { display: flex; align-items: center; gap: 12px; position: relative; z-index: 2; flex-wrap: wrap; }
-.banner-tag {
-  background: #E8521A; color: #fff;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
-  text-transform: uppercase; padding: 5px 12px; border-radius: 20px;
-  white-space: nowrap;
-  animation: banner-pulsa 1.6s ease-in-out infinite;
-}
-@keyframes banner-pulsa { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
-.banner-nome { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #fff; }
-.banner-texto { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 2px; }
-.banner-linha2 { display: flex; align-items: baseline; gap: 8px; position: relative; z-index: 2; }
-.banner-preco-original { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: line-through; }
-.banner-preco-promo { font-size: 26px; font-weight: 800; color: #fff; line-height: 1; }
-.banner-linha3 { display: flex; align-items: center; gap: 12px; position: relative; z-index: 2; }
-.banner-contador { display: flex; align-items: center; gap: 6px; }
-.banner-contador-label { font-size: 10px; color: rgba(255,255,255,0.55); letter-spacing: 0.07em; margin-right: 4px; }
-.banner-bloco {
-  background: #E8521A; border-radius: 6px;
-  padding: 5px 8px; text-align: center; min-width: 40px;
-}
-.banner-bloco span { display: block; font-size: 17px; font-weight: 800; line-height: 1.2; color: #fff; }
-.banner-bloco small { font-size: 9px; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
-.banner-sep { font-size: 18px; font-weight: 700; color: #E8521A; animation: banner-pisca 1s step-end infinite; }
-@keyframes banner-pisca { 0%,100%{opacity:1} 50%{opacity:0} }
-.banner-btn-wrap { position: relative; display: inline-flex; }
-.banner-btn {
-  background: #ffffff; color: #1a3a5c;
-  font-size: 13px; font-weight: 700;
-  padding: 11px 22px; border-radius: 100px;
-  border: none; cursor: pointer; white-space: nowrap;
-  text-decoration: none; display: inline-block;
-  position: relative; z-index: 1;
-}
-.banner-btn:hover { background: #E8DFA8; }
-.banner-anel {
-  position: absolute;
-  border-radius: 100px;
-  border: 1.5px solid rgba(255,255,255,0.45);
-  pointer-events: none; z-index: 0; opacity: 0;
-}
-.banner-anel.go { animation: banner-anel-go 2.2s ease-out infinite; }
-@keyframes banner-anel-go { 0%{opacity:0.5;transform:scale(1)} 100%{opacity:0;transform:scale(1.2)} }
-@media(max-width: 768px) {
-  /* Faixa laranja — não sticky */
-  #faixa-wrapper {
-    position: relative !important;
-    top: auto !important;
-  }
 
-  /* Banner azul — sem sticky no mobile */
-  #banner-oferta {
-    padding: 10px 12px;
-    position: static !important;
-    top: auto !important;
-    flex-direction: row;
-    align-items: stretch;
-    flex-wrap: nowrap;
-    gap: 0;
-  }
-  .banner-linha1 {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 4px;
-    flex-wrap: nowrap;
-  }
-  .banner-tag { font-size: 9px; padding: 3px 8px; white-space: nowrap; }
-  .banner-nome { font-size: 12px; font-weight: 700; white-space: nowrap; }
-  .banner-texto { display: none; }
-
-  .banner-linha2 {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-  }
-  .banner-preco-original { font-size: 11px; display: block; }
-  .banner-preco-promo { font-size: 18px; display: block; }
-
-  .banner-linha3 { display: none; }
-  .banner-btn-wrap { display: none; }
-
-  /* Coluna direita */
-  .banner-direita-mobile {
-    flex: 1;
-    display: flex !important;
-    flex-direction: column;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 4px;
-  }
-  .banner-fechar {
-    display: flex !important;
-    background: none; border: none; cursor: pointer;
-    color: rgba(255,255,255,0.7); font-size: 16px; line-height: 1;
-    padding: 2px 4px; z-index: 3;
-  }
-  .banner-mobile-btn {
-    display: inline-block !important;
-    background: #fff; color: #1a3a5c;
-    font-size: 11px; font-weight: 700;
-    padding: 6px 12px; border-radius: 100px;
-    text-decoration: none; white-space: nowrap;
-    text-align: center;
-  }
-}
-.banner-mobile-btn { display: none; }
-.banner-fechar {
-  display: none;
-  background: none; border: none; cursor: pointer;
-  color: rgba(255,255,255,0.6); font-size: 18px; line-height: 1;
-  padding: 0 0 0 4px; flex-shrink: 0; z-index: 3; position: relative;
-}
-.banner-fechar:hover { color: #fff; }
-</style>
-
-<!-- BANNER OFERTA RELÂMPAGO -->
-<div id="banner-oferta">
-  <div class="banner-bg-layer" id="banner-bg-layer"></div>
-  <div class="banner-linha1">
-    <span class="banner-tag">⚡ Por tempo limitado</span>
-    <div class="banner-nome" id="banner-nome"></div>
-    <div class="banner-texto" id="banner-texto"></div>
-  </div>
-  <div class="banner-linha2">
-    <span class="banner-preco-original" id="banner-preco-original"></span>
-    <span class="banner-preco-promo" id="banner-preco-promo"></span>
-  </div>
-  <div class="banner-linha3">
-    <div class="banner-contador">
-      <span class="banner-contador-label">TERMINA EM</span>
-      <div class="banner-bloco"><span id="b-dias">00</span><small>dias</small></div>
-      <span class="banner-sep">:</span>
-      <div class="banner-bloco"><span id="b-horas">00</span><small>horas</small></div>
-      <span class="banner-sep">:</span>
-      <div class="banner-bloco"><span id="b-min">00</span><small>min</small></div>
-      <span class="banner-sep">:</span>
-      <div class="banner-bloco"><span id="b-seg">00</span><small>seg</small></div>
-    </div>
-  </div>
-  <div class="banner-btn-wrap" id="banner-btn-wrap">
-    <div class="banner-anel" id="banner-anel"></div>
-    <a class="banner-btn" id="banner-btn" href="#planos">✦ Aproveitar oferta</a>
-  </div>
-  <div class="banner-direita-mobile" style="display:none;">
-    <button class="banner-fechar" id="banner-fechar" aria-label="Fechar banner">×</button>
-    <a class="banner-mobile-btn" id="banner-mobile-btn" href="#planos">Ver oferta</a>
-  </div>
 </div>
 
 <script>
-(function() {
-  var bannerTerminaEm = null;
-  var bannerInterval = null;
+(function () {
+  var root = document.getElementById('lp-root');
 
-  function pad(n) { return String(n).padStart(2, '0'); }
-
-  function atualizarContador() {
-    if (!bannerTerminaEm) return;
-    var diff = new Date(bannerTerminaEm) - new Date();
-    if (diff <= 0) {
-      var bEl = document.getElementById('banner-oferta');
-      if (bEl) bEl.classList.remove('visivel');
-      clearInterval(bannerInterval);
-      return;
-    }
-    var dias  = Math.floor(diff / 86400000);
-    var horas = Math.floor((diff % 86400000) / 3600000);
-    var min   = Math.floor((diff % 3600000) / 60000);
-    var seg   = Math.floor((diff % 60000) / 1000);
-    var eDias  = document.getElementById('b-dias');
-    var eHoras = document.getElementById('b-horas');
-    var eMin   = document.getElementById('b-min');
-    var eSeg   = document.getElementById('b-seg');
-    if (eDias)  eDias.textContent  = pad(dias);
-    if (eHoras) eHoras.textContent = pad(horas);
-    if (eMin)   eMin.textContent   = pad(min);
-    if (eSeg)   eSeg.textContent   = pad(seg);
+  /* ---- Header muda de aparência ao rolar ---- */
+  var header = document.getElementById('lp-header');
+  function onScroll() {
+    var scrolled = window.scrollY > 24;
+    header.style.background = scrolled ? 'rgba(253,249,239,.86)' : 'transparent';
+    header.style.boxShadow = scrolled ? '0 2px 14px rgba(30,58,95,.08)' : 'none';
+    header.style.backdropFilter = scrolled ? 'blur(10px)' : 'none';
   }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  function inicializarDecoracoes() {
-    var bg = document.getElementById('banner-bg-layer');
-    if (!bg) return;
-    for (var i = 0; i < 12; i++) {
-      var b = document.createElement('div');
-      b.className = 'banner-bolinha';
-      var sz = 15 + Math.random() * 55;
-      b.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;left:' + (Math.random()*100) + '%;top:' + (Math.random()*100) + '%';
-      bg.appendChild(b);
-    }
-    var shapes = ['✦','✧','◆','◇'];
-    for (var j = 0; j < 18; j++) {
-      var s = document.createElement('div');
-      s.className = 'banner-estrela';
-      s.textContent = shapes[Math.floor(Math.random() * shapes.length)];
-      var cor = Math.random() > 0.5 ? 'rgba(232,82,26,0.3)' : 'rgba(255,255,255,0.15)';
-      s.style.cssText = 'left:' + (Math.random()*100) + '%;top:' + (Math.random()*100) + '%;font-size:' + (10+Math.random()*14) + 'px;color:' + cor;
-      bg.appendChild(s);
-    }
-  }
-
-  function inicializarAnel() {
-    var btn = document.getElementById('banner-btn');
-    var anel = document.getElementById('banner-anel');
-    var wrap = document.getElementById('banner-btn-wrap');
-    if (!btn || !anel || !wrap) return;
-    try {
-      var r = btn.getBoundingClientRect();
-      var wr = wrap.getBoundingClientRect();
-      anel.style.width = r.width + 'px';
-      anel.style.height = r.height + 'px';
-      anel.style.left = (r.left - wr.left) + 'px';
-      anel.style.top = (r.top - wr.top) + 'px';
-      anel.classList.add('go');
-    } catch(e) {}
-  }
-
-  inicializarDecoracoes();
-
-  fetch('/api/oferta')
-    .then(function(r) { return r.ok ? r.json() : null; })
-    .then(function(data) {
-      if (!data || !data.ativa) return;
-      var eNome     = document.getElementById('banner-nome');
-      var eTexto    = document.getElementById('banner-texto');
-      var ePrecoOri = document.getElementById('banner-preco-original');
-      var ePrecoP   = document.getElementById('banner-preco-promo');
-      var btn       = document.getElementById('banner-btn');
-      var banner    = document.getElementById('banner-oferta');
-      if (eNome)     eNome.textContent     = data.nome;
-      if (eTexto)    eTexto.textContent    = data.texto;
-      if (ePrecoOri) ePrecoOri.textContent = 'De R$' + Number(data.preco_original).toFixed(2).replace('.', ',');
-      if (ePrecoP)   ePrecoP.textContent   = 'R$'    + Number(data.preco_promo).toFixed(2).replace('.', ',');
-      if (btn) {
-        btn.textContent = '✦ ' + (data.texto_botao || 'Quero aproveitar');
-        btn.href = '/carrinho?plano=' + data.codigo;
-      }
-      bannerTerminaEm = data.termina_em;
-      atualizarContador();
-      bannerInterval = setInterval(atualizarContador, 1000);
-      if (banner) banner.classList.add('visivel');
-      var mobileBtn = document.getElementById('banner-mobile-btn');
-      if (mobileBtn) {
-        mobileBtn.href = '/carrinho?plano=' + data.codigo;
-        mobileBtn.textContent = data.texto_botao || 'Quero aproveitar';
-      }
-      var fechar = document.getElementById('banner-fechar');
-      if (fechar) fechar.addEventListener('click', function() {
-        if (banner) banner.classList.remove('visivel');
-      });
-      setTimeout(inicializarAnel, 50);
-    })
-    .catch(function() { /* sem oferta, silencioso */ });
-})();
-</script>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hb hb1"></div>
-  <div class="hb hb2"></div>
-  <div class="hb hb3"></div>
-
-  <div class="hero-inner">
-
-    <div class="hero-left">
-      <div class="hero-eyebrow">
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-        Clube de assinatura para mães e filhos
-      </div>
-
-      <h1 class="hero-h1">A caixinha que<br><span class="hi">cria momentos</span><br>em família.</h1>
-
-      <p class="hero-sub1">Seu filho nunca vai esquecer.</p>
-
-      <div class="hero-pills">
-        <div class="hero-pill">
-          <div class="hero-pill-icon" style="background:rgba(255,107,53,.1)">🎨</div>
-          <div class="hero-pill-txt">
-            <strong>FAZ — Atividades surpresa</strong>
-            <span>Criativas e divertidas para fazerem juntos</span>
-          </div>
-        </div>
-        <div class="hero-pill">
-          <div class="hero-pill-icon" style="background:rgba(46,139,139,.1)">📖</div>
-          <div class="hero-pill-txt">
-            <strong>CONTA — Registro de histórias</strong>
-            <span>Perguntas que abrem conversas e guardam memórias</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-proof">
-        <div class="hero-avs">
-          <div class="hero-av" style="background:var(--laranja)">M</div>
-          <div class="hero-av" style="background:var(--verde)">A</div>
-          <div class="hero-av" style="background:var(--rosa)">L</div>
-          <div class="hero-av" style="background:var(--sol);color:#111">C</div>
-        </div>
-        <div class="hero-proof-lbl"><strong>+100 famílias</strong> já vivem essa experiência</div>
-      </div>
-
-      <a href="/carrinho?plano=men" class="hero-cta">Quero minha caixinha →</a>
-    </div>
-
-    <div class="hero-right">
-      <div class="hpbg"></div>
-      <div class="hphoto">
-        <img src="/img/foto-hero.webp" alt="Mãe e filhos felizes com a caixa Faz &amp; Conta" loading="eager"/>
-      </div>
-      <!-- Partículas flutuantes -->
-      <div class="hd" style="width:18px;height:18px;background:var(--laranja);top:8%;right:4%;animation-delay:.4s"></div>
-      <div class="hd" style="width:12px;height:12px;background:var(--sol);bottom:20%;left:1%;animation-delay:1s"></div>
-      <div class="hs" style="top:5%;left:7%;font-size:20px;color:var(--sol);animation-delay:.2s">✦</div>
-      <div class="hs" style="bottom:24%;right:2%;font-size:14px;color:var(--verde);animation-delay:1.3s">★</div>
-    </div>
-
-  </div>
-</div>
-
-<!-- Garantias -->
-<div class="hero-garantias">
-  <div class="hero-garantias-inner">
-    <div class="hero-garantia">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
-      Compra 100% Segura
-    </div>
-    <div class="hero-garantia">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-      Cancelamento Fácil e Sem Burocracia
-    </div>
-  </div>
-</div>
-
-
-<div class="onda-div">
-<svg viewBox="0 0 3080 60" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:100%;display:block">
-  <defs>
-    <linearGradient id="bg9592" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F5F0E8"/>
-      <stop offset="100%" stop-color="#FAF7F0"/>
-    </linearGradient>
-  </defs>
-  <rect width="3080" height="60" fill="url(#bg9592)"/>
-  <path d="M0,30 C23,8 47,52 70,30 C93,8 117,52 140,30 C163,8 187,52 210,30 C233,8 257,52 280,30 C303,8 327,52 350,30" fill="none" stroke="#E8521A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M350,30 C373,8 397,52 420,30 C443,8 467,52 490,30 C513,8 537,52 560,30 C583,8 607,52 630,30 C653,8 677,52 700,30 C723,8 747,52 770,30 C793,8 817,52 840,30 C863,8 887,52 910,30 C933,8 957,52 980,30 C1003,8 1027,52 1050,30 C1073,8 1097,52 1120,30 C1143,8 1167,52 1190,30 C1213,8 1237,52 1260,30 C1283,8 1307,52 1330,30 C1353,8 1377,52 1400,30 C1423,8 1447,52 1470,30 C1493,8 1517,52 1540,30 C1563,8 1587,52 1610,30 C1633,8 1657,52 1680,30 C1703,8 1727,52 1750,30 C1773,8 1797,52 1820,30 C1843,8 1867,52 1890,30 C1913,8 1937,52 1960,30 C1983,8 2007,52 2030,30 C2053,8 2077,52 2100,30 C2123,8 2147,52 2170,30 C2193,8 2217,52 2240,30 C2263,8 2287,52 2310,30 C2333,8 2357,52 2380,30 C2403,8 2427,52 2450,30 C2473,8 2497,52 2520,30 C2543,8 2567,52 2590,30 C2613,8 2637,52 2660,30 C2683,8 2707,52 2730,30 C2753,8 2777,52 2800,30 C2823,8 2847,52 2870,30 C2893,8 2917,52 2940,30 C2963,8 2987,52 3010,30 C3033,8 3057,52 3080,30" fill="none" stroke="#2A7A6F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-</div>
-<!-- ESPELHO EMOCIONAL -->
-<section class="sec sec-espelho" id="porque">
-  <div class="si">
-    <div class="ey">Por que a Faz&Conta</div>
-    <h2 class="sh2" style="margin-bottom:48px;color:#1E3A5F">Tudo que a sua família precisa<br>para criar <span style="color:#FF6B35;font-style:italic">momentos que ficam.</span></h2>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:24px">
-      <div style="background:#fff;border-radius:20px;padding:32px 28px;border:1px solid rgba(0,0,0,.06)">
-        <div style="width:52px;height:52px;border-radius:50%;background:rgba(255,107,53,.1);display:flex;align-items:center;justify-content:center;margin-bottom:18px">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </div>
-        <div style="font-family:'Nunito',sans-serif;font-size:17px;font-weight:700;color:#1A1A1A;margin-bottom:8px;line-height:1.3">Uma nova atividade todo mês</div>
-        <div style="font-size:13px;color:#705D50;line-height:1.65">Pintura, história, descoberta. Todo mês uma surpresa diferente pra fazer junto.</div>
-      </div>
-      <div style="background:#fff;border-radius:20px;padding:32px 28px;border:1px solid rgba(0,0,0,.06)">
-        <div style="width:52px;height:52px;border-radius:50%;background:rgba(46,139,139,.1);display:flex;align-items:center;justify-content:center;margin-bottom:18px">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E8B8B" stroke-width="1.8"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-        </div>
-        <div style="font-family:'Nunito',sans-serif;font-size:17px;font-weight:700;color:#1A1A1A;margin-bottom:8px;line-height:1.3">Sem planejar, sem improvisar</div>
-        <div style="font-size:13px;color:#705D50;line-height:1.65">Chegou, abriu, fez. Tudo pronto pra vocês só aproveitarem o momento juntos.</div>
-      </div>
-      <div style="background:#fff;border-radius:20px;padding:32px 28px;border:1px solid rgba(0,0,0,.06)">
-        <div style="width:52px;height:52px;border-radius:50%;background:rgba(247,200,66,.15);display:flex;align-items:center;justify-content:center;margin-bottom:18px">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F7C842" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
-        <div style="font-family:'Nunito',sans-serif;font-size:17px;font-weight:700;color:#1A1A1A;margin-bottom:8px;line-height:1.3">Personalizado pra cada família</div>
-        <div style="font-size:13px;color:#705D50;line-height:1.65">Adicione mais participantes — irmãos, papai, vovó — e monte o Diário da Família do jeito de vocês.</div>
-      </div>
-    </div>
-    <div style="background:#1E3A5F;border-radius:20px;padding:32px 44px;display:flex;align-items:center;gap:32px">
-      <div style="width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F7C842" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-      </div>
-      <div>
-        <div style="font-family:'Nunito',sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.3">Cada caixinha, uma memória.</div>
-        <div style="font-size:15px;color:rgba(255,255,255,.75);line-height:1.72">Daqui a 10 anos, seu filho vai lembrar dessas tardes juntos. A Faz&Conta é pensada para ser vivida em família — de verdade.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="onda-div">
-<svg viewBox="0 0 3080 60" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:100%;display:block">
-  <defs>
-    <linearGradient id="bg86" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FAF7F0"/>
-      <stop offset="100%" stop-color="#F5F0E8"/>
-    </linearGradient>
-  </defs>
-  <rect width="3080" height="60" fill="url(#bg86)"/>
-  <path d="M0,30 C23,8 47,52 70,30 C93,8 117,52 140,30 C163,8 187,52 210,30 C233,8 257,52 280,30 C303,8 327,52 350,30 C373,8 397,52 420,30 C443,8 467,52 490,30 C513,8 537,52 560,30 C583,8 607,52 630,30" fill="none" stroke="#1a3a5c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M630,30 C653,8 677,52 700,30 C723,8 747,52 770,30 C793,8 817,52 840,30 C863,8 887,52 910,30 C933,8 957,52 980,30 C1003,8 1027,52 1050,30 C1073,8 1097,52 1120,30 C1143,8 1167,52 1190,30 C1213,8 1237,52 1260,30 C1283,8 1307,52 1330,30 C1353,8 1377,52 1400,30 C1423,8 1447,52 1470,30 C1493,8 1517,52 1540,30 C1563,8 1587,52 1610,30 C1633,8 1657,52 1680,30 C1703,8 1727,52 1750,30 C1773,8 1797,52 1820,30 C1843,8 1867,52 1890,30 C1913,8 1937,52 1960,30 C1983,8 2007,52 2030,30 C2053,8 2077,52 2100,30 C2123,8 2147,52 2170,30 C2193,8 2217,52 2240,30 C2263,8 2287,52 2310,30 C2333,8 2357,52 2380,30 C2403,8 2427,52 2450,30 C2473,8 2497,52 2520,30 C2543,8 2567,52 2590,30 C2613,8 2637,52 2660,30 C2683,8 2707,52 2730,30 C2753,8 2777,52 2800,30 C2823,8 2847,52 2870,30 C2893,8 2917,52 2940,30 C2963,8 2987,52 3010,30 C3033,8 3057,52 3080,30" fill="none" stroke="#f7c842" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-</div>
-<!-- NOSSA HISTÓRIA -->
-<section class="sec sec-hist" id="historia">
-  <div class="si">
-    <div class="hist-grid">
-      <div>
-        <div class="hist-ey">Nossa história</div>
-        <h2 class="hist-h2">Do luto nasceu <em>um propósito.</em></h2>
-        <blockquote class="hist-quote">"Essa história parece triste, mas tudo acaba num lugar lindo, eu te juro."</blockquote>
-        <p class="hist-p">No começo de uma gravidez tão sonhada, a fundadora Daiany descobriu o câncer da sua mãe. Comprou um livro para ela registrar as memórias da família. Para que seu filho Otto a conhecesse um dia.</p>
-        <p class="hist-p"><strong>O livrinho nunca foi terminado.</strong> Otto tinha 4 meses quando ela partiu.</p>
-        <p class="hist-p">Daquele luto nasceu um propósito. E um movimento.</p>
-        <div class="hist-assin">
-          <div class="hist-av">D</div>
-          <div>
-            <div class="hist-nome">Daiany Pedrozo</div>
-            <div class="hist-cargo">Fundadora · Mãe do Otto</div>
-          </div>
-        </div>
-      </div>
-      <div class="hist-vis">
-        <div style="background:#FF6B35;border-radius:16px;padding:24px 26px">
-          <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(26,26,26,.45);margin-bottom:10px">Propósito</div>
-          <p style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;color:#fff;line-height:1.55;margin:0">Ajudar famílias a continuar brincando e registrando suas histórias.</p>
-        </div>
-        <div style="background:#F7C842;border-radius:16px;padding:24px 26px">
-          <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(26,26,26,.45);margin-bottom:10px">O movimento</div>
-          <p style="font-family:'Nunito',sans-serif;font-size:15px;color:#1A1A1A;line-height:1.6;margin:0">Cada família que escolhe a Faz&Conta continua a história que o livrinho da mãe de Daiany não pôde terminar.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="onda-div">
-<svg viewBox="0 0 3080 60" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:100%;display:block">
-  <defs>
-    <linearGradient id="bg9592" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F5F0E8"/>
-      <stop offset="100%" stop-color="#FAF7F0"/>
-    </linearGradient>
-  </defs>
-  <rect width="3080" height="60" fill="url(#bg9592)"/>
-  <path d="M0,30 C23,8 47,52 70,30 C93,8 117,52 140,30 C163,8 187,52 210,30 C233,8 257,52 280,30 C303,8 327,52 350,30 C373,8 397,52 420,30 C443,8 467,52 490,30 C513,8 537,52 560,30 C583,8 607,52 630,30 C653,8 677,52 700,30 C723,8 747,52 770,30" fill="none" stroke="#2A7A6F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M770,30 C793,8 817,52 840,30 C863,8 887,52 910,30 C933,8 957,52 980,30 C1003,8 1027,52 1050,30 C1073,8 1097,52 1120,30 C1143,8 1167,52 1190,30 C1213,8 1237,52 1260,30 C1283,8 1307,52 1330,30 C1353,8 1377,52 1400,30 C1423,8 1447,52 1470,30 C1493,8 1517,52 1540,30 C1563,8 1587,52 1610,30 C1633,8 1657,52 1680,30 C1703,8 1727,52 1750,30 C1773,8 1797,52 1820,30 C1843,8 1867,52 1890,30 C1913,8 1937,52 1960,30 C1983,8 2007,52 2030,30 C2053,8 2077,52 2100,30 C2123,8 2147,52 2170,30 C2193,8 2217,52 2240,30 C2263,8 2287,52 2310,30 C2333,8 2357,52 2380,30 C2403,8 2427,52 2450,30 C2473,8 2497,52 2520,30 C2543,8 2567,52 2590,30 C2613,8 2637,52 2660,30 C2683,8 2707,52 2730,30 C2753,8 2777,52 2800,30 C2823,8 2847,52 2870,30 C2893,8 2917,52 2940,30 C2963,8 2987,52 3010,30 C3033,8 3057,52 3080,30" fill="none" stroke="#E8521A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-</div>
-<!-- COMO FUNCIONA -->
-<section class="sec sec-como" id="como">
-  <div class="si">
-    <div class="eyc ey">Conheça o clube</div>
-    <h2 class="sh2" style="text-align:center;margin:0 auto 4px">Dois momentos.<br><em>Uma tradição.</em></h2>
-    <p style="text-align:center;font-size:15px;color:var(--mut);max-width:480px;margin:0 auto 48px">Todo mês, uma caixinha com dois momentos pensados para vocês.</p>
-
-    <div class="momentos-grid">
-
-      <!-- CARD FAZ -->
-      <div class="momento-card">
-        <div class="momento-card-foto">
-          <img src="/img/foto-faz.webp" alt="Momento FAZ — família fazendo atividade juntos" loading="lazy">
-          <span class="momento-card-tag" style="background:var(--laranja)">FAZ</span>
-        </div>
-        <div class="momento-card-body">
-          <h3 class="momento-card-titulo">Fazer juntos.</h3>
-          <p class="momento-card-desc">Uma atividade surpresa diferente todo mês, guiada e pronta. Só abrir e criar juntos.</p>
-          <ul class="momento-card-lista momento-bullet-faz">
-            <li>Atividade surpresa mensal</li>
-            <li>Atividades criativas, lúdicas e de desenvolvimento.</li>
-            <li>Do tamanho da sua família, um kit por pessoa.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- CARD CONTA -->
-      <div class="momento-card">
-        <div class="momento-card-foto">
-          <img src="/img/foto-conta.webp" alt="Momento CONTA — família preenchendo o diário" loading="lazy">
-          <span class="momento-card-tag" style="background:var(--verde)">CONTA</span>
-        </div>
-        <div class="momento-card-body">
-          <h3 class="momento-card-titulo">Contar suas histórias.</h3>
-          <p class="momento-card-desc">O Diário da Família: o lugar onde vocês registram memórias para não esquecer quem foram.</p>
-          <ul class="momento-card-lista momento-bullet-conta">
-            <li>Diário personalizado</li>
-            <li>Perguntas que guiam a conversa</li>
-            <li>Registros para a vida toda</li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- PASSO A PASSO -->
-    <div class="como-steps" style="margin-top:64px">
-      <div class="cs"><div class="cs-num sn1">1</div><h4>Escolha seu plano</h4><p>O plano que combina com a sua família.</p></div>
-      <div class="cs"><div class="cs-num sn2">2</div><h4>Escolha os participantes</h4><p>Você pode incluir mais membros da família se quiser.</p></div>
-      <div class="cs"><div class="cs-num sn3">3</div><h4>Personalize</h4><p>Escolha as cores do seu Diário da Família.</p></div>
-      <div class="cs"><div class="cs-num sn4">4</div><h4>Receba em casa</h4><p>Sua caixinha chega pronta para criar o momento.</p></div>
-    </div>
-  </div>
-</section>
-
-
-
-<div class="onda-div">
-<svg viewBox="0 0 3080 60" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:100%;display:block">
-  <defs>
-    <linearGradient id="bg86" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FAF7F0"/>
-      <stop offset="100%" stop-color="#F5F0E8"/>
-    </linearGradient>
-  </defs>
-  <rect width="3080" height="60" fill="url(#bg86)"/>
-  <path d="M0,30 C23,8 47,52 70,30 C93,8 117,52 140,30 C163,8 187,52 210,30 C233,8 257,52 280,30 C303,8 327,52 350,30 C373,8 397,52 420,30 C443,8 467,52 490,30 C513,8 537,52 560,30 C583,8 607,52 630,30 C653,8 677,52 700,30 C723,8 747,52 770,30 C793,8 817,52 840,30 C863,8 887,52 910,30 C933,8 957,52 980,30" fill="none" stroke="#f7c842" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M980,30 C1003,8 1027,52 1050,30 C1073,8 1097,52 1120,30 C1143,8 1167,52 1190,30 C1213,8 1237,52 1260,30 C1283,8 1307,52 1330,30 C1353,8 1377,52 1400,30 C1423,8 1447,52 1470,30 C1493,8 1517,52 1540,30 C1563,8 1587,52 1610,30 C1633,8 1657,52 1680,30 C1703,8 1727,52 1750,30 C1773,8 1797,52 1820,30 C1843,8 1867,52 1890,30 C1913,8 1937,52 1960,30 C1983,8 2007,52 2030,30 C2053,8 2077,52 2100,30 C2123,8 2147,52 2170,30 C2193,8 2217,52 2240,30 C2263,8 2287,52 2310,30 C2333,8 2357,52 2380,30 C2403,8 2427,52 2450,30 C2473,8 2497,52 2520,30 C2543,8 2567,52 2590,30 C2613,8 2637,52 2660,30 C2683,8 2707,52 2730,30 C2753,8 2777,52 2800,30 C2823,8 2847,52 2870,30 C2893,8 2917,52 2940,30 C2963,8 2987,52 3010,30 C3033,8 3057,52 3080,30" fill="none" stroke="#1a3a5c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-</div>
-<!-- PLANOS -->
-<section class="sec sec-planos" id="planos">
-  <div class="si" style="text-align:center">
-    <div class="eyc ey">Planos</div>
-    <h2 class="sh2" style="text-align:center;margin:0 auto 8px">Escolha o que combina<br>com a sua família</h2>
-    <div class="pgrid" style="margin-top:40px;grid-template-columns:1fr;max-width:400px">
-
-      <!-- Box Experiência temporariamente oculta
-      <div class="pcard">
-        <div class="pnome">Box Experiência</div>
-        <div class="pdesc">Para quem quer conhecer antes de assinar. Uma compra única, sem compromisso.</div>
-        <div class="pcard-tags">
-          <span id="tag-promo-exp" class="tag-promo" style="display:none">Promoção limitada</span>
-          <span id="tag-frete-exp" class="tag-frete" style="display:none">Frete grátis</span>
-        </div>
-        <div id="preco-de-exp" class="ppreco-orig" style="display:none;margin-top:12px"></div>
-        <div id="preco-exp" class="ppreco"><span class="ppc">R$</span><span class="ppv">199</span><span class="ppct">,80</span></div>
-        <div id="frete-exp" class="pfrete">Frete fixo: R$8,00</div>
-        
-        <a href="/carrinho?plano=exp" class="pbtn pbtn-o">Comprar agora</a>
-        <p class="pwapp">Mais pessoas? Adicione no carrinho.</p>
-      </div>
-      -->
-
-      <div class="pcard dest">
-        <div class="pbadge">Mais popular</div>
-        <div class="pnome">Box Mensal</div>
-        <div class="pdesc">Para quem quer flexibilidade. Cancele quando quiser, sem multa.</div>
-        <div class="pcard-tags">
-          <span id="tag-promo-men" class="tag-promo" style="display:none">Promoção limitada</span>
-          <span id="tag-frete-men" class="tag-frete" style="display:none">Frete grátis</span>
-        </div>
-        <div id="preco-de-men" class="ppreco-orig" style="display:none;margin-top:12px"></div>
-        <div id="preco-men" class="ppreco"><span class="ppc">R$</span><span class="ppv">169</span><span class="ppct">,00</span></div>
-        <div id="frete-men" class="pfrete">Frete fixo: R$8,00 · Renovação automática</div>
-        
-        <a href="/carrinho?plano=men" class="pbtn pbtn-f">Assinar agora</a>
-        <p class="pwapp">Mais pessoas? Adicione no carrinho.</p>
-      </div>
-
-    </div>
-
-    <!-- AVISO FAIXA ETÁRIA -->
-    <div style="display:flex;justify-content:center;margin-top:32px">
-      <div style="background:rgba(245,166,35,.1);border:1.5px solid rgba(245,166,35,.35);border-radius:16px;padding:16px 24px;max-width:560px">
-        <div style="display:flex;align-items:flex-start;gap:12px">
-          <svg style="flex-shrink:0;margin-top:2px" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <span style="font-size:14px;color:#6b5000;line-height:1.6">
-            <strong>Box recomendada para famílias com crianças acima de 1 ano.</strong>
-            Sempre com a supervisão de um adulto.
-          </span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-
-
-<div class="onda-div">
-<svg viewBox="0 0 3080 60" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:100%;display:block">
-  <defs>
-    <linearGradient id="bg9592" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F5F0E8"/>
-      <stop offset="100%" stop-color="#FAF7F0"/>
-    </linearGradient>
-  </defs>
-  <rect width="3080" height="60" fill="url(#bg9592)"/>
-  <path d="M0,30 C23,8 47,52 70,30 C93,8 117,52 140,30 C163,8 187,52 210,30 C233,8 257,52 280,30 C303,8 327,52 350,30 C373,8 397,52 420,30 C443,8 467,52 490,30" fill="none" stroke="#E8521A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M490,30 C513,8 537,52 560,30 C583,8 607,52 630,30 C653,8 677,52 700,30 C723,8 747,52 770,30 C793,8 817,52 840,30 C863,8 887,52 910,30 C933,8 957,52 980,30 C1003,8 1027,52 1050,30 C1073,8 1097,52 1120,30 C1143,8 1167,52 1190,30 C1213,8 1237,52 1260,30 C1283,8 1307,52 1330,30 C1353,8 1377,52 1400,30 C1423,8 1447,52 1470,30 C1493,8 1517,52 1540,30 C1563,8 1587,52 1610,30 C1633,8 1657,52 1680,30 C1703,8 1727,52 1750,30 C1773,8 1797,52 1820,30 C1843,8 1867,52 1890,30 C1913,8 1937,52 1960,30 C1983,8 2007,52 2030,30 C2053,8 2077,52 2100,30 C2123,8 2147,52 2170,30 C2193,8 2217,52 2240,30 C2263,8 2287,52 2310,30 C2333,8 2357,52 2380,30 C2403,8 2427,52 2450,30 C2473,8 2497,52 2520,30 C2543,8 2567,52 2590,30 C2613,8 2637,52 2660,30 C2683,8 2707,52 2730,30 C2753,8 2777,52 2800,30 C2823,8 2847,52 2870,30 C2893,8 2917,52 2940,30 C2963,8 2987,52 3010,30 C3033,8 3057,52 3080,30" fill="none" stroke="#2A7A6F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-</div>
-<!-- DEPOIMENTOS -->
-<section class="sec sec-dep" id="depoimentos">
-  <div class="si">
-    <div class="dep-header">
-      <div class="eyc ey" style="color:var(--laranja)">Momentos reais</div>
-      <h2 class="sh2" style="margin:0;color:#1a3a5c">Famílias que já fazem <em style="color:#E8521A">parte do clube</em></h2>
-    </div>
-
-    <div class="dep-carousel-wrap">
-      <div class="dep-carousel" id="depCarousel">
-
-        <div class="dep-reel">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DZQjPmUpcbZ/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:16px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:0;max-width:320px;min-width:unset;padding:0;width:320px;overflow:hidden"></blockquote>
-        </div>
-
-        <div class="dep-reel">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DY9o95CK6Au/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:16px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:0;max-width:320px;min-width:unset;padding:0;width:320px;overflow:hidden"></blockquote>
-        </div>
-
-        <div class="dep-reel">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DY3EGD5PKk1/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:16px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:0;max-width:320px;min-width:unset;padding:0;width:320px;overflow:hidden"></blockquote>
-        </div>
-
-      </div><!-- /dep-carousel -->
-
-      <div class="dep-nav">
-        <button class="dep-btn" id="depPrev" aria-label="Anterior">&#8592;</button>
-        <div class="dep-dots" id="depDots"></div>
-        <button class="dep-btn" id="depNext" aria-label="Próximo">&#8594;</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<script async src="//www.instagram.com/embed.js"></script>
-<script>
-(function(){
-  const carousel = document.getElementById('depCarousel');
-  const dotsWrap = document.getElementById('depDots');
-  const reels    = carousel ? carousel.querySelectorAll('.dep-reel') : [];
-  if (!carousel || !reels.length) return;
-
-  reels.forEach(function(_, i) {
-    const d = document.createElement('button');
-    d.className = 'dep-dot' + (i === 0 ? ' active' : '');
-    d.setAttribute('aria-label', 'Ir para o vídeo ' + (i+1));
-    d.onclick = function(){ scrollTo(i); };
-    dotsWrap.appendChild(d);
-  });
-
-  function getItemWidth() {
-    return reels[0].offsetWidth + 16; // largura + gap
-  }
-
-  function scrollTo(index) {
-    carousel.scrollTo({ left: index * getItemWidth(), behavior: 'smooth' });
-    dotsWrap.querySelectorAll('.dep-dot').forEach(function(d, i){
-      d.classList.toggle('active', i === index);
-    });
-  }
-
-  function currentIndex() {
-    return Math.round(carousel.scrollLeft / getItemWidth());
-  }
-
-  document.getElementById('depPrev').onclick = function(){
-    var i = currentIndex();
-    scrollTo(i > 0 ? i - 1 : reels.length - 1);
+  /* ---- Menu hambúrguer (celular) ---- */
+  var menuOpen = false;
+  var mobileMenu = document.getElementById('lp-mobile-menu');
+  window.lpToggleMenu = function () {
+    menuOpen = !menuOpen;
+    mobileMenu.style.maxHeight = menuOpen ? '420px' : '0px';
   };
-  document.getElementById('depNext').onclick = function(){
-    var i = currentIndex();
-    scrollTo(i < reels.length - 1 ? i + 1 : 0);
+  window.lpCloseMenu = function () {
+    menuOpen = false;
+    mobileMenu.style.maxHeight = '0px';
+  };
+  var mq860 = window.matchMedia('(min-width: 860px)');
+  mq860.addEventListener('change', function (e) { if (e.matches) window.lpCloseMenu(); });
+
+  /* ---- Abas "O que vem na box" ---- */
+  var itens = [
+    { titulo: 'A Box', texto: 'Nossa caixinha chega para vocês com tudo incluso para todos os membros da experiência e com cheirinho de flor de algodão.', nota: 'Chega todo mês, pronta pra abrir junto.' },
+    { titulo: 'Atividade Surpresa', texto: 'Brincadeiras criativas pensadas para a idade da criança, com todos os itens inclusos; pode envolver experimento, personalização de um objeto, experiência sensorial etc. Um guia simples ajuda na execução sem complicação.', nota: 'Nada de comprar material por fora.' },
+    { titulo: 'Diário da Família', texto: 'O guardião das memórias e o presente para o futuro da criança. É um caderninho de discos personalizado por vocês e que chega no primeiro mês e é completado ao longo dos meses com novas folhas "Capítulo da Vida".', nota: 'Personalizado por vocês: cor dos discos e do elástico.' },
+    { titulo: 'Capítulo da Vida', texto: 'Novas folhas que chegam todos os meses, embaladinhas em um envelope azul marinho e que encaixam no Diário da Família. Elas despertam novas memórias do adulto e eternizam o agora da criança.', nota: 'Encaixam no Diário sem furar nem colar.' }
+  ];
+  window.lpPickItem = function (n) {
+    for (var i = 0; i < 4; i++) {
+      var tab = document.getElementById('lp-tab-' + i);
+      var photo = document.getElementById('lp-box-photo-' + i);
+      if (tab) {
+        tab.style.background = i === n ? '#F47C5A' : 'transparent';
+        tab.style.color = i === n ? '#ffffff' : '#1E3A5F';
+      }
+      if (photo) photo.style.display = i === n ? 'block' : 'none';
+    }
+    document.getElementById('lp-box-title-mob').textContent = itens[n].titulo;
+    document.getElementById('lp-box-title-desk').textContent = itens[n].titulo;
+    document.getElementById('lp-box-text').textContent = itens[n].texto;
+    document.getElementById('lp-box-nota').textContent = itens[n].nota;
   };
 
-  carousel.addEventListener('scroll', function(){
-    var i = currentIndex();
-    dotsWrap.querySelectorAll('.dep-dot').forEach(function(d, idx){
-      d.classList.toggle('active', idx === i);
+  /* ---- FAQ (acordeão) ---- */
+  var faqOpen = null;
+  window.lpToggleFaq = function (btn) {
+    var n = Number(btn.getAttribute('data-faq'));
+    var wasOpen = faqOpen === n;
+    if (faqOpen !== null) {
+      var prevAnswer = document.getElementById('lp-faq-answer-' + faqOpen);
+      var prevSign = document.querySelector('#lp-faq-sign-wrap-' + faqOpen + ' span');
+      if (prevAnswer) prevAnswer.style.display = 'none';
+      if (prevSign) prevSign.textContent = '+';
+    }
+    faqOpen = wasOpen ? null : n;
+    if (faqOpen !== null) {
+      var answer = document.getElementById('lp-faq-answer-' + faqOpen);
+      var sign = document.querySelector('#lp-faq-sign-wrap-' + faqOpen + ' span');
+      if (answer) answer.style.display = 'block';
+      if (sign) sign.textContent = '–';
+    }
+  };
+
+  /* ---- Depoimentos: embed oficial do Instagram, carregado só quando a seção aparece ---- */
+  var depoLoaded = false;
+  function loadDepoimentos() {
+    if (depoLoaded) return;
+    depoLoaded = true;
+    document.querySelectorAll('.lp-depo-embed').forEach(function (el) {
+      var permalink = el.getAttribute('data-permalink');
+      el.innerHTML =
+        '<blockquote class="instagram-media" data-instgrm-permalink="' + permalink + '" data-instgrm-version="14" ' +
+        'style="background:#FFF; border:0; border-radius:3px; margin:0; padding:0; width:100%; min-width:auto;"></blockquote>';
     });
-  }, { passive: true });
-})();
-</script>
-
-<div class="onda-div">
-<svg viewBox="0 0 3080 60" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:100%;display:block">
-  <defs>
-    <linearGradient id="bg86" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FAF7F0"/>
-      <stop offset="100%" stop-color="#F5F0E8"/>
-    </linearGradient>
-  </defs>
-  <rect width="3080" height="60" fill="url(#bg86)"/>
-  <path d="M0,30 C23,8 47,52 70,30 C93,8 117,52 140,30 C163,8 187,52 210,30 C233,8 257,52 280,30 C303,8 327,52 350,30 C373,8 397,52 420,30 C443,8 467,52 490,30 C513,8 537,52 560,30 C583,8 607,52 630,30 C653,8 677,52 700,30 C723,8 747,52 770,30 C793,8 817,52 840,30" fill="none" stroke="#1a3a5c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M840,30 C863,8 887,52 910,30 C933,8 957,52 980,30 C1003,8 1027,52 1050,30 C1073,8 1097,52 1120,30 C1143,8 1167,52 1190,30 C1213,8 1237,52 1260,30 C1283,8 1307,52 1330,30 C1353,8 1377,52 1400,30 C1423,8 1447,52 1470,30 C1493,8 1517,52 1540,30 C1563,8 1587,52 1610,30 C1633,8 1657,52 1680,30 C1703,8 1727,52 1750,30 C1773,8 1797,52 1820,30 C1843,8 1867,52 1890,30 C1913,8 1937,52 1960,30 C1983,8 2007,52 2030,30 C2053,8 2077,52 2100,30 C2123,8 2147,52 2170,30 C2193,8 2217,52 2240,30 C2263,8 2287,52 2310,30 C2333,8 2357,52 2380,30 C2403,8 2427,52 2450,30 C2473,8 2497,52 2520,30 C2543,8 2567,52 2590,30 C2613,8 2637,52 2660,30 C2683,8 2707,52 2730,30 C2753,8 2777,52 2800,30 C2823,8 2847,52 2870,30 C2893,8 2917,52 2940,30 C2963,8 2987,52 3010,30 C3033,8 3057,52 3080,30" fill="none" stroke="#f7c842" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-</div>
-<!-- FAQ -->
-<section class="sec sec-faq" id="faq">
-  <div class="si">
-    <div class="fwrap">
-      <div class="eyc ey">Dúvidas</div>
-      <h2 class="sh2" style="text-align:center">Perguntas frequentes</h2>
-      <div class="flist">
-        <div class="fi open"><div class="fq" onclick="toggleF(this)">O que vem na caixinha?<div class="farr">↓</div></div><div class="fa">
-          <p class="faq-bloco-intro">Todas as caixinhas são compostas por dois momentos:</p>
-          <div class="faq-bloco faq-bloco-faz">
-            <div class="faq-bloco-title">FAZ</div>
-            <div class="faq-bloco-body">Uma nova atividade surpresa todo mês. A box já vem com 2 kits (1 adulto + 1 criança). Participantes extras recebem um kit adicional cada.</div>
-          </div>
-          <div class="faq-bloco faq-bloco-conta">
-            <div class="faq-bloco-title">CONTA</div>
-            <ul class="faq-bullet">
-              <li>Diário da Família — Caderno de discos personalizado (Apenas na primeira box)</li>
-              <li>Folhas que compõem o diário (Novas folhas todo mês)</li>
-              <li>Cartinhas de jogos rápidos</li>
-              <li>Pacote de figurinhas com peças de quebra-cabeça e moedinhas para colagem</li>
-              <li>Jornal Faz&amp;Conta — passatempo e guia</li>
-            </ul>
-          </div>
-        </div></div>
-        <div class="fi"><div class="fq" onclick="toggleF(this)">Qual a diferença entre Box Experiência e Box Assinatura?<div class="farr">↓</div></div><div class="fa">
-          <p class="faq-bloco-intro">A Box Experiência é uma versão adaptada da assinatura para você entender a proposta da caixinha e depois determinar se quer assinar.</p>
-          <div class="faq-bloco faq-bloco-exp">
-            <div class="faq-bloco-title">Experiência</div>
-            <div class="faq-row"><span class="faq-dot" style="background:var(--laranja)"></span><span>Compra única, sem compromisso</span></div>
-            <div class="faq-row"><span class="faq-dot" style="background:var(--laranja)"></span><span>Uma atividade surpresa</span></div>
-            <div class="faq-row"><span class="faq-dot" style="background:var(--laranja)"></span><span>Diário da Família com 4 capítulos — o equivalente a 4 meses de assinatura de uma vez</span></div>
-          </div>
-          <div class="faq-bloco faq-bloco-ass">
-            <div class="faq-bloco-title">Assinatura</div>
-            <div class="faq-row"><span class="faq-dot" style="background:var(--verde)"></span><span>Mensal</span></div>
-            <div class="faq-row"><span class="faq-dot" style="background:var(--verde)"></span><span>Nova atividade surpresa todo mês</span></div>
-            <div class="faq-row"><span class="faq-dot" style="background:var(--verde)"></span><span>Um novo capítulo do Diário da Família por mês</span></div>
-          </div>
-        </div></div>
-        <div class="fi"><div class="fq" onclick="toggleF(this)">Qual a faixa etária?<div class="farr">↓</div></div><div class="fa">As atividades são indicadas para crianças a partir de 3 anos. A caixinha funciona também para pré-adolescentes e adolescentes.<br><br><strong>Crianças menores de 3 anos podem participar junto com o adulto</strong> — nesse caso, não é necessário adicionar como participante extra. Adicione um participante extra apenas se quiser que ela receba um kit da atividade surpresa e folhas do Diário próprias.</div></div>
-        <div class="fi"><div class="fq" onclick="toggleF(this)">Posso cancelar quando quiser?<div class="farr">↓</div></div><div class="fa">Na Box Mensal, sim, a qualquer momento sem multa e sem burocracia.</div></div>
-        <div class="fi"><div class="fq" onclick="toggleF(this)">Posso incluir mais pessoas na caixinha?<div class="farr">↓</div></div><div class="fa">Sim! No carrinho você pode adicionar participantes extras por R$30,00 por pessoa. Cada participante extra recebe atividade do mês e folhas do Diário da Família.</div></div>
-        <div class="fi"><div class="fq" onclick="toggleF(this)">Posso personalizar meu Diário da Família?<div class="farr">↓</div></div><div class="fa">Sim. Após a assinatura você escolhe a cor dos discos e do elástico do seu Diário.</div></div>
-      </div>
-      <button class="btn-faq" onclick="window.open('https://wa.me/5511947239640','_blank')">Tem mais dúvidas? Fale conosco</button>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="ftin">
-    <div>
-      <div class="ftlogo"><img src="/img/foto-4.webp" loading="lazy" alt="Faz &amp; Conta"/></div>
-      <div class="ftslogan">Faça momentos. Conte histórias.</div>
-      <p class="ftdesc">Um clube de assinatura mensal para famílias que valorizam o tempo de verdade.</p>
-    </div>
-    <div class="ftcol">
-      <h4>Institucional</h4>
-      <a href="/politica-de-privacidade">Política de Privacidade</a>
-      <a href="/trocas-e-cancelamento">Trocas e Cancelamento</a>
-    </div>
-    <div class="ftcol">
-      <h4>Navegue</h4>
-      <a href="#historia" onclick="to(event,'historia')">Nossa história</a>
-      <a href="#como" onclick="to(event,'como')">Como funciona</a>
-      <a href="#planos" onclick="to(event,'planos')">Planos</a>
-      <a href="/blog">Blog</a>
-    </div>
-    <div class="ftcol">
-      <h4>Atendimento</h4>
-      <a href="https://wa.me/5511947239640">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        (11) 94723-9640
-      </a>
-      <a href="mailto:contato@clubefazeconta.com.br">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        contato@clubefazeconta.com.br
-      </a>
-      <a href="https://www.instagram.com/boxfazeconta" target="_blank">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
-        @boxfazeconta
-      </a>
-    </div>
-  </div>
-  <div class="ftbot">
-    <span class="ftcopy">© 2025 Faz&Conta · CNPJ 51.681.859/0001-44</span>
-    
-  </div>
-</footer>
-
-<script>
-function to(e,id){e.preventDefault();document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
-function to2(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
-function toggleF(q){q.parentElement.classList.toggle('open')}
-
-// Carrega preços do Notion via API
-(async () => {
-  try {
-    const res = await fetch('/api/planos');
-    if (!res.ok) return;
-    const planos = await res.json();
-    planos.forEach(p => {
-      const precoExibir = p.preco_promo || p.preco;
-      const partes = Number(precoExibir).toFixed(2).split('.');
-
-      // Atualiza valor exibido no card
-      const el = document.getElementById('preco-' + p.codigo);
-      if (el) {
-        const ppv = el.querySelector('.ppv');
-        const ppct = el.querySelector('.ppct');
-        if (ppv) ppv.textContent = partes[0];
-        if (ppct) ppct.textContent = ',' + partes[1];
-      }
-
-      // Mostra preço original riscado e tag de promoção se tiver promoção
-      if (p.preco_promo) {
-        const deEl = document.getElementById('preco-de-' + p.codigo);
-        if (deEl) {
-          deEl.textContent = 'De R$ ' + Number(p.preco).toFixed(2).replace('.', ',');
-          deEl.style.display = 'block';
+    if (window.instgrm && window.instgrm.Embeds) {
+      window.instgrm.Embeds.process();
+    } else {
+      // embed.js ainda não carregou — ele processa sozinho os blockquotes assim que carregar
+      var check = setInterval(function () {
+        if (window.instgrm && window.instgrm.Embeds) {
+          window.instgrm.Embeds.process();
+          clearInterval(check);
         }
-        const tagPromo = document.getElementById('tag-promo-' + p.codigo);
-        if (tagPromo) tagPromo.style.display = 'inline-flex';
-      }
-      // Esconde tag de promoção se não tiver promo
-      else {
-        const tagPromo = document.getElementById('tag-promo-' + p.codigo);
-        if (tagPromo) tagPromo.style.display = 'none';
-      }
-
-      // Atualiza texto de frete e mostra/esconde tag
-      const freteEl = document.getElementById('frete-' + p.codigo);
-      const tagFrete = document.getElementById('tag-frete-' + p.codigo);
-      if (p.frete_gratis) {
-        if (freteEl) freteEl.innerHTML = '<strong>Frete grátis</strong>' +
-          (p.codigo !== 'exp' ? ' · Renovação automática' : '');
-        if (tagFrete) tagFrete.style.display = 'inline-flex';
-      } else {
-        if (freteEl) freteEl.textContent = 'Frete fixo: R$' + Number(p.frete || 0).toFixed(2).replace('.', ',') +
-          (p.codigo !== 'exp' ? ' · Renovação automática' : '');
-        if (tagFrete) tagFrete.style.display = 'none';
-      }
-    });
-  } catch(e) {
-    console.warn('Não foi possível carregar preços da API.', e);
-  }
-})();
-</script>
-<!-- NOTIFICAÇÕES DE PROVA SOCIAL -->
-<div id="social-proof" style="display:none;">
-  <div id="sp-icon">👩</div>
-  <div id="sp-texto"></div>
-</div>
-
-<style>
-#social-proof {
-  position: fixed;
-  bottom: 24px;
-  left: 24px;
-  z-index: 9999;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.13);
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  max-width: 300px;
-  min-width: 220px;
-  border-left: 4px solid #E8521A;
-  animation: sp-entrar 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
-}
-#social-proof.sp-sair {
-  animation: sp-sair 0.35s ease-in forwards;
-}
-#sp-icon {
-  font-size: 28px;
-  flex-shrink: 0;
-  background: #FFF3EC;
-  width: 42px; height: 42px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-}
-#sp-texto {
-  font-family: 'Inter', sans-serif;
-  font-size: 13px;
-  color: #2d2d2d;
-  line-height: 1.45;
-  font-weight: 500;
-}
-@keyframes sp-entrar {
-  from { opacity: 0; transform: translateY(20px) scale(0.95); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes sp-sair {
-  from { opacity: 1; transform: translateY(0) scale(1); }
-  to   { opacity: 0; transform: translateY(20px) scale(0.95); }
-}
-@media(max-width: 768px) {
-  #social-proof {
-    bottom: 16px;
-    left: 12px;
-    right: 12px;
-    max-width: calc(100% - 24px);
-    min-width: unset;
-    padding: 10px 14px;
-  }
-  #sp-icon { font-size: 22px; width: 36px; height: 36px; }
-  #sp-texto { font-size: 12px; }
-}
-</style>
-
-<script>
-(function() {
-  var msgs = [
-    'Assine e ganhe 2 brindes exclusivos',
-    'Confira as promoções',
-    'Todo mês um novo tema'
-  ];
-  var track = document.getElementById('faixa-track');
-  if (!track) return;
-  function mkItem(txt) {
-    var d = document.createElement('div');
-    d.className = 'faixa-item';
-    d.textContent = txt;
-    return d;
-  }
-  function mkDot() {
-    var d = document.createElement('div');
-    d.className = 'faixa-item';
-    var dot = document.createElement('span');
-    dot.className = 'faixa-dot';
-    d.appendChild(dot);
-    return d;
-  }
-  for (var r = 0; r < 2; r++) {
-    msgs.forEach(function(m) {
-      track.appendChild(mkItem(m));
-      track.appendChild(mkDot());
-    });
-  }
-})();
-</script>
-
-<script>
-(function() {
-  var msgs = [
-    { icon: '👩', texto: 'Géssica de São Paulo acabou de assinar ✨' },
-    { icon: '👩', texto: 'Camila de Fortaleza assinou há 3 minutos' },
-    { icon: '🔥', texto: '6 pessoas estão vendo essa página agora' },
-    { icon: '💬', texto: "Thais de Campinas disse: 'minha filha amou!' ⭐" },
-    { icon: '👩', texto: 'Rochelle de Feira de Santana garantiu a promoção agora 🎁' },
-    { icon: '👩', texto: 'Sandra de Ribeirão Preto assinou há pouco' },
-    { icon: '🔥', texto: '8 pessoas estão vendo essa página agora' },
-    { icon: '💬', texto: "Fernanda do Rio de Janeiro disse: 'quanta coisa vem na box!' ⭐" },
-    { icon: '👩', texto: 'Maria Júlia de Juiz de Fora assinou há 8 minutos' },
-    { icon: '💬', texto: "Patrícia de Londrina disse: 'amei a atividade!' ⭐" },
-    { icon: '🔥', texto: '5 pessoas estão vendo essa página agora' },
-    { icon: '👩', texto: 'Renata de Uberlândia acabou de assinar ✨' },
-    { icon: '💬', texto: "Mariane de Sorocaba disse: 'o diário é lindo!' ⭐" },
-    { icon: '👩', texto: 'Beatriz de Maringá assinou há 26 minutos' },
-    { icon: '👩', texto: 'Carolina de São José dos Campos acabou de garantir a Box 🎁' },
-    { icon: '🔥', texto: '9 pessoas estão vendo essa página agora' },
-    { icon: '💬', texto: "Rosilene de Anápolis disse: 'meus filhos amaram as figurinhas!' ⭐" },
-    { icon: '👩', texto: 'Priscila de Caruaru assinou há 41 minutos' },
-    { icon: '💬', texto: "Gabriela de Joinville disse: 'vale cada centavo!' ⭐" },
-    { icon: '👩', texto: 'Valdirene de Mogi das Cruzes assinou há 7 minutos' },
-  ];
-
-  var idx = 0;
-  var fila = [];
-
-  function embaralhar(arr) {
-    var a = arr.slice();
-    for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }, 300);
     }
-    return a;
+  }
+  var depoSection = document.getElementById('depoimentos');
+  if (depoSection && 'IntersectionObserver' in window) {
+    var depoIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { loadDepoimentos(); depoIO.disconnect(); } });
+    }, { rootMargin: '400px 0px' });
+    depoIO.observe(depoSection);
+  } else {
+    loadDepoimentos();
   }
 
-  function proxima() {
-    if (fila.length === 0) fila = embaralhar(msgs);
-    return fila.shift();
+  /* ---- Vídeo do Hero: clique troca a capa por um <video> de verdade ---- */
+  window.lpPlayHeroVideo = function () {
+    var wrap = document.getElementById('lp-hero-video-wrap');
+    var playBtn = document.getElementById('lp-hero-play-btn');
+    if (playBtn) playBtn.remove();
+    var video = document.createElement('video');
+    video.src = '/img/landing-page-video.mp4';
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; background:#000';
+    wrap.style.cursor = 'default';
+    wrap.onclick = null;
+    wrap.appendChild(video);
+  };
+
+  /* ---- Animações de entrada ao rolar (data-reveal / data-anim) ---- */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && root && 'IntersectionObserver' in window) {
+    var show = function (el) { el.style.opacity = '1'; el.style.transform = 'none'; };
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { show(e.target); revealIO.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+    var revealEls = root.querySelectorAll('[data-reveal]');
+    revealEls.forEach(function (el) {
+      el.style.transition = 'opacity .6s ease, transform .6s ease';
+      if (el.getBoundingClientRect().top > window.innerHeight * 0.95) {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(18px)';
+        revealIO.observe(el);
+      } else { show(el); }
+    });
   }
-  var el      = document.getElementById('social-proof');
-  var elIcone = document.getElementById('sp-icon');
-  var elTexto = document.getElementById('sp-texto');
-  if (!el || !elIcone || !elTexto) return;
-  var VISIVEL = 5000;   // 5 segundos visível
-  var INTERVALO = 15000; // 15 segundos entre notificações
-
-  function mostrar() {
-    var m = proxima();
-    elIcone.textContent = m.icon;
-    elTexto.textContent = m.texto;
-    el.classList.remove('sp-sair');
-    el.style.display = 'flex';
-
-    setTimeout(function() {
-      el.classList.add('sp-sair');
-      setTimeout(function() {
-        el.style.display = 'none';
-      }, 350);
-    }, VISIVEL);
-  }
-
-  // Começa após 4 segundos para não aparecer imediatamente
-  setTimeout(function() {
-    mostrar();
-    setInterval(mostrar, INTERVALO);
-  }, 4000);
 })();
 </script>
-
-<!-- BOTÃO WHATSAPP FLUTUANTE -->
-<a id="whats-float" href="https://wa.me/5511947239640?text=Ol%C3%A1!%20Estou%20no%20site%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." target="_blank" aria-label="Falar no WhatsApp">
-  <div id="whats-avatar">
-    <span>💬</span>
-    <div id="whats-dot"></div>
-  </div>
-  <div id="whats-txt">
-    <strong>Faz &amp; Conta</strong>
-    <span>Online · Falar agora</span>
-  </div>
-</a>
-
-<style>
-#whats-float {
-  position: fixed;
-  bottom: 28px;
-  right: 28px;
-  z-index: 9998;
-  background: #fff;
-  border-radius: 16px;
-  padding: 12px 18px 12px 12px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.13);
-  border: 1px solid rgba(0,0,0,0.06);
-  transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
-}
-#whats-float:hover {
-  transform: scale(1.04);
-  box-shadow: 0 6px 32px rgba(0,0,0,0.18);
-}
-#whats-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #25D366;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  flex-shrink: 0;
-  position: relative;
-}
-#whats-dot {
-  position: absolute;
-  bottom: 1px;
-  right: 1px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #4ade80;
-  border: 2px solid #fff;
-  animation: wpp-pulse 2s ease-in-out infinite;
-}
-@keyframes wpp-pulse {
-  0%,100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.3); opacity: 0.7; }
-}
-#whats-txt strong {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  color: #1a1a1a;
-  font-family: 'Inter', sans-serif;
-  line-height: 1.3;
-}
-#whats-txt span {
-  font-size: 12px;
-  color: #888;
-  font-family: 'Inter', sans-serif;
-}
-@media(max-width: 768px) {
-  #whats-float {
-    bottom: 16px;
-    right: 16px;
-    padding: 0;
-    border-radius: 50%;
-    width: 52px;
-    height: 52px;
-    justify-content: center;
-    background: #25D366;
-    border: none;
-    box-shadow: 0 4px 16px rgba(37,211,102,0.4);
-  }
-  #whats-avatar {
-    width: 52px;
-    height: 52px;
-    background: transparent;
-  }
-  #whats-dot { bottom: 4px; right: 4px; }
-  #whats-txt { display: none; }
-}
-</style>
-
 </body>
 </html>
