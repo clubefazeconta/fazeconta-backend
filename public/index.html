@@ -95,6 +95,14 @@
     #faq { padding-bottom: 60px !important; }
     [data-box-tabs] { margin-top: 22px !important; }
     [style*="margin-top:80px; height:78px"] { margin-top: 40px !important; height: 50px !important; }
+
+    /* Cards de benefício (Frete grátis, Cancele quando quiser, etc) viram texto
+       simples no celular, sem fundo/sombra/cantos arredondados — igual ao aviso
+       de cancelamento logo acima, no mesmo card de plano. */
+    [data-benefits-grid] { display: flex !important; flex-direction: column !important; gap: 10px !important; margin-top: 24px !important; }
+    [data-benefit-card] { background: transparent !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; display: flex !important; align-items: baseline !important; gap: 6px !important; flex-wrap: wrap; }
+    [data-benefit-card] h3 { font-size: 14px !important; font-weight: 600 !important; color: #1E3A5F !important; }
+    [data-benefit-card] p { font-size: 14px !important; margin: 0 !important; color: rgba(30,58,95,.7) !important; }
   }
 </style>
 </head>
@@ -481,20 +489,20 @@
         <p style="font-size:14px; line-height:1.6; color:rgba(30,58,95,.7); margin:22px 0 0">Cancelamento sem burocracia, cancele a qualquer momento. Basta entrar em contato com nosso suporte.</p>
       </div>
 
-      <div data-reveal="1" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:16px; margin-top:36px">
-        <div style="background:#FDF9EF; border-radius:24px; padding:22px; box-shadow:0 6px 18px rgba(30,58,95,.06)">
+      <div data-reveal="1" data-benefits-grid="1" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:16px; margin-top:36px">
+        <div data-benefit-card="1" style="background:#FDF9EF; border-radius:24px; padding:22px; box-shadow:0 6px 18px rgba(30,58,95,.06)">
           <h3 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:17px; margin:0">Frete grátis</h3>
           <p style="font-size:14px; color:rgba(30,58,95,.75); margin:6px 0 0">Pra todo o Brasil</p>
         </div>
-        <div style="background:#FDF9EF; border-radius:24px; padding:22px; box-shadow:0 6px 18px rgba(30,58,95,.06)">
+        <div data-benefit-card="1" style="background:#FDF9EF; border-radius:24px; padding:22px; box-shadow:0 6px 18px rgba(30,58,95,.06)">
           <h3 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:17px; margin:0">Cancele quando quiser</h3>
           <p style="font-size:14px; color:rgba(30,58,95,.75); margin:6px 0 0">Sem burocracia</p>
         </div>
-        <div style="background:#FDF9EF; border-radius:24px; padding:22px; box-shadow:0 6px 18px rgba(30,58,95,.06)">
+        <div data-benefit-card="1" style="background:#FDF9EF; border-radius:24px; padding:22px; box-shadow:0 6px 18px rgba(30,58,95,.06)">
           <h3 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:17px; margin:0">2 a 10 anos</h3>
           <p style="font-size:14px; color:rgba(30,58,95,.75); margin:6px 0 0">Feito pra essa fase</p>
         </div>
-        <div style="background:#FDF9EF; border-radius:24px; padding:22px; box-shadow:0 6px 18px rgba(30,58,95,.06)">
+        <div data-benefit-card="1" style="background:#FDF9EF; border-radius:24px; padding:22px; box-shadow:0 6px 18px rgba(30,58,95,.06)">
           <h3 style="font-family:Fredoka, sans-serif; font-weight:600; font-size:17px; margin:0">Indique e ganhe</h3>
           <p style="font-size:14px; color:rgba(30,58,95,.75); margin:6px 0 0">Brindes exclusivos</p>
         </div>
