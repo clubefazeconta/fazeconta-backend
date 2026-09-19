@@ -726,20 +726,20 @@
     loadDepoimentos();
   }
 
-  /* ---- Vídeo do Hero: clique troca a capa por um embed do YouTube ---- */
+  /* ---- Vídeo do Hero: clique troca a capa por um <video> de verdade ---- */
   window.lpPlayHeroVideo = function () {
     var wrap = document.getElementById('lp-hero-video-wrap');
     var playBtn = document.getElementById('lp-hero-play-btn');
     if (playBtn) playBtn.remove();
-    var iframe = document.createElement('iframe');
-    iframe.src = 'https://www.youtube.com/embed/YF4gdurzvAE?autoplay=1&playsinline=1&rel=0';
-    iframe.title = 'Vídeo Faz & Conta';
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-    iframe.allowFullscreen = true;
-    iframe.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#000';
+    var video = document.createElement('video');
+    video.src = '/img/landing-page-video.mp4';
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; background:#000';
     wrap.style.cursor = 'default';
     wrap.onclick = null;
-    wrap.appendChild(iframe);
+    wrap.appendChild(video);
   };
 
   /* ---- Animações de entrada ao rolar (data-reveal / data-anim) ---- */
