@@ -93,6 +93,9 @@
     #top { padding-top: 92px !important; }
     #lp-hero-title { font-size: 1.7rem !important; }
     #lp-hero-social { font-size: 13px !important; }
+
+    /* Vídeo antes do texto no celular — a pessoa vê o vídeo primeiro ao entrar */
+    [data-hero-media] { order: -1; }
     #consciencia { padding-top: 32px !important; }
     #metodo { padding-top: 40px !important; }
     #box { padding-top: 40px !important; }
@@ -167,7 +170,7 @@
     </div>
 
     <div style="position:relative; max-width:1160px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:48px; align-items:center; padding-bottom:120px">
-      <div data-reveal="1">
+      <div data-reveal="1" data-hero-text="1">
         <div style="display:inline-flex; align-items:center; gap:8px; background:#F5CE66; color:#1E3A5F; font-size:13px; font-weight:600; padding:8px 16px; border-radius:16px">Para famílias com crianças de 2 a 10 anos</div>
         <h1 id="lp-hero-title" style="font-family:Fredoka, sans-serif; font-weight:600; font-size:clamp(2rem, 4.6vw, 2.9rem); line-height:1.12; letter-spacing:-.01em; margin:22px 0 0; text-wrap:pretty">O jeito mais significativo de construir memórias com nossas crianças.</h1>
         <p style="font-size:clamp(1rem, 1.6vw, 1.15rem); line-height:1.6; max-width:34ch; margin:20px 0 0; color:rgba(30,58,95,.85); text-wrap:pretty">Transforme o tempo juntos hoje nas lembranças que seu filho vai guardar para sempre.</p>
@@ -186,25 +189,15 @@
         </div>
       </div>
 
-      <div data-reveal="1" style="position:relative">
+      <div data-reveal="1" data-hero-media="1" style="position:relative">
         <div data-anim="1" style="position:absolute; top:-8%; left:50%; transform:translateX(-50%); width:118%; max-width:560px; aspect-ratio:1/1; pointer-events:none; animation:fc-spin 80s linear infinite">
           <svg viewBox="0 0 200 200" style="width:100%; height:100%; display:block" aria-hidden="true"><g fill="#F47C5A" opacity=".2"><path d="M71.0 49.8C49.2 -14.2 150.8 -14.2 129.0 49.8C173.5 -1.1 224.3 86.9 158.0 100.0C224.3 113.1 173.5 201.1 129.0 150.2C150.8 214.2 49.2 214.2 71.0 150.2C26.5 201.1 -24.3 113.1 42.0 100.0C-24.3 86.9 26.5 -1.1 71.0 49.8Z"></path></g></svg>
         </div>
-        <div id="lp-hero-video-wrap" onclick="lpPlayHeroVideo()" style="position:relative; max-width:420px; margin:0 auto; border-radius:24px; overflow:hidden; box-shadow:0 18px 44px rgba(30,58,95,.14); aspect-ratio:9/16; cursor:pointer">
-          <img id="hero-video-capa" src="/img/hero-frame-9x16.jpg" alt="Capa do vídeo Faz &amp; Conta" loading="eager" style="width:100%; height:100%; object-fit:cover; display:block">
-          <div id="lp-hero-play-btn" style="position:absolute; inset:0; pointer-events:none">
-            <div data-anim="1" style="position:absolute; left:50%; top:58%; transform:translate(-50%,-50%); width:172px; background:#FDF9EF; border-radius:20px; overflow:hidden; text-align:center; animation:fc-pulse-card 2.8s ease-out infinite">
-              <div style="padding:16px 14px 12px">
-                <div style="width:44px; height:44px; margin:0 auto 8px; border-radius:50%; background:#F5CE66; display:flex; align-items:center; justify-content:center">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E3A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
-                </div>
-                <p style="font-family:Fredoka, sans-serif; font-weight:600; font-size:15px; line-height:1.2; color:#1E3A5F; margin:0">O vídeo já começou</p>
-              </div>
-              <div style="background:#F47C5A; padding:10px 8px">
-                <p style="font-family:Fredoka, sans-serif; font-weight:700; font-size:13px; letter-spacing:.03em; color:#fff; margin:0">CLIQUE PARA ASSISTIR</p>
-              </div>
-            </div>
-          </div>
+        <div id="lp-hero-video-wrap" style="position:relative; max-width:420px; margin:0 auto; border-radius:24px; overflow:hidden; box-shadow:0 18px 44px rgba(30,58,95,.14); aspect-ratio:9/16">
+          <video id="lp-hero-video" src="/img/landing-page-video.mp4" poster="/img/hero-frame-9x16.jpg" autoplay muted loop playsinline style="width:100%; height:100%; object-fit:cover; display:block; background:#000"></video>
+          <button type="button" id="lp-hero-sound-btn" onclick="lpToggleHeroSound()" aria-label="Ativar som do vídeo" style="position:absolute; right:14px; bottom:14px; width:44px; height:44px; border-radius:50%; border:0; background:rgba(30,58,95,.55); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; cursor:pointer">
+            <svg id="lp-hero-sound-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+          </button>
         </div>
         <p style="font-size:12px; color:rgba(30,58,95,.6); margin:14px 4px 0; text-align:center">Vídeo demonstrativo, cerca de 40s, com legenda.</p>
       </div>
@@ -743,20 +736,16 @@
     loadDepoimentos();
   }
 
-  /* ---- Vídeo do Hero: clique troca a capa por um <video> de verdade ---- */
-  window.lpPlayHeroVideo = function () {
-    var wrap = document.getElementById('lp-hero-video-wrap');
-    var playBtn = document.getElementById('lp-hero-play-btn');
-    if (playBtn) playBtn.remove();
-    var video = document.createElement('video');
-    video.src = '/img/landing-page-video.mp4';
-    video.controls = true;
-    video.autoplay = true;
-    video.playsInline = true;
-    video.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; background:#000';
-    wrap.style.cursor = 'default';
-    wrap.onclick = null;
-    wrap.appendChild(video);
+  /* ---- Vídeo do Hero: toca sozinho (mudo) assim que a página carrega; o botão liga/desliga o som ---- */
+  window.lpToggleHeroSound = function () {
+    var video = document.getElementById('lp-hero-video');
+    var icon = document.getElementById('lp-hero-sound-icon');
+    if (!video) return;
+    video.muted = !video.muted;
+    if (!video.muted) { video.play().catch(function () {}); }
+    icon.innerHTML = video.muted
+      ? '<path d="M11 5 6 9H2v6h4l5 4z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>'
+      : '<path d="M11 5 6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path>';
   };
 
   /* ---- Animações de entrada ao rolar (data-reveal / data-anim) ---- */
