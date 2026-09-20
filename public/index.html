@@ -102,6 +102,12 @@
     [data-benefits-grid] { display: none !important; }
     [data-benefits-mobile] { display: flex !important; }
     [data-cancelamento-nota] { display: none !important; }
+
+    /* Vídeo do Hero no celular: antes só limitava a largura (max-width:420px),
+       o que deixava a altura calculada (~746px pela proporção 9:16) maior que
+       a tela em muitos aparelhos, cortando o vídeo. Agora limitamos pela altura
+       da tela, e a largura se ajusta sozinha pela proporção. */
+    #lp-hero-video-wrap { height: 52vh !important; max-height: 420px !important; width: auto !important; max-width: 92vw !important; }
   }
 </style>
 </head>
@@ -186,11 +192,17 @@
         </div>
         <div id="lp-hero-video-wrap" onclick="lpPlayHeroVideo()" style="position:relative; max-width:420px; margin:0 auto; border-radius:24px; overflow:hidden; box-shadow:0 18px 44px rgba(30,58,95,.14); aspect-ratio:9/16; cursor:pointer">
           <img id="hero-video-capa" src="/img/hero-frame-9x16.jpg" alt="Capa do vídeo Faz &amp; Conta" loading="eager" style="width:100%; height:100%; object-fit:cover; display:block">
-          <div id="lp-hero-play-btn" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none">
-            <div style="position:relative; width:78px; height:78px; display:flex; align-items:center; justify-content:center">
-              <div data-anim="1" style="position:absolute; inset:0; border-radius:50%; background:rgba(253,249,239,.75); animation:fc-pulse 2.8s ease-out infinite"></div>
-              <div style="position:relative; width:78px; height:78px; border-radius:50%; background:rgba(253,249,239,.94); box-shadow:0 10px 26px rgba(30,58,95,.22); display:flex; align-items:center; justify-content:center">
-                <div style="width:0; height:0; margin-left:6px; border-style:solid; border-width:14px 0 14px 24px; border-color:transparent transparent transparent #F47C5A"></div>
+          <div id="lp-hero-play-btn" style="position:absolute; inset:0; pointer-events:none">
+            <div data-anim="1" style="position:absolute; left:50%; top:58%; transform:translate(-50%,-50%) scale(1.08); width:180px; height:180px; border-radius:28px; background:rgba(253,249,239,.55); animation:fc-pulse 2.8s ease-out infinite"></div>
+            <div style="position:absolute; left:50%; top:58%; transform:translate(-50%,-50%); width:172px; background:#FDF9EF; border-radius:20px; box-shadow:0 14px 34px rgba(30,58,95,.28); overflow:hidden; text-align:center">
+              <div style="padding:16px 14px 12px">
+                <div style="width:44px; height:44px; margin:0 auto 8px; border-radius:50%; background:#F5CE66; display:flex; align-items:center; justify-content:center">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E3A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+                </div>
+                <p style="font-family:Fredoka, sans-serif; font-weight:600; font-size:15px; line-height:1.2; color:#1E3A5F; margin:0">O vídeo já começou</p>
+              </div>
+              <div style="background:#F47C5A; padding:10px 8px">
+                <p style="font-family:Fredoka, sans-serif; font-weight:700; font-size:13px; letter-spacing:.03em; color:#fff; margin:0">CLIQUE PARA ASSISTIR</p>
               </div>
             </div>
           </div>
