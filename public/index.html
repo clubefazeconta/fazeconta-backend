@@ -57,6 +57,10 @@
   @media (min-width: 860px) {
     [data-desk-nav] { display: flex !important; }
     [data-mob-nav] { display: none !important; }
+    #lp-hero-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "top media" "rest media"; }
+    [data-hero-top] { grid-area: top; }
+    [data-hero-media] { grid-area: media; }
+    [data-hero-rest] { grid-area: rest; align-self: start; }
     [data-box-title-mob] { display: none !important; }
     #lp-box-title-desk { text-align: left; font-size: clamp(1.4rem, 2.8vw, 1.8rem); }
     [data-box-textcol] { order: 0; }
@@ -94,8 +98,12 @@
     #lp-hero-title { font-size: 1.7rem !important; }
     #lp-hero-social { font-size: 13px !important; }
 
-    /* Vídeo antes do texto no celular — a pessoa vê o vídeo primeiro ao entrar */
-    [data-hero-media] { order: -1; }
+    /* Hero no celular: empilha em 3 partes — topo (badge+título), vídeo,
+       resto (parágrafo+botões+prova social) — nessa ordem específica. */
+    #lp-hero-grid { grid-template-columns: 1fr !important; grid-template-areas: "top" "media" "rest" !important; }
+    [data-hero-top] { grid-area: top; }
+    [data-hero-media] { grid-area: media; }
+    [data-hero-rest] { grid-area: rest; }
     #consciencia { padding-top: 32px !important; }
     #metodo { padding-top: 40px !important; }
     #box { padding-top: 40px !important; }
@@ -113,7 +121,7 @@
        o que deixava a altura calculada (~746px pela proporção 9:16) maior que
        a tela em muitos aparelhos, cortando o vídeo. Agora limitamos pela altura
        da tela, e a largura se ajusta sozinha pela proporção. */
-    #lp-hero-video-wrap { height: 65vh !important; max-height: 520px !important; width: auto !important; max-width: 92vw !important; }
+    #lp-hero-video-wrap { height: 60vh !important; max-height: 520px !important; width: auto !important; max-width: 92vw !important; }
   }
 </style>
 </head>
@@ -169,24 +177,10 @@
       
     </div>
 
-    <div style="position:relative; max-width:1160px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:48px; align-items:center; padding-bottom:120px">
-      <div data-reveal="1" data-hero-text="1">
+    <div id="lp-hero-grid" style="position:relative; max-width:1160px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:48px; align-items:center; padding-bottom:120px">
+      <div data-reveal="1" data-hero-top="1">
         <div style="display:inline-flex; align-items:center; gap:8px; background:#F5CE66; color:#1E3A5F; font-size:13px; font-weight:600; padding:8px 16px; border-radius:16px">Para famílias com crianças de 2 a 10 anos</div>
         <h1 id="lp-hero-title" style="font-family:Fredoka, sans-serif; font-weight:600; font-size:clamp(2rem, 4.6vw, 2.9rem); line-height:1.12; letter-spacing:-.01em; margin:22px 0 0; text-wrap:pretty">O jeito mais significativo de construir memórias com nossas crianças.</h1>
-        <p style="font-size:clamp(1rem, 1.6vw, 1.15rem); line-height:1.6; max-width:34ch; margin:20px 0 0; color:rgba(30,58,95,.85); text-wrap:pretty">Transforme o tempo juntos hoje nas lembranças que seu filho vai guardar para sempre.</p>
-        <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:34px">
-          <a href="#metodo" style="background:#F47C5A; color:#fff; font-weight:700; font-size:17px; padding:18px 34px; border-radius:50px; box-shadow:0 6px 16px rgba(244,124,90,.28); transition:transform .2s ease, box-shadow .2s ease" class="lp-hv-1">Conhecer a box</a>
-          <a href="/carrinho?plano=men" style="border:2px solid #1E3A5F; color:#1E3A5F; font-weight:700; font-size:17px; padding:16px 32px; border-radius:50px; transition:transform .2s ease, box-shadow .2s ease" class="lp-hv-2">Assinar</a>
-        </div>
-        <div data-anim="1" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:26px; animation:fc-rise .7s ease-out .35s both">
-          <div style="display:flex; align-items:center" aria-hidden="true">
-            <span style="width:42px; height:42px; margin-left:0; border-radius:50%; background:#F47C5A; color:#fff; border:3px solid #FDF9EF; display:flex; align-items:center; justify-content:center; font-family:Fredoka, sans-serif; font-weight:600; font-size:16px; line-height:1">M</span>
-            <span style="width:42px; height:42px; margin-left:-12px; border-radius:50%; background:#F5CE66; color:#1E3A5F; border:3px solid #FDF9EF; display:flex; align-items:center; justify-content:center; font-family:Fredoka, sans-serif; font-weight:600; font-size:16px; line-height:1">A</span>
-            <span style="width:42px; height:42px; margin-left:-12px; border-radius:50%; background:#8CC9F0; color:#1E3A5F; border:3px solid #FDF9EF; display:flex; align-items:center; justify-content:center; font-family:Fredoka, sans-serif; font-weight:600; font-size:16px; line-height:1">L</span>
-            <span style="width:42px; height:42px; margin-left:-12px; border-radius:50%; background:#1E3A5F; color:#fff; border:3px solid #FDF9EF; display:flex; align-items:center; justify-content:center; font-family:Fredoka, sans-serif; font-weight:600; font-size:16px; line-height:1">C</span>
-          </div>
-          <p id="lp-hero-social" style="font-size:15px; font-weight:500; line-height:1.4; margin:0; max-width:22ch">+100 famílias já vivem essa experiência</p>
-        </div>
       </div>
 
       <div data-reveal="1" data-hero-media="1" style="position:relative">
@@ -200,6 +194,23 @@
           </button>
         </div>
         <p style="font-size:12px; color:rgba(30,58,95,.6); margin:14px 4px 0; text-align:center">Vídeo demonstrativo, cerca de 40s, com legenda.</p>
+      </div>
+
+      <div data-reveal="1" data-hero-rest="1">
+        <p style="font-size:clamp(1rem, 1.6vw, 1.15rem); line-height:1.6; max-width:34ch; margin:0; color:rgba(30,58,95,.85); text-wrap:pretty">Transforme o tempo juntos hoje nas lembranças que seu filho vai guardar para sempre.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:34px">
+          <a href="#metodo" style="background:#F47C5A; color:#fff; font-weight:700; font-size:17px; padding:18px 34px; border-radius:50px; box-shadow:0 6px 16px rgba(244,124,90,.28); transition:transform .2s ease, box-shadow .2s ease" class="lp-hv-1">Conhecer a box</a>
+          <a href="/carrinho?plano=men" style="border:2px solid #1E3A5F; color:#1E3A5F; font-weight:700; font-size:17px; padding:16px 32px; border-radius:50px; transition:transform .2s ease, box-shadow .2s ease" class="lp-hv-2">Assinar</a>
+        </div>
+        <div data-anim="1" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:26px; animation:fc-rise .7s ease-out .35s both">
+          <div style="display:flex; align-items:center" aria-hidden="true">
+            <span style="width:42px; height:42px; margin-left:0; border-radius:50%; background:#F47C5A; color:#fff; border:3px solid #FDF9EF; display:flex; align-items:center; justify-content:center; font-family:Fredoka, sans-serif; font-weight:600; font-size:16px; line-height:1">M</span>
+            <span style="width:42px; height:42px; margin-left:-12px; border-radius:50%; background:#F5CE66; color:#1E3A5F; border:3px solid #FDF9EF; display:flex; align-items:center; justify-content:center; font-family:Fredoka, sans-serif; font-weight:600; font-size:16px; line-height:1">A</span>
+            <span style="width:42px; height:42px; margin-left:-12px; border-radius:50%; background:#8CC9F0; color:#1E3A5F; border:3px solid #FDF9EF; display:flex; align-items:center; justify-content:center; font-family:Fredoka, sans-serif; font-weight:600; font-size:16px; line-height:1">L</span>
+            <span style="width:42px; height:42px; margin-left:-12px; border-radius:50%; background:#1E3A5F; color:#fff; border:3px solid #FDF9EF; display:flex; align-items:center; justify-content:center; font-family:Fredoka, sans-serif; font-weight:600; font-size:16px; line-height:1">C</span>
+          </div>
+          <p id="lp-hero-social" style="font-size:15px; font-weight:500; line-height:1.4; margin:0; max-width:22ch">+100 famílias já vivem essa experiência</p>
+        </div>
       </div>
     </div>
 
