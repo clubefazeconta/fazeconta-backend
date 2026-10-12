@@ -134,7 +134,8 @@ button{font:inherit}
 #lp-mobile-menu a{display:block;padding:14px 20px;color:#1E3A5F;font-family:Fredoka,sans-serif;font-size:18px;font-weight:500}
 
 /* ---- depoimentos ---- */
-.depo-row{display:flex;gap:14px;overflow-x:auto;padding:4px clamp(20px,5cqi,80px) 8px 0}
+.depo-row{display:flex;gap:14px;overflow-x:auto;padding:4px clamp(20px,5cqi,80px) 8px 0;justify-content:center}
+@container (max-width: 700px){ .depo-row{justify-content:flex-start} }
 .depo-card{flex:0 0 clamp(200px,26cqi,320px);aspect-ratio:9/16;border-radius:24px;background:#1E3A5F;overflow:hidden;position:relative}
 .depo-card .lp-depo-embed{position:absolute;inset:0;background:#000}
 
