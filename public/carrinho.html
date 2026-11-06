@@ -178,7 +178,6 @@ input:focus,select:focus{border-color:var(--laranja)}
     <div class="card">
       <div class="caderno-foto"><img src="/img/cadernos-cores.webp" alt="Caderno Faz e Conta nas cores Marrom, Rosa, Creme e Azul"></div>
       <div class="caderno-btns" id="caderno-btns"></div>
-      <div class="cor-sel-display" id="sel-caderno">Nenhuma cor selecionada</div>
     </div>
     <div class="nav-btns">
       <button class="btn-prox" onclick="irEtapa2()">Próximo: Família →</button>
@@ -432,7 +431,6 @@ function selecionarCaderno(nome){
     o.classList.toggle('sel',on);
     o.querySelector('button').textContent=on?'✓ Escolhido':'Quero esse';
   });
-  document.getElementById('sel-caderno').textContent='✓ Caderno '+nome+' selecionado';
 }
 function irEtapa2(){
   if(!estado.cor_caderno){mostrarToast('Escolha a cor do seu caderno');return;}
