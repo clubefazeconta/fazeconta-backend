@@ -64,10 +64,15 @@ body{font-family:'Inter',sans-serif;background:#FAF7F0;color:#1A1A1A;min-height:
 .cor-nome{font-size:11px;color:var(--mut);text-align:center;margin-top:4px;font-weight:500}
 .cor-item{display:flex;flex-direction:column;align-items:center;gap:2px}
 .cor-sel-display{font-size:13px;color:var(--marinho);font-weight:600;margin-top:8px;min-height:20px}
-.diario-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.diario-foto{border-radius:14px;overflow:hidden;background:var(--areia2);aspect-ratio:3/4}
-.diario-foto img{width:100%;height:100%;object-fit:cover;display:block}
-.diario-opcoes{display:flex;flex-direction:column;gap:20px}
+.caderno-foto{position:relative;border-radius:14px;overflow:hidden;background:var(--areia2)}
+.caderno-foto img{width:100%;height:auto;display:block}
+.caderno-btns{position:relative;height:84px;margin-top:14px}
+.caderno-opt{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:24%}
+.caderno-opt .cn{font-size:13px;font-weight:700;color:var(--marinho)}
+.caderno-opt button{width:100%;max-width:130px;border:2px solid var(--laranja,#FF6B35);background:#fff;color:var(--laranja,#FF6B35);font-weight:700;font-size:13px;padding:9px 6px;border-radius:100px;cursor:pointer;transition:.15s;font-family:inherit}
+.caderno-opt button:hover{background:rgba(255,107,53,.08)}
+.caderno-opt.sel button{background:var(--laranja,#FF6B35);color:#fff}
+.cor-sel-display{text-align:center}
 .campo-label{font-size:12px;font-weight:700;color:var(--marinho);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
 .membro-card{background:var(--areia2);border-radius:14px;padding:20px;margin-bottom:14px;position:relative;border:1px solid var(--borda)}
 .membro-card.fixo{background:#fff;border:1.5px solid var(--verde)}
@@ -130,8 +135,8 @@ input:focus,select:focus{border-color:var(--laranja)}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--marinho);color:#fff;padding:12px 24px;border-radius:100px;font-size:13px;font-weight:600;z-index:9999;transition:transform .3s;pointer-events:none;white-space:nowrap}
 .toast.show{transform:translateX(-50%) translateY(0)}
 @media(max-width:600px){
-  .diario-wrap{grid-template-columns:1fr}
-  .diario-foto{aspect-ratio:16/9;margin-bottom:16px}
+  .caderno-opt button{font-size:10.5px;padding:8px 2px;white-space:nowrap}
+  .caderno-opt .cn{font-size:11px}
   .form-row{grid-template-columns:1fr}
   .nav-btns{flex-direction:column}
   .btn-voltar-etapa{order:2}
@@ -154,7 +159,7 @@ input:focus,select:focus{border-color:var(--laranja)}
 
 <div class="progress-wrap">
   <div class="progress-steps">
-    <div class="ps active" id="ps1"><div class="ps-circle">1</div><div class="ps-label">Diário</div></div>
+    <div class="ps active" id="ps1"><div class="ps-circle">1</div><div class="ps-label">Caderno</div></div>
     <div class="ps-line" id="pl1"></div>
     <div class="ps" id="ps2"><div class="ps-circle">2</div><div class="ps-label">Família</div></div>
     <div class="ps-line" id="pl2"></div>
@@ -168,24 +173,12 @@ input:focus,select:focus{border-color:var(--laranja)}
 
   <!-- ETAPA 1 -->
   <div class="etapa ativa" id="etapa1">
-    <h1 class="etapa-titulo">Personalize seu Diário ✨</h1>
-    <p class="etapa-sub">O Diário da Família é personalizado do jeito de vocês. Escolha as cores que mais gostam.</p>
+    <h1 class="etapa-titulo">Escolha seu Caderno Faz e Conta ✨</h1>
+    <p class="etapa-sub">Escolha a cor do Caderno Faz e Conta de vocês.</p>
     <div class="card">
-      <div class="diario-wrap">
-        <div class="diario-foto"><img src="/img/diario-carrinho.webp" alt="Diário da Família" loading="lazy"></div>
-        <div class="diario-opcoes">
-          <div>
-            <div class="campo-label" style="font-size:13px">Cor do Disco</div>
-            <div class="cores-grid" id="cores-disco"></div>
-            <div class="cor-sel-display" id="sel-disco">Nenhuma cor selecionada</div>
-          </div>
-          <div>
-            <div class="campo-label" style="font-size:13px">Cor do Elástico</div>
-            <div class="cores-grid" id="cores-elastico"></div>
-            <div class="cor-sel-display" id="sel-elastico">Nenhuma cor selecionada</div>
-          </div>
-        </div>
-      </div>
+      <div class="caderno-foto"><img src="/img/cadernos-cores.webp" alt="Caderno Faz e Conta nas cores Marrom, Rosa, Creme e Azul"></div>
+      <div class="caderno-btns" id="caderno-btns"></div>
+      <div class="cor-sel-display" id="sel-caderno">Nenhuma cor selecionada</div>
     </div>
     <div class="nav-btns">
       <button class="btn-prox" onclick="irEtapa2()">Próximo: Família →</button>
@@ -337,11 +330,8 @@ input:focus,select:focus{border-color:var(--laranja)}
       <div class="resumo-row">
         <div class="resumo-icon" style="background:rgba(46,139,139,.1)">📒</div>
         <div>
-          <div class="resumo-label">Diário personalizado</div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <div style="display:flex;align-items:center;gap:5px"><div id="r-disco-cor" style="width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.1)"></div><span class="resumo-val" id="r-disco-nome">—</span></div>
-            <span style="color:var(--mut);font-size:12px">·</span>
-            <div style="display:flex;align-items:center;gap:5px"><div id="r-elastico-cor" style="width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.1)"></div><span class="resumo-val" id="r-elastico-nome">—</span></div>
+          <div class="resumo-label">Caderno Faz e Conta</div>
+          <div style="display:flex;align-items:center;gap:5px"><div id="r-cor-cor" style="width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.1)"></div><span class="resumo-val" id="r-cor-nome">—</span></div>
           </div>
         </div>
       </div>
@@ -382,9 +372,15 @@ function escapeHtml(str) {
   return div.innerHTML;
 }
 
+const CADERNOS=[
+  {nome:'Marrom',hex:'#9a6240',left:15},
+  {nome:'Rosa',hex:'#e8a58f',left:39.5},
+  {nome:'Creme',hex:'#ebe5d8',left:63},
+  {nome:'Azul',hex:'#8fd3e8',left:87},
+];
 // ── ESTADO ────────────────────────────────────────────────────────
 const estado={
-  etapa:1,cor_disco:null,cor_elastico:null,plano:'men',cores:[],
+  etapa:1,cor_caderno:null,plano:'men',
   membros:[
     {tipo:'adulto',nome:'',data_nascimento:'',genero:'',fixo:true},
     {tipo:'crianca',nome:'',data_nascimento:'',genero:'',fixo:true},
@@ -394,13 +390,7 @@ const estado={
 
 // ── INIT ──────────────────────────────────────────────────────────
 (async()=>{
-  try{
-    const r=await fetch('/api/cores');
-    if(r.ok){const d=await r.json();estado.cores=Array.isArray(d)?d:[];}
-  }catch(e){console.warn(e);}
-  if(!estado.cores.length){
-    document.getElementById('cores-disco').innerHTML='<p style="font-size:13px;color:#e55">Erro ao carregar cores. Recarregue a página.</p>';
-  } else renderizarCores();
+  renderizarCadernos();
   // Pré-calcular financeiro
   await calcularFinanceiro();
 })();
@@ -425,33 +415,28 @@ function irEtapa(n){
 }
 
 // ── ETAPA 1: CORES ────────────────────────────────────────────────
-function renderizarCores(){
-  const dc=document.getElementById('cores-disco');const el=document.getElementById('cores-elastico');
-  dc.innerHTML='';el.innerHTML='';
-  estado.cores.forEach(cor=>{
-    if(cor.tipo==='Ambos'||cor.tipo==='Disco')dc.appendChild(criarBotaoCor(cor,'disco'));
-    if(cor.tipo==='Ambos'||cor.tipo==='Elástico')el.appendChild(criarBotaoCor(cor,'elastico'));
+function renderizarCadernos(){
+  const box=document.getElementById('caderno-btns');box.innerHTML='';
+  CADERNOS.forEach(c=>{
+    const o=document.createElement('div');o.className='caderno-opt';o.style.left=c.left+'%';o.setAttribute('data-nome',c.nome);
+    const n=document.createElement('div');n.className='cn';n.textContent=c.nome;
+    const b=document.createElement('button');b.type='button';b.textContent='Quero esse';
+    b.setAttribute('aria-label','Quero o caderno '+c.nome);
+    b.onclick=()=>selecionarCaderno(c.nome);
+    o.appendChild(n);o.appendChild(b);box.appendChild(o);
   });
 }
-function criarBotaoCor(cor,campo){
-  const wrap=document.createElement('div');wrap.className='cor-item';
-  const btn=document.createElement('button');btn.className='cor-btn';btn.title=cor.nome;
-  btn.setAttribute('data-nome',cor.nome);
-  if(cor.hex){btn.style.background=cor.hex;if(['#fafafa','#f6d7ef','#ffbd59'].includes(cor.hex.toLowerCase()))btn.style.boxShadow='inset 0 0 0 1px rgba(0,0,0,.15)';}
-  else btn.classList.add('cor-sortido');
-  btn.onclick=()=>selecionarCor(cor,campo);
-  const nome=document.createElement('div');nome.className='cor-nome';nome.textContent=cor.nome;
-  wrap.appendChild(btn);wrap.appendChild(nome);return wrap;
-}
-function selecionarCor(cor,campo){
-  estado['cor_'+campo]=cor.nome;
-  document.getElementById('cores-'+campo).querySelectorAll('.cor-btn').forEach(b=>b.classList.remove('sel'));
-  document.getElementById('cores-'+campo).querySelectorAll('[data-nome="'+cor.nome+'"]').forEach(b=>b.classList.add('sel'));
-  document.getElementById('sel-'+campo).textContent='✓ '+cor.nome+' selecionado';
+function selecionarCaderno(nome){
+  estado.cor_caderno=nome;
+  document.querySelectorAll('.caderno-opt').forEach(o=>{
+    const on=o.getAttribute('data-nome')===nome;
+    o.classList.toggle('sel',on);
+    o.querySelector('button').textContent=on?'✓ Escolhido':'Quero esse';
+  });
+  document.getElementById('sel-caderno').textContent='✓ Caderno '+nome+' selecionado';
 }
 function irEtapa2(){
-  if(!estado.cor_disco){mostrarToast('Escolha uma cor para o disco');return;}
-  if(!estado.cor_elastico){mostrarToast('Escolha uma cor para o elástico');return;}
+  if(!estado.cor_caderno){mostrarToast('Escolha a cor do seu caderno');return;}
   renderizarMembros();irEtapa(2);
 }
 
@@ -610,8 +595,8 @@ async function verResumo(){
       headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
       body:JSON.stringify({
         nome,email,whats,plano:'men',status:'lead',
-        cor_disco:estado.cor_disco||'',
-        cor_elastico:estado.cor_elastico||'',
+        cor_disco:estado.cor_caderno||'',
+        cor_elastico:estado.cor_caderno||'',
         endereco_rua:rua,
         endereco_numero:numero,
         endereco_complemento:document.getElementById('dados-comp').value.trim(),
@@ -684,8 +669,8 @@ async function finalizarCadastro(){
       body:JSON.stringify({
         nome,email,whats,plano:'men',extras,
         cupom:estado.cupomAtivo?.codigo||null,
-        cor_disco:estado.cor_disco||'',
-        cor_elastico:estado.cor_elastico||'',
+        cor_disco:estado.cor_caderno||'',
+        cor_elastico:estado.cor_caderno||'',
         endereco,
         assinanteId:estado.assinanteId||null,
         detalhes_carrinho:montarDetalhesCarrinho(),
@@ -701,12 +686,9 @@ async function finalizarCadastro(){
 
 function renderizarConfirmacao(nome,email,whats,endereco){
   // Cores
-  const corD=estado.cores.find(c=>c.nome===estado.cor_disco);
-  const corE=estado.cores.find(c=>c.nome===estado.cor_elastico);
-  const rDC=document.getElementById('r-disco-cor');const rDN=document.getElementById('r-disco-nome');
-  const rEC=document.getElementById('r-elastico-cor');const rEN=document.getElementById('r-elastico-nome');
-  if(rDC&&corD){rDC.style.background=corD.hex||'#ccc';rDN.textContent='Disco '+corD.nome;}
-  if(rEC&&corE){rEC.style.background=corE.hex||'#ccc';rEN.textContent='Elástico '+corE.nome;}
+  const corC=CADERNOS.find(c=>c.nome===estado.cor_caderno);
+  const rCC=document.getElementById('r-cor-cor');const rCN=document.getElementById('r-cor-nome');
+  if(rCC&&corC){rCC.style.background=corC.hex;rCN.textContent='Caderno '+corC.nome;}
   // Membros
   const lista=document.getElementById('r-membros');lista.innerHTML='';
   estado.membros.forEach(m=>{
