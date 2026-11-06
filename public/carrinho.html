@@ -66,11 +66,12 @@ body{font-family:'Inter',sans-serif;background:#FAF7F0;color:#1A1A1A;min-height:
 .cor-sel-display{font-size:13px;color:var(--marinho);font-weight:600;margin-top:8px;min-height:20px}
 .caderno-foto{position:relative;border-radius:14px;overflow:hidden;background:var(--areia2)}
 .caderno-foto img{width:100%;height:auto;display:block}
-.caderno-btns{position:relative;height:84px;margin-top:14px}
+.caderno-btns{position:relative;height:68px;margin-top:14px}
 .caderno-opt{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:24%}
 .caderno-opt .cn{font-size:13px;font-weight:700;color:var(--marinho)}
 .caderno-opt button{width:100%;max-width:130px;border:2px solid var(--laranja,#FF6B35);background:#fff;color:var(--laranja,#FF6B35);font-weight:700;font-size:13px;padding:9px 6px;border-radius:100px;cursor:pointer;transition:.15s;font-family:inherit}
 .caderno-opt button:hover{background:rgba(255,107,53,.08)}
+.caderno-opt .bm{display:none}
 .caderno-opt.sel button{background:var(--laranja,#FF6B35);color:#fff}
 .cor-sel-display{text-align:center}
 .campo-label{font-size:12px;font-weight:700;color:var(--marinho);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
@@ -135,7 +136,12 @@ input:focus,select:focus{border-color:var(--laranja)}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--marinho);color:#fff;padding:12px 24px;border-radius:100px;font-size:13px;font-weight:600;z-index:9999;transition:transform .3s;pointer-events:none;white-space:nowrap}
 .toast.show{transform:translateX(-50%) translateY(0)}
 @media(max-width:600px){
-  .caderno-opt button{font-size:10.5px;padding:8px 2px;white-space:nowrap}
+  .caderno-opt{width:23%}
+  .caderno-btns{height:46px}
+  .caderno-opt .cn{display:none}
+  .caderno-opt .bd{display:none}
+  .caderno-opt .bm{display:inline}
+  .caderno-opt button{font-size:10px;padding:8px 2px;white-space:nowrap}
   .caderno-opt .cn{font-size:11px}
   .form-row{grid-template-columns:1fr}
   .nav-btns{flex-direction:column}
@@ -418,7 +424,7 @@ function renderizarCadernos(){
   CADERNOS.forEach(c=>{
     const o=document.createElement('div');o.className='caderno-opt';o.style.left=c.left+'%';o.setAttribute('data-nome',c.nome);
     const n=document.createElement('div');n.className='cn';n.textContent=c.nome;
-    const b=document.createElement('button');b.type='button';b.textContent='Quero esse';
+    const b=document.createElement('button');b.type='button';b.innerHTML='<span class="bd">Quero esse</span><span class="bm"></span>';b.querySelector('.bm').textContent=c.nome;
     b.setAttribute('aria-label','Quero o caderno '+c.nome);
     b.onclick=()=>selecionarCaderno(c.nome);
     o.appendChild(n);o.appendChild(b);box.appendChild(o);
@@ -429,7 +435,7 @@ function selecionarCaderno(nome){
   document.querySelectorAll('.caderno-opt').forEach(o=>{
     const on=o.getAttribute('data-nome')===nome;
     o.classList.toggle('sel',on);
-    o.querySelector('button').textContent=on?'✓ Escolhido':'Quero esse';
+    o.querySelector('.bd').textContent=on?'✓ Escolhido':'Quero esse';o.querySelector('.bm').textContent=(on?'✓ ':'')+o.getAttribute('data-nome');
   });
 }
 function irEtapa2(){
