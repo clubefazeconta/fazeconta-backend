@@ -65,15 +65,21 @@ body{font-family:'Inter',sans-serif;background:#FAF7F0;color:#1A1A1A;min-height:
 .cor-item{display:flex;flex-direction:column;align-items:center;gap:2px}
 .cor-sel-display{font-size:13px;color:var(--marinho);font-weight:600;margin-top:8px;min-height:20px}
 .lead-aviso{font-size:12px;color:var(--mut);margin:10px 0 0}
-.caderno-foto{position:relative;border-radius:14px;overflow:hidden;background:var(--areia2)}
-.caderno-foto img{width:100%;height:auto;display:block}
-.caderno-btns{position:relative;height:68px;margin-top:14px}
-.caderno-opt{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:24%}
-.caderno-opt .cn{font-size:13px;font-weight:700;color:var(--marinho)}
-.caderno-opt button{width:100%;max-width:130px;border:2px solid var(--laranja,#FF6B35);background:#fff;color:var(--laranja,#FF6B35);font-weight:700;font-size:13px;padding:9px 6px;border-radius:100px;cursor:pointer;transition:.15s;font-family:inherit}
+.car{position:relative}
+.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:14px}
+.car-track::-webkit-scrollbar{display:none}
+.caderno-opt{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.caderno-opt img{width:100%;max-width:420px;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:var(--areia2);display:block}
+.caderno-opt .cn{font-size:16px;font-weight:700;color:var(--marinho)}
+.caderno-opt button{width:100%;max-width:240px;border:2px solid var(--laranja,#FF6B35);background:#fff;color:var(--laranja,#FF6B35);font-weight:700;font-size:15px;padding:12px 8px;border-radius:100px;cursor:pointer;font-family:inherit}
 .caderno-opt button:hover{background:rgba(255,107,53,.08)}
-.caderno-opt .bm{display:none}
 .caderno-opt.sel button{background:var(--laranja,#FF6B35);color:#fff}
+.car-seta{position:absolute;top:calc(min(100%,420px)/2 - 20px);width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:20px;color:var(--marinho);cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center}
+.car-seta.ant{left:6px}.car-seta.prox{right:6px}
+.car-seta[disabled]{opacity:.35;cursor:default}
+.car-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.car-dot{width:10px;height:10px;border-radius:50%;border:none;padding:0;background:#d8cfc0;cursor:pointer}
+.car-dot.on{background:var(--laranja,#FF6B35)}
 .cor-sel-display{text-align:center}
 .campo-label{font-size:12px;font-weight:700;color:var(--marinho);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
 .membro-card{background:var(--areia2);border-radius:14px;padding:20px;margin-bottom:14px;position:relative;border:1px solid var(--borda)}
@@ -137,13 +143,6 @@ input:focus,select:focus{border-color:var(--laranja)}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--marinho);color:#fff;padding:12px 24px;border-radius:100px;font-size:13px;font-weight:600;z-index:9999;transition:transform .3s;pointer-events:none;white-space:nowrap}
 .toast.show{transform:translateX(-50%) translateY(0)}
 @media(max-width:600px){
-  .caderno-opt{width:23%}
-  .caderno-btns{height:46px}
-  .caderno-opt .cn{display:none}
-  .caderno-opt .bd{display:none}
-  .caderno-opt .bm{display:inline}
-  .caderno-opt button{font-size:10px;padding:8px 2px;white-space:nowrap}
-  .caderno-opt .cn{font-size:11px}
   .form-row{grid-template-columns:1fr}
   .nav-btns{flex-direction:column}
   .btn-voltar-etapa{order:2}
@@ -192,8 +191,12 @@ input:focus,select:focus{border-color:var(--laranja)}
       <button class="btn-prox" id="btn-lead" onclick="continuarEmail()">Continuar →</button>
     </div>
     <div class="card" id="bloco-cores" style="display:none">
-      <div class="caderno-foto"><img src="/img/cadernos-cores.webp" alt="Caderno Faz e Conta nas cores Marrom, Rosa, Creme e Azul"></div>
-      <div class="caderno-btns" id="caderno-btns"></div>
+      <div class="car">
+        <button type="button" class="car-seta ant" id="car-ant" aria-label="Caderno anterior">‹</button>
+        <div class="car-track" id="car-track" tabindex="0" aria-label="Cores do Caderno Faz e Conta"></div>
+        <button type="button" class="car-seta prox" id="car-prox" aria-label="Próximo caderno">›</button>
+      </div>
+      <div class="car-dots" id="car-dots"></div>
     </div>
     <div class="nav-btns" id="nav-cores" style="display:none">
       <button class="btn-prox" onclick="irEtapa2()">Próximo: Família →</button>
@@ -430,22 +433,39 @@ function irEtapa(n){
 
 // ── ETAPA 1: CORES ────────────────────────────────────────────────
 function renderizarCadernos(){
-  const box=document.getElementById('caderno-btns');box.innerHTML='';
-  CADERNOS.forEach(c=>{
-    const o=document.createElement('div');o.className='caderno-opt';o.style.left=c.left+'%';o.setAttribute('data-nome',c.nome);
+  const tr=document.getElementById('car-track'),dots=document.getElementById('car-dots');
+  tr.innerHTML='';dots.innerHTML='';
+  CADERNOS.forEach((c,i)=>{
+    const o=document.createElement('div');o.className='caderno-opt';o.setAttribute('data-nome',c.nome);
+    const im=document.createElement('img');im.src='/img/caderno-'+c.nome.toLowerCase()+'.webp';im.alt='Caderno Faz e Conta '+c.nome;im.loading=i?'lazy':'eager';
     const n=document.createElement('div');n.className='cn';n.textContent=c.nome;
-    const b=document.createElement('button');b.type='button';b.innerHTML='<span class="bd">Quero esse</span><span class="bm"></span>';b.querySelector('.bm').textContent=c.nome;
+    const b=document.createElement('button');b.type='button';b.innerHTML='<span class="bd">Quero esse</span>';
     b.setAttribute('aria-label','Quero o caderno '+c.nome);
     b.onclick=()=>selecionarCaderno(c.nome);
-    o.appendChild(n);o.appendChild(b);box.appendChild(o);
+    o.appendChild(im);o.appendChild(n);o.appendChild(b);tr.appendChild(o);
+    const d=document.createElement('button');d.type='button';d.className='car-dot';d.setAttribute('aria-label',c.nome);
+    d.onclick=()=>irSlide(i);dots.appendChild(d);
   });
+  tr.addEventListener('scroll',atualizarCarrossel,{passive:true});
+  document.getElementById('car-ant').onclick=()=>irSlide(slideAtual()-1);
+  document.getElementById('car-prox').onclick=()=>irSlide(slideAtual()+1);
+  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){irSlide(slideAtual()+1);e.preventDefault();}if(e.key==='ArrowLeft'){irSlide(slideAtual()-1);e.preventDefault();}});
+  atualizarCarrossel();
+}
+function slideAtual(){const tr=document.getElementById('car-track');return Math.round(tr.scrollLeft/(tr.clientWidth||1));}
+function irSlide(i){const tr=document.getElementById('car-track');i=Math.max(0,Math.min(CADERNOS.length-1,i));tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'});}
+function atualizarCarrossel(){
+  const i=slideAtual();
+  document.querySelectorAll('.car-dot').forEach((d,k)=>d.classList.toggle('on',k===i));
+  document.getElementById('car-ant').disabled=i<=0;
+  document.getElementById('car-prox').disabled=i>=CADERNOS.length-1;
 }
 function selecionarCaderno(nome){
   estado.cor_caderno=nome;
   document.querySelectorAll('.caderno-opt').forEach(o=>{
     const on=o.getAttribute('data-nome')===nome;
     o.classList.toggle('sel',on);
-    o.querySelector('.bd').textContent=on?'✓ Escolhido':'Quero esse';o.querySelector('.bm').textContent=(on?'✓ ':'')+o.getAttribute('data-nome');
+    o.querySelector('.bd').textContent=on?'✓ Escolhido':'Quero esse';
   });
 }
 async function continuarEmail(){
