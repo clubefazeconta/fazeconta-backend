@@ -64,6 +64,7 @@ body{font-family:'Inter',sans-serif;background:#FAF7F0;color:#1A1A1A;min-height:
 .cor-nome{font-size:11px;color:var(--mut);text-align:center;margin-top:4px;font-weight:500}
 .cor-item{display:flex;flex-direction:column;align-items:center;gap:2px}
 .cor-sel-display{font-size:13px;color:var(--marinho);font-weight:600;margin-top:8px;min-height:20px}
+.lead-aviso{font-size:12px;color:var(--mut);margin:10px 0 0}
 .caderno-foto{position:relative;border-radius:14px;overflow:hidden;background:var(--areia2)}
 .caderno-foto img{width:100%;height:auto;display:block}
 .caderno-btns{position:relative;height:68px;margin-top:14px}
@@ -180,12 +181,21 @@ input:focus,select:focus{border-color:var(--laranja)}
   <!-- ETAPA 1 -->
   <div class="etapa ativa" id="etapa1">
     <h1 class="etapa-titulo">Escolha seu Caderno Faz e Conta ✨</h1>
-    <p class="etapa-sub">Escolha a cor do Caderno Faz e Conta de vocês.</p>
-    <div class="card">
+    <p class="etapa-sub" id="etapa1-sub">Para começar, qual é o seu e-mail?</p>
+    <div class="card" id="bloco-email">
+      <label class="campo-label" for="lead-email">Seu e-mail</label>
+      <input type="email" id="lead-email" placeholder="seu@email.com" autocomplete="email" inputmode="email">
+      <div class="erro-msg" id="erro-lead-email"></div>
+      <p class="lead-aviso">Usaremos seu e-mail para falar sobre sua assinatura.</p>
+    </div>
+    <div class="nav-btns" id="nav-email">
+      <button class="btn-prox" id="btn-lead" onclick="continuarEmail()">Continuar →</button>
+    </div>
+    <div class="card" id="bloco-cores" style="display:none">
       <div class="caderno-foto"><img src="/img/cadernos-cores.webp" alt="Caderno Faz e Conta nas cores Marrom, Rosa, Creme e Azul"></div>
       <div class="caderno-btns" id="caderno-btns"></div>
     </div>
-    <div class="nav-btns">
+    <div class="nav-btns" id="nav-cores" style="display:none">
       <button class="btn-prox" onclick="irEtapa2()">Próximo: Família →</button>
     </div>
   </div>
@@ -438,6 +448,36 @@ function selecionarCaderno(nome){
     o.querySelector('.bd').textContent=on?'✓ Escolhido':'Quero esse';o.querySelector('.bm').textContent=(on?'✓ ':'')+o.getAttribute('data-nome');
   });
 }
+async function continuarEmail(){
+  const inp=document.getElementById('lead-email');
+  const email=inp.value.trim();
+  const erro=document.getElementById('erro-lead-email');
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){erro.textContent='E-mail inválido';return;}
+  erro.textContent='';
+  const btn=document.getElementById('btn-lead');
+  if(btn.disabled)return;
+  btn.disabled=true;btn.textContent='Aguarde...';
+  try{
+    const r=await fetch('/api/assinantes',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+      body:JSON.stringify({email,plano:'men',status:'lead'})
+    });
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&d.id)estado.assinanteId=d.id;
+    else console.warn('Lead não criado:',d);
+  }catch(e){console.warn('Erro ao criar lead:',e.message);}
+  estado.email_lead=email;
+  const campo=document.getElementById('dados-email');
+  if(campo&&!campo.value)campo.value=email;
+  document.getElementById('bloco-email').style.display='none';
+  document.getElementById('nav-email').style.display='none';
+  document.getElementById('bloco-cores').style.display='block';
+  document.getElementById('nav-cores').style.display='flex';
+  document.getElementById('etapa1-sub').textContent='Escolha a cor do Caderno Faz e Conta de vocês.';
+}
+document.getElementById('lead-email').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();continuarEmail();}});
+
 function irEtapa2(){
   if(!estado.cor_caderno){mostrarToast('Escolha a cor do seu caderno');return;}
   renderizarMembros();irEtapa(2);
