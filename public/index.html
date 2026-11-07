@@ -304,6 +304,11 @@ section:not(#topo) > .wrap > *, .lift{animation:rvIn linear both;animation-timel
 @media (prefers-reduced-motion: reduce){.float,.fly,.wiggle,.peek{animation:none !important}}
 @container (max-width: 760px){
 .hx{grid-template-columns:minmax(0,1fr) !important;grid-template-areas:"text" "art" "act" !important;padding:24px 20px 64px !important;row-gap:22px !important}
+.hx{display:flex !important;flex-direction:column !important;z-index:1}
+.hx-text,.hx-act{width:100%;box-sizing:border-box;flex:none}
+.hx-text{order:1}
+.hx-art{flex:none;align-self:stretch;order:2}
+.hx-act{order:3}
 .hx-art{width:100% !important;margin:6px 0 0 !important;justify-self:stretch !important}
 .hx-photo{border-width:7px;border-radius:20px !important}
 .hx-tape{width:70px;height:22px;top:-10px}
