@@ -24,7 +24,7 @@ async function calcularTotalBackend({ plano, extras, cupom }) {
   if (!planoInfo) throw new Error('Plano inválido');
 
   const precoBase = parseFloat(planoInfo.preco_promo || planoInfo.preco);
-  const valorExtras = (extras || 0) * 25;
+  const valorExtras = (extras || 0) * 15;
   const subtotal = precoBase + valorExtras;
   const frete = planoInfo.frete_gratis ? 0 : parseFloat(planoInfo.frete || 0);
 

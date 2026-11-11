@@ -69,7 +69,7 @@ router.post('/api/cupons/calcular', async (req, res) => {
       precoPromo && precoPromo < precoOriginal ? precoOriginal - precoPromo : 0;
 
     const numExtras = parseInt(extras) || 0;
-    const valorExtras = numExtras * 25;
+    const valorExtras = numExtras * 15;
     const subtotal = precoBase + valorExtras;
     const frete = planoInfo.frete_gratis ? 0 : parseFloat(planoInfo.frete || 0);
 

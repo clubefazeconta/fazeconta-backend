@@ -286,6 +286,11 @@ input:focus,select:focus{border-color:var(--laranja)}
             <div class="erro-msg" id="erro-dados-whats"></div>
           </div>
           <div class="form-group">
+            <label for="dados-cpf">CPF *</label>
+            <input type="text" id="dados-cpf" inputmode="numeric" placeholder="000.000.000-00" oninput="mascaraCPF(this)">
+            <div class="erro-msg" id="erro-dados-cpf"></div>
+          </div>
+          <div class="form-group">
             <label for="dados-email">E-mail *</label>
             <input type="email" id="dados-email" placeholder="seu@email.com">
             <div class="erro-msg" id="erro-dados-email"></div>
@@ -513,7 +518,7 @@ function criarCardMembro(m,idx){
   card.className='membro-card'+(m.fixo?' fixo':'');card.id='membro-card-'+idx;
   const tipoBadge=m.tipo==='adulto'?'badge-adulto':m.tipo==='crianca'?'badge-crianca':'badge-extra';
   const tipoLabel=m.tipo==='adulto'?'👤 Adulto':m.tipo==='crianca'?'🧒 Criança':'➕ Membro Extra';
-  const tituloCard=m.fixo?(m.tipo==='adulto'?'(incluso)':'(inclusa)'):'+R$ 25,00';
+  const tituloCard=m.fixo?(m.tipo==='adulto'?'(incluso)':'(inclusa)'):'+R$ 15,00';
   card.innerHTML=`
     <div class="membro-header">
       <span class="membro-badge ${tipoBadge}">${tipoLabel}</span>
@@ -633,6 +638,7 @@ async function verResumo(){
   const nome=document.getElementById('dados-nome').value.trim();
   const whats=document.getElementById('dados-whats').value.trim();
   const email=document.getElementById('dados-email').value.trim();
+  const cpf=document.getElementById('dados-cpf').value.trim();
   const rua=document.getElementById('dados-rua').value.trim();
   const numero=document.getElementById('dados-numero').value.trim();
   const cidade=document.getElementById('dados-cidade').value.trim();
@@ -641,6 +647,7 @@ async function verResumo(){
   if(!nome){document.getElementById('erro-dados-nome').textContent='Obrigatório';ok=false;}else document.getElementById('erro-dados-nome').textContent='';
   if(!whats||whats.replace(/\D/g,'').length<10){document.getElementById('erro-dados-whats').textContent='WhatsApp inválido';ok=false;}else document.getElementById('erro-dados-whats').textContent='';
   if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('erro-dados-email').textContent='E-mail inválido';ok=false;}else document.getElementById('erro-dados-email').textContent='';
+  if(!cpfValido(cpf)){document.getElementById('erro-dados-cpf').textContent='CPF inválido';ok=false;}else document.getElementById('erro-dados-cpf').textContent='';
   if(!rua){document.getElementById('erro-rua').textContent='Obrigatório';ok=false;}else document.getElementById('erro-rua').textContent='';
   if(!numero){document.getElementById('erro-numero').textContent='Obrigatório';ok=false;}else document.getElementById('erro-numero').textContent='';
   if(!cidade){document.getElementById('erro-cidade').textContent='Obrigatório';ok=false;}else document.getElementById('erro-cidade').textContent='';
@@ -657,7 +664,7 @@ async function verResumo(){
       method:'POST',
       headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
       body:JSON.stringify({
-        nome,email,whats,plano:'men',status:'lead',
+        nome,email,whats,cpf,plano:'men',status:'lead',
         cor_disco:estado.cor_caderno||'',
         cor_elastico:estado.cor_caderno||'',
         endereco_rua:rua,
@@ -825,6 +832,8 @@ function dispararConfetes(){
 }
 
 // ── UTILS ─────────────────────────────────────────────────────────
+function mascaraCPF(el){let v=el.value.replace(/\D/g,'').substring(0,11);if(v.length>9)v=v.replace(/(\d{3})(\d{3})(\d{3})(\d{0,2})/,'$1.$2.$3-$4');else if(v.length>6)v=v.replace(/(\d{3})(\d{3})(\d{0,3})/,'$1.$2.$3');else if(v.length>3)v=v.replace(/(\d{3})(\d{0,3})/,'$1.$2');el.value=v;}
+function cpfValido(c){c=(c||'').replace(/\D/g,'');if(c.length!==11||/^(\d)\1{10}$/.test(c))return false;for(let t=9;t<11;t++){let s=0;for(let i=0;i<t;i++)s+=parseInt(c[i])*(t+1-i);const d=(s*10)%11%10;if(d!==parseInt(c[t]))return false;}return true;}
 function mascaraWhats(el){let v=el.value.replace(/\D/g,'').substring(0,11);if(v.length>6)v=v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');else if(v.length>2)v=v.replace(/(\d{2})(\d{0,5})/,'($1) $2');else if(v.length)v=v.replace(/(\d{0,2})/,'($1');el.value=v;}
 function mascaraCEP(el){let v=el.value.replace(/\D/g,'').substring(0,8);v=v.replace(/(\d{5})(\d)/,'$1-$2');el.value=v;}
 async function buscarCEP(){
