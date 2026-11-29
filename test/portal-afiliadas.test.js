@@ -94,6 +94,7 @@ test('portal consolida acessos e isola cupons, leads e sessões', async () => {
   const app = express();
   app.use(express.json());
   app.use(require('../src/routes/afiliadas'));
+  app.use(require('../src/routes/cupons'));
   app.use(require('../src/routes/assinantes'));
   const server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -171,6 +172,7 @@ test('portal consolida acessos e isola cupons, leads e sessões', async () => {
     assert.deepEqual(painel.cupons[0], {
       codigo: 'ANA5',
       desconto: 5,
+      disponivel: true,
       acessos: 5,
       leads: 1,
       assinaturas: 1,
@@ -222,6 +224,47 @@ test('portal consolida acessos e isola cupons, leads e sessões', async () => {
     });
     assert.doesNotMatch(JSON.stringify(painel), /cliente|confidencial|BIA5|pg-/i);
 
+    preencher('cupons', 'INDICA', {
+      Código: texto('title', 'INDICA'),
+      Afiliado: { relation: [{ id: 'ana' }] },
+      Ativo: { checkbox: true },
+      'Desconto %': { number: 0 },
+    });
+    const validacao = await requisitar('cupons/validar', { codigo: 'indica' });
+    assert.equal(validacao.status, 200);
+    assert.equal((await validacao.json()).desconto_pct, 0);
+    const semCupom = await requisitar('cupons/calcular', { plano: 'men', extras: 0 });
+    const comCupom = await requisitar('cupons/calcular', {
+      plano: 'men',
+      extras: 0,
+      cupom: 'INDICA',
+    });
+    assert.equal(semCupom.status, 200);
+    assert.equal(comCupom.status, 200);
+    assert.deepEqual(await comCupom.json(), await semCupom.json());
+    assert.equal((await requisitar('afiliadas/acessos', { codigo: 'INDICA' })).status, 204);
+    const cadastro = await requisitar('assinantes', {
+      email: 'indicada@example.com',
+      cupom: 'INDICA',
+    });
+    assert.equal(cadastro.status, 201);
+    const indicada = porId((await cadastro.json()).id);
+    assert.ok(indicada.properties['Data da indicação'].date.start);
+    indicada.properties.Status = status('Ativo');
+    const atualizado = await requisitar('afiliadas/painel', undefined, cookie);
+    assert.equal(atualizado.status, 200);
+    const { cupons } = await atualizado.json();
+    assert.deepEqual(
+      cupons.find((cupom) => cupom.codigo === 'INDICA'),
+      {
+        codigo: 'INDICA',
+        disponivel: true,
+        desconto: 0,
+        acessos: 1,
+        leads: 1,
+        assinaturas: 1,
+      },
+    );
     assert.equal((await requisitar('afiliadas/logout', {}, cookie)).status, 204);
     assert.equal((await requisitar('afiliadas/painel', undefined, cookie)).status, 401);
   } finally {

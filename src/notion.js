@@ -376,17 +376,18 @@ function lerTexto(propriedade) {
 }
 
 function descontoCupom(cupom) {
-  if (!cupom?.properties.Ativo?.checkbox) return 0;
+  if (!cupom?.properties.Ativo?.checkbox) return null;
   const usos = cupom.properties['Usos disponíveis']?.number;
-  if (usos != null && usos <= 0) return 0;
+  if (usos != null && usos <= 0) return null;
   const desconto = cupom.properties['Desconto %']?.number;
-  if (!(desconto > 0 && desconto <= 100)) return 0;
+  if (desconto === 0 && cupom.properties.Afiliado?.relation?.length) return 0;
+  if (!(desconto > 0 && desconto <= 100)) return null;
   return desconto < 1 ? desconto * 100 : desconto;
 }
 
 async function buscarCupomValido(codigo) {
   const cupom = await buscarCupom(codigo);
-  return descontoCupom(cupom) ? cupom : null;
+  return descontoCupom(cupom) !== null ? cupom : null;
 }
 
 function diaSaoPaulo(data) {
@@ -452,10 +453,12 @@ async function metricasAfiliado(afiliadoId, agora = new Date()) {
   })) {
     const codigo = lerTexto(cupom.properties.Código);
     if (!codigo) continue;
+    const desconto = descontoCupom(cupom);
     cupons.push({
       id: cupom.id,
       codigo,
-      desconto: descontoCupom(cupom),
+      desconto: desconto ?? 0,
+      disponivel: desconto !== null,
       acessos: 0,
       leads: 0,
       assinaturas: 0,
@@ -668,6 +671,7 @@ module.exports = {
   atualizarStatusPagamento,
   buscarCupom,
   buscarCupomValido,
+  descontoCupom,
   lerTexto,
   registrarAcessoAfiliado,
   metricasAfiliado,

@@ -73,13 +73,16 @@ function mostrarPainel({ cupons, historico, resumoMensal }) {
   for (const cupom of cupons) {
     const item = document.createElement('li');
     const titulo = document.createElement('strong');
-    titulo.textContent =
-      cupom.codigo +
-      (cupom.desconto
-        ? ' · ' + contar.format(cupom.desconto) + '% de desconto'
-        : ' · Indisponível');
+    const disponivel = cupom.disponivel ?? Boolean(cupom.desconto);
+    let situacao = 'Indisponível';
+    if (disponivel) {
+      situacao = cupom.desconto
+        ? contar.format(cupom.desconto) + '% de desconto'
+        : 'Só rastreamento';
+    }
+    titulo.textContent = cupom.codigo + ' · ' + situacao;
     item.append(titulo);
-    if (cupom.desconto) {
+    if (disponivel) {
       const link = document.createElement('a');
       const url = new URL('/', location.origin);
       url.searchParams.set('cupom', cupom.codigo);
