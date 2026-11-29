@@ -121,7 +121,12 @@ function mostrarPainel({ cupons, historico, resumoMensal, metricasMensais }) {
   }
   linha('totais', ['Total', ...Object.values(totais).map((valor) => contar.format(valor))]);
   for (const lead of historico) {
-    linha('leads', [lead.data, lead.cupom, lead.assinatura ? 'Assinatura ativa' : 'Indicação']);
+    linha('leads', [
+      lead.idAssinante ?? '—',
+      lead.data,
+      lead.cupom,
+      lead.assinatura ? 'Assinatura ativa' : 'Indicação',
+    ]);
   }
   porId('sem-leads').hidden = Boolean(historico.length);
   porId('tabela-leads').hidden = !historico.length;

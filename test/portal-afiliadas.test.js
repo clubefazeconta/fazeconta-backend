@@ -156,6 +156,7 @@ test('portal consolida acessos e isola cupons, leads e sessões', async () => {
     for (let i = 1; i <= 11; i++) {
       preencher('assinantes', 'historico-' + i, {
         Nome: texto('title', 'Cliente confidencial'),
+        ID: { unique_id: { number: i, prefix: 'FEC' } },
         Cupom: texto('rich_text', 'ANA10'),
         Status: status('Lead'),
         'Data da indicação': { date: { start: '2020-11-' + String(i).padStart(2, '0') } },
@@ -225,7 +226,9 @@ test('portal consolida acessos e isola cupons, leads e sessões', async () => {
       assinaturas: 0,
     });
 
+    assert.equal(painel.historico[0].idAssinante, null);
     assert.deepEqual(painel.historico[1], {
+      idAssinante: 'FEC-11',
       cupom: 'ANA10',
       data: '11/11/2020',
       assinatura: false,

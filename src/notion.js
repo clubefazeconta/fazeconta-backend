@@ -496,7 +496,14 @@ async function metricasAfiliado(afiliadoId, agora = new Date()) {
       const metricasMes = obterMes(mesSaoPaulo(data));
       metricasMes.leads++;
       if (assinatura) metricasMes.assinaturas++;
+      const identificador = lead.properties.ID?.unique_id;
+      let idAssinante = null;
+      if (identificador?.number != null) {
+        const prefixo = identificador.prefix ? identificador.prefix + '-' : '';
+        idAssinante = prefixo + identificador.number;
+      }
       historico.push({
+        idAssinante,
         cupom: cupom.codigo,
         data: diaSaoPaulo(
           new Date(
