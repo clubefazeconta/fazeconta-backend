@@ -46,7 +46,18 @@ function linha(tabela, valores) {
   for (const valor of valores) linha.insertCell().textContent = valor;
 }
 
-function mostrarPainel({ cupons, historico }) {
+function mostrarPainel({ cupons, historico, resumoMensal }) {
+  if (resumoMensal) {
+    const mes = new Intl.DateTimeFormat('pt-BR', {
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(new Date(resumoMensal.mes + '-01T00:00:00Z'));
+    porId('titulo-resumo').textContent = 'Métricas de ' + mes;
+  }
+  for (const campo of ['acessos', 'leads', 'assinaturas']) {
+    porId('mes-' + campo).textContent = resumoMensal ? contar.format(resumoMensal[campo]) : '—';
+  }
   login.hidden = tentar.hidden = true;
   sair.hidden = painel.hidden = false;
   const lista = porId('cupons');
