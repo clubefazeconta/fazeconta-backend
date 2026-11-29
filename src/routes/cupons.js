@@ -29,18 +29,13 @@ router.post(
 
       const ativo = cupom.properties['Ativo']?.checkbox;
       const usosDispo = cupom.properties['Usos disponíveis']?.number ?? null;
-      let descontoPct = cupom.properties['Desconto %']?.number || 0;
-
-      // Normalizar: se vier como fração (0.05 → 5%)
-      if (descontoPct > 0 && descontoPct < 1) descontoPct = descontoPct * 100;
-
-      const descricao =
-        cupom.properties['Descrição']?.rich_text?.[0]?.text?.content || '';
+      const descontoPct = notion.descontoCupom(cupom);
+      const descricao = cupom.properties['Descrição']?.rich_text?.[0]?.text?.content || '';
 
       if (!ativo) return res.status(400).json({ error: 'Cupom inválido ou expirado.' });
       if (usosDispo !== null && usosDispo <= 0)
         return res.status(400).json({ error: 'Cupom inválido ou expirado.' });
-      if (!descontoPct)
+      if (descontoPct === null)
         return res.status(400).json({ error: 'Cupom sem desconto configurado.' });
 
       res.json({ codigo, desconto_pct: descontoPct, descricao });

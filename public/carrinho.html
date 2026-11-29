@@ -625,9 +625,12 @@ async function aplicarCupom({automatico=false}={}){
   try{
     const r=await fetch('/api/cupons/validar',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({codigo})});
     const d=await r.json();
-    if(r.ok&&d.desconto_pct){
+    if(r.ok&&Number.isFinite(d.desconto_pct)){
       estado.cupomAtivo={codigo,desconto_pct:d.desconto_pct};
-      ok.style.display='block';ok.textContent='✓ Cupom aplicado — '+d.desconto_pct+'% de desconto';
+      ok.style.display='block';
+      ok.textContent=d.desconto_pct>0
+        ? '✓ Cupom aplicado — '+d.desconto_pct+'% de desconto'
+        : '✓ Código de indicação registrado';
       await calcularFinanceiro();
     } else {
       if(!automatico){err.style.display='block';err.textContent=d.error||'Cupom inválido ou expirado';}
