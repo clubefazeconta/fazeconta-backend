@@ -37,6 +37,7 @@ function mostrarLogin() {
   login.hidden = false;
   porId('cupons').replaceChildren();
   porId('totais').replaceChildren();
+  porId('metricas-mensais').replaceChildren();
   porId('leads').replaceChildren();
   abrirAba('inicio');
 }
@@ -46,14 +47,19 @@ function linha(tabela, valores) {
   for (const valor of valores) linha.insertCell().textContent = valor;
 }
 
-function mostrarPainel({ cupons, historico, resumoMensal }) {
+const formatoMes = new Intl.DateTimeFormat('pt-BR', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+function formatarMes(mes) {
+  return formatoMes.format(new Date(mes + '-01T00:00:00Z'));
+}
+
+function mostrarPainel({ cupons, historico, resumoMensal, metricasMensais }) {
   if (resumoMensal) {
-    const mes = new Intl.DateTimeFormat('pt-BR', {
-      month: 'long',
-      year: 'numeric',
-      timeZone: 'UTC',
-    }).format(new Date(resumoMensal.mes + '-01T00:00:00Z'));
-    porId('titulo-resumo').textContent = 'Métricas de ' + mes;
+    porId('titulo-resumo').textContent = 'Métricas de ' + formatarMes(resumoMensal.mes);
   }
   for (const campo of ['acessos', 'leads', 'assinaturas']) {
     porId('mes-' + campo).textContent = resumoMensal ? contar.format(resumoMensal[campo]) : '—';
@@ -63,7 +69,16 @@ function mostrarPainel({ cupons, historico, resumoMensal }) {
   const lista = porId('cupons');
   lista.replaceChildren();
   porId('totais').replaceChildren();
+  porId('metricas-mensais').replaceChildren();
   porId('leads').replaceChildren();
+  for (const mes of metricasMensais ?? (resumoMensal ? [resumoMensal] : [])) {
+    linha('metricas-mensais', [
+      formatarMes(mes.mes),
+      contar.format(mes.acessos),
+      contar.format(mes.leads),
+      contar.format(mes.assinaturas),
+    ]);
+  }
   if (!cupons.length) {
     const vazio = document.createElement('li');
     vazio.textContent = 'Nenhum cupom vinculado.';
@@ -106,7 +121,12 @@ function mostrarPainel({ cupons, historico, resumoMensal }) {
   }
   linha('totais', ['Total', ...Object.values(totais).map((valor) => contar.format(valor))]);
   for (const lead of historico) {
-    linha('leads', [lead.data, lead.cupom, lead.assinatura ? 'Assinatura ativa' : 'Indicação']);
+    linha('leads', [
+      lead.idAssinante ?? '—',
+      lead.data,
+      lead.cupom,
+      lead.assinatura ? 'Assinatura ativa' : 'Indicação',
+    ]);
   }
   porId('sem-leads').hidden = Boolean(historico.length);
   porId('tabela-leads').hidden = !historico.length;

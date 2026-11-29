@@ -7,7 +7,7 @@
     <title>Portal de Afiliadas | Faz&amp;Conta</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/afiliadas.css?v=2" />
-    <script src="/afiliadas.js?v=4" defer></script>
+    <script src="/afiliadas.js?v=6" defer></script>
   </head>
   <body>
     <header class="cabecalho">
@@ -68,8 +68,25 @@
           <ul id="cupons" class="cupons"></ul>
         </section>
         <section id="metricas" aria-labelledby="titulo-metricas" hidden>
-          <h2 id="titulo-metricas">Métricas por cupom</h2>
-          <p>A coluna Assinaturas conta as indicações com status Ativo no momento.</p>
+          <h2 id="titulo-metricas">Histórico mensal</h2>
+          <p>
+            Em cada mês, a coluna Assinaturas conta as indicações daquele período que estão ativas
+            hoje.
+          </p>
+          <div class="tabela" tabindex="0" role="region" aria-label="Histórico mensal">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Mês</th>
+                  <th scope="col">Acessos</th>
+                  <th scope="col">Leads</th>
+                  <th scope="col">Assinaturas</th>
+                </tr>
+              </thead>
+              <tbody id="metricas-mensais"></tbody>
+            </table>
+          </div>
+          <h2>Acumulado por cupom</h2>
           <div class="tabela" tabindex="0" role="region" aria-label="Métricas por cupom">
             <table>
               <thead>
@@ -95,6 +112,7 @@
             <table>
               <thead>
                 <tr>
+                  <th scope="col">ID do assinante</th>
                   <th scope="col">Data</th>
                   <th scope="col">Cupom</th>
                   <th scope="col">Situação</th>
