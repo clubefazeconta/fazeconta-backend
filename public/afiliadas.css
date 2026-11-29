@@ -140,3 +140,20 @@ tbody tr {
 #criterio-assinaturas {
   margin-bottom: 28px;
 }
+
+.filtro-cupom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filtro-cupom select {
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #e8dce9;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}

@@ -32,12 +32,16 @@ function abrirAba(aba) {
   }
 }
 
+const filtroCupom = porId('filtro-cupom');
+
 function mostrarLogin() {
   painel.hidden = sair.hidden = tentar.hidden = true;
   login.hidden = false;
   porId('cupons').replaceChildren();
   porId('totais').replaceChildren();
   porId('metricas-mensais').replaceChildren();
+  filtroCupom.onchange = null;
+  filtroCupom.length = 1;
   porId('leads').replaceChildren();
   abrirAba('inicio');
 }
@@ -57,7 +61,37 @@ function formatarMes(mes) {
   return formatoMes.format(new Date(mes + '-01T00:00:00Z'));
 }
 
-function mostrarPainel({ cupons, historico, resumoMensal, metricasMensais }) {
+function mostrarHistoricoMensal(totais, porCupom) {
+  filtroCupom.length = 1;
+  for (const { codigo } of porCupom) {
+    const opcao = document.createElement('option');
+    opcao.value = codigo;
+    opcao.textContent = codigo;
+    filtroCupom.append(opcao);
+  }
+  filtroCupom.disabled = !porCupom.length;
+  filtroCupom.onchange = () => {
+    const selecionado = porCupom.find(({ codigo }) => codigo === filtroCupom.value);
+    porId('metricas-mensais').replaceChildren();
+    for (const mes of selecionado?.meses ?? totais) {
+      linha('metricas-mensais', [
+        formatarMes(mes.mes),
+        contar.format(mes.acessos),
+        contar.format(mes.leads),
+        contar.format(mes.assinaturas),
+      ]);
+    }
+  };
+  filtroCupom.onchange();
+}
+
+function mostrarPainel({
+  cupons,
+  historico,
+  resumoMensal,
+  metricasMensais,
+  metricasMensaisPorCupom = [],
+}) {
   if (resumoMensal) {
     porId('titulo-resumo').textContent = 'Métricas de ' + formatarMes(resumoMensal.mes);
   }
@@ -69,16 +103,11 @@ function mostrarPainel({ cupons, historico, resumoMensal, metricasMensais }) {
   const lista = porId('cupons');
   lista.replaceChildren();
   porId('totais').replaceChildren();
-  porId('metricas-mensais').replaceChildren();
   porId('leads').replaceChildren();
-  for (const mes of metricasMensais ?? (resumoMensal ? [resumoMensal] : [])) {
-    linha('metricas-mensais', [
-      formatarMes(mes.mes),
-      contar.format(mes.acessos),
-      contar.format(mes.leads),
-      contar.format(mes.assinaturas),
-    ]);
-  }
+  mostrarHistoricoMensal(
+    metricasMensais ?? (resumoMensal ? [resumoMensal] : []),
+    metricasMensaisPorCupom,
+  );
   if (!cupons.length) {
     const vazio = document.createElement('li');
     vazio.textContent = 'Nenhum cupom vinculado.';

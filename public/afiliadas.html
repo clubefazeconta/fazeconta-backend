@@ -6,8 +6,8 @@
     <meta name="robots" content="noindex" />
     <title>Portal de Afiliadas | Faz&amp;Conta</title>
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/afiliadas.css?v=2" />
-    <script src="/afiliadas.js?v=6" defer></script>
+    <link rel="stylesheet" href="/afiliadas.css?v=3" />
+    <script src="/afiliadas.js?v=7" defer></script>
   </head>
   <body>
     <header class="cabecalho">
@@ -66,6 +66,27 @@
           </p>
           <h2 id="titulo-cupons">Seus cupons e links</h2>
           <ul id="cupons" class="cupons"></ul>
+          <h2>Últimos 10 leads</h2>
+          <p id="sem-leads" hidden>Nenhum lead registrado.</p>
+          <div
+            class="tabela"
+            id="tabela-leads"
+            tabindex="0"
+            role="region"
+            aria-label="Últimos leads"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">ID do assinante</th>
+                  <th scope="col">Data</th>
+                  <th scope="col">Cupom</th>
+                  <th scope="col">Situação</th>
+                </tr>
+              </thead>
+              <tbody id="leads"></tbody>
+            </table>
+          </div>
         </section>
         <section id="metricas" aria-labelledby="titulo-metricas" hidden>
           <h2 id="titulo-metricas">Histórico mensal</h2>
@@ -73,6 +94,12 @@
             Em cada mês, a coluna Assinaturas conta as indicações daquele período que estão ativas
             hoje.
           </p>
+          <div class="filtro-cupom">
+            <label for="filtro-cupom">Cupom</label>
+            <select id="filtro-cupom">
+              <option value="">Todos os cupons</option>
+            </select>
+          </div>
           <div class="tabela" tabindex="0" role="region" aria-label="Histórico mensal">
             <table>
               <thead>
@@ -98,27 +125,6 @@
                 </tr>
               </thead>
               <tbody id="totais"></tbody>
-            </table>
-          </div>
-          <h2>Últimos 10 leads</h2>
-          <p id="sem-leads" hidden>Nenhum lead registrado.</p>
-          <div
-            class="tabela"
-            id="tabela-leads"
-            tabindex="0"
-            role="region"
-            aria-label="Últimos leads"
-          >
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">ID do assinante</th>
-                  <th scope="col">Data</th>
-                  <th scope="col">Cupom</th>
-                  <th scope="col">Situação</th>
-                </tr>
-              </thead>
-              <tbody id="leads"></tbody>
             </table>
           </div>
         </section>

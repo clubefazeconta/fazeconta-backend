@@ -218,6 +218,25 @@ test('portal consolida acessos e isola cupons, leads e sessões', async () => {
         { mes: '2020-10', acessos: 9, leads: 0, assinaturas: 0 },
       ],
     );
+    const porCupom = new Map(
+      novembro.metricasMensaisPorCupom.map(({ codigo, meses }) => [codigo, meses]),
+    );
+    assert.equal(porCupom.has('BIA5'), false);
+    assert.deepEqual(
+      porCupom.get('ANA5').find(({ mes }) => mes === '2020-11'),
+      {
+        mes: '2020-11',
+        acessos: 3,
+        leads: 1,
+        assinaturas: 1,
+      },
+    );
+    assert.deepEqual(porCupom.get('ANA10'), [
+      { mes: '2020-11', acessos: 0, leads: 11, assinaturas: 0 },
+    ]);
+    assert.deepEqual(porCupom.get('EXPIRADO'), [
+      { mes: '2020-11', acessos: 0, leads: 0, assinaturas: 0 },
+    ]);
     const semCupons = await metricasAfiliado('sem-cupons', fimDoMes);
     assert.deepEqual(semCupons.resumoMensal, {
       mes: '2020-11',
