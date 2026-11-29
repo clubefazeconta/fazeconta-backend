@@ -13,6 +13,7 @@ const assinantesRouter = require('./routes/assinantes');
 const checkoutRouter = require('./routes/checkout');
 const webhookRouter = require('./routes/webhook');
 const cuponsRouter = require('./routes/cupons');
+const afiliadasRouter = require('./routes/afiliadas');
 const asaasRouter  = require('./routes/asaas');
 
 // ── Validação de variáveis obrigatórias ────────────────────────────────────
@@ -125,6 +126,7 @@ app.use(checkoutRouter);
 app.use(webhookRouter);
 app.use(cuponsRouter);
 app.use(asaasRouter);
+app.use(afiliadasRouter);
 
 // ── Arquivos estáticos (DEPOIS das rotas /api) ─────────────────────────────
 app.use(express.static(path.join(__dirname, '../public'), {
@@ -151,6 +153,9 @@ app.get('/checkout-asaas', (_req, res) => {
 });
 app.get('/obrigado-asaas', (_req, res) => {
   res.sendFile(path.join(__dirname, '../public/obrigado-asaas.html'));
+});
+app.get('/afiliadas', (_req, res) => {
+  res.sendFile(path.join(__dirname, '../public/afiliadas.html'));
 });
 app.get('/carrinho', (_req, res) => {
   res.sendFile(path.join(__dirname, '../public/carrinho.html'));

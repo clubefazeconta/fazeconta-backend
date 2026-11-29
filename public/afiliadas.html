@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Portal de Afiliadas | Faz&amp;Conta</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/afiliadas.css" />
+    <script src="/afiliadas.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecalho">
+      <a href="/" aria-label="Site Faz e Conta"
+        ><img src="/img/logo-faz-e-conta-v2.png" alt="Faz e Conta"
+      /></a>
+      <button id="sair" type="button" hidden>Sair</button>
+    </header>
+    <main>
+      <h1>Portal de Afiliadas</h1>
+      <p id="mensagem" role="status" aria-live="polite"></p>
+      <form id="login" hidden>
+        <label for="email">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          autocomplete="username"
+          maxlength="200"
+          required
+        />
+        <label for="senha">Senha</label>
+        <input
+          id="senha"
+          type="password"
+          name="senha"
+          autocomplete="current-password"
+          maxlength="128"
+          required
+        />
+        <button type="submit">Entrar</button>
+      </form>
+      <div id="painel" hidden>
+        <nav aria-label="Portal">
+          <button id="aba-inicio" type="button" aria-pressed="true">Início</button>
+          <button id="aba-metricas" type="button" aria-pressed="false">Métricas</button>
+        </nav>
+        <section id="inicio" aria-labelledby="titulo-cupons">
+          <h2 id="titulo-cupons">Seus cupons e links</h2>
+          <ul id="cupons" class="cupons"></ul>
+        </section>
+        <section id="metricas" aria-labelledby="titulo-metricas" hidden>
+          <h2 id="titulo-metricas">Métricas por cupom</h2>
+          <p>A coluna Assinaturas conta as indicações com status Ativo no momento.</p>
+          <div class="tabela" tabindex="0" role="region" aria-label="Métricas por cupom">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Cupom</th>
+                  <th scope="col">Acessos</th>
+                  <th scope="col">Leads</th>
+                  <th scope="col">Assinaturas</th>
+                </tr>
+              </thead>
+              <tbody id="totais"></tbody>
+            </table>
+          </div>
+          <h2>Últimos 10 leads</h2>
+          <p id="sem-leads" hidden>Nenhum lead registrado.</p>
+          <div
+            class="tabela"
+            id="tabela-leads"
+            tabindex="0"
+            role="region"
+            aria-label="Últimos leads"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Data</th>
+                  <th scope="col">Cupom</th>
+                  <th scope="col">Situação</th>
+                </tr>
+              </thead>
+              <tbody id="leads"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <button id="tentar" type="button" hidden>Tentar novamente</button>
+    </main>
+  </body>
+</html>

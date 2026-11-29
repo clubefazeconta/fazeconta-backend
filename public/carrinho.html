@@ -317,7 +317,7 @@ input:focus,select:focus{border-color:var(--laranja)}
       <div class="card">
         <div class="card-titulo">Cupom de desconto</div>
         <div class="cupom-row">
-          <input type="text" id="cupom-input" placeholder="Código do cupom" style="text-transform:uppercase">
+          <input type="text" id="cupom-input" maxlength="50" placeholder="Código do cupom" style="text-transform:uppercase">
           <button class="btn-cupom" onclick="aplicarCupom()">Aplicar</button>
         </div>
         <div id="cupom-ok" class="cupom-ok" style="display:none"></div>
@@ -483,10 +483,11 @@ async function continuarEmail(){
   if(btn.disabled)return;
   btn.disabled=true;btn.textContent='Aguarde...';
   try{
+    await cupomInicial;
     const r=await fetch('/api/assinantes',{
       method:'POST',
       headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
-      body:JSON.stringify({email,plano:'men',status:'lead'})
+      body:JSON.stringify({email,plano:'men',status:'lead',cupom:estado.cupomAtivo?.codigo})
     });
     const d=await r.json().catch(()=>({}));
     if(r.ok&&d.id)estado.assinanteId=d.id;
@@ -616,7 +617,7 @@ function montarDetalhesCarrinho(){
   return linhas.join('\n');
 }
 
-async function aplicarCupom(){
+async function aplicarCupom({automatico=false}={}){
   const codigo=document.getElementById('cupom-input').value.trim().toUpperCase();
   const ok=document.getElementById('cupom-ok');const err=document.getElementById('cupom-err');
   ok.style.display='none';err.style.display='none';
@@ -629,10 +630,23 @@ async function aplicarCupom(){
       ok.style.display='block';ok.textContent='✓ Cupom aplicado — '+d.desconto_pct+'% de desconto';
       await calcularFinanceiro();
     } else {
-      err.style.display='block';err.textContent=d.error||'Cupom inválido ou expirado';
+      if(!automatico){err.style.display='block';err.textContent=d.error||'Cupom inválido ou expirado';}
     }
-  }catch(e){err.style.display='block';err.textContent='Erro ao validar cupom';}
+  }catch(e){if(!automatico){err.style.display='block';err.textContent='Erro ao validar cupom';}}
 }
+
+async function aplicarIndicacao(){
+  let codigo=new URLSearchParams(location.search).get('cupom');
+  if(!codigo){
+    try{codigo=sessionStorage.getItem('fazeconta.cupom-indicacao');}catch{}
+  }
+  if(!codigo||codigo.length>50)return;
+  const campo=document.getElementById('cupom-input');
+  campo.value=codigo;
+  await aplicarCupom({automatico:true});
+  if(!estado.cupomAtivo&&campo.value===codigo)campo.value='';
+}
+const cupomInicial=aplicarIndicacao();
 
 async function verResumo(){
   const nome=document.getElementById('dados-nome').value.trim();

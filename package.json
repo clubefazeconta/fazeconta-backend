@@ -7,8 +7,10 @@
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
     "lint": "eslint src/",
+    "test": "node --test",
     "lint:fix": "eslint src/ --fix",
-    "format": "prettier --write src/ public/"
+    "format": "prettier --write src/ public/",
+    "portal:hash": "node src/gerar-hash-portal.js"
   },
   "dependencies": {
     "@notionhq/client": "^2.2.15",
