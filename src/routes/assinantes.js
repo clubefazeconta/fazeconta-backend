@@ -11,6 +11,7 @@ const validarAssinante = [
   body('whats').optional().isString().isLength({ min: 10, max: 20 }).withMessage('WhatsApp inválido'),
   body('cpf').optional().isString().isLength({ min: 11, max: 14 }).withMessage('CPF inválido'),
   body('plano').optional().isIn(['exp', 'men']).withMessage('Plano inválido'),
+  body('cupom').optional({ values: 'null' }).isString().isLength({ max: 50 }),
   body('cor_disco').optional().isString().isLength({ max: 50 }),
   body('cor_elastico').optional().isString().isLength({ max: 50 }),
 ];
@@ -32,7 +33,13 @@ router.post('/api/assinantes', validarAssinante, handleValidationErrors, async (
       }
     }
 
-    const resultado = await notion.upsertAssinante(dados);
+    dados.status = 'lead';
+    dados.cupom = dados.cupom?.toUpperCase();
+    delete dados.ref_afiliado;
+    const resultado = await notion.upsertAssinante({ ...dados, cadastroCarrinho: true });
+    if (resultado.cadastroProtegido) {
+      return res.status(409).json({ error: 'Este e-mail já está cadastrado.' });
+    }
     res.status(resultado.criado ? 201 : 200).json({ id: resultado.id });
   } catch (err) {
     console.error('POST /api/assinantes:', err.message);

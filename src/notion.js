@@ -12,6 +12,8 @@ const DB = {
   planos: process.env.NOTION_DB_PLANOS,
   membros: process.env.NOTION_DB_MEMBROS,
   cores: process.env.NOTION_DB_CORES,
+  acessosAfiliados:
+    process.env.NOTION_DB_ACESSOS_AFILIADOS || '427f9483-ef54-80ec-ac94-fbb3bc7be659',
 };
 
 // A2/A3: Mutex simples por chave para evitar race conditions
@@ -99,6 +101,7 @@ async function _upsertAssinanteImpl(dados) {
     id_assinatura_mp,
     meses_pagos_delta,
     data_inicio,
+    cadastroCarrinho,
   } = dados;
 
   const props = {};
@@ -122,6 +125,27 @@ async function _upsertAssinanteImpl(dados) {
   if (data_inicio) props['Data de início'] = date(data_inicio);
 
   const existente = email ? await buscarAssinantePorEmail(email) : null;
+
+  if (cadastroCarrinho || status === 'lead') {
+    const anterior = existente?.properties?.Status?.status?.name;
+    if (['Afiliado', 'Afiliado Cancelado'].includes(anterior)) {
+      return { id: existente.id, criado: false, cadastroProtegido: true };
+    }
+    if (anterior && anterior !== 'Lead') delete props.Status;
+    const jaAssinou = ['Ativo', 'Inativo', 'Inadimplente', 'Cancelado'].includes(anterior);
+    const jaIndicado = Boolean(existente?.properties['Data da indicação']?.date);
+    if (cupom && jaAssinou && jaIndicado) {
+      delete props.Cupom;
+    } else if (cupom && (cadastroCarrinho || jaIndicado)) {
+      const valido = await buscarCupomValido(cupom);
+      if (!valido) delete props.Cupom;
+      if (valido)
+        props.Cupom = txt(lerTexto(valido.properties.Código).toUpperCase() || cupom.toUpperCase());
+      if (valido?.properties.Afiliado?.relation?.length && !jaIndicado && !jaAssinou) {
+        props['Data da indicação'] = date();
+      }
+    }
+  }
 
   if (existente) {
     if (status && !podeAtualizarStatus(existente, status)) delete props['Status'];
@@ -234,7 +258,7 @@ async function buscarAssinantePorNotionId(notionId) {
   try {
     const page = await notion.pages.retrieve({ page_id: notionId });
     return page;
-  } catch (e) {
+  } catch {
     return null;
   }
 }
@@ -343,6 +367,135 @@ async function buscarCupom(codigo) {
     page_size: 1,
   });
   return res.results[0] || null;
+}
+
+function lerTexto(propriedade) {
+  return (propriedade?.rich_text || propriedade?.title || [])
+    .map((trecho) => trecho.plain_text ?? trecho.text?.content ?? '')
+    .join('');
+}
+
+function descontoCupom(cupom) {
+  if (!cupom?.properties.Ativo?.checkbox) return 0;
+  const usos = cupom.properties['Usos disponíveis']?.number;
+  if (usos != null && usos <= 0) return 0;
+  const desconto = cupom.properties['Desconto %']?.number;
+  if (!(desconto > 0 && desconto <= 100)) return 0;
+  return desconto < 1 ? desconto * 100 : desconto;
+}
+
+async function buscarCupomValido(codigo) {
+  const cupom = await buscarCupom(codigo);
+  return descontoCupom(cupom) ? cupom : null;
+}
+
+function diaSaoPaulo(data) {
+  return new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo' }).format(data);
+}
+
+async function registrarAcessoAfiliado(cupom, agora = new Date()) {
+  const exibicao = diaSaoPaulo(agora);
+  const dia = exibicao.split('/').reverse().join('-');
+  const filter = {
+    and: [
+      { property: 'Cupom', relation: { contains: cupom.id } },
+      { property: 'Data', date: { equals: dia } },
+    ],
+  };
+  await withLock(`acesso:${cupom.id}:${dia}`, async () => {
+    const { results } = await notion.databases.query({
+      database_id: DB.acessosAfiliados,
+      filter,
+      page_size: 1,
+    });
+    if (results.length) {
+      const [registro] = results;
+      await notion.pages.update({
+        page_id: registro.id,
+        properties: { Acessos: num((registro.properties.Acessos?.number || 0) + 1) },
+      });
+      return;
+    }
+    await notion.pages.create({
+      parent: { database_id: DB.acessosAfiliados },
+      properties: {
+        Registro: titulo(`${lerTexto(cupom.properties.Código)} | ${exibicao}`),
+        Cupom: relation([cupom.id]),
+        Data: date(dia),
+        Acessos: num(1),
+      },
+    });
+  });
+}
+
+async function* consultarPaginas(database_id, filter) {
+  let cursor;
+  do {
+    const pagina = await notion.databases.query({ database_id, filter, start_cursor: cursor });
+    yield* pagina.results;
+    cursor = pagina.next_cursor;
+  } while (cursor);
+}
+
+async function metricasAfiliado(afiliadoId) {
+  const cupons = [];
+  for await (const cupom of consultarPaginas(DB.cupons, {
+    property: 'Afiliado',
+    relation: { contains: afiliadoId },
+  })) {
+    const codigo = lerTexto(cupom.properties.Código);
+    if (!codigo) continue;
+    cupons.push({
+      id: cupom.id,
+      codigo,
+      desconto: descontoCupom(cupom),
+      acessos: 0,
+      leads: 0,
+      assinaturas: 0,
+    });
+  }
+
+  const historico = [];
+  for (const cupom of cupons) {
+    for await (const acesso of consultarPaginas(DB.acessosAfiliados, {
+      property: 'Cupom',
+      relation: { contains: cupom.id },
+    })) {
+      cupom.acessos += acesso.properties.Acessos?.number || 0;
+    }
+    for await (const lead of consultarPaginas(DB.assinantes, {
+      and: [
+        { property: 'Cupom', rich_text: { equals: cupom.codigo.toUpperCase() } },
+        { property: 'Data da indicação', date: { is_not_empty: true } },
+      ],
+    })) {
+      const status = lead.properties.Status?.status?.name;
+      if (['Afiliado', 'Afiliado Cancelado'].includes(status)) continue;
+      cupom.leads++;
+      const assinatura = status === 'Ativo';
+      if (assinatura) cupom.assinaturas++;
+      historico.push({
+        cupom: cupom.codigo,
+        data: diaSaoPaulo(
+          new Date(
+            lead.properties['Data da indicação'].date.start.replace(
+              /^(\d{4}-\d{2}-\d{2})$/,
+              '$1T12:00:00Z',
+            ),
+          ),
+        ),
+        ordem: lead.properties['Data da indicação'].date.start,
+        assinatura,
+      });
+      historico.sort((a, b) => b.ordem.localeCompare(a.ordem));
+      if (historico.length > 10) historico.pop();
+    }
+  }
+
+  return {
+    cupons: cupons.map(({ id: _id, ...cupom }) => cupom),
+    historico: historico.map(({ ordem: _ordem, ...lead }) => lead),
+  };
 }
 
 async function usarCupom(codigo) {
@@ -498,6 +651,10 @@ module.exports = {
   atualizarAssinantePorId,
   atualizarStatusPagamento,
   buscarCupom,
+  buscarCupomValido,
+  lerTexto,
+  registrarAcessoAfiliado,
+  metricasAfiliado,
   usarCupom,
   listarPlanos,
   planoLabel,
