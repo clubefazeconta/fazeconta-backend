@@ -117,3 +117,26 @@ tbody tr {
   outline: 3px solid #237777;
   outline-offset: 3px;
 }
+
+.resumo-mensal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+}
+.resumo-mensal > div {
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e8dce9;
+  border-radius: 14px;
+}
+.resumo-mensal dt {
+  font-weight: 650;
+}
+.resumo-mensal dd {
+  margin: 8px 0 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+#criterio-assinaturas {
+  margin-bottom: 28px;
+}

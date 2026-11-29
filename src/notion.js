@@ -437,7 +437,14 @@ async function* consultarPaginas(database_id, filter) {
   } while (cursor);
 }
 
-async function metricasAfiliado(afiliadoId) {
+function mesSaoPaulo(data) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(data)) return data.slice(0, 7);
+  const [, mes, ano] = diaSaoPaulo(new Date(data)).split('/');
+  return `${ano}-${mes}`;
+}
+
+async function metricasAfiliado(afiliadoId, agora = new Date()) {
+  const resumoMensal = { mes: mesSaoPaulo(agora), acessos: 0, leads: 0, assinaturas: 0 };
   const cupons = [];
   for await (const cupom of consultarPaginas(DB.cupons, {
     property: 'Afiliado',
@@ -461,7 +468,10 @@ async function metricasAfiliado(afiliadoId) {
       property: 'Cupom',
       relation: { contains: cupom.id },
     })) {
-      cupom.acessos += acesso.properties.Acessos?.number || 0;
+      const quantidade = acesso.properties.Acessos?.number || 0;
+      cupom.acessos += quantidade;
+      const data = acesso.properties.Data?.date?.start;
+      if (data && mesSaoPaulo(data) === resumoMensal.mes) resumoMensal.acessos += quantidade;
     }
     for await (const lead of consultarPaginas(DB.assinantes, {
       and: [
@@ -474,17 +484,22 @@ async function metricasAfiliado(afiliadoId) {
       cupom.leads++;
       const assinatura = status === 'Ativo';
       if (assinatura) cupom.assinaturas++;
+      const data = lead.properties['Data da indicação'].date.start;
+      if (mesSaoPaulo(data) === resumoMensal.mes) {
+        resumoMensal.leads++;
+        if (assinatura) resumoMensal.assinaturas++;
+      }
       historico.push({
         cupom: cupom.codigo,
         data: diaSaoPaulo(
           new Date(
-            lead.properties['Data da indicação'].date.start.replace(
+            data.replace(
               /^(\d{4}-\d{2}-\d{2})$/,
               '$1T12:00:00Z',
             ),
           ),
         ),
-        ordem: lead.properties['Data da indicação'].date.start,
+        ordem: data,
         assinatura,
       });
       historico.sort((a, b) => b.ordem.localeCompare(a.ordem));
@@ -493,6 +508,7 @@ async function metricasAfiliado(afiliadoId) {
   }
 
   return {
+    resumoMensal,
     cupons: cupons.map(({ id: _id, ...cupom }) => cupom),
     historico: historico.map(({ ordem: _ordem, ...lead }) => lead),
   };

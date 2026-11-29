@@ -177,6 +177,44 @@ test('portal consolida acessos e isola cupons, leads e sessões', async () => {
     });
     assert.equal(painel.cupons[1].leads, 11);
     assert.equal(painel.historico.length, 10);
+    const pertenceAna = { relation: [{ id: 'ANA5' }] };
+    preencher('acessos', 'acessos-outubro', {
+      Cupom: pertenceAna,
+      Data: { date: { start: '2020-10-31' } },
+      Acessos: { number: 9 },
+    });
+    preencher('acessos', 'acessos-novembro', {
+      Cupom: pertenceAna,
+      Data: { date: { start: '2020-11-01' } },
+      Acessos: { number: 3 },
+    });
+    preencher('assinantes', 'ativo-novembro', {
+      Cupom: texto('rich_text', 'ANA5'),
+      Status: status('Ativo'),
+      'Data da indicação': { date: { start: '2020-12-01T01:00:00Z' } },
+    });
+    preencher('assinantes', 'ativo-dezembro', {
+      Cupom: texto('rich_text', 'ANA5'),
+      Status: status('Ativo'),
+      'Data da indicação': { date: { start: '2020-12-01T03:00:00Z' } },
+    });
+    const { metricasAfiliado } = require('../src/notion');
+    const fimDoMes = new Date('2020-12-01T02:59:00Z');
+    const novembro = await metricasAfiliado('ana', fimDoMes);
+    assert.deepEqual(novembro.resumoMensal, {
+      mes: '2020-11',
+      acessos: 3,
+      leads: 12,
+      assinaturas: 1,
+    });
+    const semCupons = await metricasAfiliado('sem-cupons', fimDoMes);
+    assert.deepEqual(semCupons.resumoMensal, {
+      mes: '2020-11',
+      acessos: 0,
+      leads: 0,
+      assinaturas: 0,
+    });
+
     assert.deepEqual(painel.historico[1], {
       cupom: 'ANA10',
       data: '11/11/2020',

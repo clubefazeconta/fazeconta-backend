@@ -6,8 +6,8 @@
     <meta name="robots" content="noindex" />
     <title>Portal de Afiliadas | Faz&amp;Conta</title>
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/afiliadas.css" />
-    <script src="/afiliadas.js" defer></script>
+    <link rel="stylesheet" href="/afiliadas.css?v=2" />
+    <script src="/afiliadas.js?v=2" defer></script>
   </head>
   <body>
     <header class="cabecalho">
@@ -45,7 +45,25 @@
           <button id="aba-inicio" type="button" aria-pressed="true">Início</button>
           <button id="aba-metricas" type="button" aria-pressed="false">Métricas</button>
         </nav>
-        <section id="inicio" aria-labelledby="titulo-cupons">
+        <section id="inicio" aria-labelledby="titulo-resumo">
+          <h2 id="titulo-resumo">Métricas do mês atual</h2>
+          <dl class="resumo-mensal">
+            <div>
+              <dt>Acessos</dt>
+              <dd id="mes-acessos"></dd>
+            </div>
+            <div>
+              <dt>Leads</dt>
+              <dd id="mes-leads"></dd>
+            </div>
+            <div>
+              <dt>Assinaturas confirmadas</dt>
+              <dd id="mes-assinaturas" aria-describedby="criterio-assinaturas"></dd>
+            </div>
+          </dl>
+          <p id="criterio-assinaturas">
+            Assinaturas confirmadas são indicações deste mês com status Ativo.
+          </p>
           <h2 id="titulo-cupons">Seus cupons e links</h2>
           <ul id="cupons" class="cupons"></ul>
         </section>
