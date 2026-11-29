@@ -445,7 +445,12 @@ function mesSaoPaulo(data) {
 }
 
 async function metricasAfiliado(afiliadoId, agora = new Date()) {
-  const resumoMensal = { mes: mesSaoPaulo(agora), acessos: 0, leads: 0, assinaturas: 0 };
+  const meses = new Map();
+  function obterMes(mes) {
+    if (!meses.has(mes)) meses.set(mes, { mes, acessos: 0, leads: 0, assinaturas: 0 });
+    return meses.get(mes);
+  }
+  const resumoMensal = obterMes(mesSaoPaulo(agora));
   const cupons = [];
   for await (const cupom of consultarPaginas(DB.cupons, {
     property: 'Afiliado',
@@ -474,7 +479,7 @@ async function metricasAfiliado(afiliadoId, agora = new Date()) {
       const quantidade = acesso.properties.Acessos?.number || 0;
       cupom.acessos += quantidade;
       const data = acesso.properties.Data?.date?.start;
-      if (data && mesSaoPaulo(data) === resumoMensal.mes) resumoMensal.acessos += quantidade;
+      if (data) obterMes(mesSaoPaulo(data)).acessos += quantidade;
     }
     for await (const lead of consultarPaginas(DB.assinantes, {
       and: [
@@ -488,10 +493,9 @@ async function metricasAfiliado(afiliadoId, agora = new Date()) {
       const assinatura = status === 'Ativo';
       if (assinatura) cupom.assinaturas++;
       const data = lead.properties['Data da indicação'].date.start;
-      if (mesSaoPaulo(data) === resumoMensal.mes) {
-        resumoMensal.leads++;
-        if (assinatura) resumoMensal.assinaturas++;
-      }
+      const metricasMes = obterMes(mesSaoPaulo(data));
+      metricasMes.leads++;
+      if (assinatura) metricasMes.assinaturas++;
       historico.push({
         cupom: cupom.codigo,
         data: diaSaoPaulo(
@@ -512,6 +516,7 @@ async function metricasAfiliado(afiliadoId, agora = new Date()) {
 
   return {
     resumoMensal,
+    metricasMensais: [...meses.values()].sort((a, b) => b.mes.localeCompare(a.mes)),
     cupons: cupons.map(({ id: _id, ...cupom }) => cupom),
     historico: historico.map(({ ordem: _ordem, ...lead }) => lead),
   };

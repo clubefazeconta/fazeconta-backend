@@ -209,6 +209,14 @@ test('portal consolida acessos e isola cupons, leads e sessões', async () => {
       leads: 12,
       assinaturas: 1,
     });
+    assert.deepEqual(
+      novembro.metricasMensais.filter(({ mes }) => mes.startsWith('2020-')),
+      [
+        { mes: '2020-12', acessos: 0, leads: 1, assinaturas: 1 },
+        { mes: '2020-11', acessos: 3, leads: 12, assinaturas: 1 },
+        { mes: '2020-10', acessos: 9, leads: 0, assinaturas: 0 },
+      ],
+    );
     const semCupons = await metricasAfiliado('sem-cupons', fimDoMes);
     assert.deepEqual(semCupons.resumoMensal, {
       mes: '2020-11',
