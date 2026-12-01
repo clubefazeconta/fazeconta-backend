@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { body } = require('express-validator');
 const notion = require('../notion');
-const { sanitizarAssinante, sanitizarMembro } = require('../utils/sanitize');
+const { sanitizarAssinante, sanitizarMembro, ROTULOS_UTM, LIMITE_UTM } = require('../utils/sanitize');
 const { handleValidationErrors } = require('../utils/validate');
 
 // ── POST /api/assinantes ───────────────────────────────────────────────────
@@ -12,6 +12,10 @@ const validarAssinante = [
   body('cpf').optional().isString().isLength({ min: 11, max: 14 }).withMessage('CPF inválido'),
   body('plano').optional().isIn(['exp', 'men']).withMessage('Plano inválido'),
   body('cupom').optional({ values: 'null' }).isString().isLength({ max: 50 }),
+  body('utm').optional().isObject({ strict: true }),
+  ...Object.keys(ROTULOS_UTM).map((campo) =>
+    body(`utm.${campo}`).optional().isString().bail().isLength({ max: LIMITE_UTM }),
+  ),
   body('cor_disco').optional().isString().isLength({ max: 50 }),
   body('cor_elastico').optional().isString().isLength({ max: 50 }),
 ];

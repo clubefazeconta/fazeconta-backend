@@ -1,6 +1,25 @@
+const ROTULOS_UTM = {
+  utm_source: 'Origem',
+  utm_medium: 'Meio',
+  utm_campaign: 'Campanha',
+  utm_content: 'Conteúdo',
+};
+const LIMITE_UTM = 200;
+
 function trunc(val, max) {
   if (!val) return undefined;
   return String(val).trim().slice(0, max);
+}
+
+function sanitizarUtm(utm) {
+  const linhas = [];
+  for (const [campo, rotulo] of Object.entries(ROTULOS_UTM)) {
+    const valor = utm?.[campo];
+    if (typeof valor !== 'string') continue;
+    const limpo = trunc(valor.replace(/[\s\p{Cc}]+/gu, ' '), LIMITE_UTM);
+    if (limpo) linhas.push(`${rotulo}: ${limpo}`);
+  }
+  return linhas.join('\n');
 }
 
 function sanitizarAssinante(body) {
@@ -21,6 +40,7 @@ function sanitizarAssinante(body) {
     endereco_estado: trunc(body.endereco_estado || body.uf, 2),
     cupom: trunc(body.cupom, 50),
     ref_afiliado: trunc(body.ref_afiliado, 50),
+    utm: sanitizarUtm(body.utm),
   };
 }
 
@@ -33,4 +53,4 @@ function sanitizarMembro(body) {
   };
 }
 
-module.exports = { trunc, sanitizarAssinante, sanitizarMembro };
+module.exports = { trunc, sanitizarAssinante, sanitizarMembro, ROTULOS_UTM, LIMITE_UTM };

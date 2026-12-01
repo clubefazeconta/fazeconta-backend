@@ -295,6 +295,55 @@ test('portal consolida acessos e isola cupons, leads e sessões', async () => {
         assinaturas: 1,
       },
     );
+    const utm = {
+      utm_source: ' clinica_paes ',
+      utm_medium: 'qr_code',
+      utm_campaign: 'pocket_favoritos',
+      utm_content: 'cartao_guia_massinha',
+    };
+    for (const cupom of [undefined, 'ANA5']) {
+      const email = cupom ? 'com-cupom@example.com' : 'sem-cupom@example.com';
+      const cadastro = await requisitar('assinantes', { email, cupom, utm });
+      assert.equal(cadastro.status, 201);
+      const lead = porId((await cadastro.json()).id);
+      const registrado = lead.properties.UTM.rich_text[0].text.content;
+      assert.equal(
+        registrado,
+        [
+          'Origem: clinica_paes',
+          'Meio: qr_code',
+          'Campanha: pocket_favoritos',
+          'Conteúdo: cartao_guia_massinha',
+        ].join('\n'),
+      );
+      assert.equal(lead.properties.Cupom?.rich_text[0].text.content, cupom);
+      for (const posterior of [undefined, { utm_source: ' ' }, { utm_source: 'instagram' }]) {
+        assert.equal((await requisitar('assinantes', { email, utm: posterior })).status, 200);
+      }
+      assert.equal(lead.properties.UTM.rich_text[0].text.content, registrado);
+    }
+    assert.equal((await requisitar('assinantes', { email: 'sem-utm@example.com' })).status, 201);
+    const semUtm = armazenar.assinantes.find(
+      (p) => p.properties.Email?.email === 'sem-utm@example.com',
+    );
+    assert.equal(semUtm.properties.UTM, undefined);
+    assert.equal(
+      (
+        await requisitar('assinantes', {
+          email: 'sem-utm@example.com',
+          utm: { utm_source: 'QR\nCode', extra: 'ignorar' },
+        })
+      ).status,
+      200,
+    );
+    assert.equal(semUtm.properties.UTM.rich_text[0].text.content, 'Origem: QR Code');
+    for (const invalido of [[], { utm_source: [] }, { utm_source: 'x'.repeat(201) }]) {
+      assert.equal(
+        (await requisitar('assinantes', { email: 'invalido@example.com', utm: invalido })).status,
+        400,
+      );
+    }
+
     assert.equal((await requisitar('afiliadas/logout', {}, cookie)).status, 204);
     assert.equal((await requisitar('afiliadas/painel', undefined, cookie)).status, 401);
   } finally {

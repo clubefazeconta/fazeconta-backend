@@ -383,6 +383,7 @@ input:focus,select:focus{border-color:var(--laranja)}
 
 <div class="toast" id="toast"></div>
 
+<script src="/indicacao.js?v=2" data-utm-only></script>
 <script>
 // ── SEGURANÇA: escapa texto digitado pelo usuário antes de inserir via innerHTML ──
 // Sem isso, um nome de membro ou endereço com "<script>" ou aspas quebrando um
@@ -487,7 +488,7 @@ async function continuarEmail(){
     const r=await fetch('/api/assinantes',{
       method:'POST',
       headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
-      body:JSON.stringify({email,plano:'men',status:'lead',cupom:estado.cupomAtivo?.codigo})
+      body:JSON.stringify({email,plano:'men',status:'lead',cupom:estado.cupomAtivo?.codigo,utm:window.utmIndicacao})
     });
     const d=await r.json().catch(()=>({}));
     if(r.ok&&d.id)estado.assinanteId=d.id;

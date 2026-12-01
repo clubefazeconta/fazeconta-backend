@@ -102,6 +102,7 @@ async function _upsertAssinanteImpl(dados) {
     meses_pagos_delta,
     data_inicio,
     cadastroCarrinho,
+    utm,
   } = dados;
 
   const props = {};
@@ -130,6 +131,9 @@ async function _upsertAssinanteImpl(dados) {
     const anterior = existente?.properties?.Status?.status?.name;
     if (['Afiliado', 'Afiliado Cancelado'].includes(anterior)) {
       return { id: existente.id, criado: false, cadastroProtegido: true };
+    }
+    if (cadastroCarrinho && utm && !lerTexto(existente?.properties?.UTM).trim()) {
+      props.UTM = txt(utm);
     }
     if (anterior && anterior !== 'Lead') delete props.Status;
     const jaAssinou = ['Ativo', 'Inativo', 'Inadimplente', 'Cancelado'].includes(anterior);
